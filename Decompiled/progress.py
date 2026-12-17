@@ -1,16 +1,23 @@
-"""Generate a count-based native-analysis work-state chart from manifests."""
+"""Generate the Nights install treemap and function-output status report."""
 from __future__ import annotations
 
 import csv
+import hashlib
 from html import escape
+from io import StringIO
+import os
 from pathlib import Path
 import re
+import struct
 
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT.parent / "docs"
 CHART = DOCS / "assets" / "reverse-engineering-status.svg"
 REPORT = DOCS / "reverse-engineering-status.md"
+INVENTORY = ROOT / "Nights" / "installed-files.tsv"
+INSTALL_ROOT = Path(os.environ.get("PEGGLE_INSTALL_ROOT", r"C:\Program Files (x86)\Steam\steamapps\common"))
+GAME_ROOT = INSTALL_ROOT / "Peggle Nights"
 # Manual reverse-engineering work is currently scoped to Peggle Nights.
 # The other editions have generated exports, but are not active targets here.
 EDITIONS = ("Nights",)
@@ -76,29 +83,72 @@ def collect() -> tuple[list[dict[str, int | str]], dict[str, int]]:
     return editions, all_categories
 
 
-def file_metrics(name: str) -> tuple[int, int]:
-    data = (ROOT / "Nights" / name).read_bytes()
-    return len(data), data.count(b"\n")
-
-
 def inventory_files() -> list[tuple[str, int]]:
-    return sorted(
-        ((path.relative_to(ROOT / "Nights").as_posix(), path.stat().st_size)
-         for path in (ROOT / "Nights").rglob("*") if path.is_file()),
-        key=lambda item: item[1], reverse=True,
-    )
+    if not GAME_ROOT.is_dir():
+        raise FileNotFoundError(
+            f"Peggle Nights install not found at {GAME_ROOT}; set PEGGLE_INSTALL_ROOT to the Steam common folder"
+        )
+    files = []
+    for path in GAME_ROOT.rglob("*"):
+        if not path.is_file():
+            continue
+        relative = path.relative_to(GAME_ROOT).as_posix()
+        if path.suffix.lower() == ".pak":
+            entries, overhead = read_pak_directory(path)
+            archive_root = relative
+            files.extend((f"{archive_root}/{name}", size) for name, size in entries)
+            if overhead:
+                files.append((f"{archive_root}/[archive index]", overhead))
+        else:
+            files.append((relative, path.stat().st_size))
+    return sorted(files, key=lambda item: item[1], reverse=True)
+
+
+def read_pak_directory(path: Path) -> tuple[list[tuple[str, int]], int]:
+    data = path.read_bytes().translate(bytes(value ^ 247 for value in range(256)))
+    offset = 8
+    entries = []
+    while data[offset] == 0:
+        name_size = data[offset + 1]
+        offset += 2
+        name = data[offset:offset + name_size].decode("latin1").replace("\\", "/")
+        offset += name_size
+        size = struct.unpack_from("<I", data, offset)[0]
+        offset += 12
+        entries.append((name, size))
+    payload_offset = offset + 1
+    payload_size = sum(size for _, size in entries)
+    if payload_offset + payload_size != len(data):
+        raise ValueError(f"Unexpected Peggle PAK layout in {path.name}")
+    return entries, len(data) - payload_size
+
+
+def installed_image_hash() -> str | None:
+    data = (GAME_ROOT / "PeggleNights.exe").read_bytes()
+    for match in re.finditer(b"MZ", data):
+        start = match.start()
+        if not start or start + 64 >= len(data):
+            continue
+        pe_offset = int.from_bytes(data[start + 60:start + 64], "little")
+        signature = start + pe_offset
+        if signature + 4 <= len(data) and data[signature:signature + 4] == b"PE\0\0":
+            return hashlib.sha256(data[start:]).hexdigest()
+    return None
+
+
+def analyzed_image_hash() -> str | None:
+    text = (ROOT / "Nights" / "checksums.txt").read_text(encoding="utf-8")
+    match = re.search(r"Embedded image SHA256\s+([0-9a-fA-F]{64})", text)
+    return match.group(1).lower() if match else None
 
 
 def file_kind(name: str) -> tuple[str, str]:
-    if name == "game.c":
-        return "Ghidra pseudocode", "#9677e8"
-    if name == "decoded_005582b0.c":
-        return "standalone reconstruction", "#ffc45c"
-    if name == "viewer.js":
-        return "source viewer bundle", "#55c8b0"
-    if name.endswith(".tsv"):
-        return "indexes and review data", "#5799bd"
-    return "metadata", "#7e8ba3"
+    path = Path(name)
+    if path.name.lower() == "pegglenights.exe":
+        return "partially decompiled executable", "#ffc45c"
+    if path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
+        return "native code not decompiled", "#ed6675"
+    return "non-code game data", "#596277"
 
 
 def layout_treemap(files, x: float, y: float, width: float, height: float):
@@ -123,52 +173,139 @@ def layout_treemap(files, x: float, y: float, width: float, height: float):
         second, x, y + first_height, width, height - first_height)
 
 
+def layout_install_tree(files, x: float, y: float, width: float, height: float):
+    file_sizes = dict(files)
+    rectangles = []
+
+    def walk(prefix: str, rx: float, ry: float, rw: float, rh: float) -> None:
+        child_sizes: dict[str, int] = {}
+        child_paths: dict[str, list[str]] = {}
+        for relative, size in files:
+            if prefix:
+                if not relative.startswith(prefix + "/"):
+                    continue
+                remainder = relative[len(prefix) + 1:]
+            else:
+                remainder = relative
+            child = remainder.split("/", 1)[0]
+            child_sizes[child] = child_sizes.get(child, 0) + size
+            child_paths.setdefault(child, []).append(relative)
+        cells = layout_treemap(sorted(child_sizes.items(), key=lambda item: item[1], reverse=True), rx, ry, rw, rh)
+        for child, size, cx, cy, cw, ch in cells:
+            full = f"{prefix}/{child}" if prefix else child
+            if full in file_sizes:
+                rectangles.append((full, size, cx, cy, cw, ch))
+            else:
+                walk(full, cx, cy, cw, ch)
+
+    walk("", x, y, width, height)
+    return rectangles
+
+
 def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
-    width, height = 1240, 750
+    width, height = 1240, 1120
     row = editions[0]
-    ghidra = int(row["ghidra"])
+    total_functions = int(row["total"])
+    exported = int(row["ghidra"])
     flagged = int(row["warning_flagged"])
+    clean = int(row["no_warning_flag"])
+    failed = int(row["unrepresented"])
+    clean_pct = 100 * clean / max(1, total_functions)
+    flagged_pct = 100 * flagged / max(1, total_functions)
+    installed_hash = installed_image_hash()
+    analysis_hash = analyzed_image_hash()
+    image_matches = installed_hash is not None and installed_hash == analysis_hash
     files = inventory_files()
     total_bytes = sum(size for _, size in files)
+    installed_count = sum(1 for path in GAME_ROOT.rglob("*") if path.is_file())
+    archive_count = sum(
+        1 for name, _ in files
+        if ".pak/" in name.lower() and Path(name).name != "[archive index]"
+    )
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Peggle Nights WizTree-style file treemap</title>',
-        '<desc id="desc">Treemap of all files in Decompiled/Nights, with each rectangle sized in proportion to its byte size. A footer lists every file and exact byte size, including the standalone 005582b0 reconstruction.</desc>',
+        '<title id="title">Peggle Nights installed-file decompilation treemap</title>',
+        f'<desc id="desc">WizTree-style treemap of installed Peggle Nights files and {archive_count:,} entries inside its PAK archives. Rectangle area follows bytes. The executable tile is subdivided by Ghidra warning state; resource files are gray and unanalysed DLLs are red.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
-        '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · FILE SIZE TREEMAP</text>',
-        f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{len(files)} files · {total_bytes:,} bytes total · rectangle area is proportional to file size</text>',
+        '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>',
+        f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{installed_count} installed files · {archive_count:,} packed entries · {total_bytes:,} bytes · tile area follows file size</text>',
     ]
-    rectangles = layout_treemap(files, 32, 100, 1176, 438)
+    rectangles = layout_install_tree(files, 32, 100, 1176, 610)
     for name, size, x, y, w, h in rectangles:
-        kind, color = file_kind(Path(name).name)
-        lines.append(
-            f'<rect x="{x:.2f}" y="{y:.2f}" width="{max(0, w - 2):.2f}" height="{max(0, h - 2):.2f}" fill="{color}" stroke="#171124" stroke-width="2"/>'
-        )
-        if w >= 190 and h >= 70:
+        kind, color = file_kind(name)
+        if Path(name).name.lower() == "pegglenights.exe":
+            inset = 2
+            inner_x, inner_y = x + inset, y + inset
+            inner_w, inner_h = max(1, w - 2 * inset), max(1, h - 2 * inset)
+            green_w = inner_w * clean / max(1, total_functions)
+            yellow_w = inner_w * flagged / max(1, total_functions)
+            if image_matches:
+                exe_fill = "#ed6675"
+                status_tiles = [
+                    f'<rect x="{inner_x:.2f}" y="{inner_y:.2f}" width="{green_w:.2f}" height="{inner_h:.2f}" fill="#43bd84"><title>{clean:,} Ghidra outputs without a warning flag</title></rect>',
+                    f'<rect x="{inner_x + green_w:.2f}" y="{inner_y:.2f}" width="{yellow_w:.2f}" height="{inner_h:.2f}" fill="#ffc45c"><title>{flagged:,} Ghidra outputs with warning flags</title></rect>',
+                ]
+                match_note = "analysis image hash matches installed executable"
+            else:
+                exe_fill = "#ed6675"
+                status_tiles = []
+                match_note = "analysis image hash does not match installed executable"
             lines.extend([
-                f'<text x="{x + 16:.2f}" y="{y + 31:.2f}" fill="#170f25" font-family="Consolas,monospace" font-size="17" font-weight="700">{escape(Path(name).name)}</text>',
-                f'<text x="{x + 16:.2f}" y="{y + 56:.2f}" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="13">{size:,} bytes · {escape(kind)}</text>',
+                f'<rect x="{x:.2f}" y="{y:.2f}" width="{max(0,w-1):.2f}" height="{max(0,h-1):.2f}" fill="{exe_fill}" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · {size:,} bytes · {exported:,}/{total_functions:,} detected functions exported · {failed} detected export failures · {match_note}</title></rect>',
+                *status_tiles,
             ])
-    lines.append('<text x="44" y="572" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">FILE KEY · EXACT SIZES</text>')
-    for index, (name, size) in enumerate(files):
-        col, r = index % 3, index // 3
-        x = 44 + col * 400
-        y = 600 + r * 30
-        kind, color = file_kind(Path(name).name)
-        detail = f"{name} · {size:,} B"
-        if name == "game.c":
-            detail += f" · {ghidra:,} Ghidra entries · {flagged:,} warning flags"
-        elif name == "decoded_005582b0.c":
-            detail += " · 1 routine · 27,391 tests"
-        lines.extend([
-            f'<rect x="{x}" y="{y - 9}" width="9" height="9" rx="2" fill="{color}"/>',
-            f'<text x="{x + 16}" y="{y}" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">{escape(detail)}</text>',
-        ])
+            if w >= 150 and h >= 65:
+                label_color = "#211832"
+                lines.extend([
+                    f'<text x="{x + 9:.2f}" y="{y + 20:.2f}" fill="{label_color}" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>',
+                    f'<text x="{x + 9:.2f}" y="{y + 36:.2f}" fill="{label_color}" font-family="Segoe UI,Arial,sans-serif" font-size="10">{exported:,} outputs · {flagged:,} flagged</text>',
+                ])
+            continue
+        lines.append(
+            f'<rect x="{x:.2f}" y="{y:.2f}" width="{max(0,w-1):.2f}" height="{max(0,h-1):.2f}" fill="{color}" stroke="#171124" stroke-width="1"><title>{escape(name)} · {size:,} bytes · {escape(kind)}</title></rect>'
+        )
+        if w >= 128 and h >= 54:
+            lines.extend([
+                f'<text x="{x + 9:.2f}" y="{y + 22:.2f}" fill="#f5f1fa" font-family="Consolas,monospace" font-size="11" font-weight="700">{escape(Path(name).name)}</text>',
+                f'<text x="{x + 9:.2f}" y="{y + 39:.2f}" fill="#e1dcec" font-family="Segoe UI,Arial,sans-serif" font-size="10">{size:,} B · {escape(kind)}</text>',
+            ])
     lines.extend([
-        '<text x="44" y="720" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">File size shows what is stored in this folder; it is not a measure of whole-game 1:1 completion.</text>',
+        '<text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DECOMPILE STATUS COLORS</text>',
+        '<rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>',
+        f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {clean:,} / {total_functions:,} ({clean_pct:.1f}%) with no Ghidra warning flag</text>',
+        '<rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>',
+        f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {flagged:,} / {total_functions:,} ({flagged_pct:.1f}%) with warning flags</text>',
+        '<rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>',
+        '<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLL modules have no decompiler output in this project</text>',
+        '<rect x="44" y="827" width="14" height="14" rx="2" fill="#596277"/>',
+        '<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Gray · images, audio, PAK data, and other files that are not native code</text>',
+        '<path d="M660 738V968" stroke="#514469"/>',
+        '<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS EXE · FUNCTION EXPORT</text>',
+        f'<text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{exported:,} Ghidra outputs / {total_functions:,} functions detected · {failed} detected failures</text>',
+        '<rect x="690" y="790" width="470" height="20" rx="8" fill="#ed6675"/>',
+        f'<rect x="690" y="790" width="{470 * clean / max(1,total_functions):.2f}" height="20" rx="8" fill="#43bd84"/>',
+        f'<rect x="{690 + 470 * clean / max(1,total_functions):.2f}" y="790" width="{470 * flagged / max(1,total_functions):.2f}" height="20" fill="#ffc45c"/>',
+        f'<text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">{clean:,} no-warning outputs</text>',
+        f'<text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">{flagged:,} warning-flagged outputs</text>',
+        '<text x="690" y="869" fill="#ffc45c" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">Separate reconstruction: 1 routine</text>',
+        '<text x="690" y="891" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12">decoded_005582b0.c · 27,391 finite cases compared</text>',
+        '<text x="690" y="927" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Whole-game 1:1 completion is not measured.</text>',
+        f'<text x="690" y="951" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Installed EXE SHA-256 match: {"yes" if image_matches else "no"}</text>',
+        '<text x="44" y="867" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WARNING QUEUE BY CATEGORY</text>',
+        '<text x="44" y="1045" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Green means no Ghidra warning flag, not proof of correct or complete behavior.</text>',
+        '<text x="690" y="987" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Gray tiles are in-game data; red native DLLs have no decompile output in this project.</text>',
         '</svg>',
     ])
+    max_category = max(categories.values(), default=1)
+    chart_x, chart_width = 286, 310
+    for index, (category, count) in enumerate(sorted(categories.items(), key=lambda item: (-item[1], item[0]))):
+        y = 884 + index * 21
+        width_value = max(2, chart_width * count / max_category)
+        opacity = max(0.5, 1 - index * 0.07)
+        lines.insert(-1, f'<text x="44" y="{y + 9}" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="10">{escape(category)}</text>')
+        lines.insert(-1, f'<rect x="{chart_x}" y="{y}" width="{width_value:.2f}" height="11" rx="5" fill="#d79f5c" opacity="{opacity:.2f}"/>')
+        lines.insert(-1, f'<text x="{chart_x + chart_width + 9}" y="{y + 9}" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="10">{count:,}</text>')
     return "\n".join(lines)
 
 
@@ -176,73 +313,101 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
 def render_report(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
     row = editions[0]
     files = inventory_files()
+    installed_hash = installed_image_hash()
+    analysis_hash = analyzed_image_hash()
+    image_matches = installed_hash is not None and installed_hash == analysis_hash
+    physical_paths = [path for path in GAME_ROOT.rglob("*") if path.is_file()]
+    total_bytes = sum(path.stat().st_size for path in physical_paths)
+    packed_count = sum(
+        1 for name, _ in files
+        if ".pak/" in name.lower() and Path(name).name != "[archive index]"
+    )
+    dlls = [
+        (path.relative_to(GAME_ROOT).as_posix(), path.stat().st_size)
+        for path in physical_paths if path.suffix.lower() == ".dll"
+    ]
+    exe_size = next((size for name, size in files if name == "PeggleNights.exe"), 0)
     lines = [
         "# Peggle Nights reverse-engineering status",
         "",
-        "**Active native reverse-engineering target: Peggle Nights.** The hands-on work recorded here includes the `005582b0` text-reader reconstruction and its finite 27,391-case comparison. Deluxe and Extreme are separate games; their generated exports elsewhere in this repository are historical/reference material and are excluded from this active-work report.",
+        "**Active native target: Peggle Nights.** The chart maps the installed game tree and expands the two PAK archives into their member files. It uses only relative file names and sizes from the local install.",
         "",
-        "The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.",
+        "## Installed file inventory",
         "",
-        "## Nights folder files and sizes",
+        f"- {len(physical_paths):,} physical files totaling {total_bytes:,} bytes.",
+        f"- {packed_count:,} entries inside main.pak and levelpacks/z_spring.pak, shown as virtual child files in the treemap.",
+        f"- {len(files):,} treemap tiles, including archive directory overhead.",
+        f"- Ghidra input hash matches this installed executable: {'yes' if image_matches else 'no'}. Installed image SHA-256: {installed_hash or 'not found'}.",
+        "- Each tile's area is proportional to file bytes. Hover a tile in the SVG for its path, size, and type.",
+        "- The [full relative-path manifest](../Decompiled/Nights/installed-files.tsv) records size, kind, and decompile status for each tile.",
         "",
-        "| File | Contents | Size |",
-        "| --- | --- | ---: |",
+        "| Native module | Size | Decompiled status |",
+        "| --- | ---: | --- |",
+        f"| PeggleNights.exe | {exe_size:,} bytes | {'Yellow/partial' if image_matches else 'Red/not mapped'}: Ghidra output exists for {row['ghidra']:,} of {row['total']:,} detected functions; {row['warning_flagged']:,} entries have warning flags. |",
     ]
-    for name, size in files:
-        kind, _ = file_kind(Path(name).name)
-        detail = kind
-        if name == "game.c":
-            detail = f"Ghidra pseudocode; {row['ghidra']:,} outputs from {row['total']:,} detected functions; {row['warning_flagged']:,} warning flags"
-        elif name == "decoded_005582b0.c":
-            detail = "Separate 005582b0 routine reconstruction; 27,391 finite comparisons"
-        lines.append(f"| `Decompiled/Nights/{name}` | {detail} | {size:,} bytes |")
+    for name, size in dlls:
+        lines.append(f"| {name} | {size:,} bytes | Red/not decompiled in this project. |")
     lines.extend([
         "",
-        "The treemap rectangle areas represent bytes on disk, as in a disk usage treemap. They do not represent the amount of game behavior reconstructed. Ghidra function discovery can miss code or classify data as code; successful export does not establish behavioral equivalence.",
+        "Gray tiles are images, audio, packaged resources, and other data files; their size provides install context, not code decompilation progress.",
         "",
-        "### Ghidra warning categories",
+        "### Function output and warning queue",
         "",
-        "| Category | Function entries |",
+        f"Ghidra emitted {row['ghidra']:,} function outputs from {row['total']:,} functions it detected. {row['unrepresented']:,} detected entries have no output. Function discovery itself can miss code, so these counts are not whole-binary coverage.",
+        "",
+        "| Ghidra warning category | Entries |",
         "| --- | ---: |",
     ])
     for category, count in sorted(categories.items(), key=lambda item: (-item[1], item[0])):
         lines.append(f"| {category} | {count:,} |")
-    lines.extend(
-        [
-            "",
-            "Warning categories are static-analysis observations, not confirmed errors. They have not been presented as completed manual review.",
-            "",
-            "## Concrete work still open",
-            "",
-            "| Work area | Evidence in this repository | Current state |",
-            "| --- | --- | --- |",
-            "| Manual warning review | Nights function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |",
-            "| Manual reconstruction | Nights `005582b0` has a standalone text-reader reconstruction. | One routine; no whole-function or whole-game equivalence claim. |",
-            "| Differential comparison | 27,391 cases compare return value, cursor advance, and output against the isolated native routine. | Finite tested cases only; other inputs are unmeasured. |",
-            "| Native behavior comparison | No complete runtime-comparison inventory is tracked here. | Not measured. |",
-            "| Browser-game parity | Known approximations and missing systems are listed in [browser-port.md](browser-port.md). | Incomplete. |",
-            "",
-            "## What remains unmeasured",
-            "",
-            "- How many Nights functions have been manually understood and named correctly.",
-            "- How many Nights game systems have been reconstructed from the original binary.",
-            "- How much Nights behavior has been compared against the running Windows game.",
-            "- Source-level or behavioral 1:1 equivalence. The pseudocode is generated analysis output, not recovered original C++.",
-            "",
-            "The browser game is a separate, incomplete implementation. Its current features and known gaps are described in [browser-port.md](browser-port.md).",
-            "",
-            "Regenerate this report and chart from `functions.tsv`, `review.tsv`, and `triage.tsv` with `python Decompiled/progress.py`.",
-            "",
-        ])
+    lines.extend([
+        "",
+        "Warning flags are static-analysis observations, not confirmed defects. Entries without a warning flag have not automatically been manually reviewed.",
+        "",
+        "### Separate reconstruction",
+        "",
+        "Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruction. Its output value, cursor advance, and return value were compared with the isolated native routine for 27,391 finite cases. This does not establish equivalence for arbitrary inputs.",
+        "",
+        "## Whole-game 1:1 status",
+        "",
+        "Not measured. The repository has no complete function or behavior inventory that can serve as a defensible denominator. The file-size treemap and function-output counts must not be read as a whole-game completion percentage.",
+        "",
+        "Regenerate the chart, report, and relative file manifest with python Decompiled/progress.py. Set PEGGLE_INSTALL_ROOT to the Steam common directory if the install is not in its default location.",
+        "",
+    ])
     return "\n".join(lines)
+
+
+def render_manifest(files: list[tuple[str, int]]) -> str:
+    stream = StringIO(newline="")
+    writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+    writer.writerow(("path", "size_bytes", "kind", "decompile_status"))
+    image_matches = installed_image_hash() == analyzed_image_hash()
+    for name, size in files:
+        path = Path(name)
+        if path.name.lower() == "pegglenights.exe":
+            kind, status = "native executable", (
+                "partial; see function status chart" if image_matches
+                else "analysis hash mismatch; status not mapped"
+            )
+        elif path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
+            kind, status = "native module", "not decompiled in this project"
+        else:
+            kind, status = "game data or archive member", "not native code"
+        writer.writerow((name, size, kind, status))
+    return stream.getvalue()
+
 
 
 def main() -> None:
     editions, categories = collect()
+    files = inventory_files()
     CHART.parent.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
+    INVENTORY.parent.mkdir(parents=True, exist_ok=True)
     CHART.write_text(render_svg(editions, categories), encoding="utf-8")
     REPORT.write_text(render_report(editions, categories), encoding="utf-8")
+    INVENTORY.write_text(render_manifest(files), encoding="utf-8", newline="")
     for row in editions:
         print(
             f"{row['edition']}: {row['ghidra']:,} Ghidra outputs; "

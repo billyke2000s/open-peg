@@ -1,28 +1,29 @@
 # Peggle Nights reverse-engineering status
 
-**Active native reverse-engineering target: Peggle Nights.** The hands-on work recorded here includes the `005582b0` text-reader reconstruction and its finite 27,391-case comparison. Deluxe and Extreme are separate games; their generated exports elsewhere in this repository are historical/reference material and are excluded from this active-work report.
+**Active native target: Peggle Nights.** The chart maps the installed game tree and expands the two PAK archives into their member files. It uses only relative file names and sizes from the local install.
 
-The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.
+## Installed file inventory
 
-## Nights folder files and sizes
+- 82 physical files totaling 31,385,190 bytes.
+- 1,261 entries inside main.pak and levelpacks/z_spring.pak, shown as virtual child files in the treemap.
+- 1,343 treemap tiles, including archive directory overhead.
+- Ghidra input hash matches this installed executable: yes. Installed image SHA-256: 63831a348ef9f3f0af8637aa9a86fc615ace184002b846e13bce9647b4551e4c.
+- Each tile's area is proportional to file bytes. Hover a tile in the SVG for its path, size, and type.
+- The [full relative-path manifest](../Decompiled/Nights/installed-files.tsv) records size, kind, and decompile status for each tile.
 
-| File | Contents | Size |
-| --- | --- | ---: |
-| `Decompiled/Nights/viewer.js` | source viewer bundle | 13,758,961 bytes |
-| `Decompiled/Nights/game.c` | Ghidra pseudocode; 12,421 outputs from 12,421 detected functions; 2,748 warning flags | 13,232,119 bytes |
-| `Decompiled/Nights/source-index.tsv` | indexes and review data | 466,783 bytes |
-| `Decompiled/Nights/functions.tsv` | indexes and review data | 351,975 bytes |
-| `Decompiled/Nights/triage.tsv` | indexes and review data | 266,773 bytes |
-| `Decompiled/Nights/review.tsv` | indexes and review data | 238,060 bytes |
-| `Decompiled/Nights/decoded_005582b0.c` | Separate 005582b0 routine reconstruction; 27,391 finite comparisons | 1,300 bytes |
-| `Decompiled/Nights/checksums.txt` | metadata | 168 bytes |
-| `Decompiled/Nights/summary.txt` | metadata | 49 bytes |
+| Native module | Size | Decompiled status |
+| --- | ---: | --- |
+| PeggleNights.exe | 5,278,776 bytes | Yellow/partial: Ghidra output exists for 12,421 of 12,421 detected functions; 2,748 entries have warning flags. |
+| bass.dll | 92,216 bytes | Red/not decompiled in this project. |
+| j2k-codec.dll | 94,208 bytes | Red/not decompiled in this project. |
 
-The treemap rectangle areas represent bytes on disk, as in a disk usage treemap. They do not represent the amount of game behavior reconstructed. Ghidra function discovery can miss code or classify data as code; successful export does not establish behavioral equivalence.
+Gray tiles are images, audio, packaged resources, and other data files; their size provides install context, not code decompilation progress.
 
-### Ghidra warning categories
+### Function output and warning queue
 
-| Category | Function entries |
+Ghidra emitted 12,421 function outputs from 12,421 functions it detected. 0 detected entries have no output. Function discovery itself can miss code, so these counts are not whole-binary coverage.
+
+| Ghidra warning category | Entries |
 | --- | ---: |
 | nonreturning call | 1,696 |
 | overlapping data | 474 |
@@ -32,25 +33,14 @@ The treemap rectangle areas represent bytes on disk, as in a disk usage treemap.
 | other | 10 |
 | instruction decoding | 1 |
 
-Warning categories are static-analysis observations, not confirmed errors. They have not been presented as completed manual review.
+Warning flags are static-analysis observations, not confirmed defects. Entries without a warning flag have not automatically been manually reviewed.
 
-## Concrete work still open
+### Separate reconstruction
 
-| Work area | Evidence in this repository | Current state |
-| --- | --- | --- |
-| Manual warning review | Nights function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |
-| Manual reconstruction | Nights `005582b0` has a standalone text-reader reconstruction. | One routine; no whole-function or whole-game equivalence claim. |
-| Differential comparison | 27,391 cases compare return value, cursor advance, and output against the isolated native routine. | Finite tested cases only; other inputs are unmeasured. |
-| Native behavior comparison | No complete runtime-comparison inventory is tracked here. | Not measured. |
-| Browser-game parity | Known approximations and missing systems are listed in [browser-port.md](browser-port.md). | Incomplete. |
+Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruction. Its output value, cursor advance, and return value were compared with the isolated native routine for 27,391 finite cases. This does not establish equivalence for arbitrary inputs.
 
-## What remains unmeasured
+## Whole-game 1:1 status
 
-- How many Nights functions have been manually understood and named correctly.
-- How many Nights game systems have been reconstructed from the original binary.
-- How much Nights behavior has been compared against the running Windows game.
-- Source-level or behavioral 1:1 equivalence. The pseudocode is generated analysis output, not recovered original C++.
+Not measured. The repository has no complete function or behavior inventory that can serve as a defensible denominator. The file-size treemap and function-output counts must not be read as a whole-game completion percentage.
 
-The browser game is a separate, incomplete implementation. Its current features and known gaps are described in [browser-port.md](browser-port.md).
-
-Regenerate this report and chart from `functions.tsv`, `review.tsv`, and `triage.tsv` with `python Decompiled/progress.py`.
+Regenerate the chart, report, and relative file manifest with python Decompiled/progress.py. Set PEGGLE_INSTALL_ROOT to the Steam common directory if the install is not in its default location.

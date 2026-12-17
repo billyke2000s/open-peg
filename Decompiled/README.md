@@ -28,6 +28,10 @@ The Nights export contains 12,421 detected function entries. The separate Deluxe
 
 Run `python Decompiled/audit.py` from PeggleWeb to check export hashes and function addresses against the manifests. The active Nights warning count is 2,748. The Deluxe and Extreme warning counts belong to their separate reference exports and are not included in the active status chart. These counts do not measure native code coverage or correctness.
 
+## Installed-file status treemap
+
+The root status chart maps the installed Peggle Nights folder and expands entries from `main.pak` and `levelpacks/z_spring.pak`. Tile area follows file size. Green marks detected functions with generated output and no Ghidra warning flag; yellow marks generated output with a warning flag; red marks native DLLs with no decompiler output in this project; gray marks non-code game data. The executable tile is subdivided by function warning status. These colors describe export and review state, not 1:1 behavioral completeness. `Nights/installed-files.tsv` lists relative paths and sizes for every treemap tile. Regenerate it with `python Decompiled/progress.py`; set `PEGGLE_INSTALL_ROOT` when the Steam common folder is not in its default location.
+
 The browser pegValue function follows the multiplier branches at Deluxe 004370b0, Nights 0046a060 and Extreme 00437050. The purple peg adjustment appears at Deluxe 0046f480, Nights 004701b0 and Extreme 0046f1d0. Mapping the native zero-orange flag to browser Fever is an approximation. Run node fever.cjs to test the browser boundaries.
 
 

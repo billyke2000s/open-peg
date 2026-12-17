@@ -8,4 +8,4 @@
 - Keep alternate decompiler output in `alternate.c` and disassembly in `fallback.asm`; identify the tool in comments and notes.
 - Cross-project source-map names are candidates, especially when the mapped implementation is a stub.
 - Do not commit `projects/`, embedded binaries, analysis caches, or the generated ZIP. Regenerate local Ghidra databases from the instructions in `README.md` if needed.
-- Run `python progress.py` after changing function manifests. The script derives Peggle Nights work-state chart values from its `functions.tsv`, `review.tsv`, and `triage.tsv`; it must not label output counts as project-completion percentages.
+- Run `python progress.py` after changing function manifests or the local Peggle Nights install. It derives native-code status from `functions.tsv`, `review.tsv`, and `triage.tsv`, and file sizes from `PEGGLE_INSTALL_ROOT`; it must not label either measure as whole-game completion.

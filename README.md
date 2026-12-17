@@ -15,9 +15,9 @@
 
 ## Reverse-engineering status
 
-![WizTree-style treemap of all files in Decompiled/Nights, sized by bytes on disk and keyed with file roles and exact sizes](docs/assets/reverse-engineering-status.svg)
+![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, with native-code decompile status colors](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of every file in `Decompiled/Nights`, with areas proportional to bytes on disk and a key listing exact sizes. It distinguishes the Ghidra-generated `game.c` and source-viewer bundle from the separate `decoded_005582b0.c` reconstruction. Deluxe and Extreme exports are excluded from active-work counts. File sizes do not measure whole-game 1:1 completion.
+The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. Green and yellow split the EXE's detected function outputs by Ghidra warning state; red marks native DLLs with no decompiler output, and gray marks non-code game data. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile. The [status report](docs/reverse-engineering-status.md) explains the counts and limits. File sizes do not measure whole-game 1:1 completion.
 
 ## Run the browser game
 
@@ -53,6 +53,7 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | `Decompiled/Nights/game.c` | Active Peggle Nights Ghidra pseudocode export |
 | `Decompiled/Nights/functions.tsv`, `review.tsv` | Nights function inventory and Ghidra warnings |
 | `Decompiled/{Deluxe,Extreme}/` | Separate-game reference exports; excluded from active status counts |
+| `Decompiled/Nights/installed-files.tsv` | Generated relative-path inventory for the local Nights install and PAK members |
 | `Decompiled/index.html` | Searchable source explorer |
 | `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
 | `AGENTS.md` | Repository-wide instructions for coding agents |
