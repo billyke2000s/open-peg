@@ -2,17 +2,17 @@
 
 **Active native reverse-engineering target: Peggle Nights.** The hands-on work recorded here includes the `005582b0` text-reader reconstruction and its finite 27,391-case comparison. Deluxe and Extreme are separate games; their generated exports elsewhere in this repository are historical/reference material and are excluded from this active-work report.
 
-There is no defensible overall completion percentage yet. The repository has no finite, reviewed inventory of Nights game behaviors or functions understood against the native executable. Ghidra output counts measure generated text, not how much of the game has been recovered.
+The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.
 
 ## What the chart counts
 
-The upper chart groups Ghidra-detected function entries by the current export artifacts. Ghidra's function inventory can miss code or classify data as code. A warning-free row only means `functions.tsv` has output and `review.tsv` has no warning row for that address; it does not mean a person understood or verified the function. The lower chart groups warning-flagged entries by the single primary category in `triage.tsv`.
+The chart separates automatic output from manual reconstruction evidence. Ghidra's function inventory can miss code or classify data as code. A successful export means only that Ghidra returned text; it does not mean a person understood the function or that the output matches the original behavior.
 
 | Active target | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Nights | 12,421 | 12,421 | 2,748 | 9,673 | 0 | 0 |
 
-### Primary warning categories
+### Warning queue (static-analysis flags, not confirmed defects)
 
 | Category | Function entries |
 | --- | ---: |
@@ -31,7 +31,8 @@ Warning categories are static-analysis observations, not confirmed errors. They 
 | Work area | Evidence in this repository | Current state |
 | --- | --- | --- |
 | Manual warning review | Nights function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |
-| Manual reconstruction | Nights `005582b0` has a text-reader reconstruction with a finite 27,391-case comparison record. | One bounded investigation; it does not establish general equivalence. |
+| Manual reconstruction | Nights `005582b0` has a standalone text-reader reconstruction. | One routine; no whole-function or whole-game equivalence claim. |
+| Differential comparison | 27,391 cases compare return value, cursor advance, and output against the isolated native routine. | Finite tested cases only; other inputs are unmeasured. |
 | Native behavior comparison | No complete runtime-comparison inventory is tracked here. | Not measured. |
 | Browser-game parity | Known approximations and missing systems are listed in [browser-port.md](browser-port.md). | Incomplete. |
 
