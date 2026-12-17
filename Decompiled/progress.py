@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+from html import escape
 from pathlib import Path
 import re
 
@@ -80,53 +81,101 @@ def file_metrics(name: str) -> tuple[int, int]:
     return len(data), data.count(b"\n")
 
 
+def inventory_files() -> list[tuple[str, int]]:
+    return sorted(
+        ((path.relative_to(ROOT / "Nights").as_posix(), path.stat().st_size)
+         for path in (ROOT / "Nights").rglob("*") if path.is_file()),
+        key=lambda item: item[1], reverse=True,
+    )
+
+
+def file_kind(name: str) -> tuple[str, str]:
+    if name == "game.c":
+        return "Ghidra pseudocode", "#9677e8"
+    if name == "decoded_005582b0.c":
+        return "standalone reconstruction", "#ffc45c"
+    if name == "viewer.js":
+        return "source viewer bundle", "#55c8b0"
+    if name.endswith(".tsv"):
+        return "indexes and review data", "#5799bd"
+    return "metadata", "#7e8ba3"
+
+
+def layout_treemap(files, x: float, y: float, width: float, height: float):
+    if len(files) == 1:
+        name, size = files[0]
+        return [(name, size, x, y, width, height)]
+    total = sum(size for _, size in files)
+    running, split = 0, 1
+    for index, (_, size) in enumerate(files[:-1], start=1):
+        running += size
+        split = index
+        if running >= total / 2:
+            break
+    first, second = files[:split], files[split:]
+    first_size = sum(size for _, size in first)
+    if width >= height:
+        first_width = width * first_size / total
+        return layout_treemap(first, x, y, first_width, height) + layout_treemap(
+            second, x + first_width, y, width - first_width, height)
+    first_height = height * first_size / total
+    return layout_treemap(first, x, y, width, first_height) + layout_treemap(
+        second, x, y + first_height, width, height - first_height)
+
+
 def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
-    width, height = 1240, 650
+    width, height = 1240, 750
     row = editions[0]
-    total = int(row["total"])
     ghidra = int(row["ghidra"])
     flagged = int(row["warning_flagged"])
-    clean = int(row["no_warning_flag"])
-    game_bytes, game_lines = file_metrics("game.c")
-    manual_bytes, manual_lines = file_metrics("decoded_005582b0.c")
-    bar_x, bar_width = 64, 1112
-    flagged_width = bar_width * flagged / max(1, clean + flagged)
-    clean_width = bar_width - flagged_width
+    files = inventory_files()
+    total_bytes = sum(size for _, size in files)
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Peggle Nights decompiled file inventory</title>',
-        '<desc id="desc">File-level inventory of the Nights Ghidra export and the separate 005582b0 reconstruction. The game.c file contains 12,421 generated function entries; 2,748 have warning flags. The standalone routine was compared for 27,391 finite cases. Whole-game one-to-one completeness is not measured.</desc>',
+        '<title id="title">Peggle Nights WizTree-style file treemap</title>',
+        '<desc id="desc">Treemap of all files in Decompiled/Nights, with each rectangle sized in proportion to its byte size. A footer lists every file and exact byte size, including the standalone 005582b0 reconstruction.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
-        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · DECOMPILED FILE INVENTORY</text>',
-        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Native source artifacts, generated amount, and separately reconstructed code</text>',
-        '<rect x="44" y="102" width="1152" height="260" rx="16" fill="#211832" stroke="#49385e"/>',
-        '<text x="64" y="134" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">AUTOMATIC GHIDRA EXPORT</text>',
-        '<text x="64" y="169" fill="#fff3d1" font-family="Consolas,monospace" font-size="19" font-weight="700">Decompiled/Nights/game.c</text>',
-        f'<text x="64" y="205" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700">{ghidra:,} function entries exported</text>',
-        f'<text x="64" y="229" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{game_bytes:,} bytes · {game_lines:,} newline-terminated lines · Ghidra reported {total:,} functions</text>',
-        f'<rect x="{bar_x}" y="250" width="{bar_width}" height="22" rx="11" fill="#30263e"/>',
-        f'<rect x="{bar_x}" y="253" width="{flagged_width:.2f}" height="16" fill="#ffb85b"/>',
-        f'<rect x="{bar_x + flagged_width:.2f}" y="253" width="{clean_width:.2f}" height="16" fill="#70dfbd"/>',
-        f'<text x="64" y="299" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="13">{flagged:,} entries with Ghidra warning flags</text>',
-        f'<text x="1196" y="299" fill="#70dfbd" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">{clean:,} entries without warning flags</text>',
-        '<text x="64" y="333" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar shows warning-flag distribution in generated output; it is not a correctness or completion scale.</text>',
-        '<rect x="44" y="382" width="1152" height="132" rx="16" fill="#211832" stroke="#49385e"/>',
-        '<text x="64" y="414" fill="#b497ff" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">SEPARATE RECONSTRUCTION</text>',
-        '<text x="64" y="446" fill="#fff3d1" font-family="Consolas,monospace" font-size="18" font-weight="700">Decompiled/Nights/decoded_005582b0.c</text>',
-        f'<text x="64" y="477" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">1 reconstructed game routine · {manual_bytes:,} bytes · {manual_lines:,} newline-terminated lines</text>',
-        '<text x="64" y="499" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12">27,391 finite cases compared against the isolated native routine; this does not establish whole-game 1:1 equivalence.</text>',
-        '<text x="44" y="554" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHOLE-GAME 1:1 COMPLETION: NOT MEASURED</text>',
-        '<text x="44" y="579" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12">The repository has no complete function or behavior inventory that can serve as a defensible progress denominator.</text>',
-        '</svg>',
+        '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · FILE SIZE TREEMAP</text>',
+        f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{len(files)} files · {total_bytes:,} bytes total · rectangle area is proportional to file size</text>',
     ]
+    rectangles = layout_treemap(files, 32, 100, 1176, 438)
+    for name, size, x, y, w, h in rectangles:
+        kind, color = file_kind(Path(name).name)
+        lines.append(
+            f'<rect x="{x:.2f}" y="{y:.2f}" width="{max(0, w - 2):.2f}" height="{max(0, h - 2):.2f}" fill="{color}" stroke="#171124" stroke-width="2"/>'
+        )
+        if w >= 190 and h >= 70:
+            lines.extend([
+                f'<text x="{x + 16:.2f}" y="{y + 31:.2f}" fill="#170f25" font-family="Consolas,monospace" font-size="17" font-weight="700">{escape(Path(name).name)}</text>',
+                f'<text x="{x + 16:.2f}" y="{y + 56:.2f}" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="13">{size:,} bytes · {escape(kind)}</text>',
+            ])
+    lines.append('<text x="44" y="572" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">FILE KEY · EXACT SIZES</text>')
+    for index, (name, size) in enumerate(files):
+        col, r = index % 3, index // 3
+        x = 44 + col * 400
+        y = 600 + r * 30
+        kind, color = file_kind(Path(name).name)
+        detail = f"{name} · {size:,} B"
+        if name == "game.c":
+            detail += f" · {ghidra:,} Ghidra entries · {flagged:,} warning flags"
+        elif name == "decoded_005582b0.c":
+            detail += " · 1 routine · 27,391 tests"
+        lines.extend([
+            f'<rect x="{x}" y="{y - 9}" width="9" height="9" rx="2" fill="{color}"/>',
+            f'<text x="{x + 16}" y="{y}" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">{escape(detail)}</text>',
+        ])
+    lines.extend([
+        '<text x="44" y="720" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">File size shows what is stored in this folder; it is not a measure of whole-game 1:1 completion.</text>',
+        '</svg>',
+    ])
     return "\n".join(lines)
+
 
 
 def render_report(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
     row = editions[0]
-    game_bytes, game_lines = file_metrics("game.c")
-    manual_bytes, manual_lines = file_metrics("decoded_005582b0.c")
+    files = inventory_files()
     lines = [
         "# Peggle Nights reverse-engineering status",
         "",
@@ -134,20 +183,28 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         "",
         "The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.",
         "",
-        "## Decompiled source files and amount",
+        "## Nights folder files and sizes",
         "",
-        "| Nights source file | Kind | Amount recorded |",
-        "| --- | --- | --- |",
-        f"| `Decompiled/Nights/game.c` | Ghidra-generated pseudocode | {game_bytes:,} bytes; {game_lines:,} newline-terminated lines; {row['ghidra']:,} function outputs from {row['total']:,} Ghidra-detected entries. |",
-        f"| `Decompiled/Nights/decoded_005582b0.c` | Separate reconstruction | {manual_bytes:,} bytes; {manual_lines:,} newline-terminated lines; 1 game routine. Its output, cursor advance, and return value were compared against the isolated native routine for 27,391 finite cases. |",
+        "| File | Contents | Size |",
+        "| --- | --- | ---: |",
+    ]
+    for name, size in files:
+        kind, _ = file_kind(Path(name).name)
+        detail = kind
+        if name == "game.c":
+            detail = f"Ghidra pseudocode; {row['ghidra']:,} outputs from {row['total']:,} detected functions; {row['warning_flagged']:,} warning flags"
+        elif name == "decoded_005582b0.c":
+            detail = "Separate 005582b0 routine reconstruction; 27,391 finite comparisons"
+        lines.append(f"| `Decompiled/Nights/{name}` | {detail} | {size:,} bytes |")
+    lines.extend([
         "",
-        "The bar in the chart divides the generated `game.c` entries by whether `review.tsv` has a Ghidra warning flag. It is an export-review breakdown, not a correctness or completion scale. Ghidra function discovery can miss code or classify data as code. A successful export only means Ghidra returned text; it does not establish behavioral equivalence.",
+        "The treemap rectangle areas represent bytes on disk, as in a disk usage treemap. They do not represent the amount of game behavior reconstructed. Ghidra function discovery can miss code or classify data as code; successful export does not establish behavioral equivalence.",
         "",
         "### Ghidra warning categories",
         "",
         "| Category | Function entries |",
         "| --- | ---: |",
-    ]
+    ])
     for category, count in sorted(categories.items(), key=lambda item: (-item[1], item[0])):
         lines.append(f"| {category} | {count:,} |")
     lines.extend(
@@ -176,8 +233,7 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
             "",
             "Regenerate this report and chart from `functions.tsv`, `review.tsv`, and `triage.tsv` with `python Decompiled/progress.py`.",
             "",
-        ]
-    )
+        ])
     return "\n".join(lines)
 
 

@@ -1,26 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="650" viewBox="0 0 1240 650" role="img" aria-labelledby="title desc">
-<title id="title">Peggle Nights decompiled file inventory</title>
-<desc id="desc">File-level inventory of the Nights Ghidra export and the separate 005582b0 reconstruction. The game.c file contains 12,421 generated function entries; 2,748 have warning flags. The standalone routine was compared for 27,391 finite cases. Whole-game one-to-one completeness is not measured.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="750" viewBox="0 0 1240 750" role="img" aria-labelledby="title desc">
+<title id="title">Peggle Nights WizTree-style file treemap</title>
+<desc id="desc">Treemap of all files in Decompiled/Nights, with each rectangle sized in proportion to its byte size. A footer lists every file and exact byte size, including the standalone 005582b0 reconstruction.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
-<rect width="1240" height="650" rx="26" fill="url(#bg)"/>
-<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · DECOMPILED FILE INVENTORY</text>
-<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Native source artifacts, generated amount, and separately reconstructed code</text>
-<rect x="44" y="102" width="1152" height="260" rx="16" fill="#211832" stroke="#49385e"/>
-<text x="64" y="134" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">AUTOMATIC GHIDRA EXPORT</text>
-<text x="64" y="169" fill="#fff3d1" font-family="Consolas,monospace" font-size="19" font-weight="700">Decompiled/Nights/game.c</text>
-<text x="64" y="205" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700">12,421 function entries exported</text>
-<text x="64" y="229" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">13,232,119 bytes · 497,817 newline-terminated lines · Ghidra reported 12,421 functions</text>
-<rect x="64" y="250" width="1112" height="22" rx="11" fill="#30263e"/>
-<rect x="64" y="253" width="246.02" height="16" fill="#ffb85b"/>
-<rect x="310.02" y="253" width="865.98" height="16" fill="#70dfbd"/>
-<text x="64" y="299" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="13">2,748 entries with Ghidra warning flags</text>
-<text x="1196" y="299" fill="#70dfbd" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">9,673 entries without warning flags</text>
-<text x="64" y="333" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar shows warning-flag distribution in generated output; it is not a correctness or completion scale.</text>
-<rect x="44" y="382" width="1152" height="132" rx="16" fill="#211832" stroke="#49385e"/>
-<text x="64" y="414" fill="#b497ff" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">SEPARATE RECONSTRUCTION</text>
-<text x="64" y="446" fill="#fff3d1" font-family="Consolas,monospace" font-size="18" font-weight="700">Decompiled/Nights/decoded_005582b0.c</text>
-<text x="64" y="477" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">1 reconstructed game routine · 1,300 bytes · 32 newline-terminated lines</text>
-<text x="64" y="499" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12">27,391 finite cases compared against the isolated native routine; this does not establish whole-game 1:1 equivalence.</text>
-<text x="44" y="554" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHOLE-GAME 1:1 COMPLETION: NOT MEASURED</text>
-<text x="44" y="579" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12">The repository has no complete function or behavior inventory that can serve as a defensible progress denominator.</text>
+<rect width="1240" height="750" rx="26" fill="url(#bg)"/>
+<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · FILE SIZE TREEMAP</text>
+<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">9 files · 28,316,188 bytes total · rectangle area is proportional to file size</text>
+<rect x="32.00" y="100.00" width="569.42" height="436.00" fill="#55c8b0" stroke="#171124" stroke-width="2"/>
+<text x="48.00" y="131.00" fill="#170f25" font-family="Consolas,monospace" font-size="17" font-weight="700">viewer.js</text>
+<text x="48.00" y="156.00" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="13">13,758,961 bytes · source viewer bundle</text>
+<rect x="603.42" y="100.00" width="547.54" height="436.00" fill="#9677e8" stroke="#171124" stroke-width="2"/>
+<text x="619.42" y="131.00" fill="#170f25" font-family="Consolas,monospace" font-size="17" font-weight="700">game.c</text>
+<text x="619.42" y="156.00" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="13">13,232,119 bytes · Ghidra pseudocode</text>
+<rect x="1152.97" y="100.00" width="53.03" height="152.29" fill="#5799bd" stroke="#171124" stroke-width="2"/>
+<rect x="1152.97" y="254.29" width="53.03" height="114.34" fill="#5799bd" stroke="#171124" stroke-width="2"/>
+<rect x="1152.97" y="370.63" width="53.03" height="86.18" fill="#5799bd" stroke="#171124" stroke-width="2"/>
+<rect x="1152.97" y="458.81" width="53.03" height="76.69" fill="#5799bd" stroke="#171124" stroke-width="2"/>
+<rect x="1152.97" y="537.50" width="45.16" height="0.00" fill="#ffc45c" stroke="#171124" stroke-width="2"/>
+<rect x="1200.13" y="537.50" width="4.09" height="0.00" fill="#7e8ba3" stroke="#171124" stroke-width="2"/>
+<rect x="1206.22" y="537.50" width="0.00" height="0.00" fill="#7e8ba3" stroke="#171124" stroke-width="2"/>
+<text x="44" y="572" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">FILE KEY · EXACT SIZES</text>
+<rect x="44" y="591" width="9" height="9" rx="2" fill="#55c8b0"/>
+<text x="60" y="600" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">viewer.js · 13,758,961 B</text>
+<rect x="444" y="591" width="9" height="9" rx="2" fill="#9677e8"/>
+<text x="460" y="600" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">game.c · 13,232,119 B · 12,421 Ghidra entries · 2,748 warning flags</text>
+<rect x="844" y="591" width="9" height="9" rx="2" fill="#5799bd"/>
+<text x="860" y="600" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">source-index.tsv · 466,783 B</text>
+<rect x="44" y="621" width="9" height="9" rx="2" fill="#5799bd"/>
+<text x="60" y="630" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">functions.tsv · 351,975 B</text>
+<rect x="444" y="621" width="9" height="9" rx="2" fill="#5799bd"/>
+<text x="460" y="630" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">triage.tsv · 266,773 B</text>
+<rect x="844" y="621" width="9" height="9" rx="2" fill="#5799bd"/>
+<text x="860" y="630" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">review.tsv · 238,060 B</text>
+<rect x="44" y="651" width="9" height="9" rx="2" fill="#ffc45c"/>
+<text x="60" y="660" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">decoded_005582b0.c · 1,300 B · 1 routine · 27,391 tests</text>
+<rect x="444" y="651" width="9" height="9" rx="2" fill="#7e8ba3"/>
+<text x="460" y="660" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">checksums.txt · 168 B</text>
+<rect x="844" y="651" width="9" height="9" rx="2" fill="#7e8ba3"/>
+<text x="860" y="660" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">summary.txt · 49 B</text>
+<text x="44" y="720" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">File size shows what is stored in this folder; it is not a measure of whole-game 1:1 completion.</text>
 </svg>

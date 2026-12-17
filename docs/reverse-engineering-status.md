@@ -4,14 +4,21 @@
 
 The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.
 
-## Decompiled source files and amount
+## Nights folder files and sizes
 
-| Nights source file | Kind | Amount recorded |
-| --- | --- | --- |
-| `Decompiled/Nights/game.c` | Ghidra-generated pseudocode | 13,232,119 bytes; 497,817 newline-terminated lines; 12,421 function outputs from 12,421 Ghidra-detected entries. |
-| `Decompiled/Nights/decoded_005582b0.c` | Separate reconstruction | 1,300 bytes; 32 newline-terminated lines; 1 game routine. Its output, cursor advance, and return value were compared against the isolated native routine for 27,391 finite cases. |
+| File | Contents | Size |
+| --- | --- | ---: |
+| `Decompiled/Nights/viewer.js` | source viewer bundle | 13,758,961 bytes |
+| `Decompiled/Nights/game.c` | Ghidra pseudocode; 12,421 outputs from 12,421 detected functions; 2,748 warning flags | 13,232,119 bytes |
+| `Decompiled/Nights/source-index.tsv` | indexes and review data | 466,783 bytes |
+| `Decompiled/Nights/functions.tsv` | indexes and review data | 351,975 bytes |
+| `Decompiled/Nights/triage.tsv` | indexes and review data | 266,773 bytes |
+| `Decompiled/Nights/review.tsv` | indexes and review data | 238,060 bytes |
+| `Decompiled/Nights/decoded_005582b0.c` | Separate 005582b0 routine reconstruction; 27,391 finite comparisons | 1,300 bytes |
+| `Decompiled/Nights/checksums.txt` | metadata | 168 bytes |
+| `Decompiled/Nights/summary.txt` | metadata | 49 bytes |
 
-The bar in the chart divides the generated `game.c` entries by whether `review.tsv` has a Ghidra warning flag. It is an export-review breakdown, not a correctness or completion scale. Ghidra function discovery can miss code or classify data as code. A successful export only means Ghidra returned text; it does not establish behavioral equivalence.
+The treemap rectangle areas represent bytes on disk, as in a disk usage treemap. They do not represent the amount of game behavior reconstructed. Ghidra function discovery can miss code or classify data as code; successful export does not establish behavioral equivalence.
 
 ### Ghidra warning categories
 

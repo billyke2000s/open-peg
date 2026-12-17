@@ -15,9 +15,9 @@
 
 ## Reverse-engineering status
 
-![Peggle Nights file-level decompile chart showing game.c output volume and review flag counts, plus the separate decoded_005582b0.c reconstruction and its finite comparison](docs/assets/reverse-engineering-status.svg)
+![WizTree-style treemap of all files in Decompiled/Nights, sized by bytes on disk and keyed with file roles and exact sizes](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart and [status report](docs/reverse-engineering-status.md) list the source files and amounts: Ghidra output for `game.c`, plus the separate `decoded_005582b0.c` reconstruction and its 27,391-case finite comparison. Deluxe and Extreme exports are excluded from active-work counts. The finite comparison does not establish whole-function or whole-game 1:1 equivalence, so the chart does not turn file counts into an overall completion percentage.
+The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of every file in `Decompiled/Nights`, with areas proportional to bytes on disk and a key listing exact sizes. It distinguishes the Ghidra-generated `game.c` and source-viewer bundle from the separate `decoded_005582b0.c` reconstruction. Deluxe and Extreme exports are excluded from active-work counts. File sizes do not measure whole-game 1:1 completion.
 
 ## Run the browser game
 
