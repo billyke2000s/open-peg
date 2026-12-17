@@ -1,6 +1,6 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Peggle</title><link rel=stylesheet href=style.css>
 <div id=tabletop><nav><a href=index.html>&lsaquo; Games</a><button id=menu>Menu</button><span id=edition></span><select aria-label=Board id=level></select><button id=replay disabled>Replay</button><button id=reset>Restart</button><button id=sound>Sound on</button></nav>
-<div id=saveWarning hidden>Browser storage unavailable. Progress is temporary.</div><div id=hud></div><canvas width=646 height=543></canvas><small id=hint></small><details id=lesson hidden><summary id=lessonName></summary><div id=lessonText></div></details></div>
+<div id=loadError role=alert hidden></div><div id=saveWarning hidden>Browser storage unavailable. Progress is temporary.</div><div id=hud></div><canvas width=646 height=543></canvas><small id=hint></small><details id=lesson hidden><summary id=lessonName></summary><div id=lessonText></div></details></div>
 <dialog id=lobby><img src=Deluxe/logo.png width=195 alt=Peggle><h2 id=title></h2>
 <label>Player <select id=profiles></select></label> <button id=create>New player</button>
 <div><label class=classic><input type=checkbox id=classic> Use Adventure unlocks</label></div><div id=modes></div>
@@ -19,10 +19,10 @@ dialog{background:linear-gradient(#58358c,#241449);color:#fff;border:5px ridge g
 #hint{max-width:min(94vw,780px);font-size:14px}#tabletop{padding:8px}#tabletop nav{gap:7px}
 #lesson,#briefing{font-size:15px;white-space:pre-line;text-align:left;line-height:1.35;background:#201038c9;border-radius:14px;padding:10px 14px;margin:8px auto;max-width:min(86vw,620px)}#lesson summary{cursor:pointer;color:#ffe889}#lessonText{margin-top:10px}#briefing:empty{display:none}#briefing{max-height:145px;overflow:auto}#lobby button:disabled{opacity:.45;cursor:default}#modes button:disabled{filter:grayscale(1);transform:none}.classic{font-size:14px}#lobby{overflow-y:auto}
  </style>
-<script src="portals.js"></script><script src="motion.js"></script><script>
+<script src="portals.js"></script><script src="motion.js"></script><script src="bootstrap.js"></script><script>
 const game=new URLSearchParams(location.search).get('game')
-function load(src,next){let s=document.createElement('script');s.src=src;s.onload=next;document.body.append(s)}
+
 if(!['Deluxe','Nights','Extreme'].includes(game))location.replace('index.html')
-else load(game+'/boards.js',()=>load(game+'/catalog.js',()=>load(game+'/bonuses.js',()=>load(game+'/geometry.js',()=>load('play.js',()=>load(game+'/story.js',()=>load('modes.js')))))))
+else loadGameScripts(game)
 </script>
 

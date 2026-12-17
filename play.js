@@ -35,13 +35,16 @@ function captureShot(){
  const state=viewState()
  state.items=items.map(({x,y,a,k,hit,gone})=>({x,y,a,k,hit,gone}))
  state.flying=flying.map(({x,y})=>({x,y}))
+ state.shot=!!shot
  state.powers={...powers}
+ state.particles=particles.map(p=>p.slice())
  recording.push(state)
 }
 function clearReplay(){
  recording=[];playback=null;replay.disabled=true;replay.textContent='Replay'
 }
 replay.onclick=()=>{
+ if(!recording.length||replay.disabled)return
  playback=playback===null?0:null
  replay.textContent=playback===null?'Replay':'Stop'
  replay.blur()
@@ -60,6 +63,7 @@ reset.onclick=()=>{restartRun();reset.blur()}
 function aim(e){let r=canvas.getBoundingClientRect();angle=Math.atan2(Math.max(8,(e.clientY-r.top-canvas.clientTop)*543/canvas.clientHeight-18),(e.clientX-r.left-canvas.clientLeft)*646/canvas.clientWidth-323)}
 canvas.onpointermove=e=>{if(playback===null&&!shot&&!end&&!(cpu&&turn))aim(e)}
 canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
  if(playback!==null)return replay.click()
  if(end)return advance()
  if(cpu&&turn)return
@@ -69,10 +73,13 @@ canvas.onpointerdown=e=>{
 document.addEventListener('keydown',e=>{
  if(!window.boards||lobby.open)return
  if(e.key==='Escape')return menu.click()
- if(playback!==null){if(e.code==='Space'){e.preventDefault();replay.click()}return}
- if(e.target.tagName==='SELECT'||cpu&&turn&&!end)return
- if(e.key.startsWith('Arrow'))e.preventDefault()
- if(e.key.startsWith('Arrow'))angle=Math.max(.04,Math.min(3.1,angle+(e.key==='ArrowLeft'?.006:-.006)))
+ if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.target.closest?.('button,select,input,textarea,a,summary,[contenteditable]'))return
+ if(playback!==null){if(e.code==='Space'){e.preventDefault();if(!e.repeat)replay.click()}return}
+ if(cpu&&turn&&!end)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault()
+  if(!shot&&!end)angle=Math.max(.04,Math.min(3.1,angle+(e.key==='ArrowLeft'?.006:-.006)))
+ }
  if(e.code==='Space'){e.preventDefault();if(!e.repeat){if(end)advance();else if(shot)flip=t+.18;else launch()}}
 })
 // Deluxe defaults from the local PE and Thunderball. Other editions retain estimated values.

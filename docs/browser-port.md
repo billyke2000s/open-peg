@@ -43,7 +43,7 @@ Do not assume the fixed offsets in `bonuses.py` or `inspect_game.py` apply to ot
 
 ## Existing browser checks
 
-These checks require generated local data. Browser checks use Playwright Core and a local Chrome installation.
+The asset-independent `npm run browser-core` check covers script loading order, missing-data diagnostics, keyboard and pointer guards, and replay snapshot isolation using synthetic state. It requires only Node.js. The other checks require generated local data; browser checks use Playwright Core and a local Chrome installation.
 
 | Command | Coverage |
 | --- | --- |
