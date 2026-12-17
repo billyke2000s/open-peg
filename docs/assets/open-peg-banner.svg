@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Open Peg</title>
+  <desc id="desc">A vivid purple pinball-inspired board with colored pegs and a gold ball.</desc>
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#24134d"/><stop offset=".58" stop-color="#4b2376"/><stop offset="1" stop-color="#171032"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".32" cy=".25" r=".8">
+      <stop stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffd54f"/><stop offset="1" stop-color="#d47b19"/>
+    </radialGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="52" height="42" patternUnits="userSpaceOnUse">
+      <circle cx="26" cy="21" r="4" fill="#f6d65e" opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="26" fill="url(#back)"/>
+  <rect x="690" y="0" width="510" height="300" fill="url(#grid)" opacity=".7"/>
+  <path d="M700 28h460v238H700z" fill="none" stroke="#f6d65e" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M715 242Q830 168 930 205T1160 112" fill="none" stroke="#71e1c0" stroke-width="3" stroke-dasharray="7 10" opacity=".8"/>
+  <g filter="url(#glow)">
+    <circle cx="790" cy="91" r="12" fill="#fa5963"/><circle cx="884" cy="72" r="12" fill="#55d9b2"/>
+    <circle cx="975" cy="96" r="12" fill="#f4d45d"/><circle cx="1074" cy="65" r="12" fill="#a789f4"/>
+    <circle cx="829" cy="155" r="12" fill="#f4d45d"/><circle cx="927" cy="157" r="12" fill="#fa5963"/>
+    <circle cx="1028" cy="157" r="12" fill="#55d9b2"/><circle cx="1120" cy="183" r="12" fill="#f4d45d"/>
+    <circle cx="780" cy="214" r="12" fill="#a789f4"/><circle cx="878" cy="218" r="12" fill="#55d9b2"/>
+    <circle cx="1022" cy="226" r="12" fill="#fa5963"/>
+  </g>
+  <circle cx="1000" cy="43" r="13" fill="url(#ball)" stroke="#fff0a0" stroke-width="2"/>
+  <text x="68" y="126" fill="#fff4d4" font-family="Segoe UI,Arial,sans-serif" font-size="72" font-weight="800" letter-spacing="-3">OPEN PEG</text>
+  <text x="73" y="174" fill="#d7c7ee" font-family="Segoe UI,Arial,sans-serif" font-size="22" letter-spacing="2">BROWSER GAME · NATIVE ANALYSIS</text>
+  <path d="M72 207h360" stroke="#ffd45e" stroke-width="4" stroke-linecap="round"/>
+  <text x="73" y="242" fill="#b8f2de" font-family="Segoe UI,Arial,sans-serif" font-size="17">Three editions. One searchable research workspace.</text>
+</svg>

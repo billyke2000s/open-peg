@@ -1,0 +1,10 @@
+* text=auto eol=lf
+Decompiled/**/game.c -text
+*.png binary
+*.jpg binary
+*.gif binary
+*.ogg binary
+*.pak binary
+*.exe binary
+*.dll binary
+*.bin binary

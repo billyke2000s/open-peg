@@ -1,0 +1,14 @@
+﻿<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Peggle • Game Room</title>
+<link rel=stylesheet href=style.css>
+<main><img class=logo src=Deluxe/logo.png alt=Peggle><h1>CHOOSE YOUR GAME</h1><section></section></main>
+<script>
+for(let [i,g] of ['Deluxe','Nights','Extreme'].entries()){
+let a=document.createElement('a')
+a.innerHTML='<strong>'+g+'</strong><b>Setup required</b>'
+document.querySelector('section').append(a)
+a.style.backgroundImage='linear-gradient(transparent 25%,#100839dc 90%),url(Deluxe/level'+(1+i*2)+'.jpg)'
+let s=document.createElement('script');s.src=g+'/boards.js'
+s.onload=()=>{let names=Object.keys(boards);a.href='game.html?game='+g;a.style.backgroundImage='linear-gradient(transparent 25%,#100839dc 90%),url("'+g+'/'+names[0]+'.jpg")';a.querySelector('b').textContent='PLAY  ▶'}
+s.onerror=()=>a.onclick=()=>alert('To import your installed copy run python build.py '+g+' in PeggleWeb and reload.')
+document.body.append(s)}
+</script>

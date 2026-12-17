@@ -1,0 +1,3 @@
+Detected functions 10971
+Exported 10970
+Failed 1

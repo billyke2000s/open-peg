@@ -1,0 +1,35 @@
+# Local reverse-engineering binaries, toolchains, and analysis databases
+/.analysis/
+/.jdk/
+/Decompiled/projects/
+/Decompiled/Peggle-Decompiled.zip
+/Decompiled/**/diagnose-*.txt
+/Decompiled/**/retry-*.c
+/Peggle-Decompiled.zip
+
+# Installed-game assets and all generated browser payloads (rebuild with setup.py)
+/Deluxe/*
+!/Deluxe/.gitkeep
+/Nights/*
+!/Nights/.gitkeep
+/Extreme/*
+!/Extreme/.gitkeep
+/history/
+/menu0.png
+/menu1.png
+/menu2.png
+
+# Local dependencies and interpreter files
+/node_modules/
+/.venv/
+/venv/
+/__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Local game and compiler outputs
+*.pak
+*.exe
+*.dll
+*.pdb
+*.bin

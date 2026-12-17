@@ -1,0 +1,21 @@
+{
+  "name": "open-peg",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An independent browser Peggle implementation and static analysis of three Windows editions.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "coverage": "python Decompiled/progress.py",
+    "verify": "node verify.cjs",
+    "regression": "node regression.cjs",
+    "scoring": "node scoring.cjs",
+    "smoke": "node smoke.cjs",
+    "source-viewer": "node source-test.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

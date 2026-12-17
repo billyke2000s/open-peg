@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Peggle</title><link rel=stylesheet href=style.css>
+<div id=tabletop><nav><a href=index.html>&lsaquo; Games</a><button id=menu>Menu</button><span id=edition></span><select aria-label=Board id=level></select><button id=replay disabled>Replay</button><button id=reset>Restart</button><button id=sound>Sound on</button></nav>
+<div id=saveWarning hidden>Browser storage unavailable. Progress is temporary.</div><div id=hud></div><canvas width=646 height=543></canvas><small id=hint></small><details id=lesson hidden><summary id=lessonName></summary><div id=lessonText></div></details></div>
+<dialog id=lobby><img src=Deluxe/logo.png width=195 alt=Peggle><h2 id=title></h2>
+<label>Player <select id=profiles></select></label> <button id=create>New player</button>
+<div><label class=classic><input type=checkbox id=classic> Use Adventure unlocks</label></div><div id=modes></div>
+<div id=settings>
+<div id=boardOptions hidden><select id=boardChoice aria-label="Choose board"></select><button id=randomBoard>Random</button></div>
+ <div id=rivals hidden><select id=rival aria-label="Opponent"><option>Local player</option><option>Easy CPU</option><option>Normal CPU</option><option>Hard CPU</option><option>Master CPU</option></select><select id=rivalMaster aria-label="Opponent master"></select></div>
+ <select id=challenge aria-label=Challenge></select>
+<div id=preview><img id=portrait width=95><div><select id=master aria-label=Master></select><p id=description></p></div></div>
+<div id=briefing></div><p id=objective></p><button id=go>Play</button> <button id=resume>Resume</button></div>
+<p><a href=index.html>&lsaquo; Choose another game</a></p></dialog>
+<style>
+dialog{background:linear-gradient(#58358c,#241449);color:#fff;border:5px ridge gold;border-radius:26px;width:min(570px,96vw);text-align:center;box-shadow:0 15px 55px #110527}dialog::backdrop{background:#120635ae;backdrop-filter:blur(6px)}dialog button,dialog select{font-size:15px;margin:5px;padding:8px 12px;max-width:90%}dialog h2{margin:0 0 12px;color:#ffdc62}#modes{margin:16px 0}#go{background:linear-gradient(#edfda1,#6fca33);color:#213312}#preview{display:flex;align-items:center;justify-content:center;gap:12px}#preview div{max-width:68%}dialog p{font-size:15px;line-height:1.4}#objective{color:#ffe182;white-space:pre-line}#hud{white-space:pre-wrap}#level{max-width:38vw}#hint{display:block;max-width:90vw;margin:auto}canvas{width:min(96vw,83vh,900px)}#portrait{object-fit:contain;max-height:110px}dialog a{color:#e6cfff}
+
+#modes{display:flex;gap:5px;align-items:center}#modes button{margin:0;padding:0;flex:1;aspect-ratio:1.65;box-shadow:none;border:0;border-radius:0;background:transparent center top/100% 200% no-repeat;color:transparent;font-size:0;transition:transform .15s}#modes button:hover,#modes button.active{background-position:center bottom;transform:translateY(-4px);filter:drop-shadow(0 3px 5px #ffeb5f)}
+#lobby{background-size:cover;background-position:center;max-height:94vh}#settings{padding:10px;border-radius:22px;background:#210c40c9}#portrait{width:76px;box-shadow:0 0 0 3px #ffdc57;border-radius:12px}#lobby>img{width:min(190px,25vh)}#lobby[open]{animation:pop .22s ease-out}@keyframes pop{from{opacity:.8;transform:scale(.95)}}
+#hint{max-width:min(94vw,780px);font-size:14px}#tabletop{padding:8px}#tabletop nav{gap:7px}
+#lesson,#briefing{font-size:15px;white-space:pre-line;text-align:left;line-height:1.35;background:#201038c9;border-radius:14px;padding:10px 14px;margin:8px auto;max-width:min(86vw,620px)}#lesson summary{cursor:pointer;color:#ffe889}#lessonText{margin-top:10px}#briefing:empty{display:none}#briefing{max-height:145px;overflow:auto}#lobby button:disabled{opacity:.45;cursor:default}#modes button:disabled{filter:grayscale(1);transform:none}.classic{font-size:14px}#lobby{overflow-y:auto}
+ </style>
+<script src="portals.js"></script><script src="motion.js"></script><script>
+const game=new URLSearchParams(location.search).get('game')
+function load(src,next){let s=document.createElement('script');s.src=src;s.onload=next;document.body.append(s)}
+if(!['Deluxe','Nights','Extreme'].includes(game))location.replace('index.html')
+else load(game+'/boards.js',()=>load(game+'/catalog.js',()=>load(game+'/bonuses.js',()=>load(game+'/geometry.js',()=>load('play.js',()=>load(game+'/story.js',()=>load('modes.js')))))))
+</script>
+

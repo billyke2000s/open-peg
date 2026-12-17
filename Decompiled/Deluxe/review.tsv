@@ -1,0 +1,2337 @@
+Address	File	Review reason
+00401010	game.c	Subroutine does not return 
+00401d30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00401f60	game.c	Subroutine does not return 
+004029c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00402ad0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004030c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00403190	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00403210	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00404c60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00405490	game.c	Could not recover jumptable at 0x0040552f. Too many branches  | Treating indirect jump as call 
+00406010	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00406ec0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00406f70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004073e0	game.c	Subroutine does not return 
+00407490	game.c	Subroutine does not return 
+00407520	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00407a60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00408cf0	game.c	Subroutine does not return 
+00408fc0	game.c	Subroutine does not return 
+00409390	game.c	Subroutine does not return 
+004093e0	game.c	Subroutine does not return 
+00409450	game.c	Subroutine does not return 
+00409622	game.c	Subroutine does not return 
+0040968b	game.c	Subroutine does not return 
+00409780	game.c	Subroutine does not return 
+004098b0	game.c	Removing unreachable block (ram,0x004098c8) 
+00409920	game.c	Removing unreachable block (ram,0x00409960) 
+00409aa0	game.c	Removing unreachable block (ram,0x00409aca) 
+00409d50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040a450	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040a520	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040a830	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040a8e0	game.c	Subroutine does not return 
+0040a940	game.c	Subroutine does not return 
+0040aa30	game.c	Subroutine does not return 
+0040abf0	game.c	Subroutine does not return 
+0040ac40	game.c	Subroutine does not return 
+0040ad10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040b300	game.c	Subroutine does not return 
+0040b430	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040b570	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0040bb6a) 
+0040bdd0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0040c590	game.c	Subroutine does not return 
+0040c670	game.c	Removing unreachable block (ram,0x0040c687)  | Subroutine does not return 
+0040c700	game.c	Removing unreachable block (ram,0x0040c717)  | Subroutine does not return 
+0040c7a0	game.c	Removing unreachable block (ram,0x0040c7b8) 
+0040d180	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040d2c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0040d3c0	game.c	Subroutine does not return 
+0040d420	game.c	Subroutine does not return 
+0040d490	game.c	Subroutine does not return 
+0040d520	game.c	Subroutine does not return 
+0040d540	game.c	Subroutine does not return 
+0040d6a0	game.c	Subroutine does not return 
+0040d8e0	game.c	Removing unreachable block (ram,0x0040d931) 
+0040dad0	game.c	Removing unreachable block (ram,0x0040dbe7)  | Removing unreachable block (ram,0x0040dbf3)  | Removing unreachable block (ram,0x0040dbf7)  | Removing unreachable block (ram,0x0040dc00)  | Removing unreachable block (ram,0x0040dc03)  | Removing unreachable block (ram,0x0040dc11)  | Removing unreachable block (ram,0x0040dc1c)  | Removing unreachable block (ram,0x0040dc21)  | Removing unreachable block (ram,0x0040dc28)  | Removing unreachable block (ram,0x0040dc2c)  | Removing unreachable block (ram,0x0040dc2f)  | Subroutine does not return 
+0040de20	game.c	Subroutine does not return 
+0040dfe0	game.c	Subroutine does not return 
+0040e1c0	game.c	Subroutine does not return 
+0040e260	game.c	Subroutine does not return 
+0040e436	game.c	Subroutine does not return 
+0040e450	game.c	Subroutine does not return 
+0040e610	game.c	Subroutine does not return 
+0040e6b0	game.c	Removing unreachable block (ram,0x0040e7ca)  | Removing unreachable block (ram,0x0040e7d6)  | Removing unreachable block (ram,0x0040e7da)  | Removing unreachable block (ram,0x0040e7e3)  | Removing unreachable block (ram,0x0040e7e6)  | Removing unreachable block (ram,0x0040e7f4)  | Removing unreachable block (ram,0x0040e7ff)  | Removing unreachable block (ram,0x0040e804)  | Removing unreachable block (ram,0x0040e80b)  | Removing unreachable block (ram,0x0040e80f)  | Removing unreachable block (ram,0x0040e812)  | Subroutine does not return 
+0040e970	game.c	Removing unreachable block (ram,0x0040ea8a)  | Removing unreachable block (ram,0x0040ea96)  | Removing unreachable block (ram,0x0040ea9a)  | Removing unreachable block (ram,0x0040eaa3)  | Removing unreachable block (ram,0x0040eaa6)  | Removing unreachable block (ram,0x0040eab4)  | Removing unreachable block (ram,0x0040eabf)  | Removing unreachable block (ram,0x0040eac4)  | Removing unreachable block (ram,0x0040eacb)  | Removing unreachable block (ram,0x0040eacf)  | Removing unreachable block (ram,0x0040ead2)  | Subroutine does not return 
+0040ec30	game.c	Removing unreachable block (ram,0x0040ed4a)  | Removing unreachable block (ram,0x0040ed56)  | Removing unreachable block (ram,0x0040ed5a)  | Removing unreachable block (ram,0x0040ed63)  | Removing unreachable block (ram,0x0040ed66)  | Removing unreachable block (ram,0x0040ed74)  | Removing unreachable block (ram,0x0040ed7f)  | Removing unreachable block (ram,0x0040ed84)  | Removing unreachable block (ram,0x0040ed8b)  | Removing unreachable block (ram,0x0040ed8f)  | Removing unreachable block (ram,0x0040ed92)  | Subroutine does not return 
+0040ef20	game.c	Removing unreachable block (ram,0x0040f03a)  | Removing unreachable block (ram,0x0040f046)  | Removing unreachable block (ram,0x0040f04a)  | Removing unreachable block (ram,0x0040f053)  | Removing unreachable block (ram,0x0040f056)  | Removing unreachable block (ram,0x0040f064)  | Removing unreachable block (ram,0x0040f06f)  | Removing unreachable block (ram,0x0040f074)  | Removing unreachable block (ram,0x0040f07b)  | Removing unreachable block (ram,0x0040f07f)  | Removing unreachable block (ram,0x0040f082)  | Subroutine does not return 
+0040f1e0	game.c	Removing unreachable block (ram,0x0040f269) 
+0040f290	game.c	Removing unreachable block (ram,0x0040f319) 
+0040f340	game.c	Removing unreachable block (ram,0x0040f3bb) 
+0040f400	game.c	Subroutine does not return 
+0040fd90	game.c	Subroutine does not return 
+0040fed0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00410120	game.c	Removing unreachable block (ram,0x00410147) 
+004101a0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00410940	game.c	Subroutine does not return 
+00410ae0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00410b2b)  | Removing unreachable block (ram,0x00410c20)  | Removing unreachable block (ram,0x00410dba) 
+00410e10	game.c	Could not recover jumptable at 0x00410ea3. Too many branches  | Could not recover jumptable at 0x00411190. Too many branches  | Treating indirect jump as call 
+00411210	game.c	Subroutine does not return 
+004112a0	game.c	Subroutine does not return 
+00411380	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00411470	game.c	Subroutine does not return 
+00411530	game.c	Subroutine does not return 
+00411640	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00411730	game.c	Subroutine does not return 
+00411990	game.c	Subroutine does not return 
+00411e40	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00412680	game.c	Subroutine does not return 
+00412940	game.c	Subroutine does not return 
+004129f0	game.c	Subroutine does not return 
+00412b20	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004130b0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00414210	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004161e0	game.c	Subroutine does not return 
+004163d0	game.c	Subroutine does not return 
+00416cb0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00417290	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00417ea0	game.c	Subroutine does not return 
+004183d0	game.c	Subroutine does not return 
+00418900	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0041a000	game.c	Subroutine does not return 
+0041a420	game.c	Subroutine does not return 
+0041abf0	game.c	Subroutine does not return 
+0041adf0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0041b9f0	game.c	Subroutine does not return 
+0041bab0	game.c	Subroutine does not return 
+0041bb80	game.c	Subroutine does not return 
+0041bf20	game.c	Subroutine does not return 
+0041bff0	game.c	Subroutine does not return 
+0041c2c0	game.c	Subroutine does not return 
+0041c400	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0041c960	game.c	Subroutine does not return 
+0041caa0	game.c	Subroutine does not return 
+0041cc40	game.c	Subroutine does not return 
+0041ce00	game.c	Subroutine does not return 
+0041cee0	game.c	Subroutine does not return 
+0041d260	game.c	Subroutine does not return 
+0041d3d0	game.c	Subroutine does not return 
+0041d820	game.c	Subroutine does not return 
+0041d9f0	game.c	Subroutine does not return 
+0041da50	game.c	Subroutine does not return 
+0041dfd0	game.c	Subroutine does not return 
+0041e0ac	game.c	Subroutine does not return 
+0041e0d0	game.c	Subroutine does not return 
+0041e24a	game.c	Subroutine does not return 
+0041e53a	game.c	Subroutine does not return 
+0041ea50	game.c	Subroutine does not return 
+0041ec80	game.c	Subroutine does not return 
+0041ed40	game.c	Subroutine does not return 
+0041ee00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0041f860	game.c	Subroutine does not return 
+0041feb0	game.c	Subroutine does not return 
+0041fef0	game.c	Subroutine does not return 
+0041ff30	game.c	Subroutine does not return 
+004200b0	game.c	Subroutine does not return 
+00420130	game.c	Removing unreachable block (ram,0x0042024a)  | Removing unreachable block (ram,0x00420256)  | Removing unreachable block (ram,0x0042025a)  | Removing unreachable block (ram,0x00420263)  | Removing unreachable block (ram,0x00420266)  | Removing unreachable block (ram,0x00420274)  | Removing unreachable block (ram,0x0042027f)  | Removing unreachable block (ram,0x00420284)  | Removing unreachable block (ram,0x0042028b)  | Removing unreachable block (ram,0x0042028f)  | Removing unreachable block (ram,0x00420292)  | Subroutine does not return 
+00420420	game.c	Subroutine does not return 
+00420b50	game.c	Subroutine does not return 
+00420e80	game.c	Subroutine does not return 
+00421070	game.c	Removing unreachable block (ram,0x00421177) 
+004213c0	game.c	Subroutine does not return 
+00421400	game.c	Subroutine does not return 
+00421590	game.c	Subroutine does not return 
+0042168d	game.c	Subroutine does not return 
+004217b7	game.c	Subroutine does not return 
+00421a70	game.c	Subroutine does not return 
+00421d90	game.c	Removing unreachable block (ram,0x00421da8) 
+00422177	game.c	Subroutine does not return 
+00422190	game.c	Subroutine does not return 
+004222f0	game.c	Subroutine does not return 
+004224c0	game.c	Subroutine does not return 
+00422640	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004227c0	game.c	Subroutine does not return 
+00422ab0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00422d60	game.c	Subroutine does not return 
+00422d90	game.c	Removing unreachable block (ram,0x00422f3e)  | Removing unreachable block (ram,0x00422f51)  | Removing unreachable block (ram,0x0042301a)  | Removing unreachable block (ram,0x00423029)  | Removing unreachable block (ram,0x0042305e) 
+00423080	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00423330	game.c	Subroutine does not return 
+00423370	game.c	Subroutine does not return 
+00423640	game.c	Subroutine does not return 
+00423790	game.c	Subroutine does not return 
+004238a0	game.c	Subroutine does not return 
+00423fa0	game.c	Subroutine does not return 
+00424090	game.c	Subroutine does not return 
+00424fc0	game.c	Subroutine does not return 
+00424fd0	game.c	Subroutine does not return 
+00425290	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00425f90	game.c	Subroutine does not return 
+004267c0	game.c	Subroutine does not return 
+00426bd0	game.c	Subroutine does not return 
+00426d60	game.c	Subroutine does not return 
+00426f10	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00427380	game.c	Subroutine does not return 
+00427720	game.c	Subroutine does not return 
+00427830	game.c	Subroutine does not return 
+00427d60	game.c	Subroutine does not return 
+004280a0	game.c	Subroutine does not return 
+00428770	game.c	Subroutine does not return 
+00428940	game.c	Subroutine does not return 
+00428b50	game.c	Subroutine does not return 
+00429360	game.c	Subroutine does not return 
+004299a0	game.c	Subroutine does not return 
+00429d10	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0042ab50	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0042b0c0	game.c	Subroutine does not return 
+0042b210	game.c	Subroutine does not return 
+0042b490	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0042b6c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0042ba70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0042be30	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0042c270	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0042c8e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0042c9f0	game.c	Subroutine does not return 
+0042ca30	game.c	Subroutine does not return 
+0042d180	game.c	Subroutine does not return 
+0042d7c0	game.c	Subroutine does not return 
+0042d9d0	game.c	Subroutine does not return 
+0042db70	game.c	Subroutine does not return 
+0042dc60	game.c	Subroutine does not return 
+0042e0b0	game.c	Subroutine does not return 
+0042e1f0	game.c	Subroutine does not return 
+0042e620	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0042eee0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0042f770	game.c	Subroutine does not return 
+00430020	game.c	Subroutine does not return 
+004304a0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004306e0	game.c	Subroutine does not return 
+004310e0	game.c	Subroutine does not return 
+00431340	game.c	Subroutine does not return 
+004315c0	game.c	Subroutine does not return 
+00431c20	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00431e40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00432040	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00432120	game.c	Removing unreachable block (ram,0x0043223c)  | Removing unreachable block (ram,0x00432248)  | Removing unreachable block (ram,0x0043224c)  | Removing unreachable block (ram,0x00432255)  | Removing unreachable block (ram,0x00432258)  | Removing unreachable block (ram,0x00432266)  | Removing unreachable block (ram,0x00432271)  | Removing unreachable block (ram,0x00432276)  | Removing unreachable block (ram,0x0043227d)  | Removing unreachable block (ram,0x00432281)  | Removing unreachable block (ram,0x00432284)  | Subroutine does not return 
+00432500	game.c	Subroutine does not return 
+004327d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00432b50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00432f10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00432fe0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433130	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433210	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433400	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433620	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433850	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004339b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433b60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433d60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00433ee0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00434080	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00434540	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004348a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00434c40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00434f90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004350f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435640	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435790	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435910	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435b50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435b70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435bb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00435c40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00436120	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00436170	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004362a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004362c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004365d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00436f10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00436fd0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00437160	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004375a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004380e0	game.c	Subroutine does not return 
+00438140	game.c	Subroutine does not return 
+004381a0	game.c	Subroutine does not return 
+00438200	game.c	Subroutine does not return 
+00438260	game.c	Subroutine does not return 
+004382c0	game.c	Subroutine does not return 
+00438320	game.c	Subroutine does not return 
+00438380	game.c	Subroutine does not return 
+00438520	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004387e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004388a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00438a10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00438e30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00439350	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00439830	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00439990	game.c	Could not recover jumptable at 0x00439a55. Too many branches  | Treating indirect jump as call 
+00439ab0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00439cb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00439e60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043a4b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043a6e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043aab0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043af70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043b200	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043b530	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043b620	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043b890	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043bb80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043c000	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043d5d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043d620	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043d6a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043e470	game.c	Subroutine does not return 
+0043e5a0	game.c	Subroutine does not return 
+0043e670	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043ece0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0043f110	game.c	Subroutine does not return 
+0043f190	game.c	Subroutine does not return 
+0043f410	game.c	Subroutine does not return 
+0043f570	game.c	Subroutine does not return 
+0043fc30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00440010	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00440160	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x004401b7) 
+004402b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00440500	game.c	Removing unreachable block (ram,0x0044052f) 
+00440a20	game.c	Subroutine does not return 
+00440bed	game.c	Subroutine does not return 
+00440cad	game.c	Subroutine does not return 
+004416d0	game.c	Removing unreachable block (ram,0x004416e7) 
+00441730	game.c	Removing unreachable block (ram,0x00441747) 
+004417b0	game.c	Subroutine does not return 
+00441ce0	game.c	Subroutine does not return 
+00441d50	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00441e37)  | Subroutine does not return 
+00441f30	game.c	Removing unreachable block (ram,0x00441f6d)  | Subroutine does not return 
+00442020	game.c	Subroutine does not return 
+00442c30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00442c90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00442cf0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00442f00	game.c	Subroutine does not return 
+00442f30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00443160	game.c	Subroutine does not return 
+004431d0	game.c	Subroutine does not return 
+00443330	game.c	Subroutine does not return 
+0044349c	game.c	Subroutine does not return 
+00443510	game.c	Removing unreachable block (ram,0x00443538) 
+004435e0	game.c	Subroutine does not return 
+00443720	game.c	Subroutine does not return 
+00443780	game.c	Subroutine does not return 
+00443880	game.c	Subroutine does not return 
+004439b0	game.c	Subroutine does not return 
+00443cf0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00444320	game.c	Subroutine does not return 
+00444390	game.c	Subroutine does not return 
+004445d0	game.c	Subroutine does not return 
+00444790	game.c	Subroutine does not return 
+00444860	game.c	Subroutine does not return 
+00444a2a	game.c	Subroutine does not return 
+00444b20	game.c	Subroutine does not return 
+00444bc0	game.c	Subroutine does not return 
+00444d80	game.c	Subroutine does not return 
+00444e20	game.c	Subroutine does not return 
+00444f94	game.c	Subroutine does not return 
+00445070	game.c	Subroutine does not return 
+004450e0	game.c	Removing unreachable block (ram,0x004451fa)  | Removing unreachable block (ram,0x00445206)  | Removing unreachable block (ram,0x0044520a)  | Removing unreachable block (ram,0x00445213)  | Removing unreachable block (ram,0x00445216)  | Removing unreachable block (ram,0x00445224)  | Removing unreachable block (ram,0x0044522f)  | Removing unreachable block (ram,0x00445234)  | Removing unreachable block (ram,0x0044523b)  | Removing unreachable block (ram,0x0044523f)  | Removing unreachable block (ram,0x00445242)  | Subroutine does not return 
+004453b0	game.c	Removing unreachable block (ram,0x004454c7)  | Removing unreachable block (ram,0x004454d3)  | Removing unreachable block (ram,0x004454d7)  | Removing unreachable block (ram,0x004454e0)  | Removing unreachable block (ram,0x004454e3)  | Removing unreachable block (ram,0x004454f1)  | Removing unreachable block (ram,0x004454fc)  | Removing unreachable block (ram,0x00445501)  | Removing unreachable block (ram,0x00445508)  | Removing unreachable block (ram,0x0044550c)  | Removing unreachable block (ram,0x0044550f)  | Subroutine does not return 
+00445690	game.c	Removing unreachable block (ram,0x004457aa)  | Removing unreachable block (ram,0x004457b6)  | Removing unreachable block (ram,0x004457ba)  | Removing unreachable block (ram,0x004457c3)  | Removing unreachable block (ram,0x004457c6)  | Removing unreachable block (ram,0x004457d4)  | Removing unreachable block (ram,0x004457df)  | Removing unreachable block (ram,0x004457e4)  | Removing unreachable block (ram,0x004457eb)  | Removing unreachable block (ram,0x004457ef)  | Removing unreachable block (ram,0x004457f2)  | Subroutine does not return 
+00445950	game.c	Removing unreachable block (ram,0x00445a6a)  | Removing unreachable block (ram,0x00445a76)  | Removing unreachable block (ram,0x00445a7a)  | Removing unreachable block (ram,0x00445a83)  | Removing unreachable block (ram,0x00445a86)  | Removing unreachable block (ram,0x00445a94)  | Removing unreachable block (ram,0x00445a9f)  | Removing unreachable block (ram,0x00445aa4)  | Removing unreachable block (ram,0x00445aab)  | Removing unreachable block (ram,0x00445aaf)  | Removing unreachable block (ram,0x00445ab2)  | Subroutine does not return 
+00445d70	game.c	Subroutine does not return 
+00445db0	game.c	Subroutine does not return 
+00445e70	game.c	Subroutine does not return 
+00445f61	game.c	Subroutine does not return 
+00445f80	game.c	Subroutine does not return 
+0044606d	game.c	Subroutine does not return 
+00446090	game.c	Subroutine does not return 
+00446197	game.c	Subroutine does not return 
+0044638f	game.c	Subroutine does not return 
+00446449	game.c	Subroutine does not return 
+00446490	game.c	Subroutine does not return 
+004467f0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00446c30	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00447230	game.c	Subroutine does not return 
+00447360	game.c	Subroutine does not return 
+004474b0	game.c	Subroutine does not return 
+004476f0	game.c	Subroutine does not return 
+00447920	game.c	Subroutine does not return 
+00447b90	game.c	Subroutine does not return 
+00447f60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004484a0	game.c	Subroutine does not return 
+00448820	game.c	Subroutine does not return 
+00448a30	game.c	Subroutine does not return 
+00448d40	game.c	Subroutine does not return 
+00448e49	game.c	Subroutine does not return 
+00449060	game.c	Subroutine does not return 
+0044914d	game.c	Subroutine does not return 
+004494d0	game.c	Subroutine does not return 
+004496b0	game.c	Removing unreachable block (ram,0x004496c4) 
+00449770	game.c	Subroutine does not return 
+0044993a	game.c	Subroutine does not return 
+00449a40	game.c	Subroutine does not return 
+0044a047	game.c	Subroutine does not return 
+0044a0dd	game.c	Subroutine does not return 
+0044a189	game.c	Subroutine does not return 
+0044a273	game.c	Subroutine does not return 
+0044a493	game.c	Subroutine does not return 
+0044a566	game.c	Subroutine does not return 
+0044a75b	game.c	Subroutine does not return 
+0044a824	game.c	Subroutine does not return 
+0044a860	game.c	Subroutine does not return 
+0044a8e0	game.c	Subroutine does not return 
+0044b550	game.c	Subroutine does not return 
+0044b880	game.c	Removing unreachable block (ram,0x0044b9b0)  | Removing unreachable block (ram,0x0044b9bc)  | Removing unreachable block (ram,0x0044b9c0)  | Removing unreachable block (ram,0x0044b9cc)  | Removing unreachable block (ram,0x0044b9cf)  | Removing unreachable block (ram,0x0044b9dd)  | Removing unreachable block (ram,0x0044b9e8)  | Removing unreachable block (ram,0x0044b9ed)  | Removing unreachable block (ram,0x0044b9f4)  | Removing unreachable block (ram,0x0044b9f8)  | Removing unreachable block (ram,0x0044b9fb)  | Subroutine does not return 
+0044bd0c	game.c	Subroutine does not return 
+0044bd9c	game.c	Subroutine does not return 
+0044be40	game.c	Subroutine does not return 
+0044c1e0	game.c	Subroutine does not return 
+0044c270	game.c	Subroutine does not return 
+0044c2e0	game.c	Subroutine does not return 
+0044c48e	game.c	Subroutine does not return 
+0044c519	game.c	Subroutine does not return 
+0044c5a0	game.c	Subroutine does not return 
+0044c7fd	game.c	Subroutine does not return 
+0044c8f0	game.c	Subroutine does not return 
+0044cab0	game.c	Subroutine does not return 
+0044cc5e	game.c	Subroutine does not return 
+0044cce9	game.c	Subroutine does not return 
+0044ce0c	game.c	Subroutine does not return 
+0044d600	game.c	Subroutine does not return 
+0044d750	game.c	Subroutine does not return 
+0044d7e5	game.c	Subroutine does not return 
+0044d9d0	game.c	Removing unreachable block (ram,0x0044da03) 
+0044db10	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0044dc40)  | Subroutine does not return 
+0044e010	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044e740	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044e880	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044ec30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044efe0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044f830	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044fa20	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044fd20	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0044fe00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00450940	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00450c60	game.c	Removing unreachable block (ram,0x00450c89) 
+00450d30	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00450d60) 
+00451140	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00451310	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004514d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004517c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00451ac0	game.c	Removing unreachable block (ram,0x00451b45)  | Removing unreachable block (ram,0x00451b80)  | Removing unreachable block (ram,0x00451b92)  | Removing unreachable block (ram,0x00451baa) 
+00451cb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00451ec0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00452960	game.c	Subroutine does not return 
+00452e30	game.c	Subroutine does not return 
+00453799	game.c	Subroutine does not return 
+00453af0	game.c	Subroutine does not return 
+00453c60	game.c	Subroutine does not return 
+00453dc0	game.c	Subroutine does not return 
+00453f40	game.c	Subroutine does not return 
+004540b0	game.c	Subroutine does not return 
+0045449a	game.c	Subroutine does not return 
+004547c0	game.c	Subroutine does not return 
+004548c0	game.c	Subroutine does not return 
+004548f0	game.c	Removing unreachable block (ram,0x004549ba)  | Removing unreachable block (ram,0x00454a23) 
+00454dc0	game.c	Removing unreachable block (ram,0x00454e61)  | Removing unreachable block (ram,0x00454f01) 
+00454f90	game.c	Removing unreachable block (ram,0x00455094)  | Subroutine does not return 
+004553b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00456490	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00456700	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00456930	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00456d00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00456fc0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00457100	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00457137) 
+00457610	game.c	Subroutine does not return 
+00457760	game.c	Subroutine does not return 
+00457920	game.c	Subroutine does not return 
+00457960	game.c	Removing unreachable block (ram,0x00457b65)  | Removing unreachable block (ram,0x00457b72)  | Removing unreachable block (ram,0x00457b78)  | Removing unreachable block (ram,0x00457b83)  | Removing unreachable block (ram,0x00457b92)  | Removing unreachable block (ram,0x00457b96)  | Removing unreachable block (ram,0x00457b9b)  | Removing unreachable block (ram,0x00457ba3)  | Removing unreachable block (ram,0x00457ba8)  | Removing unreachable block (ram,0x00457bae)  | Removing unreachable block (ram,0x00457bba)  | Removing unreachable block (ram,0x00457bbc)  | Removing unreachable block (ram,0x00457be1)  | Removing unreachable block (ram,0x00457bef)  | Removing unreachable block (ram,0x00457bf9)  | Removing unreachable block (ram,0x00457c03)  | Removing unreachable block (ram,0x00457c0c)  | Removing unreachable block (ram,0x00457c12)  | Removing unreachable block (ram,0x00457c2a)  | Removing unreachable block (ram,0x00457c39)  | Removing unreachable block (ram,0x00457da3) 
+00457dc0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00457f11)  | Removing unreachable block (ram,0x00457f1e)  | Removing unreachable block (ram,0x00457fa4)  | Removing unreachable block (ram,0x00457faf)  | Removing unreachable block (ram,0x00457fdd)  | Removing unreachable block (ram,0x00457fe8)  | Removing unreachable block (ram,0x00457ff0)  | Removing unreachable block (ram,0x00457ff4)  | Removing unreachable block (ram,0x00457ff8)  | Removing unreachable block (ram,0x00458000)  | Removing unreachable block (ram,0x00458008)  | Removing unreachable block (ram,0x0045800c)  | Removing unreachable block (ram,0x00458018)  | Removing unreachable block (ram,0x00458020)  | Removing unreachable block (ram,0x00458033)  | Removing unreachable block (ram,0x00458039)  | Removing unreachable block (ram,0x0045809b)  | Removing unreachable block (ram,0x004580a3)  | Removing unreachable block (ram,0x004580b5)  | Removing unreachable block (ram,0x004580c2)  | Removing unreachable block (ram,0x004580cc)  | Removing unreachable block (ram,0x004580cf)  | Removing unreachable block (ram,0x004580e1)  | Removing unreachable block (ram,0x004580e5)  | Removing unreachable block (ram,0x004580e6)  | Removing unreachable block (ram,0x00458100)  | Removing unreachable block (ram,0x00458104)  | Removing unreachable block (ram,0x00458107) 
+00458110	game.c	Removing unreachable block (ram,0x0045821a)  | Removing unreachable block (ram,0x00458224)  | Removing unreachable block (ram,0x00458230)  | Removing unreachable block (ram,0x00458236)  | Removing unreachable block (ram,0x00458240)  | Removing unreachable block (ram,0x00458246)  | Removing unreachable block (ram,0x00458254)  | Removing unreachable block (ram,0x00458258)  | Removing unreachable block (ram,0x00458262)  | Removing unreachable block (ram,0x0045826f)  | Removing unreachable block (ram,0x00458279)  | Removing unreachable block (ram,0x0045827c)  | Removing unreachable block (ram,0x0045828d)  | Removing unreachable block (ram,0x00458299)  | Removing unreachable block (ram,0x004582a1)  | Removing unreachable block (ram,0x004582bb)  | Removing unreachable block (ram,0x004582d1)  | Removing unreachable block (ram,0x004582d2) 
+004582f0	game.c	Removing unreachable block (ram,0x004585e6)  | Removing unreachable block (ram,0x004586ea)  | Subroutine does not return 
+00458ae0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00458d90	game.c	Subroutine does not return 
+00458dd0	game.c	Subroutine does not return 
+00459060	game.c	Subroutine does not return 
+00459360	game.c	Subroutine does not return 
+00459460	game.c	Subroutine does not return 
+00459610	game.c	Subroutine does not return 
+004599ec	game.c	Subroutine does not return 
+0045a130	game.c	Subroutine does not return 
+0045a260	game.c	Subroutine does not return 
+0045a500	game.c	Subroutine does not return 
+0045a6a0	game.c	Subroutine does not return 
+0045a7cb	game.c	Subroutine does not return 
+0045a7f0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0045aa50	game.c	Subroutine does not return 
+0045ac90	game.c	Subroutine does not return 
+0045af70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045afa0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045afd0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045b000	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0045b22c) 
+0045b500	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0045b5cd) 
+0045b650	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045b870	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045b900	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045bc60	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0045bcfe) 
+0045bf10	game.c	Subroutine does not return 
+0045bfb0	game.c	Subroutine does not return 
+0045c060	game.c	Subroutine does not return 
+0045c300	game.c	Subroutine does not return 
+0045c860	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045c990	game.c	Subroutine does not return 
+0045d3e0	game.c	Subroutine does not return 
+0045d900	game.c	Removing unreachable block (ram,0x0045dd6c)  | Subroutine does not return 
+0045dda0	game.c	Removing unreachable block (ram,0x0045deaa)  | Subroutine does not return 
+0045e330	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0045e40c) 
+0045e560	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0045e5ea)  | Subroutine does not return 
+0045e830	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045e920	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045ea70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0045eca0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0045f290	game.c	Subroutine does not return 
+0045f340	game.c	Subroutine does not return 
+0045f380	game.c	Subroutine does not return 
+0045f5a0	game.c	Subroutine does not return 
+0045f6f0	game.c	Subroutine does not return 
+0045f810	game.c	Subroutine does not return 
+0045fa00	game.c	Subroutine does not return 
+0045fc05	game.c	Subroutine does not return 
+0045fcbf	game.c	Subroutine does not return 
+0045fd60	game.c	Subroutine does not return 
+0045fefb	game.c	Subroutine does not return 
+0045ff84	game.c	Subroutine does not return 
+00460087	game.c	Subroutine does not return 
+00460319	game.c	Subroutine does not return 
+00460350	game.c	Subroutine does not return 
+00460380	game.c	Removing unreachable block (ram,0x004603c2)  | Removing unreachable block (ram,0x00460407) 
+004604c0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00460661)  | Removing unreachable block (ram,0x00460acf)  | Removing unreachable block (ram,0x00460ad9)  | Removing unreachable block (ram,0x00460ae2)  | Removing unreachable block (ram,0x00460af3)  | Removing unreachable block (ram,0x00460afa)  | Removing unreachable block (ram,0x00460afe)  | Removing unreachable block (ram,0x00460b06)  | Removing unreachable block (ram,0x00460b17)  | Removing unreachable block (ram,0x00460b23)  | Removing unreachable block (ram,0x00460b2b)  | Removing unreachable block (ram,0x00460d40) 
+00460ff0	game.c	Subroutine does not return 
+00461020	game.c	Subroutine does not return 
+004612a0	game.c	Subroutine does not return 
+00461600	game.c	Subroutine does not return 
+00461640	game.c	Subroutine does not return 
+004619d0	game.c	Subroutine does not return 
+00461a70	game.c	Subroutine does not return 
+00461d20	game.c	Subroutine does not return 
+004620a0	game.c	Subroutine does not return 
+004623f0	game.c	Subroutine does not return 
+00462a6b	game.c	Subroutine does not return 
+00462e60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00463080	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004637e0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00464a00	game.c	Subroutine does not return 
+00464a30	game.c	Subroutine does not return 
+00464d60	game.c	Subroutine does not return 
+00464d90	game.c	Subroutine does not return 
+00464fdf	game.c	Subroutine does not return 
+00465000	game.c	Removing unreachable block (ram,0x0046511a)  | Removing unreachable block (ram,0x00465126)  | Removing unreachable block (ram,0x0046512a)  | Removing unreachable block (ram,0x00465133)  | Removing unreachable block (ram,0x00465136)  | Removing unreachable block (ram,0x00465144)  | Removing unreachable block (ram,0x0046514f)  | Removing unreachable block (ram,0x00465154)  | Removing unreachable block (ram,0x0046515b)  | Removing unreachable block (ram,0x0046515f)  | Removing unreachable block (ram,0x00465162)  | Subroutine does not return 
+00465389	game.c	Subroutine does not return 
+004653a0	game.c	Subroutine does not return 
+004654f0	game.c	Subroutine does not return 
+00465709	game.c	Subroutine does not return 
+00465740	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004657c0	game.c	Subroutine does not return 
+00466610	game.c	Subroutine does not return 
+00466970	game.c	Subroutine does not return 
+00466a00	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00466f10	game.c	Removing unreachable block (ram,0x0046708a) 
+00467230	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00467d50	game.c	Subroutine does not return 
+00468300	game.c	Subroutine does not return 
+00468830	game.c	Subroutine does not return 
+00468900	game.c	Subroutine does not return 
+00469020	game.c	Subroutine does not return 
+004690e0	game.c	Subroutine does not return 
+00469362	game.c	Subroutine does not return 
+0046944b	game.c	Subroutine does not return 
+004697b0	game.c	Subroutine does not return 
+00469820	game.c	Subroutine does not return 
+004698d0	game.c	Subroutine does not return 
+00469910	game.c	Subroutine does not return 
+00469de0	game.c	Removing unreachable block (ram,0x00469df8) 
+00469e40	game.c	Removing unreachable block (ram,0x00469e58) 
+00469eb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00469f30	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046a370	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046a9c0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046ac70	game.c	Subroutine does not return 
+0046ae60	game.c	Subroutine does not return 
+0046b100	game.c	Could not recover jumptable at 0x0046b2d6. Too many branches  | Globals starting with '_' overlap smaller symbols at the same address  | Treating indirect jump as call 
+0046b8d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046b910	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046bbc0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046c2d0	game.c	Removing unreachable block (ram,0x0046c30a) 
+0046c400	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046c700	game.c	Subroutine does not return 
+0046c880	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046ca60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046ce00	game.c	Subroutine does not return 
+0046d0c0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046d630	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046daa0	game.c	Subroutine does not return 
+0046e050	game.c	Subroutine does not return 
+0046e225	game.c	Subroutine does not return 
+0046e2d6	game.c	Subroutine does not return 
+0046e480	game.c	Subroutine does not return 
+0046e710	game.c	Subroutine does not return 
+0046e740	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046e880	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046ead0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046ecb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0046edf0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0046f480	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004704a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00470a50	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00470eba)  | Subroutine does not return 
+00471030	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00471500	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x004715d3) 
+004718d0	game.c	Subroutine does not return 
+004719d0	game.c	Subroutine does not return 
+00471c80	game.c	Subroutine does not return 
+00471e10	game.c	Subroutine does not return 
+00471e70	game.c	Subroutine does not return 
+00471f00	game.c	Subroutine does not return 
+00472060	game.c	Subroutine does not return 
+00472210	game.c	Subroutine does not return 
+004724e0	game.c	Subroutine does not return 
+00472630	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x004726e3) 
+00472c70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00472f60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00473490	game.c	Subroutine does not return 
+004735f0	game.c	Subroutine does not return 
+004737f0	game.c	Subroutine does not return 
+00473820	game.c	Subroutine does not return 
+004738d0	game.c	Subroutine does not return 
+00473ace	game.c	Subroutine does not return 
+00473b9e	game.c	Subroutine does not return 
+00473e40	game.c	Subroutine does not return 
+00473e70	game.c	Subroutine does not return 
+00474390	game.c	Subroutine does not return 
+00474550	game.c	Subroutine does not return 
+004746d0	game.c	Subroutine does not return 
+00474870	game.c	Subroutine does not return 
+00474cb0	game.c	Subroutine does not return 
+00474fb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475000	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475220	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475310	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475580	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004756c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475890	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475bd0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00475e90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00476190	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00476820	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00476a00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00476bf0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00476e60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004770d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00477110	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00477340	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004775f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00477a60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00477c00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004781c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00478500	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00478940	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00478ea0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00479530	game.c	Subroutine does not return 
+00479700	game.c	Could not recover jumptable at 0x00479710. Too many branches  | Treating indirect jump as call 
+00479720	game.c	Could not recover jumptable at 0x00479730. Too many branches  | Treating indirect jump as call 
+004799a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00479b90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00479d50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047a010	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047a160	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047a3b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047a450	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047a950	game.c	Subroutine does not return 
+0047b040	game.c	Subroutine does not return 
+0047b0c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047b490	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047b9d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047bab0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x0047baff) 
+0047bb90	game.c	Removing unreachable block (ram,0x0047bc30) 
+0047bcd0	game.c	Removing unreachable block (ram,0x0047bd01) 
+0047bd50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047bf30	game.c	Removing unreachable block (ram,0x0047bfc7)  | Subroutine does not return 
+0047c030	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047cac0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0047d230	game.c	Subroutine does not return 
+0047d350	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047d370	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047dc40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047dea0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047dfb0	game.c	Subroutine does not return 
+0047dfe0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047e5b0	game.c	Removing unreachable block (ram,0x0047e6c1)  | Removing unreachable block (ram,0x0047e774) 
+0047e7e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047eb70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0047f130	game.c	Subroutine does not return 
+0047f5a0	game.c	Subroutine does not return 
+0047f5f0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0047f830	game.c	Subroutine does not return 
+0047f960	game.c	Subroutine does not return 
+0047f970	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004802e0	game.c	Subroutine does not return 
+004803e6	game.c	Subroutine does not return 
+00480400	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00480c50	game.c	Subroutine does not return 
+00480de0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00480f50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004811e0	game.c	Subroutine does not return 
+00481770	game.c	Subroutine does not return 
+00481950	game.c	Subroutine does not return 
+00481bd0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00481db0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00482910	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00482bc4) 
+00482f80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00483300	game.c	Subroutine does not return 
+00483410	game.c	Subroutine does not return 
+004838f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00483af0	game.c	Subroutine does not return 
+00483da0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00484120	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00484dc0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00484ed0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00485670	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486320	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486630	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486a10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486a90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486c20	game.c	Subroutine does not return 
+00486cd0	game.c	Subroutine does not return 
+00486d00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00486e20	game.c	Removing unreachable block (ram,0x00486e79) 
+00486fe0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00487270	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00487710	game.c	Subroutine does not return 
+00487970	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00488030	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004884b0	game.c	Could not recover jumptable at 0x00488591. Too many branches  | Treating indirect jump as call 
+004886e0	game.c	Subroutine does not return 
+00488950	game.c	Subroutine does not return 
+00488ec0	game.c	Subroutine does not return 
+00489290	game.c	Subroutine does not return 
+004896b0	game.c	Subroutine does not return 
+004897c0	game.c	Subroutine does not return 
+00489ac0	game.c	Subroutine does not return 
+00489d00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048a090	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048ab40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048b500	game.c	Subroutine does not return 
+0048b5c0	game.c	Subroutine does not return 
+0048b5f0	game.c	Subroutine does not return 
+0048b860	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0048bfa0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0048d150	game.c	Subroutine does not return 
+0048d520	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0048d830	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0048dea0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048f300	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048f510	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048f640	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0048f900	game.c	Subroutine does not return 
+0048f930	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00491230	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00491600	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004918c0	game.c	Subroutine does not return 
+00492ea0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004936b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00494370	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00494510	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00494b50	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00495530	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00495ad0	game.c	Could not recover jumptable at 0x00495ae2. Too many branches  | Treating indirect jump as call 
+00495e30	game.c	Could not recover jumptable at 0x00495e48. Too many branches  | Treating indirect jump as call 
+00496150	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00496730	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00496bf0	game.c	Subroutine does not return 
+00496da0	game.c	Could not recover jumptable at 0x00496dd2. Too many branches  | Treating indirect jump as call 
+00496fd0	game.c	Could not recover jumptable at 0x00496fe0. Too many branches  | Treating indirect jump as call 
+00496ff0	game.c	Could not recover jumptable at 0x00497000. Too many branches  | Treating indirect jump as call 
+00497010	game.c	Could not recover jumptable at 0x00497046. Too many branches  | Treating indirect jump as call 
+00497050	game.c	Could not recover jumptable at 0x004970a2. Too many branches  | Treating indirect jump as call 
+00497130	game.c	Could not recover jumptable at 0x0049718d. Too many branches  | Could not recover jumptable at 0x004971de. Too many branches  | Treating indirect jump as call 
+004971f0	game.c	Subroutine does not return 
+00497bb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004984f0	game.c	Subroutine does not return 
+00498550	game.c	Subroutine does not return 
+004985b0	game.c	Subroutine does not return 
+00498610	game.c	Subroutine does not return 
+004997d0	game.c	Subroutine does not return 
+00499890	game.c	Subroutine does not return 
+00499bf0	game.c	Subroutine does not return 
+0049aef0	game.c	Subroutine does not return 
+0049b3d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049ba30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049bef0	game.c	Subroutine does not return 
+0049c200	game.c	Subroutine does not return 
+0049c240	game.c	Subroutine does not return 
+0049c490	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049c750	game.c	Subroutine does not return 
+0049c780	game.c	Subroutine does not return 
+0049cab0	game.c	Could not recover jumptable at 0x0049cafa. Too many branches  | Treating indirect jump as call 
+0049cbd0	game.c	Subroutine does not return 
+0049cc00	game.c	Subroutine does not return 
+0049cd10	game.c	Subroutine does not return 
+0049cd40	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049d100	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049d410	game.c	Subroutine does not return 
+0049d8f0	game.c	Subroutine does not return 
+0049d960	game.c	Subroutine does not return 
+0049d9b0	game.c	Subroutine does not return 
+0049da00	game.c	Subroutine does not return 
+0049db50	game.c	Subroutine does not return 
+0049dfd0	game.c	Subroutine does not return 
+0049e110	game.c	Subroutine does not return 
+0049e280	game.c	Subroutine does not return 
+0049e3b0	game.c	Subroutine does not return 
+0049e510	game.c	Subroutine does not return 
+0049e5d0	game.c	Subroutine does not return 
+0049e740	game.c	Subroutine does not return 
+0049e7c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049e9a0	game.c	Subroutine does not return 
+0049ec50	game.c	Subroutine does not return 
+0049ec80	game.c	Subroutine does not return 
+0049ecb0	game.c	Subroutine does not return 
+0049ef60	game.c	Subroutine does not return 
+0049f2d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0049f9a0	game.c	Subroutine does not return 
+0049fae0	game.c	Subroutine does not return 
+0049fc09	game.c	Subroutine does not return 
+0049fd10	game.c	Subroutine does not return 
+0049fe59	game.c	Subroutine does not return 
+0049fee9	game.c	Subroutine does not return 
+0049ffa0	game.c	Subroutine does not return 
+004a0190	game.c	Subroutine does not return 
+004a0f90	game.c	Subroutine does not return 
+004a1270	game.c	Subroutine does not return 
+004a1370	game.c	Subroutine does not return 
+004a1590	game.c	Subroutine does not return 
+004a1740	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004a1890	game.c	Subroutine does not return 
+004a1a10	game.c	Subroutine does not return 
+004a1df0	game.c	Subroutine does not return 
+004a2260	game.c	Subroutine does not return 
+004a2870	game.c	Subroutine does not return 
+004a2e00	game.c	Subroutine does not return 
+004a3790	game.c	Subroutine does not return 
+004a3a30	game.c	Subroutine does not return 
+004a3cf0	game.c	Removing unreachable block (ram,0x004a3e14)  | Removing unreachable block (ram,0x004a3eb4)  | Removing unreachable block (ram,0x004a3f54)  | Removing unreachable block (ram,0x004a3ff0)  | Subroutine does not return 
+004a4010	game.c	Removing unreachable block (ram,0x004a4132)  | Removing unreachable block (ram,0x004a41d2)  | Removing unreachable block (ram,0x004a4272)  | Removing unreachable block (ram,0x004a430e)  | Subroutine does not return 
+004a4330	game.c	Removing unreachable block (ram,0x004a4454)  | Removing unreachable block (ram,0x004a44f4)  | Removing unreachable block (ram,0x004a4594)  | Removing unreachable block (ram,0x004a4630)  | Subroutine does not return 
+004a4650	game.c	Removing unreachable block (ram,0x004a4772)  | Removing unreachable block (ram,0x004a4811)  | Removing unreachable block (ram,0x004a48b1)  | Removing unreachable block (ram,0x004a494d)  | Subroutine does not return 
+004a4970	game.c	Removing unreachable block (ram,0x004a4a93)  | Removing unreachable block (ram,0x004a4b33)  | Removing unreachable block (ram,0x004a4bd3)  | Removing unreachable block (ram,0x004a4c6f)  | Subroutine does not return 
+004a4c90	game.c	Removing unreachable block (ram,0x004a4db3)  | Removing unreachable block (ram,0x004a4e53)  | Removing unreachable block (ram,0x004a4ef3)  | Removing unreachable block (ram,0x004a4f8f)  | Subroutine does not return 
+004a4fb0	game.c	Removing unreachable block (ram,0x004a50d4)  | Removing unreachable block (ram,0x004a5174)  | Removing unreachable block (ram,0x004a5214)  | Removing unreachable block (ram,0x004a52b0)  | Subroutine does not return 
+004a52d0	game.c	Removing unreachable block (ram,0x004a53f3)  | Removing unreachable block (ram,0x004a5492)  | Removing unreachable block (ram,0x004a5532)  | Removing unreachable block (ram,0x004a55ce)  | Subroutine does not return 
+004a55f0	game.c	Subroutine does not return 
+004a5c40	game.c	Subroutine does not return 
+004a5fa0	game.c	Subroutine does not return 
+004a6820	game.c	Subroutine does not return 
+004a6e70	game.c	Subroutine does not return 
+004a6f90	game.c	Subroutine does not return 
+004a7250	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004a79e0	game.c	Subroutine does not return 
+004a8470	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004a8c00	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004a90a0	game.c	Subroutine does not return 
+004a9380	game.c	Subroutine does not return 
+004a9960	game.c	Subroutine does not return 
+004a9b90	game.c	Subroutine does not return  | Type propagation algorithm not settling 
+004a9dd0	game.c	Subroutine does not return 
+004a9ec0	game.c	Subroutine does not return 
+004aa150	game.c	Subroutine does not return 
+004aa2a0	game.c	Subroutine does not return 
+004aa4c0	game.c	Subroutine does not return 
+004aa9b0	game.c	Subroutine does not return 
+004ab260	game.c	Subroutine does not return 
+004ab390	game.c	Subroutine does not return 
+004ab5a0	game.c	Subroutine does not return 
+004ab600	game.c	Subroutine does not return 
+004abf50	game.c	Subroutine does not return 
+004ac440	game.c	Subroutine does not return 
+004ac970	game.c	Subroutine does not return 
+004acec0	game.c	Subroutine does not return 
+004ad0a0	game.c	Subroutine does not return 
+004ad259	game.c	Subroutine does not return 
+004ad3d9	game.c	Subroutine does not return 
+004ad450	game.c	Subroutine does not return 
+004ad623	game.c	Subroutine does not return 
+004ad79b	game.c	Subroutine does not return 
+004ad829	game.c	Subroutine does not return 
+004ad860	game.c	Subroutine does not return 
+004ad980	game.c	Subroutine does not return 
+004adac0	game.c	Subroutine does not return 
+004adc00	game.c	Subroutine does not return 
+004adcd0	game.c	Subroutine does not return 
+004ae5a0	game.c	Subroutine does not return 
+004ae8e0	game.c	Subroutine does not return 
+004af150	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004af650	game.c	Subroutine does not return 
+004affd0	game.c	Subroutine does not return 
+004b08e0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004b0d50	game.c	Subroutine does not return 
+004b0dd0	game.c	Subroutine does not return 
+004b1050	game.c	Removing unreachable block (ram,0x004b116c)  | Removing unreachable block (ram,0x004b1178)  | Removing unreachable block (ram,0x004b117c)  | Removing unreachable block (ram,0x004b1185)  | Removing unreachable block (ram,0x004b1188)  | Removing unreachable block (ram,0x004b1196)  | Removing unreachable block (ram,0x004b11a1)  | Removing unreachable block (ram,0x004b11a6)  | Removing unreachable block (ram,0x004b11ad)  | Removing unreachable block (ram,0x004b11b1)  | Removing unreachable block (ram,0x004b11b4)  | Subroutine does not return 
+004b13fd	game.c	Subroutine does not return 
+004b1620	game.c	Subroutine does not return 
+004b1880	game.c	Subroutine does not return 
+004b1cf0	game.c	Subroutine does not return 
+004b1fe0	game.c	Subroutine does not return 
+004b2990	game.c	Subroutine does not return 
+004b35e0	game.c	Subroutine does not return 
+004b3b90	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004b3d80	game.c	Subroutine does not return 
+004b3f17	game.c	Subroutine does not return 
+004b4070	game.c	Subroutine does not return 
+004b40b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004b4270	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004b49b0	game.c	Subroutine does not return 
+004b4b10	game.c	Subroutine does not return 
+004b4b60	game.c	Subroutine does not return 
+004b4d34	game.c	Subroutine does not return 
+004b4de6	game.c	Subroutine does not return 
+004b4f29	game.c	Subroutine does not return 
+004b4f40	game.c	Subroutine does not return 
+004b512f	game.c	Subroutine does not return 
+004b51eb	game.c	Subroutine does not return 
+004b52b0	game.c	Subroutine does not return 
+004b5498	game.c	Subroutine does not return 
+004b5545	game.c	Subroutine does not return 
+004b56d0	game.c	Subroutine does not return 
+004b5860	game.c	Subroutine does not return 
+004b58c0	game.c	Subroutine does not return 
+004b58f0	game.c	Subroutine does not return 
+004b5a70	game.c	Subroutine does not return 
+004b5f20	game.c	Subroutine does not return 
+004b61d9	game.c	Subroutine does not return 
+004b6230	game.c	Subroutine does not return 
+004b6430	game.c	Subroutine does not return 
+004b64d0	game.c	Subroutine does not return 
+004b6640	game.c	Removing unreachable block (ram,0x004b66af) 
+004b6800	game.c	Subroutine does not return 
+004b6b70	game.c	Subroutine does not return 
+004b6d70	game.c	Subroutine does not return 
+004b71c0	game.c	Subroutine does not return 
+004b7439	game.c	Subroutine does not return 
+004b7470	game.c	Subroutine does not return 
+004b7520	game.c	Subroutine does not return 
+004b7850	game.c	Subroutine does not return 
+004b7a50	game.c	Subroutine does not return 
+004b8050	game.c	Subroutine does not return 
+004b89f0	game.c	Subroutine does not return 
+004b8acb	game.c	Subroutine does not return 
+004b8d70	game.c	Subroutine does not return 
+004b8e10	game.c	Removing unreachable block (ram,0x004b8f2a)  | Removing unreachable block (ram,0x004b8f36)  | Removing unreachable block (ram,0x004b8f3a)  | Removing unreachable block (ram,0x004b8f43)  | Removing unreachable block (ram,0x004b8f46)  | Removing unreachable block (ram,0x004b8f54)  | Removing unreachable block (ram,0x004b8f5f)  | Removing unreachable block (ram,0x004b8f64)  | Removing unreachable block (ram,0x004b8f6b)  | Removing unreachable block (ram,0x004b8f6f)  | Removing unreachable block (ram,0x004b8f72)  | Subroutine does not return 
+004b917d	game.c	Subroutine does not return 
+004b91a0	game.c	Subroutine does not return 
+004b94c0	game.c	Subroutine does not return 
+004b9570	game.c	Subroutine does not return 
+004b9734	game.c	Subroutine does not return 
+004b97dd	game.c	Subroutine does not return 
+004b9860	game.c	Subroutine does not return 
+004b98a0	game.c	Subroutine does not return 
+004b9eb0	game.c	Subroutine does not return 
+004b9f90	game.c	Subroutine does not return 
+004ba270	game.c	Subroutine does not return 
+004baac0	game.c	Subroutine does not return 
+004bb0b0	game.c	Subroutine does not return 
+004bb3e0	game.c	Subroutine does not return 
+004bb600	game.c	Subroutine does not return 
+004bbac0	game.c	Subroutine does not return 
+004bbc40	game.c	Subroutine does not return 
+004bbdf0	game.c	Subroutine does not return 
+004bbe60	game.c	Subroutine does not return 
+004bbf00	game.c	Subroutine does not return 
+004bbf70	game.c	Subroutine does not return 
+004bc0b0	game.c	Subroutine does not return 
+004bc340	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004bc3b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004bc650	game.c	Subroutine does not return 
+004bc7b0	game.c	Subroutine does not return 
+004bcb40	game.c	Subroutine does not return 
+004bcdb0	game.c	Subroutine does not return 
+004bd290	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004bd3f0	game.c	Subroutine does not return 
+004bd4c0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004bd620	game.c	Subroutine does not return 
+004bd76c	game.c	Subroutine does not return 
+004bd790	game.c	Subroutine does not return 
+004bd8f0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Removing unreachable block (ram,0x004bda06)  | Subroutine does not return 
+004be320	game.c	Subroutine does not return 
+004be3e0	game.c	Removing unreachable block (ram,0x004be54a)  | Subroutine does not return 
+004be5e0	game.c	Subroutine does not return 
+004be610	game.c	Subroutine does not return 
+004be670	game.c	Subroutine does not return 
+004be6a0	game.c	Subroutine does not return 
+004bea10	game.c	Subroutine does not return 
+004bec49	game.c	Subroutine does not return 
+004bec80	game.c	Subroutine does not return 
+004bed5b	game.c	Subroutine does not return 
+004bedf0	game.c	Subroutine does not return 
+004beebb	game.c	Subroutine does not return 
+004bf020	game.c	Subroutine does not return 
+004bf2a0	game.c	Subroutine does not return 
+004bf350	game.c	Subroutine does not return 
+004bf650	game.c	Subroutine does not return 
+004bf6f0	game.c	Subroutine does not return 
+004bf860	game.c	Subroutine does not return 
+004bf990	game.c	Subroutine does not return 
+004bfcc0	game.c	Subroutine does not return 
+004bfde6	game.c	Subroutine does not return 
+004bfe00	game.c	Subroutine does not return 
+004bffcb	game.c	Subroutine does not return 
+004c0075	game.c	Subroutine does not return 
+004c0100	game.c	Subroutine does not return 
+004c0130	game.c	Subroutine does not return 
+004c0510	game.c	Subroutine does not return 
+004c0740	game.c	Subroutine does not return 
+004c0a20	game.c	Subroutine does not return 
+004c0fa0	game.c	Subroutine does not return 
+004c0ff0	game.c	Subroutine does not return 
+004c1090	game.c	Subroutine does not return 
+004c12b0	game.c	Subroutine does not return 
+004c15c0	game.c	Subroutine does not return 
+004c1750	game.c	Subroutine does not return 
+004c1960	game.c	Subroutine does not return 
+004c1a60	game.c	Subroutine does not return 
+004c23b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004c2780	game.c	Subroutine does not return 
+004c27a0	game.c	Subroutine does not return 
+004c2860	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x004c2903)  | Removing unreachable block (ram,0x004c29c3) 
+004c2a70	game.c	Subroutine does not return 
+004c2e70	game.c	Removing unreachable block (ram,0x004c31b5)  | Subroutine does not return 
+004c37b0	game.c	Subroutine does not return 
+004c5540	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004c7920	game.c	Subroutine does not return 
+004ccb30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004ccbe0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004cd3e0	game.c	Subroutine does not return 
+004ce140	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004cf6f0	game.c	Subroutine does not return 
+004cf770	game.c	Subroutine does not return 
+004cf7d0	game.c	Could not recover jumptable at 0x004cf7e2. Too many branches  | Treating indirect jump as call 
+004cf7f0	game.c	Could not recover jumptable at 0x004cf811. Too many branches  | Treating indirect jump as call 
+004cf820	game.c	Subroutine does not return 
+004cf860	game.c	Subroutine does not return 
+004cf920	game.c	Subroutine does not return 
+004cfbb0	game.c	Could not recover jumptable at 0x004cfbef. Too many branches  | Treating indirect jump as call 
+004d1490	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004d29a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004d3640	game.c	Subroutine does not return 
+004d4160	game.c	Subroutine does not return 
+004d7440	game.c	Subroutine does not return 
+004d7ed0	game.c	Subroutine does not return 
+004d8270	game.c	Subroutine does not return 
+004d8600	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004d8b20	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Type propagation algorithm not settling 
+004db290	game.c	Subroutine does not return 
+004db340	game.c	Subroutine does not return 
+004dbc50	game.c	Subroutine does not return 
+004dc040	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004dc130	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004dc9f0	game.c	Subroutine does not return 
+004dcc3f	game.c	Subroutine does not return 
+004dcce0	game.c	Subroutine does not return 
+004dcdf0	game.c	Subroutine does not return 
+004dcf10	game.c	Removing unreachable block (ram,0x004dcf63) 
+004dd110	game.c	Subroutine does not return 
+004dd190	game.c	Subroutine does not return 
+004dd8d0	game.c	Subroutine does not return 
+004dd9f0	game.c	Subroutine does not return 
+004de510	game.c	Subroutine does not return 
+004de5a0	game.c	Subroutine does not return 
+004de610	game.c	Subroutine does not return 
+004de6b0	game.c	Subroutine does not return 
+004de750	game.c	Subroutine does not return 
+004de7f0	game.c	Subroutine does not return 
+004de890	game.c	Subroutine does not return 
+004dea30	game.c	Subroutine does not return 
+004df3e0	game.c	Subroutine does not return 
+004df520	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004df7a0	game.c	Subroutine does not return 
+004dfbb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004dfdd0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004dff80	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004e0420	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004e0e20	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004e0fe0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004e1210	game.c	Subroutine does not return 
+004e1410	game.c	Function: __alloca_probe replaced with injection: alloca_probe 
+004e16f0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004e19b0	game.c	Subroutine does not return 
+004e1b10	game.c	Subroutine does not return 
+004e21a0	game.c	Subroutine does not return 
+004e26d0	game.c	Subroutine does not return 
+004e2aa0	game.c	Removing unreachable block (ram,0x004e2bb1)  | Subroutine does not return 
+004e2f60	game.c	Subroutine does not return 
+004e2fe0	game.c	Subroutine does not return 
+004e3120	game.c	Subroutine does not return 
+004e3260	game.c	Subroutine does not return 
+004e33d0	game.c	Subroutine does not return 
+004e3be0	game.c	Subroutine does not return 
+004e3c70	game.c	Subroutine does not return 
+004e48d0	game.c	Subroutine does not return 
+004e4b0d	game.c	Subroutine does not return 
+004e4bda	game.c	Subroutine does not return 
+004e4cc0	game.c	Subroutine does not return 
+004e4d20	game.c	Subroutine does not return 
+004e5080	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004e52b0	game.c	Subroutine does not return 
+004e5cf0	game.c	Subroutine does not return 
+004e5f80	game.c	Subroutine does not return 
+004e6210	game.c	Subroutine does not return 
+004e64a0	game.c	Subroutine does not return 
+004e6750	game.c	Subroutine does not return 
+004e72c0	game.c	Subroutine does not return 
+004e72f0	game.c	Subroutine does not return 
+004e7390	game.c	Removing unreachable block (ram,0x004e74aa)  | Removing unreachable block (ram,0x004e74b6)  | Removing unreachable block (ram,0x004e74ba)  | Removing unreachable block (ram,0x004e74c3)  | Removing unreachable block (ram,0x004e74c6)  | Removing unreachable block (ram,0x004e74d4)  | Removing unreachable block (ram,0x004e74df)  | Removing unreachable block (ram,0x004e74e4)  | Removing unreachable block (ram,0x004e74eb)  | Removing unreachable block (ram,0x004e74ef)  | Removing unreachable block (ram,0x004e74f2)  | Subroutine does not return 
+004e7b20	game.c	Subroutine does not return 
+004e7c70	game.c	Subroutine does not return 
+004e7d80	game.c	Subroutine does not return 
+004e7e20	game.c	Subroutine does not return 
+004e81c0	game.c	Subroutine does not return 
+004e8290	game.c	Removing unreachable block (ram,0x004e82ea)  | Removing unreachable block (ram,0x004e82f6)  | Removing unreachable block (ram,0x004e8319)  | Removing unreachable block (ram,0x004e833a)  | Removing unreachable block (ram,0x004e835b)  | Removing unreachable block (ram,0x004e8379)  | Subroutine does not return 
+004e8460	game.c	Function: __alloca_probe replaced with injection: alloca_probe 
+004e8a10	game.c	Removing unreachable block (ram,0x004e8b80)  | Subroutine does not return 
+004e9330	game.c	Subroutine does not return 
+004e9680	game.c	Subroutine does not return 
+004e9950	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+004e9d80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004ea850	game.c	Subroutine does not return 
+004ea950	game.c	Subroutine does not return 
+004eaa00	game.c	Subroutine does not return 
+004eab00	game.c	Subroutine does not return 
+004eafa0	game.c	Subroutine does not return 
+004eafd0	game.c	Subroutine does not return 
+004ec130	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004ec460	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004f6680	game.c	Subroutine does not return 
+004f6cff	game.c	Subroutine does not return 
+004f6d20	game.c	Subroutine does not return 
+004f6e00	game.c	Subroutine does not return 
+004f6e40	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004f9570	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004f98a0	game.c	Subroutine does not return 
+004f99a0	game.c	Subroutine does not return 
+004f9de0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+004fa400	game.c	Subroutine does not return 
+004fa920	game.c	Subroutine does not return 
+004fb1b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004fb420	game.c	Removing unreachable block (ram,0x004fb4a0)  | Restarted to delay deadcode elimination for space: stack 
+004fb5b0	game.c	Removing unreachable block (ram,0x004fb5db) 
+004fbbc0	game.c	Could not recover jumptable at 0x004fbc95. Too many branches  | Treating indirect jump as call 
+004fc0b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004fc340	game.c	Subroutine does not return 
+004fc590	game.c	Subroutine does not return 
+004fcb60	game.c	Subroutine does not return 
+004fd120	game.c	Subroutine does not return 
+004fd1d0	game.c	Subroutine does not return 
+004fd250	game.c	Could not recover jumptable at 0x004fd26b. Too many branches  | Treating indirect jump as call 
+004fd610	game.c	Subroutine does not return 
+004fd650	game.c	Subroutine does not return 
+004fd690	game.c	Subroutine does not return 
+004fd6e0	game.c	Subroutine does not return 
+004fd750	game.c	Subroutine does not return 
+004fd7a0	game.c	Could not recover jumptable at 0x004fd7c8. Too many branches  | Treating indirect jump as call 
+004fdf90	game.c	Subroutine does not return 
+004fe050	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+004fe330	game.c	Type propagation algorithm not settling 
+004fe560	game.c	Could not recover jumptable at 0x004fe5dd. Too many branches  | Treating indirect jump as call 
+004fe810	game.c	Subroutine does not return 
+004fe8d0	game.c	Subroutine does not return 
+004feaa0	game.c	Subroutine does not return 
+004fecf0	game.c	Subroutine does not return 
+004fedf8	game.c	Subroutine does not return 
+004fee69	game.c	Subroutine does not return 
+004ff450	game.c	Subroutine does not return 
+004ff570	game.c	Subroutine does not return 
+004ff610	game.c	Subroutine does not return 
+004ff640	game.c	Subroutine does not return 
+004ff680	game.c	Subroutine does not return 
+004ffb4d	game.c	Subroutine does not return 
+004fff60	game.c	Subroutine does not return 
+004fffb0	game.c	Subroutine does not return 
+00500080	game.c	Subroutine does not return 
+00500180	game.c	Subroutine does not return 
+005001b0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005002d0	game.c	Removing unreachable block (ram,0x005002ec) 
+00500340	game.c	Removing unreachable block (ram,0x0050035f) 
+005003a0	game.c	Removing unreachable block (ram,0x005003c7) 
+00500420	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Removing unreachable block (ram,0x00500467) 
+00500860	game.c	Subroutine does not return 
+005009b0	game.c	Function: __alloca_probe replaced with injection: alloca_probe 
+00500c20	game.c	Subroutine does not return 
+00500d70	game.c	Subroutine does not return 
+00500ed0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00501020	game.c	Subroutine does not return 
+005013e0	game.c	Subroutine does not return 
+00501d27	game.c	Subroutine does not return 
+00501e7e	game.c	Subroutine does not return 
+00501ed0	game.c	Subroutine does not return 
+00501f00	game.c	Subroutine does not return 
+00501f30	game.c	Subroutine does not return 
+00501f60	game.c	Subroutine does not return 
+00502010	game.c	Subroutine does not return 
+00502040	game.c	Subroutine does not return 
+00502660	game.c	Subroutine does not return 
+00502bd0	game.c	Removing unreachable block (ram,0x00502c4a) 
+00502db0	game.c	Subroutine does not return 
+00502ee0	game.c	Removing unreachable block (ram,0x00502f3d) 
+005031f0	game.c	Removing unreachable block (ram,0x0050324a) 
+005032a0	game.c	Removing unreachable block (ram,0x005032fa) 
+00503350	game.c	Removing unreachable block (ram,0x005033e1) 
+00503830	game.c	Subroutine does not return 
+00503b60	game.c	Subroutine does not return 
+00503eb0	game.c	Subroutine does not return 
+00503fc0	game.c	Subroutine does not return 
+00503ff0	game.c	Subroutine does not return 
+005040c0	game.c	Subroutine does not return 
+005048e0	game.c	Removing unreachable block (ram,0x00504a10)  | Removing unreachable block (ram,0x00504a1c)  | Removing unreachable block (ram,0x00504a20)  | Removing unreachable block (ram,0x00504a2c)  | Removing unreachable block (ram,0x00504a2f)  | Removing unreachable block (ram,0x00504a3d)  | Removing unreachable block (ram,0x00504a48)  | Removing unreachable block (ram,0x00504a4d)  | Removing unreachable block (ram,0x00504a54)  | Removing unreachable block (ram,0x00504a58)  | Removing unreachable block (ram,0x00504a5b)  | Subroutine does not return 
+00504c30	game.c	Subroutine does not return 
+00504db0	game.c	Subroutine does not return 
+00504f70	game.c	Subroutine does not return 
+005050e0	game.c	Removing unreachable block (ram,0x005051fa)  | Removing unreachable block (ram,0x00505206)  | Removing unreachable block (ram,0x0050520a)  | Removing unreachable block (ram,0x00505213)  | Removing unreachable block (ram,0x00505216)  | Removing unreachable block (ram,0x00505224)  | Removing unreachable block (ram,0x0050522f)  | Removing unreachable block (ram,0x00505234)  | Removing unreachable block (ram,0x0050523b)  | Removing unreachable block (ram,0x0050523f)  | Removing unreachable block (ram,0x00505242)  | Subroutine does not return 
+00505470	game.c	Removing unreachable block (ram,0x005054ff) 
+00505520	game.c	Subroutine does not return 
+00505710	game.c	Subroutine does not return 
+005057c0	game.c	Subroutine does not return 
+00505870	game.c	Subroutine does not return 
+005059a0	game.c	Subroutine does not return 
+00505af0	game.c	Subroutine does not return 
+00505b70	game.c	Subroutine does not return 
+00505ba0	game.c	Subroutine does not return 
+00505d0d	game.c	Subroutine does not return 
+00505d40	game.c	Subroutine does not return 
+00505fe0	game.c	Subroutine does not return 
+005060a0	game.c	Subroutine does not return 
+005062c0	game.c	Subroutine does not return 
+00506590	game.c	Subroutine does not return 
+00506a20	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00506af7)  | Removing unreachable block (ram,0x00506b0c)  | Restarted to delay deadcode elimination for space: ram 
+00506bd0	game.c	Subroutine does not return 
+00507e00	game.c	Subroutine does not return 
+00507ef0	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+005081d0	game.c	Subroutine does not return 
+00508b50	game.c	Subroutine does not return 
+00508e10	game.c	Subroutine does not return 
+00509110	game.c	Subroutine does not return 
+005092a0	game.c	Removing unreachable block (ram,0x005092fe)  | Subroutine does not return 
+00509530	game.c	Removing unreachable block (ram,0x00509591)  | Subroutine does not return 
+00509ca0	game.c	Subroutine does not return 
+00509ea0	game.c	Subroutine does not return 
+0050a0d0	game.c	Subroutine does not return 
+0050a300	game.c	Subroutine does not return 
+0050a490	game.c	Subroutine does not return 
+0050a610	game.c	Subroutine does not return 
+0050a7c0	game.c	Subroutine does not return 
+0050a8e0	game.c	Subroutine does not return 
+0050aa90	game.c	Subroutine does not return 
+0050ac70	game.c	Subroutine does not return 
+0050af60	game.c	Subroutine does not return 
+0050b0e0	game.c	Subroutine does not return 
+0050b199	game.c	Subroutine does not return 
+0050b1b0	game.c	Subroutine does not return 
+0050b390	game.c	Subroutine does not return 
+0050b620	game.c	Subroutine does not return 
+0050b7e0	game.c	Removing unreachable block (ram,0x0050b8fa)  | Removing unreachable block (ram,0x0050b906)  | Removing unreachable block (ram,0x0050b90a)  | Removing unreachable block (ram,0x0050b913)  | Removing unreachable block (ram,0x0050b916)  | Removing unreachable block (ram,0x0050b924)  | Removing unreachable block (ram,0x0050b92f)  | Removing unreachable block (ram,0x0050b934)  | Removing unreachable block (ram,0x0050b93b)  | Removing unreachable block (ram,0x0050b93f)  | Removing unreachable block (ram,0x0050b942)  | Subroutine does not return 
+0050bb4d	game.c	Subroutine does not return 
+0050bbed	game.c	Subroutine does not return 
+0050bc10	game.c	Subroutine does not return 
+0050bc70	game.c	Subroutine does not return 
+0050bec0	game.c	Subroutine does not return 
+0050c05f	game.c	Subroutine does not return 
+0050c380	game.c	Subroutine does not return 
+0050c480	game.c	Subroutine does not return 
+0050c66a	game.c	Subroutine does not return 
+0050c6e0	game.c	Subroutine does not return 
+0050c8e0	game.c	Subroutine does not return 
+0050ccc0	game.c	Subroutine does not return 
+0050cf60	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0050d010	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0050d100	game.c	Removing unreachable block (ram,0x0050d20a)  | Subroutine does not return 
+0050d2d0	game.c	Subroutine does not return 
+0050d330	game.c	Subroutine does not return 
+0050d410	game.c	Subroutine does not return 
+0050de20	game.c	Subroutine does not return 
+0050dea0	game.c	Subroutine does not return 
+0050e36d	game.c	Subroutine does not return 
+0050e390	game.c	Subroutine does not return 
+0050e550	game.c	Subroutine does not return 
+0050e78c	game.c	Subroutine does not return 
+0050e7a0	game.c	Removing unreachable block (ram,0x0050e8ba)  | Removing unreachable block (ram,0x0050e8c6)  | Removing unreachable block (ram,0x0050e8ca)  | Removing unreachable block (ram,0x0050e8d3)  | Removing unreachable block (ram,0x0050e8d6)  | Removing unreachable block (ram,0x0050e8e4)  | Removing unreachable block (ram,0x0050e8ef)  | Removing unreachable block (ram,0x0050e8f4)  | Removing unreachable block (ram,0x0050e8fb)  | Removing unreachable block (ram,0x0050e8ff)  | Removing unreachable block (ram,0x0050e902)  | Subroutine does not return 
+0050ea90	game.c	Removing unreachable block (ram,0x0050ebaa)  | Removing unreachable block (ram,0x0050ebb6)  | Removing unreachable block (ram,0x0050ebba)  | Removing unreachable block (ram,0x0050ebc3)  | Removing unreachable block (ram,0x0050ebc6)  | Removing unreachable block (ram,0x0050ebd4)  | Removing unreachable block (ram,0x0050ebdf)  | Removing unreachable block (ram,0x0050ebe4)  | Removing unreachable block (ram,0x0050ebeb)  | Removing unreachable block (ram,0x0050ebef)  | Removing unreachable block (ram,0x0050ebf2)  | Subroutine does not return 
+0050ed80	game.c	Subroutine does not return 
+0050ede0	game.c	Subroutine does not return 
+0050ee50	game.c	Subroutine does not return 
+0050f0aa	game.c	Subroutine does not return 
+0050f1c0	game.c	Subroutine does not return 
+0050f690	game.c	Subroutine does not return 
+0050f7fc	game.c	Subroutine does not return 
+0050faf0	game.c	Subroutine does not return 
+005100f7	game.c	Subroutine does not return 
+00510110	game.c	Removing unreachable block (ram,0x0051022a)  | Removing unreachable block (ram,0x00510236)  | Removing unreachable block (ram,0x0051023a)  | Removing unreachable block (ram,0x00510243)  | Removing unreachable block (ram,0x00510246)  | Removing unreachable block (ram,0x00510254)  | Removing unreachable block (ram,0x0051025f)  | Removing unreachable block (ram,0x00510264)  | Removing unreachable block (ram,0x0051026b)  | Removing unreachable block (ram,0x0051026f)  | Removing unreachable block (ram,0x00510272)  | Subroutine does not return 
+00510400	game.c	Subroutine does not return 
+00510530	game.c	Subroutine does not return 
+00510650	game.c	Subroutine does not return 
+00510770	game.c	Subroutine does not return 
+00510890	game.c	Subroutine does not return 
+005109f0	game.c	Subroutine does not return 
+00510bf0	game.c	Subroutine does not return 
+00511480	game.c	Subroutine does not return 
+005114e0	game.c	Subroutine does not return 
+00511e20	game.c	Subroutine does not return 
+005124f0	game.c	Subroutine does not return 
+005128a0	game.c	Subroutine does not return 
+00512be0	game.c	Subroutine does not return 
+00512d00	game.c	Subroutine does not return 
+00512fe0	game.c	Subroutine does not return 
+005131b0	game.c	Subroutine does not return 
+00513390	game.c	Subroutine does not return 
+005135a0	game.c	Subroutine does not return 
+005136a0	game.c	Subroutine does not return 
+005136e0	game.c	Subroutine does not return 
+005138cf	game.c	Subroutine does not return 
+00513ef0	game.c	Subroutine does not return 
+005144e0	game.c	Subroutine does not return 
+00514e1c	game.c	Subroutine does not return 
+00514ed7	game.c	Subroutine does not return 
+00514ef0	game.c	Subroutine does not return  | Type propagation algorithm not settling 
+00516560	game.c	Subroutine does not return 
+005166a0	game.c	Subroutine does not return 
+005169b0	game.c	Subroutine does not return 
+00516a40	game.c	Subroutine does not return 
+00516bb0	game.c	Subroutine does not return 
+00516c90	game.c	Subroutine does not return 
+00516deb	game.c	Subroutine does not return 
+00516e80	game.c	Subroutine does not return 
+00516fb0	game.c	Subroutine does not return 
+00517530	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005176f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00517b19	game.c	Subroutine does not return 
+00517bf0	game.c	Subroutine does not return 
+00517e50	game.c	Subroutine does not return 
+00518240	game.c	Subroutine does not return 
+00518b39	game.c	Subroutine does not return 
+00518b50	game.c	Subroutine does not return 
+00518d99	game.c	Subroutine does not return 
+00518e00	game.c	Subroutine does not return 
+00518e40	game.c	Subroutine does not return 
+00518ff0	game.c	Subroutine does not return 
+00519260	game.c	Subroutine does not return 
+00519400	game.c	Subroutine does not return 
+005194e0	game.c	Subroutine does not return 
+00519660	game.c	Subroutine does not return 
+0051a290	game.c	Subroutine does not return 
+0051a3c0	game.c	Subroutine does not return 
+0051a3f0	game.c	Subroutine does not return 
+0051a460	game.c	Subroutine does not return 
+0051a490	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0051a730	game.c	Subroutine does not return 
+0051b560	game.c	Subroutine does not return 
+0051baf0	game.c	Subroutine does not return 
+0051bbb0	game.c	Subroutine does not return 
+0051bc20	game.c	Subroutine does not return 
+0051bcc0	game.c	Subroutine does not return 
+0051bfb0	game.c	Subroutine does not return 
+0051c170	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+0051cd50	game.c	Subroutine does not return 
+0051dd00	game.c	Subroutine does not return 
+0051e020	game.c	Subroutine does not return 
+0051e4d0	game.c	Subroutine does not return 
+0051e500	game.c	Subroutine does not return 
+0051e540	game.c	Subroutine does not return 
+0051e7e0	game.c	Subroutine does not return 
+0051e810	game.c	Subroutine does not return 
+0051eaa0	game.c	Removing unreachable block (ram,0x0051eb20)  | Removing unreachable block (ram,0x0051eb6b)  | Removing unreachable block (ram,0x0051eb89)  | Removing unreachable block (ram,0x0051ebc3)  | Removing unreachable block (ram,0x0051ebda)  | Removing unreachable block (ram,0x0051ebe4)  | Removing unreachable block (ram,0x0051ebe8) 
+0051ec20	game.c	Removing unreachable block (ram,0x0051eca0)  | Removing unreachable block (ram,0x0051eceb)  | Removing unreachable block (ram,0x0051ed09)  | Removing unreachable block (ram,0x0051ed43)  | Removing unreachable block (ram,0x0051ed5a)  | Removing unreachable block (ram,0x0051ed64)  | Removing unreachable block (ram,0x0051ed68) 
+0051ef20	game.c	Subroutine does not return 
+0051f1ac	game.c	Subroutine does not return 
+0051f350	game.c	Removing unreachable block (ram,0x0051f46a)  | Removing unreachable block (ram,0x0051f476)  | Removing unreachable block (ram,0x0051f47a)  | Removing unreachable block (ram,0x0051f483)  | Removing unreachable block (ram,0x0051f486)  | Removing unreachable block (ram,0x0051f494)  | Removing unreachable block (ram,0x0051f49f)  | Removing unreachable block (ram,0x0051f4a4)  | Removing unreachable block (ram,0x0051f4ab)  | Removing unreachable block (ram,0x0051f4af)  | Removing unreachable block (ram,0x0051f4b2)  | Subroutine does not return 
+0051f620	game.c	Subroutine does not return 
+0051f660	game.c	Subroutine does not return 
+0051f9a0	game.c	Function: __alloca_probe replaced with injection: alloca_probe 
+0051fd70	game.c	Subroutine does not return 
+00520720	game.c	Subroutine does not return 
+005209f0	game.c	Subroutine does not return 
+00520d20	game.c	Subroutine does not return 
+00520d50	game.c	Subroutine does not return 
+005210fa	game.c	Subroutine does not return 
+00521690	game.c	Subroutine does not return 
+00521a20	game.c	Subroutine does not return 
+00521cd0	game.c	Subroutine does not return 
+00521ed0	game.c	Subroutine does not return 
+005226e0	game.c	Subroutine does not return 
+00522cb0	game.c	Subroutine does not return 
+005231f0	game.c	Subroutine does not return 
+00523300	game.c	Removing unreachable block (ram,0x0052336c)  | Subroutine does not return 
+00523490	game.c	Subroutine does not return 
+00523590	game.c	Subroutine does not return 
+005235c0	game.c	Subroutine does not return 
+00523640	game.c	Subroutine does not return 
+00523900	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00523990	game.c	Subroutine does not return 
+00523ba0	game.c	Subroutine does not return 
+00523d40	game.c	"Function: __alloca_probe replaced with injection: alloca_probe  | No file changes detected.  Files parsed: \r\n  "",0x36); | Removing unreachable block (ram,0x00523ee7)  | Subroutine does not return "
+00524a80	game.c	Subroutine does not return 
+00524ae0	game.c	Subroutine does not return 
+00524ca0	game.c	Subroutine does not return 
+00524ce0	game.c	Subroutine does not return 
+00524d80	game.c	Subroutine does not return 
+00524db0	game.c	Subroutine does not return 
+00524ff0	game.c	Removing unreachable block (ram,0x005250e5)  | Removing unreachable block (ram,0x005251c9)  | Subroutine does not return 
+00525350	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+00525960	game.c	Subroutine does not return 
+00526580	game.c	Subroutine does not return 
+005266b0	game.c	Subroutine does not return 
+005269f0	game.c	Subroutine does not return 
+00526d80	game.c	Subroutine does not return 
+00527180	game.c	Subroutine does not return 
+00527580	game.c	Subroutine does not return 
+00527950	game.c	Subroutine does not return 
+00527c70	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | Subroutine does not return 
+005281dc	game.c	Subroutine does not return 
+005281f0	game.c	Subroutine does not return 
+00528d50	game.c	Subroutine does not return 
+00528f00	game.c	Subroutine does not return 
+00529350	game.c	Could not recover jumptable at 0x00529383. Too many branches  | Treating indirect jump as call 
+005293c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005295f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00529b00	game.c	Could not recover jumptable at 0x00529b58. Too many branches  | Treating indirect jump as call 
+0052a570	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0052ac00	game.c	Could not recover jumptable at 0x0052ac0b. Too many branches  | Treating indirect jump as call 
+0052b2e0	game.c	Could not recover jumptable at 0x0052b316. Too many branches  | Treating indirect jump as call 
+0052bc00	game.c	Removing unreachable block (ram,0x0052bd1f) 
+0052be10	game.c	Subroutine does not return 
+0052bef0	game.c	Subroutine does not return 
+0052c330	game.c	Subroutine does not return 
+0052d100	game.c	Subroutine does not return 
+0052d210	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0052d8e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0052daf0	game.c	Subroutine does not return 
+0052db40	game.c	Subroutine does not return 
+0052de60	game.c	Subroutine does not return 
+0052df00	game.c	Subroutine does not return 
+0052dfa0	game.c	Subroutine does not return 
+0052e290	game.c	Subroutine does not return 
+0052e350	game.c	Removing unreachable block (ram,0x0052e3ec) 
+0052e570	game.c	Subroutine does not return 
+0052e6e0	game.c	Subroutine does not return 
+0052eb20	game.c	Subroutine does not return 
+0052eee0	game.c	Subroutine does not return 
+0052f200	game.c	Subroutine does not return 
+0052f450	game.c	Subroutine does not return 
+0052f7b0	game.c	Subroutine does not return 
+0052fa70	game.c	Subroutine does not return 
+0052ff80	game.c	Subroutine does not return 
+00530410	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00530700	game.c	Subroutine does not return 
+00530960	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00530c70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00530f90	game.c	Subroutine does not return 
+00531110	game.c	Subroutine does not return 
+005312b0	game.c	Subroutine does not return 
+00531490	game.c	Subroutine does not return 
+005319c0	game.c	Subroutine does not return 
+00531da0	game.c	Subroutine does not return 
+00531e50	game.c	Subroutine does not return 
+00532090	game.c	Subroutine does not return 
+00532457	game.c	Subroutine does not return 
+005324f9	game.c	Subroutine does not return 
+0053258d	game.c	Subroutine does not return 
+0053262d	game.c	Subroutine does not return 
+00532700	game.c	Subroutine does not return 
+005328e0	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00532e40	game.c	Removing unreachable block (ram,0x00532f5c)  | Removing unreachable block (ram,0x00532f68)  | Removing unreachable block (ram,0x00532f6c)  | Removing unreachable block (ram,0x00532f75)  | Removing unreachable block (ram,0x00532f78)  | Removing unreachable block (ram,0x00532f86)  | Removing unreachable block (ram,0x00532f91)  | Removing unreachable block (ram,0x00532f96)  | Removing unreachable block (ram,0x00532f9d)  | Removing unreachable block (ram,0x00532fa1)  | Removing unreachable block (ram,0x00532fa4)  | Subroutine does not return 
+00533150	game.c	Subroutine does not return 
+00533310	game.c	Subroutine does not return 
+005334d0	game.c	Subroutine does not return 
+00533690	game.c	Subroutine does not return 
+00533c2c	game.c	Subroutine does not return 
+00533c50	game.c	Removing unreachable block (ram,0x00533d6c)  | Removing unreachable block (ram,0x00533d78)  | Removing unreachable block (ram,0x00533d7c)  | Removing unreachable block (ram,0x00533d85)  | Removing unreachable block (ram,0x00533d88)  | Removing unreachable block (ram,0x00533d96)  | Removing unreachable block (ram,0x00533da1)  | Removing unreachable block (ram,0x00533da6)  | Removing unreachable block (ram,0x00533dad)  | Removing unreachable block (ram,0x00533db1)  | Removing unreachable block (ram,0x00533db4)  | Subroutine does not return 
+00533f60	game.c	Removing unreachable block (ram,0x0053407a)  | Removing unreachable block (ram,0x00534086)  | Removing unreachable block (ram,0x0053408a)  | Removing unreachable block (ram,0x00534093)  | Removing unreachable block (ram,0x00534096)  | Removing unreachable block (ram,0x005340a4)  | Removing unreachable block (ram,0x005340af)  | Removing unreachable block (ram,0x005340b4)  | Removing unreachable block (ram,0x005340bb)  | Removing unreachable block (ram,0x005340bf)  | Removing unreachable block (ram,0x005340c2)  | Subroutine does not return 
+00534250	game.c	Subroutine does not return 
+005342d0	game.c	Subroutine does not return 
+00534490	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00534aed) 
+00535880	game.c	Subroutine does not return 
+00535960	game.c	Subroutine does not return 
+00535a20	game.c	Subroutine does not return 
+00535ae0	game.c	Subroutine does not return 
+00535ba0	game.c	Subroutine does not return 
+00535e00	game.c	Subroutine does not return 
+005364d7	game.c	Subroutine does not return 
+00536520	game.c	Subroutine does not return 
+00536a60	game.c	Subroutine does not return 
+00537260	game.c	Subroutine does not return 
+00537693	game.c	Subroutine does not return 
+005376e0	game.c	Subroutine does not return 
+00537720	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00537900	game.c	Subroutine does not return 
+00537920	game.c	Subroutine does not return 
+005379a0	game.c	Subroutine does not return 
+00537f60	game.c	Subroutine does not return 
+00538a20	game.c	Subroutine does not return 
+00538a60	game.c	Subroutine does not return 
+00538c40	game.c	Subroutine does not return 
+00538c80	game.c	Subroutine does not return 
+00538cc0	game.c	Subroutine does not return 
+00538d00	game.c	Subroutine does not return 
+0053b700	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0053b8a0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0053bc00	game.c	Subroutine does not return 
+0053c370	game.c	Subroutine does not return 
+0053c420	game.c	Removing unreachable block (ram,0x0053c53a)  | Removing unreachable block (ram,0x0053c546)  | Removing unreachable block (ram,0x0053c54a)  | Removing unreachable block (ram,0x0053c553)  | Removing unreachable block (ram,0x0053c556)  | Removing unreachable block (ram,0x0053c564)  | Removing unreachable block (ram,0x0053c56f)  | Removing unreachable block (ram,0x0053c574)  | Removing unreachable block (ram,0x0053c57b)  | Removing unreachable block (ram,0x0053c57f)  | Removing unreachable block (ram,0x0053c582)  | Subroutine does not return 
+0053c6f0	game.c	Subroutine does not return 
+0053c860	game.c	Subroutine does not return 
+0053c8a0	game.c	Subroutine does not return 
+0053d450	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0053e2b0	game.c	Subroutine does not return 
+0053e670	game.c	Could not recover jumptable at 0x0053e692. Too many branches  | Treating indirect jump as call 
+0053e7d0	game.c	Could not recover jumptable at 0x0053e7ef. Too many branches  | Treating indirect jump as call 
+0053f770	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0053fd30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0053fd80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0053fde0	game.c	Could not recover jumptable at 0x0053fe2d. Too many branches  | Could not recover jumptable at 0x0053fe9e. Too many branches  | Treating indirect jump as call 
+005402c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005403d0	game.c	Could not recover jumptable at 0x0054042d. Too many branches  | Treating indirect jump as call 
+00540430	game.c	Could not recover jumptable at 0x0054046d. Too many branches  | Treating indirect jump as call 
+00540a20	game.c	Could not recover jumptable at 0x00540a9d. Too many branches  | Could not recover jumptable at 0x00540aee. Too many branches  | Treating indirect jump as call 
+00540e50	game.c	Subroutine does not return 
+00541070	game.c	Could not recover jumptable at 0x005410c8. Too many branches  | Treating indirect jump as call 
+00541dd0	game.c	Could not recover jumptable at 0x00541de0. Too many branches  | Treating indirect jump as call 
+00541df0	game.c	Could not recover jumptable at 0x00541e00. Too many branches  | Treating indirect jump as call 
+00541eb0	game.c	Removing unreachable block (ram,0x00541ece) 
+00541f50	game.c	Removing unreachable block (ram,0x00541f6b) 
+00541fb0	game.c	Removing unreachable block (ram,0x00541fc9) 
+00542010	game.c	Removing unreachable block (ram,0x00542029) 
+00542090	game.c	Removing unreachable block (ram,0x005420eb) 
+00542410	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x00542438) 
+00542800	game.c	Subroutine does not return 
+00542cb0	game.c	Removing unreachable block (ram,0x00542cda) 
+00542ec0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00542f50	game.c	Removing unreachable block (ram,0x00542f68)  | Subroutine does not return 
+00543240	game.c	Subroutine does not return 
+005432b0	game.c	Removing unreachable block (ram,0x005432e2) 
+00543310	game.c	Removing unreachable block (ram,0x00543341) 
+005433e0	game.c	Removing unreachable block (ram,0x0054342d) 
+005436a0	game.c	Subroutine does not return 
+00543b00	game.c	Subroutine does not return 
+00543ba0	game.c	Subroutine does not return 
+00543bf0	game.c	Subroutine does not return 
+00543dc0	game.c	Subroutine does not return 
+00544050	game.c	Subroutine does not return 
+00544200	game.c	Subroutine does not return 
+00544370	game.c	Subroutine does not return 
+00544430	game.c	Subroutine does not return 
+00544910	game.c	Removing unreachable block (ram,0x005449f1)  | Subroutine does not return 
+00544ab0	game.c	Subroutine does not return 
+00545830	game.c	Subroutine does not return 
+00545970	game.c	Subroutine does not return 
+00545c30	game.c	Subroutine does not return 
+005462d0	game.c	Subroutine does not return 
+00546400	game.c	Subroutine does not return 
+00546e00	game.c	Subroutine does not return 
+00546f83	game.c	Subroutine does not return 
+005470a0	game.c	Subroutine does not return 
+005470e0	game.c	Subroutine does not return 
+00547110	game.c	Subroutine does not return 
+005471a0	game.c	Subroutine does not return 
+00547580	game.c	Removing unreachable block (ram,0x005475b4) 
+00547650	game.c	Removing unreachable block (ram,0x00547684) 
+00547720	game.c	Removing unreachable block (ram,0x00547754)  | Removing unreachable block (ram,0x005477ea) 
+00547820	game.c	Removing unreachable block (ram,0x00547854)  | Removing unreachable block (ram,0x005478f1) 
+00547c30	game.c	Subroutine does not return 
+00547c60	game.c	Subroutine does not return 
+005481f0	game.c	Removing unreachable block (ram,0x00548227) 
+005484a0	game.c	Removing unreachable block (ram,0x005484fa)  | Removing unreachable block (ram,0x005485f1) 
+00548aa0	game.c	Subroutine does not return 
+00548b30	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00548ce0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00548f60	game.c	Subroutine does not return 
+00548f90	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00549520	game.c	Removing unreachable block (ram,0x00549646) 
+005496e0	game.c	Subroutine does not return 
+00549710	game.c	Subroutine does not return 
+00549b50	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+00549f80	game.c	Subroutine does not return 
+00549fc0	game.c	Subroutine does not return 
+0054a0e0	game.c	Subroutine does not return 
+0054a5c0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0054a940	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0054aa50	game.c	Subroutine does not return 
+0054aab0	game.c	Subroutine does not return 
+0054b150	game.c	Subroutine does not return 
+0054b210	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0054b280	game.c	Subroutine does not return 
+0054b680	game.c	Subroutine does not return 
+0054b880	game.c	Subroutine does not return 
+0054b9a0	game.c	Subroutine does not return 
+0054b9d0	game.c	Subroutine does not return 
+0054ba00	game.c	Subroutine does not return 
+0054ba30	game.c	Subroutine does not return 
+0054bf10	game.c	Subroutine does not return 
+0054c390	game.c	Subroutine does not return 
+0054ccd0	game.c	Subroutine does not return 
+0054d330	game.c	Subroutine does not return 
+0054d960	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0054e020	game.c	Subroutine does not return 
+0054e570	game.c	Subroutine does not return 
+0054e850	game.c	Subroutine does not return 
+0054eb60	game.c	Subroutine does not return 
+0054f410	game.c	Subroutine does not return 
+0054f6b0	game.c	Subroutine does not return 
+0054f7b0	game.c	Subroutine does not return 
+0054fbc0	game.c	Subroutine does not return 
+0054fe80	game.c	Subroutine does not return 
+0054feb0	game.c	Subroutine does not return 
+0054fef0	game.c	Subroutine does not return 
+00550020	game.c	Subroutine does not return 
+00550140	game.c	Subroutine does not return 
+00550240	game.c	Subroutine does not return 
+005502e0	game.c	Subroutine does not return 
+00550730	game.c	Subroutine does not return 
+00550a90	game.c	Subroutine does not return 
+00551480	game.c	Subroutine does not return 
+005541f0	game.c	Subroutine does not return 
+00554580	game.c	Subroutine does not return 
+00556b40	game.c	Subroutine does not return 
+00556b60	game.c	Subroutine does not return 
+00557030	game.c	Subroutine does not return 
+00557770	game.c	Subroutine does not return 
+005588d0	game.c	Subroutine does not return 
+00558d40	game.c	Subroutine does not return 
+00559340	game.c	Subroutine does not return 
+00559370	game.c	Subroutine does not return 
+005593c0	game.c	Subroutine does not return 
+005593d0	game.c	Subroutine does not return 
+00559430	game.c	Subroutine does not return 
+005595c0	game.c	Removing unreachable block (ram,0x00559612) 
+00559700	game.c	Subroutine does not return 
+005597a0	game.c	Subroutine does not return 
+00559e39	game.c	Subroutine does not return 
+00559e90	game.c	Subroutine does not return 
+0055a050	game.c	Removing unreachable block (ram,0x0055a16c)  | Removing unreachable block (ram,0x0055a178)  | Removing unreachable block (ram,0x0055a17c)  | Removing unreachable block (ram,0x0055a185)  | Removing unreachable block (ram,0x0055a188)  | Removing unreachable block (ram,0x0055a196)  | Removing unreachable block (ram,0x0055a1a1)  | Removing unreachable block (ram,0x0055a1a6)  | Removing unreachable block (ram,0x0055a1ad)  | Removing unreachable block (ram,0x0055a1b1)  | Removing unreachable block (ram,0x0055a1b4)  | Subroutine does not return 
+0055a360	game.c	Subroutine does not return 
+0055a560	game.c	Subroutine does not return 
+0055ac30	game.c	Subroutine does not return 
+0055afd0	game.c	Removing unreachable block (ram,0x0055b028)  | Removing unreachable block (ram,0x0055b0ef)  | Removing unreachable block (ram,0x0055b128) 
+0055b3a0	game.c	Removing unreachable block (ram,0x0055b5d4) 
+0055ba20	game.c	Subroutine does not return 
+0055c3d0	game.c	Subroutine does not return 
+00563380	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00563a20	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00565b00	game.c	Subroutine does not return 
+00566470	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00566cb0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00567640	game.c	Subroutine does not return 
+005682f0	game.c	Subroutine does not return 
+00568810	game.c	Subroutine does not return 
+005688d0	game.c	Subroutine does not return 
+00569310	game.c	Subroutine does not return 
+00569380	game.c	Subroutine does not return 
+005695e0	game.c	Subroutine does not return 
+0056a250	game.c	Subroutine does not return 
+0056a2b0	game.c	Subroutine does not return 
+0056ad10	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056b430	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056b700	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056bd80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056f3e0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056fb80	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0056fce0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005740a0	game.c	Subroutine does not return 
+00574290	game.c	Subroutine does not return 
+005742e0	game.c	Subroutine does not return 
+00574300	game.c	Subroutine does not return 
+00574400	game.c	Subroutine does not return 
+00574750	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return  | Unable to track spacebase fully for stack 
+00574ee0	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Unable to track spacebase fully for stack 
+00576310	game.c	Subroutine does not return 
+00578730	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0057fff0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005837f0	game.c	Subroutine does not return 
+00583820	game.c	Subroutine does not return 
+00583bf0	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Globals starting with '_' overlap smaller symbols at the same address  | Unable to track spacebase fully for stack 
+00583f40	game.c	Subroutine does not return 
+00583f70	game.c	Subroutine does not return 
+00584360	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Unable to track spacebase fully for stack 
+00584790	game.c	Subroutine does not return 
+005847c0	game.c	Subroutine does not return 
+00585160	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Unable to track spacebase fully for stack 
+00585550	game.c	Subroutine does not return 
+00585580	game.c	Subroutine does not return 
+005871d0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00587d70	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0058ae2e	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058ae6d	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058aeac	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0058b1c1	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058b221	game.c	Subroutine does not return 
+0058b2c0	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Globals starting with '_' overlap smaller symbols at the same address 
+0058b3a4	game.c	Subroutine does not return 
+0058b3ea	game.c	Subroutine does not return 
+0058b440	game.c	Subroutine does not return 
+0058b49f	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0058b652	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058b698	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058b86d	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058b8f6	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058b939	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058b9d2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058bc35	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058bef8	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c347	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c4e1	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c5ad	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c675	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c720	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c7cb	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c86e	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c911	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058c9b6	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058ca5b	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058cb00	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058cccb	game.c	Subroutine does not return 
+0058ced5	game.c	Subroutine does not return 
+0058cf67	game.c	Subroutine does not return 
+0058d155	game.c	Subroutine does not return 
+0058d19a	game.c	Subroutine does not return 
+0058d2ba	game.c	Subroutine does not return 
+0058d2da	game.c	Subroutine does not return 
+0058d64b	game.c	Subroutine does not return 
+0058d7fc	game.c	Subroutine does not return 
+0058d837	game.c	Subroutine does not return 
+0058d91c	game.c	Subroutine does not return 
+0058d95b	game.c	Subroutine does not return 
+0058d975	game.c	Subroutine does not return 
+0058d9d3	game.c	Subroutine does not return 
+0058dc3e	game.c	Subroutine does not return 
+0058df4f	game.c	Subroutine does not return 
+0058df69	game.c	Subroutine does not return 
+0058df85	game.c	Subroutine does not return 
+0058dfa1	game.c	Subroutine does not return 
+0058e04d	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+0058e115	game.c	Subroutine does not return 
+0058e32a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+0058e44d	game.c	Subroutine does not return 
+0058e4f2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058e53b	game.c	Subroutine does not return 
+0058e557	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058e5a5	game.c	Subroutine does not return 
+0058e5eb	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058e644	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058e737	game.c	Subroutine does not return 
+0058e80f	game.c	Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+0058e899	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3 
+0058e8e1	game.c	Subroutine does not return 
+0058e914	game.c	Subroutine does not return 
+0058e954	game.c	Subroutine does not return 
+0058e994	game.c	Subroutine does not return 
+0058e9d4	game.c	Subroutine does not return 
+0058eeeb	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f04c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f28d	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f3d7	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f4b9	game.c	Subroutine does not return 
+0058f4f6	game.c	Subroutine does not return 
+0058f533	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f587	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f5ca	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f61e	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f661	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f6b8	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f6fb	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f752	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0058f795	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f7f4	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f848	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f89c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f92d	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f981	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058f9ca	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fa1e	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fa72	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fac6	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fb1a	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fbab	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fbff	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fc48	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fc9c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fcf0	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+0058fd55	game.c	Subroutine does not return 
+0058fd67	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fdc6	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fe2b	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0058fe90	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058ff29	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0058ffc2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0059005b	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005900f4	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590137	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059017a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005901bd	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590200	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590243	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590286	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005902c9	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059030c	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059038a	game.c	Subroutine does not return 
+005905e7	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059062a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059066d	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005906b0	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005906f3	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590736	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590779	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005907bc	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059083e	game.c	Subroutine does not return 
+00590df5	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00590e6c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00590eff	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00590f5e	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00590ff7	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591090	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591129	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005911c2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0059125b	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005912f4	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0059138d	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591426	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005914bf	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591558	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005915f1	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0059168a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591723	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005917bc	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00591855	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005918ee	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00591a5c	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591a9f	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591ae2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591b25	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00591c93	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591cd6	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591d19	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00591d5c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005920a5	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005925ea	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00592a5c	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00592c4b	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00592f94	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005934d9	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0059394b	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00593b3a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593bd3	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593c6c	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593d05	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593d9e	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593e37	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00593ed0	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005943e8	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00594900	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594a9a	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594b66	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594c2e	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594cd9	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594d84	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594e27	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594eca	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00594f6f	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595014	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005950b9	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595352	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005954b7	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059567a	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595814	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005958e0	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005959a8	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595a53	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595afe	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595ba1	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595c44	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595ce9	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595d8e	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00595e33	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005960cc	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+00596231	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005963f4	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00596bf4	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059718e	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059798e	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00597f28	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0059807d	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005980f9	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3  | Globals starting with '_' overlap smaller symbols at the same address 
+00598227	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598302	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598457	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005984d3	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3  | Globals starting with '_' overlap smaller symbols at the same address 
+00598601	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+005986dc	game.c	Subroutine does not return 
+00598704	game.c	Subroutine does not return 
+00598808	game.c	Subroutine does not return 
+00598822	game.c	Subroutine does not return 
+0059883e	game.c	Subroutine does not return 
+005988bf	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+005989c9	game.c	Subroutine does not return 
+005989db	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00598a62	game.c	Subroutine does not return 
+00598aa2	game.c	Subroutine does not return 
+00598ade	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598bd3	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00598ccc	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598d20	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598d69	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598dbd	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598e11	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+00598e76	game.c	Subroutine does not return 
+00598e88	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598ee7	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00598f4c	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00598f8f	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00598fd2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599015	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599058	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+005990a1	game.c	Subroutine does not return 
+005996b1	game.c	Removing unreachable block (ram,0x005996ea)  | Removing unreachable block (ram,0x005996f8) 
+0059979c	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599813	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+00599872	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+0059990b	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+005999a4	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599a3d	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599ad6	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599b6f	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599bb2	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599bf5	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+00599c38	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599cd1	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599d6a	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3  | Subroutine does not return 
+00599e03	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3  | Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059a149	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059a8db	game.c	Function: __EH_prolog3 replaced with injection: EH_prolog3 
+0059ae6a	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0059af91	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0059b00d	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3  | Globals starting with '_' overlap smaller symbols at the same address 
+0059b118	game.c	Function: __EH_prolog3_GS replaced with injection: EH_prolog3 
+0059b41b	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059b482	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059b740	game.c	Subroutine does not return 
+0059b990	game.c	Subroutine does not return 
+0059ba5b	game.c	Subroutine does not return 
+0059ba77	game.c	Subroutine does not return 
+0059ba99	game.c	Subroutine does not return 
+0059bac9	game.c	Subroutine does not return 
+0059bb00	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059be1f	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059be28	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059bec0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059c0bf	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059c0c8	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059c159	game.c	Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0059c1c3	game.c	Could not recover jumptable at 0x0059c1ec. Too many branches  | Treating indirect jump as call 
+0059c1f3	game.c	Could not recover jumptable at 0x0059c1f8. Too many branches  | Treating indirect jump as call 
+0059c387	game.c	Could not recover jumptable at 0x0059c41c. Too many branches  | Treating indirect jump as call 
+0059c58a	game.c	Subroutine does not return 
+0059cb0c	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+0059cce7	game.c	Could not recover jumptable at 0x0059ccfb. Too many branches  | Subroutine does not return  | Treating indirect jump as call 
+0059d16f	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d1cd	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d230	game.c	Subroutine does not return 
+0059d2a2	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d31e	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d46d	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d7b2	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059d8c2	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059d910	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059dcd2	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059de60	game.c	This is an inlined function 
+0059e580	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059e838	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059e8f0	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+0059ea38	game.c	Subroutine does not return 
+0059ed86	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+0059f0cf	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059f151	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059f1dd	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059f468	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059f6b1	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+0059f804	game.c	Subroutine does not return 
+0059ff05	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a008d	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a011b	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a0370	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a0486	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a0560	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a05bc	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a06fb	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Globals starting with '_' overlap smaller symbols at the same address 
+005a0c29	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a13ab	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005a1731	game.c	Subroutine does not return 
+005a177a	game.c	Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a182f	game.c	Subroutine does not return 
+005a1b69	game.c	Subroutine does not return 
+005a1ccd	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Globals starting with '_' overlap smaller symbols at the same address  | Removing unreachable block (ram,0x005a1da0) 
+005a20e0	game.c	Could not recover jumptable at 0x005a218a. Too many branches  | Treating indirect jump as call  | Unable to track spacebase fully for stack 
+005a22b0	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a23c2	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a2900	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | This is an inlined function 
+005a2916	game.c	Function: __alloca_probe replaced with injection: alloca_probe  | This is an inlined function 
+005a29ad	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a2abb	game.c	This is an inlined function  | Unable to track spacebase fully for stack 
+005a2aee	game.c	This is an inlined function  | Unable to track spacebase fully for stack 
+005a2b24	game.c	This is an inlined function  | Unable to track spacebase fully for stack 
+005a2b5a	game.c	This is an inlined function 
+005a2b6e	game.c	Function: __EH_epilog3 replaced with injection: EH_epilog3 
+005a2b7d	game.c	Subroutine does not return 
+005a2b98	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return 
+005a2fa6	game.c	Subroutine does not return 
+005a350f	game.c	Subroutine does not return 
+005a37c3	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a3839	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005a388c	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005a3922	game.c	Subroutine does not return 
+005a3960	game.c	Subroutine does not return 
+005a3a89	game.c	Subroutine does not return 
+005a3af4	game.c	Subroutine does not return 
+005a3c65	game.c	Subroutine does not return 
+005a3e39	game.c	Subroutine does not return 
+005a412f	game.c	Subroutine does not return 
+005a42fd	game.c	Subroutine does not return 
+005a43f0	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a5be0	game.c	Removing unreachable block (ram,0x005a5d59)  | Removing unreachable block (ram,0x005a5def) 
+005a5ec7	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a5f98	game.c	Subroutine does not return 
+005a605a	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a6180	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a6285	game.c	Function: __EH_prolog3_catch replaced with injection: EH_prolog3 
+005a62b6	game.c	Subroutine does not return 
+005a62ce	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a646a	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a65e9	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005a67d8	game.c	Subroutine does not return 
+005a6f51	game.c	Subroutine does not return 
+005a7058	game.c	Subroutine does not return 
+005a715f	game.c	Subroutine does not return 
+005a7556	game.c	Type propagation algorithm not settling 
+005a793c	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe 
+005a7f7c	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005a80aa	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return 
+005a8473	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe 
+005a86d5	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return 
+005a8992	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe 
+005a8c87	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005a9019	game.c	Subroutine does not return 
+005a994f	game.c	Subroutine does not return 
+005a9978	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005a99fe	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005a9b90	game.c	Could not recover jumptable at 0x005a9bf5. Too many branches  | Treating indirect jump as call 
+005a9bf7	game.c	Could not recover jumptable at 0x005a9c81. Too many branches  | Treating indirect jump as call 
+005a9e49	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005aa393	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005aa39a	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005aad56	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005aaf5c	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005ab2fe	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005ab6d1	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005ab790	game.c	Subroutine does not return 
+005ab81f	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005abb2d	game.c	Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005abb79	game.c	Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005abbd0	game.c	Restarted to delay deadcode elimination for space: stack 
+005abc1c	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005abf2e	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005ac225	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Globals starting with '_' overlap smaller symbols at the same address  | Subroutine does not return 
+005ac494	game.c	This is an inlined function  | Unable to track spacebase fully for stack 
+005ac4d9	game.c	This is an inlined function 
+005ac686	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005ad3fe	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005ad4f8	game.c	Subroutine does not return 
+005ad524	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005ad640	game.c	Subroutine does not return 
+005adfd4	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005ae214	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005ae4b4	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005ae6ed	game.c	Could not recover jumptable at 0x005ae704. Too many branches  | Treating indirect jump as call 
+005ae759	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005af4a7	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005af50b	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005af649	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b064c	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b07ee	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b0d24	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b0e2e	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005b1177	game.c	Subroutine does not return 
+005b136c	game.c	Subroutine does not return 
+005b151a	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b1569	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b17a5	game.c	Subroutine does not return 
+005b1b39	game.c	Subroutine does not return 
+005b1dac	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b1e65	game.c	Subroutine does not return 
+005b1f9a	game.c	Removing unreachable block (ram,0x005b1fac)  | Removing unreachable block (ram,0x005b1fb2)  | Removing unreachable block (ram,0x005b1fb4) 
+005b1fe2	game.c	Subroutine does not return 
+005b212b	game.c	Type propagation algorithm not settling 
+005b26f1	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b283f	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b291b	game.c	Subroutine does not return 
+005b2edc	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b2fd9	game.c	Subroutine does not return 
+005b3186	game.c	Subroutine does not return 
+005b31f0	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005b3de3	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b3e27	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b3f08	game.c	Subroutine does not return 
+005b40be	game.c	Function: __alloca_probe replaced with injection: alloca_probe 
+005b439a	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b447d	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b4665	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b4815	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b4839	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4  | Subroutine does not return 
+005b498e	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b4d37	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b4f24	game.c	Subroutine does not return 
+005b501a	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return 
+005b51cc	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe  | Subroutine does not return 
+005b57dd	game.c	Subroutine does not return 
+005b596d	game.c	Subroutine does not return 
+005b59e0	game.c	Subroutine does not return 
+005b5a20	game.c	Subroutine does not return 
+005b5be8	game.c	Subroutine does not return 
+005b5c71	game.c	Subroutine does not return 
+005b65d3	game.c	Subroutine does not return 
+005b6895	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b6b30	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b6b80	game.c	Removing unreachable block (ram,0x005b6ba8)  | Removing unreachable block (ram,0x005b6bbb) 
+005b6eb1	game.c	Subroutine does not return 
+005b74a9	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b7a0d	game.c	Globals starting with '_' overlap smaller symbols at the same address 
+005b7a63	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b7d6e	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b7e30	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b8bb7	game.c	Subroutine does not return 
+005b9310	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005b98e4	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005ba64d	game.c	Subroutine does not return 
+005ba976	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe 
+005baaec	game.c	Function: __alloca_probe_16 replaced with injection: alloca_probe 
+005bae06	game.c	Removing unreachable block (ram,0x005bb027)  | Subroutine does not return 
+005bb052	game.c	Subroutine does not return 
+005bb7ac	game.c	Function: __SEH_epilog4 replaced with injection: EH_epilog3  | Function: __SEH_prolog4 replaced with injection: SEH_prolog4 
+005bba6b	game.c	Removing unreachable block (ram,0x005bbf5c)  | Removing unreachable block (ram,0x005bbf66)  | Removing unreachable block (ram,0x005bbf6b)  | Subroutine does not return 
+005bca52	game.c	Subroutine does not return 
+005bcbb0	game.c	Subroutine does not return 
+005bcc30	game.c	Subroutine does not return 
+005bcc7c	game.c	Could not recover jumptable at 0x005bcc7c. Too many branches  | Treating indirect jump as call 
+005bcc82	game.c	Could not recover jumptable at 0x005bcc82. Too many branches  | Treating indirect jump as call 
+005bcc88	game.c	Could not recover jumptable at 0x005bcc88. Too many branches  | Treating indirect jump as call 
+005bcc8e	game.c	Could not recover jumptable at 0x005bcc8e. Too many branches  | Treating indirect jump as call 
+005bcc94	game.c	Could not recover jumptable at 0x005bcc94. Too many branches  | Treating indirect jump as call 
+005bcc9a	game.c	Could not recover jumptable at 0x005bcc9a. Too many branches  | Treating indirect jump as call 
+005bcca0	game.c	Could not recover jumptable at 0x005bcca0. Too many branches  | Treating indirect jump as call 
+005bcca6	game.c	Could not recover jumptable at 0x005bcca6. Too many branches  | Treating indirect jump as call 
+005bccac	game.c	Could not recover jumptable at 0x005bccac. Too many branches  | Treating indirect jump as call 
+005bccb2	game.c	Could not recover jumptable at 0x005bccb2. Too many branches  | Treating indirect jump as call 
+005bccb8	game.c	Could not recover jumptable at 0x005bccb8. Too many branches  | Treating indirect jump as call 
+005bccbe	game.c	Could not recover jumptable at 0x005bccbe. Too many branches  | Treating indirect jump as call 
+005bccc4	game.c	Could not recover jumptable at 0x005bccc4. Too many branches  | Treating indirect jump as call 
+005bccca	game.c	Could not recover jumptable at 0x005bccca. Too many branches  | Treating indirect jump as call 
+005bccd0	game.c	Could not recover jumptable at 0x005bccd0. Too many branches  | Treating indirect jump as call 
+005bcd00	game.c	Subroutine does not return 
+005bcee0	game.c	Subroutine does not return 
+005bcf10	game.c	Subroutine does not return 
+005bcf70	game.c	Subroutine does not return 
+005bcf7b	game.c	Subroutine does not return 
+005bcf86	game.c	Subroutine does not return 
+005bcf91	game.c	Subroutine does not return 
+005bcf9c	game.c	Subroutine does not return 
+005bcfa7	game.c	Subroutine does not return 
+005bcfb2	game.c	Subroutine does not return 
+005bcfbd	game.c	Subroutine does not return 
+005bcfc8	game.c	Subroutine does not return 
+005bcff0	game.c	Subroutine does not return 
+005bd020	game.c	Subroutine does not return 
+005bd090	game.c	Subroutine does not return 
+005bd0c0	game.c	Subroutine does not return 
+005bd0cb	game.c	Subroutine does not return 
+005bd100	game.c	Subroutine does not return 
+005bd1a0	game.c	Subroutine does not return 
+005bd203	game.c	Subroutine does not return 
+005bd2a0	game.c	Subroutine does not return 
+005bd480	game.c	Subroutine does not return 
+005bf130	game.c	Subroutine does not return 
+005bf1a0	game.c	Subroutine does not return 
+005bf230	game.c	Subroutine does not return 
+005bf490	game.c	Subroutine does not return 
+005bf530	game.c	Subroutine does not return 
+005bf53b	game.c	Subroutine does not return 
+005bf836	game.c	Subroutine does not return 
+005bf841	game.c	Subroutine does not return 
+005bf8a8	game.c	Subroutine does not return 
+005bf8c3	game.c	Subroutine does not return 
+005bf8d6	game.c	Subroutine does not return 
+005bf8e9	game.c	Subroutine does not return 
+005bf9c2	game.c	Subroutine does not return 
+005bf9cd	game.c	Subroutine does not return 
+005bf9d8	game.c	Subroutine does not return 
+005bf9e3	game.c	Subroutine does not return 
+005bf9ee	game.c	Subroutine does not return 
+005bf9f9	game.c	Subroutine does not return 
+005bfa04	game.c	Subroutine does not return 
+005bfa0f	game.c	Subroutine does not return 
+005bfa1a	game.c	Subroutine does not return 
+005bfa25	game.c	Subroutine does not return 
+005bfa30	game.c	Subroutine does not return 
+005bfa3b	game.c	Subroutine does not return 
+005bfa46	game.c	Subroutine does not return 
+005bfa51	game.c	Subroutine does not return 
+005bfb80	game.c	Subroutine does not return 
+005bfe7a	game.c	Subroutine does not return 
+005bfe85	game.c	Subroutine does not return 
+005bfe90	game.c	Subroutine does not return 
+005bfe9b	game.c	Subroutine does not return 
+005bfea6	game.c	Subroutine does not return 
+005bfeb1	game.c	Subroutine does not return 
+005bfebc	game.c	Subroutine does not return 
+005bfec7	game.c	Subroutine does not return 
+005bfed2	game.c	Subroutine does not return 
+005c0401	game.c	Subroutine does not return 
+005c041a	game.c	Subroutine does not return 
+005c0530	game.c	Subroutine does not return 
+005c0560	game.c	Subroutine does not return 
+005c05c8	game.c	Subroutine does not return 
+005c068f	game.c	Subroutine does not return 
+005c07b0	game.c	Subroutine does not return 
+005c07e0	game.c	Subroutine does not return 
+005c0a10	game.c	Subroutine does not return 
+005c0c79	game.c	Subroutine does not return 
+005c0d80	game.c	Subroutine does not return 
+005c0db0	game.c	Subroutine does not return 
+005c0df0	game.c	Subroutine does not return 
+005c1831	game.c	Subroutine does not return 
+005c183c	game.c	Subroutine does not return 
+005c1847	game.c	Subroutine does not return 
+005c1852	game.c	Subroutine does not return 
+005c185d	game.c	Subroutine does not return 
+005c1868	game.c	Subroutine does not return 
+005c1b28	game.c	Subroutine does not return 
+005c1ca0	game.c	Subroutine does not return 
+005c1cb3	game.c	Subroutine does not return 
+005c21b0	game.c	Subroutine does not return 
+005c28c0	game.c	Subroutine does not return 
+005c2949	game.c	Subroutine does not return 
+005c2b46	game.c	Subroutine does not return 
+005c2deb	game.c	Subroutine does not return 
+005c3290	game.c	Subroutine does not return 
+005c37db	game.c	Subroutine does not return 
+005c384b	game.c	Subroutine does not return 
+005c39d0	game.c	Subroutine does not return 
+005c3b50	game.c	Subroutine does not return 
+005c3c40	game.c	Subroutine does not return 
+005c3c70	game.c	Subroutine does not return 
+005c3d50	game.c	Subroutine does not return 
+005c3df8	game.c	Subroutine does not return 
+005c3e30	game.c	Subroutine does not return 
+005c3e60	game.c	Subroutine does not return 
+005c3ea0	game.c	Subroutine does not return 
+005c3f10	game.c	Subroutine does not return 
+005c40a8	game.c	Subroutine does not return 
+005c438c	game.c	Subroutine does not return 
+005c43f8	game.c	Subroutine does not return 
+005c5138	game.c	Subroutine does not return 
+005c555b	game.c	Subroutine does not return 
+005c56f8	game.c	Subroutine does not return 
+005c5826	game.c	Subroutine does not return 
+005c5831	game.c	Subroutine does not return 
+005c59a0	game.c	Subroutine does not return 
+005c5ab8	game.c	Subroutine does not return 
+005c5b13	game.c	Subroutine does not return 
+005c5b37	game.c	Subroutine does not return 
+005c5b5b	game.c	Subroutine does not return 
+005c5be8	game.c	Subroutine does not return 
+005c5cb6	game.c	Subroutine does not return 
+005c5e92	game.c	Subroutine does not return 
+005c5e9d	game.c	Subroutine does not return 
+005c63cc	game.c	Subroutine does not return 
+005c63d7	game.c	Subroutine does not return 
+005c6402	game.c	Subroutine does not return 
+005c65e6	game.c	Subroutine does not return 
+005c65f1	game.c	Subroutine does not return 
+005c65fc	game.c	Subroutine does not return 
+005c6607	game.c	Subroutine does not return 
+005c7080	game.c	Subroutine does not return 
+005c79e8	game.c	Subroutine does not return 
+005c7aab	game.c	Subroutine does not return 
+005c7b68	game.c	Subroutine does not return 
+005c7bd0	game.c	Subroutine does not return 
+005c7c0b	game.c	Subroutine does not return 
+005c7dcf	game.c	Subroutine does not return 
+005c7e08	game.c	Subroutine does not return 
+005c7e13	game.c	Subroutine does not return 
+005c7e1e	game.c	Subroutine does not return 
+005c7ef6	game.c	Subroutine does not return 
+005c7f51	game.c	Subroutine does not return 
+005c7f5f	game.c	Subroutine does not return 
+005c7f6d	game.c	Subroutine does not return 
+005c7f7b	game.c	Subroutine does not return 
+005c7f89	game.c	Subroutine does not return 
+005c7f97	game.c	Subroutine does not return 
+005c82ae	game.c	Subroutine does not return 
+005c82e8	game.c	Subroutine does not return 
+005c8960	game.c	Subroutine does not return 
+005c8a00	game.c	Subroutine does not return 
+005c92d0	game.c	Subroutine does not return 
+005c930a	game.c	Subroutine does not return 
+005c9339	game.c	Subroutine does not return 
+005c9768	game.c	Subroutine does not return 
+005c97e0	game.c	Subroutine does not return 
+005c97f3	game.c	Subroutine does not return 
+005c9806	game.c	Subroutine does not return 
+005c9850	game.c	Subroutine does not return 
+005ca680	game.c	Subroutine does not return 
+005ca6c0	game.c	Subroutine does not return 
+005ca7e0	game.c	Subroutine does not return 
+005cb040	game.c	Subroutine does not return 
+005cb230	game.c	Subroutine does not return 
+005cb7a2	game.c	Subroutine does not return 
+005cbd67	game.c	Subroutine does not return 
+005cc110	game.c	Subroutine does not return 
+005cc11b	game.c	Subroutine does not return 
+005cc126	game.c	Subroutine does not return 
+005cc150	game.c	Subroutine does not return 
+005cc6e6	game.c	Subroutine does not return 
+005cc746	game.c	Subroutine does not return 
+005cc7a6	game.c	Subroutine does not return 
+005cca40	game.c	Subroutine does not return 
+005ccdd7	game.c	Subroutine does not return 
+005cd1bf	game.c	Subroutine does not return 
+005cd920	game.c	Subroutine does not return 
+005cdeb6	game.c	Subroutine does not return 
+005cdec4	game.c	Subroutine does not return 
+005ce040	game.c	Subroutine does not return 
+005ce110	game.c	Subroutine does not return 
+005ce480	game.c	Subroutine does not return 
+005ce510	game.c	Subroutine does not return 
+005ce534	game.c	Subroutine does not return 
+005ce5b0	game.c	Subroutine does not return 
+005ce778	game.c	Subroutine does not return 
+005ce783	game.c	Subroutine does not return 
+005ce822	game.c	Subroutine does not return 
+005ce82d	game.c	Subroutine does not return 
+005ce838	game.c	Subroutine does not return 
+005ce8e0	game.c	Subroutine does not return 
+005ce9c0	game.c	Subroutine does not return 
+005ce9cb	game.c	Subroutine does not return 
+005cf5c4	game.c	Subroutine does not return 
+005cf62f	game.c	Subroutine does not return 
+005cfb3d	game.c	Subroutine does not return 
+005cfb47	game.c	Subroutine does not return 
+005cfb51	game.c	Subroutine does not return 
+005cfb5b	game.c	Subroutine does not return 
+005d01ee	game.c	Subroutine does not return 
+005d0213	game.c	Subroutine does not return 
+005d021d	game.c	Subroutine does not return 
+005d0227	game.c	Subroutine does not return 
+005d1220	game.c	Subroutine does not return 
+005d1280	game.c	Subroutine does not return 
+005d12d0	game.c	Subroutine does not return 
+005d1360	game.c	Subroutine does not return 
+004ab780	alternate.c	angr fallback after Ghidra failure
