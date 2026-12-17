@@ -7,6 +7,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "browser-core": "node --test browser-core.test.cjs",
     "serve": "python -m http.server 8000",
     "analysis-status": "python Decompiled/progress.py",
     "verify": "node verify.cjs",
