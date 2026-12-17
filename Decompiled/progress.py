@@ -11,7 +11,9 @@ ROOT = Path(__file__).resolve().parent
 DOCS = ROOT.parent / "docs"
 CHART = DOCS / "assets" / "reverse-engineering-status.svg"
 REPORT = DOCS / "reverse-engineering-status.md"
-EDITIONS = ("Deluxe", "Nights", "Extreme")
+# Manual reverse-engineering work is currently scoped to Peggle Nights.
+# The other editions have generated exports, but are not active targets here.
+EDITIONS = ("Nights",)
 
 
 def read_tsv(path: Path) -> list[dict[str, str]]:
@@ -75,7 +77,7 @@ def collect() -> tuple[list[dict[str, int | str]], dict[str, int]]:
 
 
 def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
-    width, height = 1240, 700
+    width, height = 1240, 690
     bar_x, bar_width, bar_height = 340, 560, 18
     max_total = max(int(row["total"]) for row in editions)
     colors = {
@@ -86,12 +88,12 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     }
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Open Peg native reverse-engineering work state</title>',
-        '<desc id="desc">Counts of Ghidra output, warning-flagged function entries, alternate pseudocode, and missing output for each edition, followed by the Ghidra warning queue grouped by primary reason. This chart is not a project-completion percentage.</desc>',
+        '<title id="title">Peggle Nights reverse-engineering work state</title>',
+        '<desc id="desc">Counts of Ghidra output and warning-flagged function entries for Peggle Nights, followed by its warning queue grouped by primary reason. A separate callout records one bounded manual reconstruction. This chart is not a project-completion percentage.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
-        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">NATIVE REVERSE-ENGINEERING WORK STATE</text>',
-        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Counts of automated output and its review queue · no overall completion percentage is claimed</text>',
+        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REVERSE-ENGINEERING STATUS</text>',
+        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Active native analysis scope · generated output is not manual review or game completion</text>',
     ]
 
     legend = [
@@ -112,7 +114,7 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
 
     lines.extend(
         [
-            '<text x="44" y="151" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">FUNCTION EXPORT INVENTORY</text>',
+            '<text x="44" y="151" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS FUNCTION EXPORT INVENTORY</text>',
             '<text x="44" y="171" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar lengths are scaled by detected entry count. A warning-free decompiler row is not the same as a manually understood function.</text>',
         ]
     )
@@ -152,16 +154,16 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
 
     lines.extend(
         [
-            '<path d="M44 390H1196" stroke="#514469"/>',
-            '<text x="44" y="422" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">GHIDRA WARNING QUEUE · PRIMARY REASON</text>',
-            '<text x="44" y="442" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">One primary triage category per warning-flagged function; these entries still require analyst interpretation.</text>',
+            '<path d="M44 300H1196" stroke="#514469"/>',
+            '<text x="44" y="332" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS GHIDRA WARNING QUEUE · PRIMARY REASON</text>',
+            '<text x="44" y="352" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">One primary triage category per warning-flagged function; these entries still require analyst interpretation.</text>',
         ]
     )
     max_category = max(categories.values(), default=1)
     category_bar_x, category_bar_width = 300, 600
     ordered = sorted(categories.items(), key=lambda item: (-item[1], item[0]))
     for index, (name, count) in enumerate(ordered):
-        y = 477 + index * 24
+        y = 383 + index * 24
         width_value = category_bar_width * count / max_category
         color = "#ffb85b" if index == 0 else "#db9d57"
         lines.extend(
@@ -172,6 +174,14 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
             ]
         )
 
+    lines.extend(
+        [
+            '<rect x="44" y="555" width="1152" height="62" rx="12" fill="#30234a" stroke="#66517f"/>',
+            '<text x="64" y="580" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">MANUAL RECONSTRUCTION RECORDED</text>',
+            '<text x="64" y="602" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">Nights 005582b0 text reader · 27,391 finite cases compared · bounded result, not whole-game equivalence</text>',
+        ]
+    )
+
     total_entries = sum(int(row["total"]) for row in editions)
     ghidra_count = sum(int(row["ghidra"]) for row in editions)
     flagged = sum(int(row["warning_flagged"]) for row in editions)
@@ -179,8 +189,8 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     y = height - 35
     lines.extend(
         [
-            '<path d="M44 662H1196" stroke="#514469"/>',
-            f'<text x="44" y="{y}" fill="#c9bdd9" font-family="Segoe UI,Arial,sans-serif" font-size="11">{total_entries:,} detected · {ghidra_count:,} Ghidra outputs · {flagged:,} warning-flagged · {fallback} alternate-only</text>',
+            '<path d="M44 650H1196" stroke="#514469"/>',
+            f'<text x="44" y="{y}" fill="#c9bdd9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Peggle Nights: {total_entries:,} detected · {ghidra_count:,} Ghidra outputs · {flagged:,} warning-flagged · {fallback} alternate-only</text>',
             f'<text x="1196" y="{y}" fill="#ffcf72" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">BEHAVIORAL COMPLETENESS: NOT MEASURED</text>',
             '</svg>',
         ]
@@ -190,15 +200,17 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
 
 def render_report(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
     lines = [
-        "# Native reverse-engineering status",
+        "# Peggle Nights reverse-engineering status",
         "",
-        "There is no defensible overall completion percentage yet. The repository has no finite, reviewed inventory of game behaviors or functions understood against the native executables. Ghidra output counts measure generated text, not how much of the game has been recovered.",
+        "**Active native reverse-engineering target: Peggle Nights.** The hands-on work recorded here includes the `005582b0` text-reader reconstruction and its finite 27,391-case comparison. Deluxe and Extreme are separate games; their generated exports elsewhere in this repository are historical/reference material and are excluded from this active-work report.",
+        "",
+        "There is no defensible overall completion percentage yet. The repository has no finite, reviewed inventory of Nights game behaviors or functions understood against the native executable. Ghidra output counts measure generated text, not how much of the game has been recovered.",
         "",
         "## What the chart counts",
         "",
         "The upper chart groups Ghidra-detected function entries by the current export artifacts. Ghidra's function inventory can miss code or classify data as code. A warning-free row only means `functions.tsv` has output and `review.tsv` has no warning row for that address; it does not mean a person understood or verified the function. The lower chart groups warning-flagged entries by the single primary category in `triage.tsv`.",
         "",
-        "| Edition | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |",
+        "| Active target | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in editions:
@@ -225,18 +237,16 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
             "",
             "| Work area | Evidence in this repository | Current state |",
             "| --- | --- | --- |",
-            "| Manual warning review | 7,419 function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |",
-            "| Ghidra failures | Deluxe `004ab780` and Extreme `004aae20` have separate angr output and assembly. | Alternate text exists; semantic reconstruction remains incomplete. |",
-            "| Function names | The Deluxe Thunderball map has 3,455 address-sharing candidates, including stubs, helpers, and library entries. | Candidate labels; not verified names. |",
+            "| Manual warning review | Nights function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |",
             "| Manual reconstruction | Nights `005582b0` has a text-reader reconstruction with a finite 27,391-case comparison record. | One bounded investigation; it does not establish general equivalence. |",
             "| Native behavior comparison | No complete runtime-comparison inventory is tracked here. | Not measured. |",
             "| Browser-game parity | Known approximations and missing systems are listed in [browser-port.md](browser-port.md). | Incomplete. |",
             "",
             "## What remains unmeasured",
             "",
-            "- How many functions have been manually understood and named correctly.",
-            "- How many game systems have been reconstructed from the original binaries.",
-            "- How much behavior has been compared against the running Windows games.",
+            "- How many Nights functions have been manually understood and named correctly.",
+            "- How many Nights game systems have been reconstructed from the original binary.",
+            "- How much Nights behavior has been compared against the running Windows game.",
             "- Source-level or behavioral 1:1 equivalence. The pseudocode is generated analysis output, not recovered original C++.",
             "",
             "The browser game is a separate, incomplete implementation. Its current features and known gaps are described in [browser-port.md](browser-port.md).",

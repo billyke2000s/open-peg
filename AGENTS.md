@@ -13,7 +13,8 @@ Keep these workstreams distinct. The browser port is not the native game. Decomp
 
 - State only what the files, binaries, or reproducible analysis support. Label hypotheses as hypotheses and say when a fact cannot be verified.
 - Preserve executable identity, edition, version, virtual address, tool, command, and output status for native findings.
-- Do not claim 1:1 source recovery, full behavioral parity, byte coverage, or overall completion from function counts. The status chart shows automated output and warning-queue counts only; manual semantic progress is not yet inventoried.
+- Do not claim 1:1 source recovery, full behavioral parity, byte coverage, or overall completion from function counts. The status chart shows automated output and warning-queue counts plus specifically documented bounded manual work; overall manual semantic progress is not inventoried.
+- Active native reverse-engineering scope is Peggle Nights. Keep Deluxe and Extreme out of active progress counts; they are separate games with reference exports in the repository. Record bounded manual Nights work explicitly without implying whole-game completion.
 - Ghidra warnings are review flags, not confirmed defects. Alternate pseudocode must remain identified as alternate output.
 - A name from the Thunderball map is only a candidate unless the exact binary evidence confirms it.
 - Do not silently replace, normalize, or remove existing user-provided source or inputs.

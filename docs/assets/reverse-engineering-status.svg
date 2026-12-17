@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" role="img" aria-labelledby="title desc">
-<title id="title">Open Peg native reverse-engineering work state</title>
-<desc id="desc">Counts of Ghidra output, warning-flagged function entries, alternate pseudocode, and missing output for each edition, followed by the Ghidra warning queue grouped by primary reason. This chart is not a project-completion percentage.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="690" viewBox="0 0 1240 690" role="img" aria-labelledby="title desc">
+<title id="title">Peggle Nights reverse-engineering work state</title>
+<desc id="desc">Counts of Ghidra output and warning-flagged function entries for Peggle Nights, followed by its warning queue grouped by primary reason. A separate callout records one bounded manual reconstruction. This chart is not a project-completion percentage.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
-<rect width="1240" height="700" rx="26" fill="url(#bg)"/>
-<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">NATIVE REVERSE-ENGINEERING WORK STATE</text>
-<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Counts of automated output and its review queue · no overall completion percentage is claimed</text>
+<rect width="1240" height="690" rx="26" fill="url(#bg)"/>
+<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REVERSE-ENGINEERING STATUS</text>
+<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Active native analysis scope · generated output is not manual review or game completion</text>
 <rect x="44" y="101" width="10" height="10" rx="3" fill="#70dfbd"/>
 <text x="60" y="110" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Ghidra output · no warning flag</text>
 <rect x="339" y="101" width="10" height="10" rx="3" fill="#ffb85b"/>
@@ -13,53 +13,42 @@
 <text x="650" y="110" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Alternate output only</text>
 <rect x="839" y="101" width="10" height="10" rx="3" fill="#f16f7c"/>
 <text x="855" y="110" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">No output</text>
-<text x="44" y="151" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">FUNCTION EXPORT INVENTORY</text>
+<text x="44" y="151" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS FUNCTION EXPORT INVENTORY</text>
 <text x="44" y="171" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar lengths are scaled by detected entry count. A warning-free decompiler row is not the same as a manually understood function.</text>
-<text x="44" y="212" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Deluxe</text>
-<text x="44" y="229" fill="#b7acc8" font-family="Segoe UI,Arial,sans-serif" font-size="11">10,957 detected</text>
-<rect x="340" y="198" width="494.00" height="18" rx="9" fill="#39304a"/>
-<rect x="340.00" y="198" width="388.68" height="18" rx="8.00" fill="#70dfbd"/>
-<rect x="728.68" y="198" width="105.27" height="18" rx="8.00" fill="#ffb85b"/>
-<rect x="833.95" y="198" width="0.05" height="18" rx="0.02" fill="#b497ff"/>
-<text x="920" y="211" fill="#e6deef" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra 10,956 · flagged 2,335 · alternate 1 · none 0</text>
-<text x="44" y="270" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Nights</text>
-<text x="44" y="287" fill="#b7acc8" font-family="Segoe UI,Arial,sans-serif" font-size="11">12,421 detected</text>
-<rect x="340" y="256" width="560.00" height="18" rx="9" fill="#39304a"/>
-<rect x="340.00" y="256" width="436.11" height="18" rx="8.00" fill="#70dfbd"/>
-<rect x="776.11" y="256" width="123.89" height="18" rx="8.00" fill="#ffb85b"/>
-<text x="920" y="269" fill="#e6deef" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra 12,421 · flagged 2,748 · alternate 0 · none 0</text>
-<text x="44" y="328" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Extreme</text>
-<text x="44" y="345" fill="#b7acc8" font-family="Segoe UI,Arial,sans-serif" font-size="11">10,971 detected</text>
-<rect x="340" y="314" width="494.63" height="18" rx="9" fill="#39304a"/>
-<rect x="340.00" y="314" width="389.26" height="18" rx="8.00" fill="#70dfbd"/>
-<rect x="729.26" y="314" width="105.32" height="18" rx="8.00" fill="#ffb85b"/>
-<rect x="834.58" y="314" width="0.05" height="18" rx="0.02" fill="#b497ff"/>
-<text x="920" y="327" fill="#e6deef" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra 10,970 · flagged 2,336 · alternate 1 · none 0</text>
-<path d="M44 390H1196" stroke="#514469"/>
-<text x="44" y="422" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">GHIDRA WARNING QUEUE · PRIMARY REASON</text>
-<text x="44" y="442" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">One primary triage category per warning-flagged function; these entries still require analyst interpretation.</text>
-<text x="44" y="487" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">nonreturning call</text>
-<rect x="300" y="477" width="600.00" height="12" rx="6" fill="#ffb85b" opacity="1.00"/>
-<text x="914" y="487" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">4,611</text>
-<text x="44" y="511" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">overlapping data</text>
-<rect x="300" y="501" width="171.89" height="12" rx="6" fill="#db9d57" opacity="0.94"/>
-<text x="914" y="511" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,321</text>
-<text x="44" y="535" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">compiler helper</text>
-<rect x="300" y="525" width="88.61" height="12" rx="6" fill="#db9d57" opacity="0.88"/>
-<text x="914" y="535" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">681</text>
-<text x="44" y="559" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">removed blocks</text>
-<rect x="300" y="549" width="75.08" height="12" rx="6" fill="#db9d57" opacity="0.82"/>
-<text x="914" y="559" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">577</text>
-<text x="44" y="583" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">indirect control flow</text>
-<rect x="300" y="573" width="25.50" height="12" rx="6" fill="#db9d57" opacity="0.76"/>
-<text x="914" y="583" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">196</text>
-<text x="44" y="607" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">other</text>
-<rect x="300" y="597" width="4.16" height="12" rx="6" fill="#db9d57" opacity="0.70"/>
-<text x="914" y="607" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">32</text>
-<text x="44" y="631" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">instruction decoding</text>
-<rect x="300" y="621" width="0.13" height="12" rx="6" fill="#db9d57" opacity="0.64"/>
-<text x="914" y="631" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">1</text>
-<path d="M44 662H1196" stroke="#514469"/>
-<text x="44" y="665" fill="#c9bdd9" font-family="Segoe UI,Arial,sans-serif" font-size="11">34,349 detected · 34,347 Ghidra outputs · 7,419 warning-flagged · 2 alternate-only</text>
-<text x="1196" y="665" fill="#ffcf72" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">BEHAVIORAL COMPLETENESS: NOT MEASURED</text>
+<text x="44" y="212" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">Nights</text>
+<text x="44" y="229" fill="#b7acc8" font-family="Segoe UI,Arial,sans-serif" font-size="11">12,421 detected</text>
+<rect x="340" y="198" width="560.00" height="18" rx="9" fill="#39304a"/>
+<rect x="340.00" y="198" width="436.11" height="18" rx="8.00" fill="#70dfbd"/>
+<rect x="776.11" y="198" width="123.89" height="18" rx="8.00" fill="#ffb85b"/>
+<text x="920" y="211" fill="#e6deef" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra 12,421 · flagged 2,748 · alternate 0 · none 0</text>
+<path d="M44 300H1196" stroke="#514469"/>
+<text x="44" y="332" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS GHIDRA WARNING QUEUE · PRIMARY REASON</text>
+<text x="44" y="352" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">One primary triage category per warning-flagged function; these entries still require analyst interpretation.</text>
+<text x="44" y="393" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">nonreturning call</text>
+<rect x="300" y="383" width="600.00" height="12" rx="6" fill="#ffb85b" opacity="1.00"/>
+<text x="914" y="393" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,696</text>
+<text x="44" y="417" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">overlapping data</text>
+<rect x="300" y="407" width="167.69" height="12" rx="6" fill="#db9d57" opacity="0.94"/>
+<text x="914" y="417" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">474</text>
+<text x="44" y="441" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">removed blocks</text>
+<rect x="300" y="431" width="92.69" height="12" rx="6" fill="#db9d57" opacity="0.88"/>
+<text x="914" y="441" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">262</text>
+<text x="44" y="465" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">compiler helper</text>
+<rect x="300" y="455" width="80.31" height="12" rx="6" fill="#db9d57" opacity="0.82"/>
+<text x="914" y="465" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">227</text>
+<text x="44" y="489" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">indirect control flow</text>
+<rect x="300" y="479" width="27.59" height="12" rx="6" fill="#db9d57" opacity="0.76"/>
+<text x="914" y="489" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">78</text>
+<text x="44" y="513" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">other</text>
+<rect x="300" y="503" width="3.54" height="12" rx="6" fill="#db9d57" opacity="0.70"/>
+<text x="914" y="513" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">10</text>
+<text x="44" y="537" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">instruction decoding</text>
+<rect x="300" y="527" width="0.35" height="12" rx="6" fill="#db9d57" opacity="0.64"/>
+<text x="914" y="537" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">1</text>
+<rect x="44" y="555" width="1152" height="62" rx="12" fill="#30234a" stroke="#66517f"/>
+<text x="64" y="580" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">MANUAL RECONSTRUCTION RECORDED</text>
+<text x="64" y="602" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">Nights 005582b0 text reader · 27,391 finite cases compared · bounded result, not whole-game equivalence</text>
+<path d="M44 650H1196" stroke="#514469"/>
+<text x="44" y="655" fill="#c9bdd9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Peggle Nights: 12,421 detected · 12,421 Ghidra outputs · 2,748 warning-flagged · 0 alternate-only</text>
+<text x="1196" y="655" fill="#ffcf72" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">BEHAVIORAL COMPLETENESS: NOT MEASURED</text>
 </svg>

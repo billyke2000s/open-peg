@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>A local-first Peggle research project.</strong><br>
-  Three Windows executable analyses, an independent browser implementation, and tools to reproduce the data from your own installs.
+  Peggle Nights native reverse engineering, an independent three-edition browser implementation, and tools to reproduce data from your own installs.
 </p>
 
 <p align="center">
@@ -15,9 +15,9 @@
 
 ## Reverse-engineering status
 
-![Native analysis work state: Ghidra output, warning flags, fallback output, and warning categories](docs/assets/reverse-engineering-status.svg)
+![Peggle Nights reverse-engineering status: Ghidra output, warning flags, and warning categories](docs/assets/reverse-engineering-status.svg)
 
-The chart shows generated output and warning-flagged entries, not project completion. See the [status report](docs/reverse-engineering-status.md) for exact counts and work that is still unmeasured. There is no honest overall completion percentage yet: pseudocode output does not show how much behavior has been understood or compared against the Windows games.
+The active native target is **Peggle Nights**. The chart and [status report](docs/reverse-engineering-status.md) exclude Deluxe and Extreme from active-work counts; those separate games have generated reference exports elsewhere in the repository. The chart shows Ghidra output and warning-flagged entries, not project completion. Nights manual work includes a bounded `005582b0` text-reader reconstruction and 27,391-case comparison. There is no overall completion percentage because the amount of game behavior understood and compared has not been inventoried.
 
 ## Run the browser game
 
@@ -50,9 +50,9 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | --- | --- |
 | `index.html`, `game.html`, `play.js`, `modes.js` | Browser launcher and game implementation |
 | `setup.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
-| `Decompiled/{Deluxe,Nights,Extreme}/game.c` | Ghidra pseudocode exports |
-| `Decompiled/{Deluxe,Nights,Extreme}/functions.tsv` | Function inventory and export status |
-| `Decompiled/{Deluxe,Nights,Extreme}/review.tsv` | Ghidra warnings and functions requiring review |
+| `Decompiled/Nights/game.c` | Active Peggle Nights Ghidra pseudocode export |
+| `Decompiled/Nights/functions.tsv`, `review.tsv` | Nights function inventory and Ghidra warnings |
+| `Decompiled/{Deluxe,Extreme}/` | Separate-game reference exports; excluded from active status counts |
 | `Decompiled/index.html` | Searchable source explorer |
 | `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
 | `AGENTS.md` | Repository-wide instructions for coding agents |
