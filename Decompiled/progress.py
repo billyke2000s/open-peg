@@ -1,6 +1,7 @@
 """Generate the Nights install treemap and function-output status report."""
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 from html import escape
@@ -61,11 +62,23 @@ def collect() -> tuple[list[dict[str, int | str]], dict[str, int]]:
         }
         fallback_addresses = failed_addresses & alternate_entries(edition)
         unrepresented = failed_addresses - fallback_addresses
-        category_by_address = {
-            row["Address"].lower(): row["Review category"]
-            for row in triage
-            if row["Address"].lower() in warning_addresses
-        }
+        if len(ghidra_addresses | failed_addresses) != total:
+            raise ValueError(f"{edition}: duplicate function address in functions.tsv")
+        unknown = warning_addresses - ghidra_addresses
+        if unknown:
+            raise ValueError(f"{edition}: review flag without Ghidra output at {min(unknown)}")
+        category_by_address = {}
+        for row in triage:
+            address = row["Address"].lower()
+            if address not in warning_addresses:
+                continue
+            category = row["Review category"].strip()
+            if not category or address in category_by_address:
+                raise ValueError(f"{edition}: empty or duplicate triage category at {address}")
+            category_by_address[address] = category
+        missing = warning_addresses - category_by_address.keys()
+        if missing:
+            raise ValueError(f"{edition}: missing triage for {len(missing)} flags, first at {min(missing)}")
         for category in category_by_address.values():
             all_categories[category] = all_categories.get(category, 0) + 1
 
@@ -400,14 +413,27 @@ def render_manifest(files: list[tuple[str, int]]) -> str:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="check generated files without writing")
+    args = parser.parse_args()
     editions, categories = collect()
     files = inventory_files()
-    CHART.parent.mkdir(parents=True, exist_ok=True)
-    DOCS.mkdir(parents=True, exist_ok=True)
-    INVENTORY.parent.mkdir(parents=True, exist_ok=True)
-    CHART.write_text(render_svg(editions, categories), encoding="utf-8")
-    REPORT.write_text(render_report(editions, categories), encoding="utf-8")
-    INVENTORY.write_text(render_manifest(files), encoding="utf-8", newline="")
+    outputs = {
+        CHART: render_svg(editions, categories),
+        REPORT: render_report(editions, categories),
+        INVENTORY: render_manifest(files),
+    }
+    if args.check:
+        stale = [
+            str(path) for path, content in outputs.items()
+            if not path.is_file() or path.read_text(encoding="utf-8") != content.replace("\r\n", "\n")
+        ]
+        if stale:
+            raise SystemExit("Missing or stale outputs:\n" + "\n".join(stale))
+    else:
+        for path, content in outputs.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8", newline="" if path == INVENTORY else None)
     for row in editions:
         print(
             f"{row['edition']}: {row['ghidra']:,} Ghidra outputs; "
