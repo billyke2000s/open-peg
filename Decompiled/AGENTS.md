@@ -7,4 +7,4 @@
 - Keep alternate decompiler output in `alternate.c` and disassembly in `fallback.asm`; identify the tool in comments and notes.
 - Cross-project source-map names are candidates, especially when the mapped implementation is a stub.
 - Do not commit `projects/`, embedded binaries, analysis caches, or the generated ZIP. Regenerate local Ghidra databases from the instructions in `README.md` if needed.
-- Run `python progress.py` after changing function manifests. The script derives chart values from `functions.tsv` and `review.tsv`.
+- Run `python progress.py` after changing function manifests. The script derives work-state chart values from `functions.tsv`, `review.tsv`, and `triage.tsv`; it must not label output counts as project-completion percentages.

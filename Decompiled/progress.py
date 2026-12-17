@@ -1,4 +1,4 @@
-"""Generate the GitHub coverage table and SVG from the function manifests."""
+"""Generate a count-based native-analysis work-state chart from manifests."""
 from __future__ import annotations
 
 import csv
@@ -9,13 +9,13 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT.parent / "docs"
-CHART = DOCS / "assets" / "decompilation-progress.svg"
-TABLE = DOCS / "decompilation-coverage.md"
+CHART = DOCS / "assets" / "reverse-engineering-status.svg"
+REPORT = DOCS / "reverse-engineering-status.md"
 EDITIONS = ("Deluxe", "Nights", "Extreme")
 
 
-def rows_for(edition: str) -> list[dict[str, str]]:
-    with (ROOT / edition / "functions.tsv").open(encoding="utf-8", newline="") as stream:
+def read_tsv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream, delimiter="\t"))
 
 
@@ -24,106 +24,224 @@ def alternate_entries(edition: str) -> set[str]:
     if not path.exists():
         return set()
     text = path.read_text(encoding="utf-8", errors="replace")
-    return set(re.findall(r"/\*\s*(?:angr fallback|ENTRY)\s*,?\s*(?:entry\s+)?([0-9a-fA-F]{8})", text))
+    return {
+        address.lower()
+        for address in re.findall(
+            r"/\*\s*(?:angr fallback|ENTRY)\s*,?\s*(?:entry\s+)?([0-9a-fA-F]{8})",
+            text,
+        )
+    }
 
 
-def warning_count(edition: str) -> int:
-    path = ROOT / edition / "review.tsv"
-    with path.open(encoding="utf-8", newline="") as stream:
-        return sum(row["File"] == "game.c" for row in csv.DictReader(stream, delimiter="\t"))
-
-
-def collect() -> list[dict[str, int | str]]:
-    result = []
+def collect() -> tuple[list[dict[str, int | str]], dict[str, int]]:
+    editions: list[dict[str, int | str]] = []
+    all_categories: dict[str, int] = {}
     for edition in EDITIONS:
-        rows = rows_for(edition)
-        total = len(rows)
-        successful = sum(row["status"] == "ok" for row in rows)
-        failed = {row["address"].lower() for row in rows if row["status"] != "ok"}
-        alternates = {entry.lower() for entry in alternate_entries(edition)}
-        represented = failed & alternates
-        result.append(
+        functions = read_tsv(ROOT / edition / "functions.tsv")
+        review = read_tsv(ROOT / edition / "review.tsv")
+        triage = read_tsv(ROOT / edition / "triage.tsv")
+        total = len(functions)
+        ghidra_addresses = {
+            row["address"].lower() for row in functions if row["status"] == "ok"
+        }
+        failed_addresses = {
+            row["address"].lower() for row in functions if row["status"] != "ok"
+        }
+        warning_addresses = {
+            row["Address"].lower() for row in review if row["File"] == "game.c"
+        }
+        fallback_addresses = failed_addresses & alternate_entries(edition)
+        unrepresented = failed_addresses - fallback_addresses
+        category_by_address = {
+            row["Address"].lower(): row["Review category"]
+            for row in triage
+            if row["Address"].lower() in warning_addresses
+        }
+        for category in category_by_address.values():
+            all_categories[category] = all_categories.get(category, 0) + 1
+
+        editions.append(
             {
                 "edition": edition,
                 "total": total,
-                "ghidra": successful,
-                "rate": successful / total if total else 0.0,
-                "fallback": len(represented),
-                "available": successful + len(represented),
-                "unrepresented": len(failed - alternates),
-                "warnings": warning_count(edition),
+                "ghidra": len(ghidra_addresses),
+                "warning_flagged": len(ghidra_addresses & warning_addresses),
+                "no_warning_flag": len(ghidra_addresses - warning_addresses),
+                "fallback": len(fallback_addresses),
+                "unrepresented": len(unrepresented),
             }
         )
-    return result
+    return editions, all_categories
 
 
-def render_svg(data: list[dict[str, int | str]]) -> str:
-    width, height = 1000, 344
-    x, bar_width, bar_height = 286, 620, 18
-    colors = {"Deluxe": "#72e1c0", "Nights": "#c3a0ff", "Extreme": "#ffb85b"}
+def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
+    width, height = 1240, 700
+    bar_x, bar_width, bar_height = 340, 560, 18
+    max_total = max(int(row["total"]) for row in editions)
+    colors = {
+        "no_warning_flag": "#70dfbd",
+        "warning_flagged": "#ffb85b",
+        "fallback": "#b497ff",
+        "unrepresented": "#f16f7c",
+    }
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Open Peg native pseudocode coverage</title>',
-        '<desc id="desc">Ghidra C-like pseudocode output divided by function entries detected in each game executable. This is not executable byte coverage or source equivalence.</desc>',
-        '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#20133d"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
-        f'<rect width="{width}" height="{height}" rx="24" fill="url(#bg)"/>',
-        '<text x="40" y="50" fill="#fff4d3" font-family="Segoe UI,Arial,sans-serif" font-size="25" font-weight="700">NATIVE DECOMPILATION COVERAGE</text>',
-        '<text x="40" y="77" fill="#c4b9da" font-family="Segoe UI,Arial,sans-serif" font-size="14">Ghidra C-like outputs / function entries found · fallback outputs shown in amber</text>',
+        '<title id="title">Open Peg native reverse-engineering work state</title>',
+        '<desc id="desc">Counts of Ghidra output, warning-flagged function entries, alternate pseudocode, and missing output for each edition, followed by the Ghidra warning queue grouped by primary reason. This chart is not a project-completion percentage.</desc>',
+        '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
+        f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
+        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">NATIVE REVERSE-ENGINEERING WORK STATE</text>',
+        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Counts of automated output and its review queue · no overall completion percentage is claimed</text>',
     ]
-    for index, item in enumerate(data):
-        y = 126 + index * 64
-        edition = str(item["edition"])
-        total = int(item["total"])
-        ghidra = int(item["ghidra"])
-        fallback = int(item["fallback"])
-        missing = max(0, total - ghidra - fallback)
-        ghidra_width = bar_width * ghidra / total if total else 0
-        fallback_width = bar_width * fallback / total if total else 0
-        missing_width = bar_width * missing / total if total else 0
-        color = colors[edition]
-        rate = 100 * float(item["rate"])
+
+    legend = [
+        ("Ghidra output · no warning flag", colors["no_warning_flag"]),
+        ("Ghidra output · warning flagged", colors["warning_flagged"]),
+        ("Alternate output only", colors["fallback"]),
+        ("No output", colors["unrepresented"]),
+    ]
+    legend_x = 44
+    for label, color in legend:
         lines.extend(
             [
-                f'<text x="40" y="{y + 5}" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="18" font-weight="700">{escape(edition)}</text>',
-                f'<text x="40" y="{y + 25}" fill="#b9afca" font-family="Segoe UI,Arial,sans-serif" font-size="12">{int(item["warnings"]):,} review flags</text>',
-                f'<rect x="{x}" y="{y - 9}" width="{bar_width}" height="{bar_height}" rx="9" fill="#3a304c"/>',
-                f'<path d="M{x + 9} {y - 9} H{x + max(9, ghidra_width)} V{y + 9} H{x + 9} Q{x} {y + 9} {x} {y} Q{x} {y - 9} {x + 9} {y - 9}Z" fill="{color}"/>' if ghidra_width else "",
-                f'<rect x="{x + ghidra_width:.2f}" y="{y - 9}" width="{fallback_width:.2f}" height="{bar_height}" fill="#ffb85b"/>' if fallback_width else "",
-                f'<rect x="{x + ghidra_width + fallback_width:.2f}" y="{y - 9}" width="{missing_width:.2f}" height="{bar_height}" rx="{9 if missing else 0}" fill="#564c68"/>' if missing_width else "",
-                f'<text x="928" y="{y - 12}" fill="{color}" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700">{rate:.2f}%</text>',
-                f'<text x="928" y="{y + 24}" fill="#c4b9da" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="12">{ghidra:,} / {total:,} · {fallback} fallback</text>',
+                f'<rect x="{legend_x}" y="101" width="10" height="10" rx="3" fill="{color}"/>',
+                f'<text x="{legend_x + 16}" y="110" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">{escape(label)}</text>',
             ]
         )
+        legend_x += 295 if label.startswith("Ghidra output") else 205
+
     lines.extend(
         [
-            '<circle cx="44" cy="320" r="5" fill="#72e1c0"/><text x="56" y="324" fill="#d6cee4" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra output</text>',
-            '<circle cx="170" cy="320" r="5" fill="#ffb85b"/><text x="182" y="324" fill="#d6cee4" font-family="Segoe UI,Arial,sans-serif" font-size="12">Alternate decompiler output</text>',
-            '<text x="958" y="324" fill="#978ca9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">Counts are function entries, not bytes or source lines.</text>',
+            '<text x="44" y="151" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">FUNCTION EXPORT INVENTORY</text>',
+            '<text x="44" y="171" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar lengths are scaled by detected entry count. A warning-free decompiler row is not the same as a manually understood function.</text>',
+        ]
+    )
+
+    for index, row in enumerate(editions):
+        y = 208 + index * 58
+        total = int(row["total"])
+        edition = str(row["edition"])
+        values = [
+            int(row["no_warning_flag"]),
+            int(row["warning_flagged"]),
+            int(row["fallback"]),
+            int(row["unrepresented"]),
+        ]
+        lines.append(
+            f'<text x="44" y="{y + 4}" fill="#fff" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">{escape(edition)}</text>'
+        )
+        lines.append(
+            f'<text x="44" y="{y + 21}" fill="#b7acc8" font-family="Segoe UI,Arial,sans-serif" font-size="11">{total:,} detected</text>'
+        )
+        lines.append(
+            f'<rect x="{bar_x}" y="{y - 10}" width="{bar_width * total / max_total:.2f}" height="{bar_height}" rx="9" fill="#39304a"/>'
+        )
+        cursor = bar_x
+        keys = ["no_warning_flag", "warning_flagged", "fallback", "unrepresented"]
+        for value, key in zip(values, keys):
+            segment_width = bar_width * value / max_total
+            if value:
+                radius = min(8, segment_width / 2)
+                lines.append(
+                    f'<rect x="{cursor:.2f}" y="{y - 10}" width="{segment_width:.2f}" height="{bar_height}" rx="{radius:.2f}" fill="{colors[key]}"/>'
+                )
+            cursor += segment_width
+        lines.append(
+            f'<text x="{bar_x + bar_width + 20}" y="{y + 3}" fill="#e6deef" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ghidra {int(row["ghidra"]):,} · flagged {int(row["warning_flagged"]):,} · alternate {int(row["fallback"])} · none {int(row["unrepresented"])}</text>'
+        )
+
+    lines.extend(
+        [
+            '<path d="M44 390H1196" stroke="#514469"/>',
+            '<text x="44" y="422" fill="#f4dfaa" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">GHIDRA WARNING QUEUE · PRIMARY REASON</text>',
+            '<text x="44" y="442" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">One primary triage category per warning-flagged function; these entries still require analyst interpretation.</text>',
+        ]
+    )
+    max_category = max(categories.values(), default=1)
+    category_bar_x, category_bar_width = 300, 600
+    ordered = sorted(categories.items(), key=lambda item: (-item[1], item[0]))
+    for index, (name, count) in enumerate(ordered):
+        y = 477 + index * 24
+        width_value = category_bar_width * count / max_category
+        color = "#ffb85b" if index == 0 else "#db9d57"
+        lines.extend(
+            [
+                f'<text x="44" y="{y + 10}" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{escape(name)}</text>',
+                f'<rect x="{category_bar_x}" y="{y}" width="{width_value:.2f}" height="12" rx="6" fill="{color}" opacity="{max(0.48, 1 - index * 0.06):.2f}"/>',
+                f'<text x="{category_bar_x + category_bar_width + 14}" y="{y + 10}" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="12">{count:,}</text>',
+            ]
+        )
+
+    total_entries = sum(int(row["total"]) for row in editions)
+    ghidra_count = sum(int(row["ghidra"]) for row in editions)
+    flagged = sum(int(row["warning_flagged"]) for row in editions)
+    fallback = sum(int(row["fallback"]) for row in editions)
+    y = height - 35
+    lines.extend(
+        [
+            '<path d="M44 662H1196" stroke="#514469"/>',
+            f'<text x="44" y="{y}" fill="#c9bdd9" font-family="Segoe UI,Arial,sans-serif" font-size="11">{total_entries:,} detected · {ghidra_count:,} Ghidra outputs · {flagged:,} warning-flagged · {fallback} alternate-only</text>',
+            f'<text x="1196" y="{y}" fill="#ffcf72" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">BEHAVIORAL COMPLETENESS: NOT MEASURED</text>',
             '</svg>',
         ]
     )
-    return "\n".join(line for line in lines if line)
+    return "\n".join(lines)
 
 
-def render_table(data: list[dict[str, int | str]]) -> str:
+def render_report(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
     lines = [
-        "# Native decompilation coverage",
+        "# Native reverse-engineering status",
         "",
-        "These figures count function entries reported by Ghidra's function manager for the embedded Windows game executable. The rate is the share with Ghidra C-like pseudocode in `game.c`; it is not a percentage of executable bytes, original source lines, or verified behavior.",
+        "There is no defensible overall completion percentage yet. The repository has no finite, reviewed inventory of game behaviors or functions understood against the native executables. Ghidra output counts measure generated text, not how much of the game has been recovered.",
         "",
-        "| Edition | Detected entries | Ghidra output | Ghidra rate | Alternate output | Any output | Review flags |",
+        "## What the chart counts",
+        "",
+        "The upper chart groups Ghidra-detected function entries by the current export artifacts. Ghidra's function inventory can miss code or classify data as code. A warning-free row only means `functions.tsv` has output and `review.tsv` has no warning row for that address; it does not mean a person understood or verified the function. The lower chart groups warning-flagged entries by the single primary category in `triage.tsv`.",
+        "",
+        "| Edition | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
-    for item in data:
+    for row in editions:
         lines.append(
-            f"| {item['edition']} | {item['total']:,} | {item['ghidra']:,} | {100 * float(item['rate']):.4f}% | {item['fallback']} | {item['available']:,} / {item['total']:,} | {item['warnings']:,} |"
+            f"| {row['edition']} | {row['total']:,} | {row['ghidra']:,} | {row['warning_flagged']:,} | {row['no_warning_flag']:,} | {row['fallback']} | {row['unrepresented']} |"
         )
     lines.extend(
         [
             "",
-            "The alternate column counts failed Ghidra entries that have an angr pseudocode fallback. `Any output` counts Ghidra pseudocode plus those fallbacks. Review flags are Ghidra warning rows, not confirmed bugs. Pseudocode is an approximation produced by static analysis; it is not original C++ and has not been proven 1:1 equivalent to the native game.",
+            "### Primary warning categories",
             "",
-            "Regenerate the SVG and this table with `python Decompiled/progress.py` after updating the function manifests.",
+            "| Category | Function entries |",
+            "| --- | ---: |",
+        ]
+    )
+    for category, count in sorted(categories.items(), key=lambda item: (-item[1], item[0])):
+        lines.append(f"| {category} | {count:,} |")
+    lines.extend(
+        [
+            "",
+            "Warning categories are static-analysis observations, not confirmed errors. They have not been presented as completed manual review.",
+            "",
+            "## Concrete work still open",
+            "",
+            "| Work area | Evidence in this repository | Current state |",
+            "| --- | --- | --- |",
+            "| Manual warning review | 7,419 function entries carry Ghidra warning flags and are assigned one primary triage reason. | Open; triage is not a human review record. |",
+            "| Ghidra failures | Deluxe `004ab780` and Extreme `004aae20` have separate angr output and assembly. | Alternate text exists; semantic reconstruction remains incomplete. |",
+            "| Function names | The Deluxe Thunderball map has 3,455 address-sharing candidates, including stubs, helpers, and library entries. | Candidate labels; not verified names. |",
+            "| Manual reconstruction | Nights `005582b0` has a text-reader reconstruction with a finite 27,391-case comparison record. | One bounded investigation; it does not establish general equivalence. |",
+            "| Native behavior comparison | No complete runtime-comparison inventory is tracked here. | Not measured. |",
+            "| Browser-game parity | Known approximations and missing systems are listed in [browser-port.md](browser-port.md). | Incomplete. |",
+            "",
+            "## What remains unmeasured",
+            "",
+            "- How many functions have been manually understood and named correctly.",
+            "- How many game systems have been reconstructed from the original binaries.",
+            "- How much behavior has been compared against the running Windows games.",
+            "- Source-level or behavioral 1:1 equivalence. The pseudocode is generated analysis output, not recovered original C++.",
+            "",
+            "The browser game is a separate, incomplete implementation. Its current features and known gaps are described in [browser-port.md](browser-port.md).",
+            "",
+            "Regenerate this report and chart from `functions.tsv`, `review.tsv`, and `triage.tsv` with `python Decompiled/progress.py`.",
             "",
         ]
     )
@@ -131,17 +249,21 @@ def render_table(data: list[dict[str, int | str]]) -> str:
 
 
 def main() -> None:
-    data = collect()
-    (CHART.parent).mkdir(parents=True, exist_ok=True)
+    editions, categories = collect()
+    CHART.parent.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
-    CHART.write_text(render_svg(data), encoding="utf-8")
-    TABLE.write_text(render_table(data), encoding="utf-8")
-    for item in data:
+    CHART.write_text(render_svg(editions, categories), encoding="utf-8")
+    REPORT.write_text(render_report(editions, categories), encoding="utf-8")
+    for row in editions:
         print(
-            f"{item['edition']}: Ghidra {item['ghidra']:,}/{item['total']:,} "
-            f"({100 * float(item['rate']):.4f}%), alternate {item['fallback']}, "
-            f"unrepresented {item['unrepresented']}, review flags {item['warnings']:,}"
+            f"{row['edition']}: {row['ghidra']:,} Ghidra outputs; "
+            f"{row['warning_flagged']:,} warning-flagged; {row['fallback']} alternate-only; "
+            f"{row['unrepresented']} with no output"
         )
+    print(
+        f"Total: {sum(int(row['total']) for row in editions):,} detected entries, "
+        f"{sum(categories.values()):,} warning-flagged; behavioral completeness not measured."
+    )
 
 
 if __name__ == "__main__":

@@ -8,16 +8,16 @@
 </p>
 
 <p align="center">
-  <a href="docs/decompilation-coverage.md">Decompilation coverage</a> ·
+  <a href="docs/reverse-engineering-status.md">Reverse-engineering status</a> ·
   <a href="Decompiled/README.md">Native pseudocode guide</a> ·
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-## Native analysis at a glance
+## Reverse-engineering status
 
-![Function-entry pseudocode coverage for Peggle Deluxe, Peggle Nights, and Peggle Extreme](docs/assets/decompilation-progress.svg)
+![Native analysis work state: Ghidra output, warning flags, fallback output, and warning categories](docs/assets/reverse-engineering-status.svg)
 
-See the [generated coverage table and definitions](docs/decompilation-coverage.md) for exact counts. The chart and table are generated from the checked-in function manifests with `python Decompiled/progress.py`. Percentages count function entries found by Ghidra. They do **not** measure executable bytes, recovered original source, or behavioral equivalence. Ghidra warnings need review; they are not confirmed defects. Deluxe and Extreme each have one Ghidra failure with a separate angr pseudocode fallback.
+The chart shows generated output and warning-flagged entries, not project completion. See the [status report](docs/reverse-engineering-status.md) for exact counts and work that is still unmeasured. There is no honest overall completion percentage yet: pseudocode output does not show how much behavior has been understood or compared against the Windows games.
 
 ## Run the browser game
 
@@ -40,7 +40,7 @@ The generated `Deluxe/`, `Nights/`, and `Extreme/` folders stay local and are ig
 
 - **Browser port:** a JavaScript implementation with campaign, Quick Play, challenges, local Duel, CPU opponents, profiles, replay, and edition-specific boards and powers. It is an independent implementation and remains incomplete.
 - **Native pseudocode:** Ghidra C-like exports for the embedded Windows game executables, function indexes, warning review files, and separate angr fallbacks for the two functions Ghidra did not export.
-- **Repeatable tooling:** scripts to extract game data, regenerate coverage documentation, inspect embedded executables, and browse the native pseudocode.
+- **Repeatable tooling:** scripts to extract game data, regenerate the analysis status report, inspect embedded executables, and browse the native pseudocode.
 
 The decompiled text is analysis output, not original C++ source. Types, names, indirect control flow, and behavior can be wrong. See [Decompiled/README.md](Decompiled/README.md) for provenance, address indexes, Ghidra projects, and known limitations.
 
@@ -54,7 +54,7 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | `Decompiled/{Deluxe,Nights,Extreme}/functions.tsv` | Function inventory and export status |
 | `Decompiled/{Deluxe,Nights,Extreme}/review.tsv` | Ghidra warnings and functions requiring review |
 | `Decompiled/index.html` | Searchable source explorer |
-| `docs/decompilation-coverage.md` | Generated counts, definitions, and caveats |
+| `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
 | `AGENTS.md` | Repository-wide instructions for coding agents |
 
 ## Checks

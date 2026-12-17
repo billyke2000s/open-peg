@@ -8,7 +8,7 @@
   },
   "scripts": {
     "serve": "python -m http.server 8000",
-    "coverage": "python Decompiled/progress.py",
+    "analysis-status": "python Decompiled/progress.py",
     "verify": "node verify.cjs",
     "regression": "node regression.cjs",
     "scoring": "node scoring.cjs",

@@ -13,7 +13,7 @@ Keep these workstreams distinct. The browser port is not the native game. Decomp
 
 - State only what the files, binaries, or reproducible analysis support. Label hypotheses as hypotheses and say when a fact cannot be verified.
 - Preserve executable identity, edition, version, virtual address, tool, command, and output status for native findings.
-- Do not claim 1:1 source recovery, full behavioral parity, or byte coverage from a function count. The progress percentage is specifically Ghidra C-like output divided by Ghidra-detected function entries.
+- Do not claim 1:1 source recovery, full behavioral parity, byte coverage, or overall completion from function counts. The status chart shows automated output and warning-queue counts only; manual semantic progress is not yet inventoried.
 - Ghidra warnings are review flags, not confirmed defects. Alternate pseudocode must remain identified as alternate output.
 - A name from the Thunderball map is only a candidate unless the exact binary evidence confirms it.
 - Do not silently replace, normalize, or remove existing user-provided source or inputs.
@@ -30,7 +30,7 @@ Keep these workstreams distinct. The browser port is not the native game. Decomp
 - Read `Decompiled/README.md` and `Decompiled/AGENTS.md` before changing native-analysis output.
 - Use `functions.tsv` to identify export status, `source-index.tsv` to locate addresses, and `review.tsv`/`triage.tsv` to track warnings.
 - Do not modify a generated function body to make it appear more certain. Put manual reconstructions in a separate file with address and provenance notes.
-- After function manifests change, regenerate `docs/decompilation-coverage.md` and `docs/assets/decompilation-progress.svg` with `python Decompiled/progress.py`.
+- After function manifests change, regenerate `docs/reverse-engineering-status.md` and `docs/assets/reverse-engineering-status.svg` with `python Decompiled/progress.py`.
 
 ## Browser workflow
 

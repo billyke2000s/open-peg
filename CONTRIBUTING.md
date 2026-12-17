@@ -8,7 +8,7 @@ Open Peg combines two different kinds of work: an independent browser implementa
 2. Search the existing implementation and `Decompiled/` indexes before adding a duplicate feature or analysis.
 3. Keep installed-game assets, executables, PAK files, Ghidra databases, and local build output out of commits.
 4. For native-analysis changes, preserve the executable identity, address, tool, output status, and uncertainty. Put manual hypotheses in a separate annotated file.
-5. Regenerate the coverage chart and table after changing a function manifest: `python Decompiled/progress.py`.
+5. Regenerate the native-analysis status chart and report after changing a function manifest: `python Decompiled/progress.py`.
 
 ## Browser implementation
 
