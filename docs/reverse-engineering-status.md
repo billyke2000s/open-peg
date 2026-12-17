@@ -4,15 +4,16 @@
 
 The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.
 
-## What the chart counts
+## Decompiled source files and amount
 
-The chart separates automatic output from manual reconstruction evidence. Ghidra's function inventory can miss code or classify data as code. A successful export means only that Ghidra returned text; it does not mean a person understood the function or that the output matches the original behavior.
+| Nights source file | Kind | Amount recorded |
+| --- | --- | --- |
+| `Decompiled/Nights/game.c` | Ghidra-generated pseudocode | 13,232,119 bytes; 497,817 newline-terminated lines; 12,421 function outputs from 12,421 Ghidra-detected entries. |
+| `Decompiled/Nights/decoded_005582b0.c` | Separate reconstruction | 1,300 bytes; 32 newline-terminated lines; 1 game routine. Its output, cursor advance, and return value were compared against the isolated native routine for 27,391 finite cases. |
 
-| Active target | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nights | 12,421 | 12,421 | 2,748 | 9,673 | 0 | 0 |
+The bar in the chart divides the generated `game.c` entries by whether `review.tsv` has a Ghidra warning flag. It is an export-review breakdown, not a correctness or completion scale. Ghidra function discovery can miss code or classify data as code. A successful export only means Ghidra returned text; it does not establish behavioral equivalence.
 
-### Warning queue (static-analysis flags, not confirmed defects)
+### Ghidra warning categories
 
 | Category | Function entries |
 | --- | ---: |

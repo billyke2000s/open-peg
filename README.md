@@ -15,9 +15,9 @@
 
 ## Reverse-engineering status
 
-![Peggle Nights reverse-engineering evidence: automated output, warning flags, one standalone reconstruction, finite comparison cases, and unmeasured whole-game 1:1 status](docs/assets/reverse-engineering-status.svg)
+![Peggle Nights file-level decompile chart showing game.c output volume and review flag counts, plus the separate decoded_005582b0.c reconstruction and its finite comparison](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart and [status report](docs/reverse-engineering-status.md) exclude Deluxe and Extreme from active-work counts; those separate games have generated reference exports elsewhere in the repository. It distinguishes automated Ghidra output from the recorded manual work: one standalone `005582b0` text-reader reconstruction with a finite 27,391-case comparison. That finite comparison does not establish whole-function or whole-game 1:1 equivalence. No overall percentage is shown because the full behavior inventory needed as a denominator has not been recorded.
+The active native target is **Peggle Nights**. The chart and [status report](docs/reverse-engineering-status.md) list the source files and amounts: Ghidra output for `game.c`, plus the separate `decoded_005582b0.c` reconstruction and its 27,391-case finite comparison. Deluxe and Extreme exports are excluded from active-work counts. The finite comparison does not establish whole-function or whole-game 1:1 equivalence, so the chart does not turn file counts into an overall completion percentage.
 
 ## Run the browser game
 

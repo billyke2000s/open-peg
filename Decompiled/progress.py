@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import csv
-from html import escape
 from pathlib import Path
 import re
 
@@ -76,50 +75,58 @@ def collect() -> tuple[list[dict[str, int | str]], dict[str, int]]:
     return editions, all_categories
 
 
+def file_metrics(name: str) -> tuple[int, int]:
+    data = (ROOT / "Nights" / name).read_bytes()
+    return len(data), data.count(b"\n")
+
+
 def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
-    width, height = 1240, 590
+    width, height = 1240, 650
     row = editions[0]
     total = int(row["total"])
     ghidra = int(row["ghidra"])
     flagged = int(row["warning_flagged"])
+    clean = int(row["no_warning_flag"])
+    game_bytes, game_lines = file_metrics("game.c")
+    manual_bytes, manual_lines = file_metrics("decoded_005582b0.c")
+    bar_x, bar_width = 64, 1112
+    flagged_width = bar_width * flagged / max(1, clean + flagged)
+    clean_width = bar_width - flagged_width
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Peggle Nights reverse-engineering evidence</title>',
-        '<desc id="desc">Separate evidence counts for automated Ghidra output, warning flags, one standalone manual reconstruction, and 27,391 finite comparisons. Whole-game one-to-one completeness is unmeasured. No completion percentage is shown.</desc>',
+        '<title id="title">Peggle Nights decompiled file inventory</title>',
+        '<desc id="desc">File-level inventory of the Nights Ghidra export and the separate 005582b0 reconstruction. The game.c file contains 12,421 generated function entries; 2,748 have warning flags. The standalone routine was compared for 27,391 finite cases. Whole-game one-to-one completeness is not measured.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
-        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REVERSE-ENGINEERING EVIDENCE</text>',
-        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Recorded work and its evidence · these counts are not a whole-game completion score</text>',
+        '<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · DECOMPILED FILE INVENTORY</text>',
+        '<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="14">Native source artifacts, generated amount, and separately reconstructed code</text>',
+        '<rect x="44" y="102" width="1152" height="260" rx="16" fill="#211832" stroke="#49385e"/>',
+        '<text x="64" y="134" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">AUTOMATIC GHIDRA EXPORT</text>',
+        '<text x="64" y="169" fill="#fff3d1" font-family="Consolas,monospace" font-size="19" font-weight="700">Decompiled/Nights/game.c</text>',
+        f'<text x="64" y="205" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="26" font-weight="700">{ghidra:,} function entries exported</text>',
+        f'<text x="64" y="229" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{game_bytes:,} bytes · {game_lines:,} newline-terminated lines · Ghidra reported {total:,} functions</text>',
+        f'<rect x="{bar_x}" y="250" width="{bar_width}" height="22" rx="11" fill="#30263e"/>',
+        f'<rect x="{bar_x}" y="253" width="{flagged_width:.2f}" height="16" fill="#ffb85b"/>',
+        f'<rect x="{bar_x + flagged_width:.2f}" y="253" width="{clean_width:.2f}" height="16" fill="#70dfbd"/>',
+        f'<text x="64" y="299" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="13">{flagged:,} entries with Ghidra warning flags</text>',
+        f'<text x="1196" y="299" fill="#70dfbd" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">{clean:,} entries without warning flags</text>',
+        '<text x="64" y="333" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Bar shows warning-flag distribution in generated output; it is not a correctness or completion scale.</text>',
+        '<rect x="44" y="382" width="1152" height="132" rx="16" fill="#211832" stroke="#49385e"/>',
+        '<text x="64" y="414" fill="#b497ff" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">SEPARATE RECONSTRUCTION</text>',
+        '<text x="64" y="446" fill="#fff3d1" font-family="Consolas,monospace" font-size="18" font-weight="700">Decompiled/Nights/decoded_005582b0.c</text>',
+        f'<text x="64" y="477" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">1 reconstructed game routine · {manual_bytes:,} bytes · {manual_lines:,} newline-terminated lines</text>',
+        '<text x="64" y="499" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12">27,391 finite cases compared against the isolated native routine; this does not establish whole-game 1:1 equivalence.</text>',
+        '<text x="44" y="554" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHOLE-GAME 1:1 COMPLETION: NOT MEASURED</text>',
+        '<text x="44" y="579" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12">The repository has no complete function or behavior inventory that can serve as a defensible progress denominator.</text>',
+        '</svg>',
     ]
-    cards = [
-        (44, 112, "AUTOMATIC GHIDRA OUTPUT", f"{ghidra:,} records", "Export inventory only; not 1:1 progress", "#70dfbd"),
-        (626, 112, "WARNING REVIEW QUEUE", f"{flagged:,}", "Static-analysis warnings; not confirmed defects", "#ffb85b"),
-        (44, 286, "STANDALONE RECONSTRUCTION", "1 routine", "Nights 005582b0 text reader", "#b497ff"),
-        (626, 286, "FINITE COMPARISON", "27,391 cases", "Return value, cursor advance, and output", "#70dfbd"),
-    ]
-    for x, y, heading, value, note, accent in cards:
-        lines.extend([
-            f'<rect x="{x}" y="{y}" width="570" height="148" rx="16" fill="#211832" stroke="#49385e"/>',
-            f'<rect x="{x}" y="{y}" width="6" height="148" rx="3" fill="{accent}"/>',
-            f'<text x="{x + 24}" y="{y + 31}" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">{escape(heading)}</text>',
-            f'<text x="{x + 24}" y="{y + 82}" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">{escape(value)}</text>',
-            f'<text x="{x + 24}" y="{y + 119}" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{escape(note)}</text>',
-        ])
-    lines.extend([
-        '<rect x="44" y="462" width="1152" height="78" rx="14" fill="#332414" stroke="#79592d"/>',
-        '<text x="66" y="491" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHOLE-GAME 1:1 STATUS: NOT MEASURED</text>',
-        '<text x="66" y="517" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13">The finite routine comparison does not establish equivalence outside those tested cases. No complete routine or behavior inventory exists as a denominator.</text>',
-    ])
-    lines.extend(
-        [
-            '<text x="44" y="568" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Automated pseudocode volume describes export status only; it is not the fraction of the original game reconstructed 1:1.</text>',
-            '</svg>',
-        ]
-    )
     return "\n".join(lines)
 
 
 def render_report(editions: list[dict[str, int | str]], categories: dict[str, int]) -> str:
+    row = editions[0]
+    game_bytes, game_lines = file_metrics("game.c")
+    manual_bytes, manual_lines = file_metrics("decoded_005582b0.c")
     lines = [
         "# Peggle Nights reverse-engineering status",
         "",
@@ -127,26 +134,20 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         "",
         "The repository does not support a whole-game 1:1 completion percentage. Its Ghidra function inventory is not a denominator for manually reconstructed behavior, and generated pseudocode is not evidence of equivalence.",
         "",
-        "## What the chart counts",
+        "## Decompiled source files and amount",
         "",
-        "The chart separates automatic output from manual reconstruction evidence. Ghidra's function inventory can miss code or classify data as code. A successful export means only that Ghidra returned text; it does not mean a person understood the function or that the output matches the original behavior.",
+        "| Nights source file | Kind | Amount recorded |",
+        "| --- | --- | --- |",
+        f"| `Decompiled/Nights/game.c` | Ghidra-generated pseudocode | {game_bytes:,} bytes; {game_lines:,} newline-terminated lines; {row['ghidra']:,} function outputs from {row['total']:,} Ghidra-detected entries. |",
+        f"| `Decompiled/Nights/decoded_005582b0.c` | Separate reconstruction | {manual_bytes:,} bytes; {manual_lines:,} newline-terminated lines; 1 game routine. Its output, cursor advance, and return value were compared against the isolated native routine for 27,391 finite cases. |",
         "",
-        "| Active target | Detected entries | Ghidra output | Ghidra output with warning flags | Ghidra output without warning flags | Alternate-only | No output |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "The bar in the chart divides the generated `game.c` entries by whether `review.tsv` has a Ghidra warning flag. It is an export-review breakdown, not a correctness or completion scale. Ghidra function discovery can miss code or classify data as code. A successful export only means Ghidra returned text; it does not establish behavioral equivalence.",
+        "",
+        "### Ghidra warning categories",
+        "",
+        "| Category | Function entries |",
+        "| --- | ---: |",
     ]
-    for row in editions:
-        lines.append(
-            f"| {row['edition']} | {row['total']:,} | {row['ghidra']:,} | {row['warning_flagged']:,} | {row['no_warning_flag']:,} | {row['fallback']} | {row['unrepresented']} |"
-        )
-    lines.extend(
-        [
-            "",
-            "### Warning queue (static-analysis flags, not confirmed defects)",
-            "",
-            "| Category | Function entries |",
-            "| --- | ---: |",
-        ]
-    )
     for category, count in sorted(categories.items(), key=lambda item: (-item[1], item[0])):
         lines.append(f"| {category} | {count:,} |")
     lines.extend(
