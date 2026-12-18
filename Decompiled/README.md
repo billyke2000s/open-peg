@@ -40,6 +40,14 @@ distinct explicit warning sites are within file-backed executable bytes in
 `.text` (x86 image base `00400000`). It does not establish decoded instruction
 boundaries or indirect destinations.
 
+## Native module layout
+
+The [Nights native module audit](../docs/native-module-audit.md) records the exact
+PE identities, validates every detected function entry against the executable
+section layout, and distinguishes file-backed and virtual-only DLL export
+addresses. Reproduce it with `python Decompiled/native_module_audit.py --check`.
+It is a static metadata check, not additional decompiler output.
+
 ## Installed-file status treemap
 
 The root status chart maps the installed Peggle Nights folder and expands entries from `main.pak` and `levelpacks/z_spring.pak`. Tile area follows file size. Green marks detected functions with generated output and no Ghidra warning flag; yellow marks generated output with a warning flag; red marks native DLLs with no decompiler output in this project; gray marks non-code game data. The executable tile is subdivided by function warning status. These colors describe export and review state, not 1:1 behavioral completeness. `Nights/installed-files.tsv` lists relative paths and sizes for every treemap tile. Run `python Decompiled/progress.py --check` from the repository root to validate function and warning records and compare all three generated files against the local install without writing changes. Regenerate it with `python Decompiled/progress.py`; set `PEGGLE_INSTALL_ROOT` when the Steam common folder is not in its default location.
