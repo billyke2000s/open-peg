@@ -57,6 +57,14 @@ addresses exist in the successful function manifest. It is lexical evidence,
 not a recovered call graph. Run `python Decompiled/native_reference_audit.py --check`
 to reproduce it.
 
+## Bounded compiler-helper recovery
+
+The [generic alignment wrapper reconstruction](compiler-alignment.md)
+records the two Nights compiler helper entries and the recovered caller-stack
+dependency. It includes a standalone arithmetic model and byte-shape
+verification, not a native stack probe implementation or a game mechanic.
+The original Ghidra bodies and warning flags are preserved.
+
 ## Installed-file status treemap
 
 The root status chart maps the installed Peggle Nights folder and expands entries from `main.pak` and `levelpacks/z_spring.pak`. Tile area follows file size. Green marks detected functions with generated output and no Ghidra warning flag; yellow marks generated output with a warning flag; red marks native DLLs with no decompiler output in this project; gray marks non-code game data. The executable tile is subdivided by function warning status. These colors describe export and review state, not 1:1 behavioral completeness. `Nights/installed-files.tsv` lists relative paths and sizes for every treemap tile. Run `python Decompiled/progress.py --check` from the repository root to validate function and warning records and compare all three generated files against the local install without writing changes. Regenerate it with `python Decompiled/progress.py`; set `PEGGLE_INSTALL_ROOT` when the Steam common folder is not in its default location.
