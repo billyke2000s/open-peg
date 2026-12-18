@@ -28,6 +28,18 @@ The Nights export contains 12,421 detected function entries. The separate Deluxe
 
 Run `python Decompiled/audit.py` from PeggleWeb to check export hashes and function addresses against the manifests. The active Nights warning count is 2,748. The Deluxe and Extreme warning counts belong to their separate reference exports and are not included in the active status chart. These counts do not measure native code coverage or correctness.
 
+## Indirect-flow address audit
+
+The [Nights indirect review index](Nights/indirect-review.tsv) maps warning sites
+to their exact export header lines and distinguishes explicit site addresses
+from warnings without an address. See the [native review report](../docs/native-indirect-review.md)
+for the findings and the read-only PE verification command. All entries are
+still marked unresolved; no function bodies are rewritten. The read-only PE
+check was run against the recorded Nights image SHA-256 and confirmed all 83
+distinct explicit warning sites are within file-backed executable bytes in
+`.text` (x86 image base `00400000`). It does not establish decoded instruction
+boundaries or indirect destinations.
+
 ## Installed-file status treemap
 
 The root status chart maps the installed Peggle Nights folder and expands entries from `main.pak` and `levelpacks/z_spring.pak`. Tile area follows file size. Green marks detected functions with generated output and no Ghidra warning flag; yellow marks generated output with a warning flag; red marks native DLLs with no decompiler output in this project; gray marks non-code game data. The executable tile is subdivided by function warning status. These colors describe export and review state, not 1:1 behavioral completeness. `Nights/installed-files.tsv` lists relative paths and sizes for every treemap tile. Run `python Decompiled/progress.py --check` from the repository root to validate function and warning records and compare all three generated files against the local install without writing changes. Regenerate it with `python Decompiled/progress.py`; set `PEGGLE_INSTALL_ROOT` when the Steam common folder is not in its default location.
