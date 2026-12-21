@@ -17,7 +17,7 @@
 
 ![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, with native-code decompile status colors](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. Green and yellow split the EXE's detected function outputs by Ghidra warning state; red marks native DLLs with no decompiler output, and gray marks non-code game data. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile. The [status report](docs/reverse-engineering-status.md) explains the counts and limits. File sizes do not measure whole-game 1:1 completion.
+The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. Green and yellow split the EXE's detected function outputs by Ghidra warning state; red marks native DLLs with no decompiler output. Teal marks level files the strict reader reads in full, blue marks other files the browser engine uses, and dark tiles are game data it does not use. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile. The [status report](docs/reverse-engineering-status.md) explains the counts and limits. File sizes do not measure whole-game 1:1 completion.
 
 ## Run the browser game
 

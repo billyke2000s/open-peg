@@ -24,6 +24,10 @@ GAME_ROOT = INSTALL_ROOT / "Peggle Nights"
 EDITIONS = ("Nights",)
 
 
+ENGINE_FILES = ROOT / "Nights" / "engine-files.tsv"
+SPEC = DOCS / "nights-spec"
+
+
 def read_tsv(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream, delimiter="\t"))
@@ -155,13 +159,36 @@ def analyzed_image_hash() -> str | None:
     return match.group(1).lower() if match else None
 
 
+def engine_files() -> set[str]:
+    """Files the browser engine uses, listed by tools/nights/list_engine_files.py."""
+    return {row["path"].lower() for row in read_tsv(ENGINE_FILES)} if ENGINE_FILES.is_file() else set()
+
+
+def is_level(name: str) -> bool:
+    return bool(re.search(r"\.pak/(?:.*/)?levels/[^/]+\.dat$", name.lower()))
+
+
+def spec_functions() -> int:
+    """Native functions cited by address in docs/nights-spec."""
+    entries = {row["address"].lower() for row in read_tsv(ROOT / "Nights" / "functions.tsv")}
+    text = "".join(path.read_text(encoding="utf-8") for path in SPEC.glob("*.md"))
+    return len(entries & set(re.findall(r"`(00[0-9a-f]{6})`", text)))
+
+
 def file_kind(name: str) -> tuple[str, str]:
     path = Path(name)
+    if is_level(name):
+        return "level file, every byte read by level_format.py", "#36c5c9"
+    if name.lower() in USED:
+        return "used by the browser engine", "#5b8df0"
     if path.name.lower() == "pegglenights.exe":
         return "partially decompiled executable", "#ffc45c"
     if path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
         return "native code not decompiled", "#ed6675"
-    return "non-code game data", "#596277"
+    return "game data, not used by the engine", "#4a4666"
+
+
+USED = engine_files()
 
 
 def layout_treemap(files, x: float, y: float, width: float, height: float):
@@ -235,10 +262,12 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         1 for name, _ in files
         if ".pak/" in name.lower() and Path(name).name != "[archive index]"
     )
+    levels = [size for name, size in files if is_level(name)]
+    engine = [size for name, size in files if not is_level(name) and name.lower() in USED]
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Peggle Nights installed-file decompilation treemap</title>',
-        f'<desc id="desc">WizTree-style treemap of installed Peggle Nights files and {archive_count:,} entries inside its PAK archives. Rectangle area follows bytes. The executable tile is subdivided by Ghidra warning state; resource files are gray and unanalysed DLLs are red.</desc>',
+        f'<desc id="desc">WizTree-style treemap of installed Peggle Nights files and {archive_count:,} entries inside its PAK archives. Rectangle area follows bytes. The executable tile is subdivided by Ghidra warning state; level files are teal, other files used by the browser engine are blue, unused data is dark and unanalysed DLLs are red.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
         '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>',
@@ -278,6 +307,11 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         lines.append(
             f'<rect x="{x:.2f}" y="{y:.2f}" width="{max(0,w-1):.2f}" height="{max(0,h-1):.2f}" fill="{color}" stroke="#171124" stroke-width="1"><title>{escape(name)} · {size:,} bytes · {escape(kind)}</title></rect>'
         )
+        if w >= 62 and h >= 30 and not (w >= 128 and h >= 54):
+            label = Path(name).name
+            room = int((w - 10) / 5.6)
+            label = label if len(label) <= room else label[:max(1, room - 1)] + "\u2026"
+            lines.append(f'<text x="{x + 5:.2f}" y="{y + 14:.2f}" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">{escape(label)}</text>')
         if w >= 128 and h >= 54:
             lines.extend([
                 f'<text x="{x + 9:.2f}" y="{y + 22:.2f}" fill="#f5f1fa" font-family="Consolas,monospace" font-size="11" font-weight="700">{escape(Path(name).name)}</text>',
@@ -286,14 +320,18 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     lines.extend([
         '<text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DECOMPILE STATUS COLORS</text>',
         '<rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>',
-        f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {clean:,} / {total_functions:,} ({clean_pct:.1f}%) with no Ghidra warning flag</text>',
+        f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {clean:,} / {total_functions:,} ({clean_pct:.1f}%) with no warning flag</text>',
         '<rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>',
         f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {flagged:,} / {total_functions:,} ({flagged_pct:.1f}%) with warning flags</text>',
         '<rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>',
-        '<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLL modules have no decompiler output in this project</text>',
-        '<rect x="44" y="827" width="14" height="14" rx="2" fill="#596277"/>',
-        '<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Gray · images, audio, PAK data, and other files that are not native code</text>',
-        '<path d="M660 738V968" stroke="#514469"/>',
+        '<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLLs, no decompiler output</text>',
+        '<rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>',
+        f'<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · {len(levels)} level files, every byte read</text>',
+        '<rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>',
+        f'<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · {len(engine)} other files used by the browser engine</text>',
+        '<rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>',
+        '<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game data the engine does not use</text>',
+        '<path d="M660 738V1024" stroke="#514469"/>',
         '<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS EXE · FUNCTION EXPORT</text>',
         f'<text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{exported:,} Ghidra outputs / {total_functions:,} functions detected · {failed} detected failures</text>',
         '<rect x="690" y="790" width="470" height="20" rx="8" fill="#ed6675"/>',
@@ -301,13 +339,16 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         f'<rect x="{690 + 470 * clean / max(1,total_functions):.2f}" y="790" width="{470 * flagged / max(1,total_functions):.2f}" height="20" fill="#ffc45c"/>',
         f'<text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">{clean:,} no-warning outputs</text>',
         f'<text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">{flagged:,} warning-flagged outputs</text>',
-        '<text x="690" y="869" fill="#ffc45c" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="700">Separate reconstruction: 1 routine</text>',
-        '<text x="690" y="891" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12">decoded_005582b0.c · 27,391 finite cases compared</text>',
-        '<text x="690" y="927" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Whole-game 1:1 completion is not measured.</text>',
-        f'<text x="690" y="951" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Installed EXE SHA-256 match: {"yes" if image_matches else "no"}</text>',
+        '<text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>',
+        f'<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{spec_functions()} native functions cited in docs/nights-spec</text>',
+        '<text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>',
+        '<text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>',
+        '<text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Whole flights within 1 unit · 204 / 488</text>',
+        '<text x="690" y="972" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">decoded_005582b0.c · 27,391 finite cases compared</text>',
+        '<text x="690" y="1004" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Whole-game 1:1 completion is not measured.</text>',
+        f'<text x="690" y="1024" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Installed EXE SHA-256 match: {"yes" if image_matches else "no"}</text>',
         '<text x="44" y="867" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WARNING QUEUE BY CATEGORY</text>',
         '<text x="44" y="1045" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Green means no Ghidra warning flag, not proof of correct or complete behavior.</text>',
-        '<text x="690" y="987" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Gray tiles are in-game data; red native DLLs have no decompile output in this project.</text>',
         '</svg>',
     ])
     max_category = max(categories.values(), default=1)
@@ -337,7 +378,7 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
     )
     dlls = [
         (path.relative_to(GAME_ROOT).as_posix(), path.stat().st_size)
-        for path in physical_paths if path.suffix.lower() == ".dll"
+        for path in sorted(physical_paths, key=lambda path: path.name.lower()) if path.suffix.lower() == ".dll"
     ]
     exe_size = next((size for name, size in files if name == "PeggleNights.exe"), 0)
     lines = [
@@ -362,7 +403,7 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         lines.append(f"| {name} | {size:,} bytes | Red/not decompiled in this project. |")
     lines.extend([
         "",
-        "Gray tiles are images, audio, packaged resources, and other data files; their size provides install context, not code decompilation progress.",
+        f"Teal tiles are the {sum(is_level(name) for name, _ in files)} level files, which `level_format.py` reads to the last byte. Blue tiles are {sum(name.lower() in USED and not is_level(name) for name, _ in files)} other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are data the engine does not use. None of these colors measures code decompilation progress.",
         "",
         "### Function output and warning queue",
         "",
@@ -380,6 +421,10 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         "### Separate reconstruction",
         "",
         "Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruction. Its output value, cursor advance, and return value were compared with the isolated native routine for 27,391 finite cases. This does not establish equivalence for arbitrary inputs.",
+        "",
+        "### Behaviour spec and browser engine",
+        "",
+        f"[nights-spec](nights-spec/README.md) cites {spec_functions()} native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.",
         "",
         "## Whole-game 1:1 status",
         "",
@@ -405,6 +450,10 @@ def render_manifest(files: list[tuple[str, int]]) -> str:
             )
         elif path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
             kind, status = "native module", "not decompiled in this project"
+        elif is_level(name):
+            kind, status = "level file", "every byte read by level_format.py"
+        elif name.lower() in USED:
+            kind, status = "game data or archive member", "used by the browser engine"
         else:
             kind, status = "game data or archive member", "not native code"
         writer.writerow((name, size, kind, status))

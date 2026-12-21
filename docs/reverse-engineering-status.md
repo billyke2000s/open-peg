@@ -17,7 +17,7 @@
 | bass.dll | 92,216 bytes | Red/not decompiled in this project. |
 | j2k-codec.dll | 94,208 bytes | Red/not decompiled in this project. |
 
-Gray tiles are images, audio, packaged resources, and other data files; their size provides install context, not code decompilation progress.
+Teal tiles are the 73 level files, which `level_format.py` reads to the last byte. Blue tiles are 313 other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are data the engine does not use. None of these colors measures code decompilation progress.
 
 ### Function output and warning queue
 
@@ -38,6 +38,10 @@ Warning flags are static-analysis observations, not confirmed defects. Entries w
 ### Separate reconstruction
 
 Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruction. Its output value, cursor advance, and return value were compared with the isolated native routine for 27,391 finite cases. This does not establish equivalence for arbitrary inputs.
+
+### Behaviour spec and browser engine
+
+[nights-spec](nights-spec/README.md) cites 127 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
 
 ## Whole-game 1:1 status
 

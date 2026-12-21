@@ -3,18 +3,18 @@ PeggleNights.exe	5278776	native executable	partial; see function status chart
 music/progress.ogg	668585	game data or archive member	not native code
 music/credits.ogg	646164	game data or archive member	not native code
 music/menu.ogg	619576	game data or archive member	not native code
-music/02.mo3	398886	game data or archive member	not native code
-music/08.mo3	383925	game data or archive member	not native code
-music/10.mo3	382948	game data or archive member	not native code
-music/09.mo3	381283	game data or archive member	not native code
-music/01.mo3	379848	game data or archive member	not native code
-music/06.mo3	376628	game data or archive member	not native code
-music/04.mo3	371087	game data or archive member	not native code
-music/03.mo3	368516	game data or archive member	not native code
-music/05.mo3	361884	game data or archive member	not native code
-music/07.mo3	357140	game data or archive member	not native code
+music/02.mo3	398886	game data or archive member	used by the browser engine
+music/08.mo3	383925	game data or archive member	used by the browser engine
+music/10.mo3	382948	game data or archive member	used by the browser engine
+music/09.mo3	381283	game data or archive member	used by the browser engine
+music/01.mo3	379848	game data or archive member	used by the browser engine
+music/06.mo3	376628	game data or archive member	used by the browser engine
+music/04.mo3	371087	game data or archive member	used by the browser engine
+music/03.mo3	368516	game data or archive member	used by the browser engine
+music/05.mo3	361884	game data or archive member	used by the browser engine
+music/07.mo3	357140	game data or archive member	used by the browser engine
 music/Menu_Amb_2.ogg	280260	game data or archive member	not native code
-music/odetojoy.ogg	250367	game data or archive member	not native code
+music/odetojoy.ogg	250367	game data or archive member	used by the browser engine
 main.pak/images/levelselect/LevelScreen.jp2	233969	game data or archive member	not native code
 main.pak/sounds/DeLune.ogg	227110	game data or archive member	not native code
 main.pak/images/credits/creditroom.jp2	201571	game data or archive member	not native code
@@ -29,197 +29,197 @@ main.pak/images/help/helpscreen.jp2	105551	game data or archive member	not nativ
 main.pak/images/loading/nightslogo_peggle.jpg	104615	game data or archive member	not native code
 main.pak/sounds/fanfare.ogg	101520	game data or archive member	not native code
 main.pak/images/help/Help-Icons.jpg	99190	game data or archive member	not native code
-main.pak/sounds/PowerupLightningHit.ogg	95463	game data or archive member	not native code
+main.pak/sounds/PowerupLightningHit.ogg	95463	game data or archive member	used by the browser engine
 j2k-codec.dll	94208	native module	not decompiled in this project
 bass.dll	92216	native module	not decompiled in this project
 main.pak/sounds/StageDreamyIn.ogg	90191	game data or archive member	not native code
 main.pak/images/trophy/curtain.jp2	84590	game data or archive member	not native code
 levelpacks/z_spring.pak/images/sunray2.png	84422	game data or archive member	not native code
-main.pak/levels/master2.jpg	84096	game data or archive member	not native code
-main.pak/levels/Warren3.jpg	83735	game data or archive member	not native code
-main.pak/sounds/powerup_luckyspin.ogg	83272	game data or archive member	not native code
+main.pak/levels/master2.jpg	84096	game data or archive member	used by the browser engine
+main.pak/levels/Warren3.jpg	83735	game data or archive member	used by the browser engine
+main.pak/sounds/powerup_luckyspin.ogg	83272	game data or archive member	used by the browser engine
 main.pak/images/loading/nightslogo_glow.jpg	81653	game data or archive member	not native code
 main.pak/sounds/TrophyPhotoIn.ogg	81389	game data or archive member	not native code
-main.pak/levels/Renfield5.jp2	79476	game data or archive member	not native code
+main.pak/levels/Renfield5.jp2	79476	game data or archive member	used by the browser engine
 main.pak/images/loading/load1.jp2	78125	game data or archive member	not native code
-main.pak/levels/Tula3.jpg	77948	game data or archive member	not native code
+main.pak/levels/Tula3.jpg	77948	game data or archive member	used by the browser engine
 main.pak/sounds/timpani_long.ogg	77737	game data or archive member	not native code
 main.pak/sounds/fireworks2.ogg	76780	game data or archive member	not native code
-main.pak/images/mainmenu/mainmenu.jp2	75822	game data or archive member	not native code
+main.pak/images/mainmenu/mainmenu.jp2	75822	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/pinwheels.jp2	75812	game data or archive member	not native code
 main.pak/images/credits/light_.gif	75503	game data or archive member	not native code
 main.pak/sounds/fireworks1.ogg	75114	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/tri.jp2	74910	game data or archive member	not native code
 main.pak/images/trophy/curtainR.png	74003	game data or archive member	not native code
-main.pak/levels/Kalah1.jpg	73727	game data or archive member	not native code
-main.pak/characters/Characterset.jp2	73284	game data or archive member	not native code
-main.pak/levels/Cinder3.jpg	73277	game data or archive member	not native code
-main.pak/levels/Cinder5.jpg	72401	game data or archive member	not native code
-main.pak/sounds/powerup_multiball.ogg	71973	game data or archive member	not native code
-main.pak/levels/Renfield2.jp2	71767	game data or archive member	not native code
+main.pak/levels/Kalah1.jpg	73727	game data or archive member	used by the browser engine
+main.pak/characters/Characterset.jp2	73284	game data or archive member	used by the browser engine
+main.pak/levels/Cinder3.jpg	73277	game data or archive member	used by the browser engine
+main.pak/levels/Cinder5.jpg	72401	game data or archive member	used by the browser engine
+main.pak/sounds/powerup_multiball.ogg	71973	game data or archive member	used by the browser engine
+main.pak/levels/Renfield2.jp2	71767	game data or archive member	used by the browser engine
 main.pak/images/loading/load1bright.jp2	71729	game data or archive member	not native code
-main.pak/levels/Cinder2.jpg	71726	game data or archive member	not native code
+main.pak/levels/Cinder2.jpg	71726	game data or archive member	used by the browser engine
 readme.html	71235	game data or archive member	not native code
 main.pak/images/loading/PopCap-Logo.png	70957	game data or archive member	not native code
-main.pak/levels/Renfield1.jp2	70369	game data or archive member	not native code
+main.pak/levels/Renfield1.jp2	70369	game data or archive member	used by the browser engine
 main.pak/sounds/powerup_fireball3.ogg	70018	game data or archive member	not native code
-main.pak/sounds/powerup_zen3.ogg	69891	game data or archive member	not native code
+main.pak/sounds/powerup_zen3.ogg	69891	game data or archive member	used by the browser engine
 main.pak/images/trophy/curtainL.png	69834	game data or archive member	not native code
-main.pak/levels/Splork1.jpg	69360	game data or archive member	not native code
+main.pak/levels/Splork1.jpg	69360	game data or archive member	used by the browser engine
 main.pak/fonts/Level UP Font_layer2.gif	68885	game data or archive member	not native code
 main.pak/images/levels/12-3dragon.jp2	68464	game data or archive member	not native code
-main.pak/levels/Hu5.jp2	68204	game data or archive member	not native code
-main.pak/levels/Hu4.jpg	67107	game data or archive member	not native code
+main.pak/levels/Hu5.jp2	68204	game data or archive member	used by the browser engine
+main.pak/levels/Hu4.jpg	67107	game data or archive member	used by the browser engine
 main.pak/images/upsell/GLOWFUN.jp2	66671	game data or archive member	not native code
-main.pak/levels/Tula5.jp2	66545	game data or archive member	not native code
-main.pak/levels/Renfield4.jp2	65949	game data or archive member	not native code
-main.pak/images/ip/Shooterbacks.jp2	65342	game data or archive member	not native code
-main.pak/levels/stages.cfg	65137	game data or archive member	not native code
+main.pak/levels/Tula5.jp2	66545	game data or archive member	used by the browser engine
+main.pak/levels/Renfield4.jp2	65949	game data or archive member	used by the browser engine
+main.pak/images/ip/Shooterbacks.jp2	65342	game data or archive member	used by the browser engine
+main.pak/levels/stages.cfg	65137	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/level10web.jp2	65105	game data or archive member	not native code
-main.pak/levels/Kalah2.jpg	64860	game data or archive member	not native code
-main.pak/levels/Splork5.jp2	63875	game data or archive member	not native code
-main.pak/levels/Hu1.jpg	63173	game data or archive member	not native code
-main.pak/levels/master1.jpg	63059	game data or archive member	not native code
+main.pak/levels/Kalah2.jpg	64860	game data or archive member	used by the browser engine
+main.pak/levels/Splork5.jp2	63875	game data or archive member	used by the browser engine
+main.pak/levels/Hu1.jpg	63173	game data or archive member	used by the browser engine
+main.pak/levels/master1.jpg	63059	game data or archive member	used by the browser engine
 main.pak/sounds/rainbow.ogg	62673	game data or archive member	not native code
 main.pak/images/SunGLow_.jp2	62148	game data or archive member	not native code
 main.pak/sounds/fireballloopv4.ogg	61099	game data or archive member	not native code
-main.pak/levels/Claude1.jp2	61095	game data or archive member	not native code
-main.pak/images/ip/BLC.jp2	59635	game data or archive member	not native code
-main.pak/levels/Cinder4.jp2	59367	game data or archive member	not native code
-main.pak/levels/master3.jpg	59024	game data or archive member	not native code
+main.pak/levels/Claude1.jp2	61095	game data or archive member	used by the browser engine
+main.pak/images/ip/BLC.jp2	59635	game data or archive member	used by the browser engine
+main.pak/levels/Cinder4.jp2	59367	game data or archive member	used by the browser engine
+main.pak/levels/master3.jpg	59024	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/PvZ01.jp2	58973	game data or archive member	not native code
-main.pak/levels/Hu2.jpg	58884	game data or archive member	not native code
-main.pak/levels/Warren1.jpg	58843	game data or archive member	not native code
-main.pak/levels/Claude3.jp2	58249	game data or archive member	not native code
+main.pak/levels/Hu2.jpg	58884	game data or archive member	used by the browser engine
+main.pak/levels/Warren1.jpg	58843	game data or archive member	used by the browser engine
+main.pak/levels/Claude3.jp2	58249	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/spinners.jp2	57485	game data or archive member	not native code
-main.pak/levels/Warren5.jp2	57262	game data or archive member	not native code
-main.pak/levels/Warren2.jpg	56174	game data or archive member	not native code
+main.pak/levels/Warren5.jp2	57262	game data or archive member	used by the browser engine
+main.pak/levels/Warren2.jpg	56174	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/MMRIGHT.jp2	55988	game data or archive member	not native code
-main.pak/images/mainmenu/Adventure.jp2	54858	game data or archive member	not native code
+main.pak/images/mainmenu/Adventure.jp2	54858	game data or archive member	used by the browser engine
 main.pak/sounds/drumroll.ogg	54634	game data or archive member	not native code
-main.pak/images/mainmenu/Challenge.jp2	54553	game data or archive member	not native code
-main.pak/images/ip/BRC.jp2	54394	game data or archive member	not native code
-main.pak/images/mainmenu/Solo.jp2	54297	game data or archive member	not native code
+main.pak/images/mainmenu/Challenge.jp2	54553	game data or archive member	used by the browser engine
+main.pak/images/ip/BRC.jp2	54394	game data or archive member	used by the browser engine
+main.pak/images/mainmenu/Solo.jp2	54297	game data or archive member	used by the browser engine
 main.pak/sounds/powerup_spooky4.ogg	53911	game data or archive member	not native code
 main.pak/images/game/Masterbadge.jp2	53708	game data or archive member	not native code
-main.pak/levels/Tut1.jp2	53646	game data or archive member	not native code
-main.pak/sounds/powerup_spooky1.ogg	53498	game data or archive member	not native code
+main.pak/levels/Tut1.jp2	53646	game data or archive member	used by the browser engine
+main.pak/sounds/powerup_spooky1.ogg	53498	game data or archive member	used by the browser engine
 main.pak/sounds/powerup_pyramid.ogg	53089	game data or archive member	not native code
 main.pak/images/dialog/masterstage.jp2	53087	game data or archive member	not native code
 main.pak/images/upsell/upsell3.jp2	52640	game data or archive member	not native code
-main.pak/sounds/powerup_flowerpower2.ogg	52626	game data or archive member	not native code
-main.pak/sounds/applause.ogg	52479	game data or archive member	not native code
+main.pak/sounds/powerup_flowerpower2.ogg	52626	game data or archive member	used by the browser engine
+main.pak/sounds/applause.ogg	52479	game data or archive member	used by the browser engine
 main.pak/fonts/Level UP Font.txt	52468	game data or archive member	not native code
-main.pak/levels/master5.jp2	52342	game data or archive member	not native code
-main.pak/images/ip/Banners.jp2	52161	game data or archive member	not native code
+main.pak/levels/master5.jp2	52342	game data or archive member	used by the browser engine
+main.pak/images/ip/Banners.jp2	52161	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/backspiral.jp2	52119	game data or archive member	not native code
-main.pak/sounds/powerup_spooky2.ogg	52106	game data or archive member	not native code
-main.pak/levels/Bjorn1.jp2	52006	game data or archive member	not native code
-main.pak/levels/Tula1.jp2	51968	game data or archive member	not native code
+main.pak/sounds/powerup_spooky2.ogg	52106	game data or archive member	used by the browser engine
+main.pak/levels/Bjorn1.jp2	52006	game data or archive member	used by the browser engine
+main.pak/levels/Tula1.jp2	51968	game data or archive member	used by the browser engine
 main.pak/images/loading/nightslogo_nights.jpg	51867	game data or archive member	not native code
 main.pak/images/loading/daybg.jpg	51550	game data or archive member	not native code
 main.pak/images/SunGLow.jp2	50883	game data or archive member	not native code
 main.pak/sounds/powerup_spooky3.ogg	50856	game data or archive member	not native code
-main.pak/images/ip/TLC.jp2	50566	game data or archive member	not native code
-main.pak/sounds/powerup_guide.ogg	50564	game data or archive member	not native code
-main.pak/images/ip/TRC.jp2	50466	game data or archive member	not native code
+main.pak/images/ip/TLC.jp2	50566	game data or archive member	used by the browser engine
+main.pak/sounds/powerup_guide.ogg	50564	game data or archive member	used by the browser engine
+main.pak/images/ip/TRC.jp2	50466	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Maru.jp2	50094	game data or archive member	not native code
 main.pak/images/levelselect/randomlevels.jp2	50078	game data or archive member	not native code
 main.pak/images/upsell/upsell4.jp2	49789	game data or archive member	not native code
-main.pak/sounds/Ting.ogg	49617	game data or archive member	not native code
+main.pak/sounds/Ting.ogg	49617	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/firelight_.gif	49599	game data or archive member	not native code
-main.pak/levels/Bjorn3.jpg	49531	game data or archive member	not native code
+main.pak/levels/Bjorn3.jpg	49531	game data or archive member	used by the browser engine
 main.pak/sounds/TrophyCurtains.ogg	48917	game data or archive member	not native code
 main.pak/images/upsell/upsell7.jp2	48790	game data or archive member	not native code
-main.pak/levels/Claude2.jp2	48563	game data or archive member	not native code
+main.pak/levels/Claude2.jp2	48563	game data or archive member	used by the browser engine
 main.pak/images/upsell/upsell2.jp2	48416	game data or archive member	not native code
 main.pak/[archive index]	47826	game data or archive member	not native code
-main.pak/levels/Jimmy1.jp2	47825	game data or archive member	not native code
-main.pak/levels/Tut2.jp2	47604	game data or archive member	not native code
+main.pak/levels/Jimmy1.jp2	47825	game data or archive member	used by the browser engine
+main.pak/levels/Tut2.jp2	47604	game data or archive member	used by the browser engine
 main.pak/fonts/Level UP Font_layer0_.gif	47602	game data or archive member	not native code
-main.pak/levels/Claude4.jp2	47514	game data or archive member	not native code
-main.pak/images/mainmenu/Duel.jp2	47235	game data or archive member	not native code
-main.pak/levels/Kalah4.jp2	46943	game data or archive member	not native code
-main.pak/levels/Jimmy2.jp2	46939	game data or archive member	not native code
-main.pak/levels/Tula2.jp2	46811	game data or archive member	not native code
+main.pak/levels/Claude4.jp2	47514	game data or archive member	used by the browser engine
+main.pak/images/mainmenu/Duel.jp2	47235	game data or archive member	used by the browser engine
+main.pak/levels/Kalah4.jp2	46943	game data or archive member	used by the browser engine
+main.pak/levels/Jimmy2.jp2	46939	game data or archive member	used by the browser engine
+main.pak/levels/Tula2.jp2	46811	game data or archive member	used by the browser engine
 main.pak/images/game/acedribbon.jp2	46763	game data or archive member	not native code
 main.pak/fonts/Level UP Font_layer1_.gif	46670	game data or archive member	not native code
 main.pak/images/upsell/upsell6.jp2	46467	game data or archive member	not native code
-main.pak/levels/Jimmy3.jp2	46316	game data or archive member	not native code
-main.pak/sounds/extraball2.ogg	45715	game data or archive member	not native code
-main.pak/levels/Bjorn4.jpg	45639	game data or archive member	not native code
-main.pak/levels/Splork3.jp2	45533	game data or archive member	not native code
-main.pak/levels/Jimmy4.jp2	45511	game data or archive member	not native code
+main.pak/levels/Jimmy3.jp2	46316	game data or archive member	used by the browser engine
+main.pak/sounds/extraball2.ogg	45715	game data or archive member	used by the browser engine
+main.pak/levels/Bjorn4.jpg	45639	game data or archive member	used by the browser engine
+main.pak/levels/Splork3.jp2	45533	game data or archive member	used by the browser engine
+main.pak/levels/Jimmy4.jp2	45511	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/beans.jp2	45444	game data or archive member	not native code
 main.pak/images/game/blueribbon.jp2	45155	game data or archive member	not native code
-main.pak/sounds/timpaniroll.ogg	45151	game data or archive member	not native code
-main.pak/levels/Splork2.jp2	44165	game data or archive member	not native code
+main.pak/sounds/timpaniroll.ogg	45151	game data or archive member	used by the browser engine
+main.pak/levels/Splork2.jp2	44165	game data or archive member	used by the browser engine
 main.pak/images/upsell/upsell5.jp2	44011	game data or archive member	not native code
-main.pak/levels/Claude5.jpg	43863	game data or archive member	not native code
-main.pak/images/luckyspin/Spinner.jpg	43797	game data or archive member	not native code
-main.pak/levels/Renfield3.jp2	43749	game data or archive member	not native code
+main.pak/levels/Claude5.jpg	43863	game data or archive member	used by the browser engine
+main.pak/images/luckyspin/Spinner.jpg	43797	game data or archive member	used by the browser engine
+main.pak/levels/Renfield3.jp2	43749	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/levels/level14web.jp2	43737	game data or archive member	not native code
 main.pak/images/mainmenu/Certificate.jp2	43469	game data or archive member	not native code
-main.pak/images/levels/splork3mask_.gif	43467	game data or archive member	not native code
+main.pak/images/levels/splork3mask_.gif	43467	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/MMBOTTOM.jp2	43347	game data or archive member	not native code
-main.pak/levels/Warren4.jp2	42352	game data or archive member	not native code
-main.pak/images/levels/Firering1_.gif	41705	game data or archive member	not native code
+main.pak/levels/Warren4.jp2	42352	game data or archive member	used by the browser engine
+main.pak/images/levels/Firering1_.gif	41705	game data or archive member	used by the browser engine
 drm/common/images/ecomm_wrapper_background_centered.jpg	41696	game data or archive member	not native code
 drm/common/images/ecomm_wrapper_background.jpg	41535	game data or archive member	not native code
 main.pak/sounds/powerup_flippers_4.ogg	41443	game data or archive member	not native code
-main.pak/levels/Tut5.jp2	41340	game data or archive member	not native code
-main.pak/images/levels/Firering2_.gif	41303	game data or archive member	not native code
+main.pak/levels/Tut5.jp2	41340	game data or archive member	used by the browser engine
+main.pak/images/levels/Firering2_.gif	41303	game data or archive member	used by the browser engine
 main.pak/images/upsell/GLOWFUN_.gif	40740	game data or archive member	not native code
-main.pak/sounds/AwardFanfareV2.ogg	40561	game data or archive member	not native code
+main.pak/sounds/AwardFanfareV2.ogg	40561	game data or archive member	used by the browser engine
 main.pak/images/upsell/upsell1.jp2	40387	game data or archive member	not native code
 main.pak/trailer/trailer4.dat	39627	game data or archive member	not native code
 main.pak/images/game/pulse2_powerup.jpg	39478	game data or archive member	not native code
-main.pak/sounds/extraball3.ogg	39412	game data or archive member	not native code
+main.pak/sounds/extraball3.ogg	39412	game data or archive member	used by the browser engine
 main.pak/images/loading/nightbg.jpg	39323	game data or archive member	not native code
 main.pak/fonts/Level UP Font_layer2_.gif	38963	game data or archive member	not native code
 main.pak/images/credits/challenge.png	38909	game data or archive member	not native code
-main.pak/levels/Cinder1.jp2	38242	game data or archive member	not native code
-main.pak/levels/Kalah5.jp2	37991	game data or archive member	not native code
-main.pak/sounds/extraball.ogg	37972	game data or archive member	not native code
-main.pak/levels/Tut3.jp2	37819	game data or archive member	not native code
+main.pak/levels/Cinder1.jp2	38242	game data or archive member	used by the browser engine
+main.pak/levels/Kalah5.jp2	37991	game data or archive member	used by the browser engine
+main.pak/sounds/extraball.ogg	37972	game data or archive member	used by the browser engine
+main.pak/levels/Tut3.jp2	37819	game data or archive member	used by the browser engine
 main.pak/images/upsell/Blurb7_.jpg	37469	game data or archive member	not native code
-main.pak/properties/resources.xml	37190	game data or archive member	not native code
+main.pak/properties/resources.xml	37190	game data or archive member	used by the browser engine
 main.pak/images/game/pulse_powerup.jp2	37070	game data or archive member	not native code
 main.pak/sounds/approval.ogg	36922	game data or archive member	not native code
 main.pak/sounds/FairyPop.ogg	36600	game data or archive member	not native code
-main.pak/images/game/BOLTSTRIKE3.png	36535	game data or archive member	not native code
+main.pak/images/game/BOLTSTRIKE3.png	36535	game data or archive member	used by the browser engine
 main.pak/sounds/cymbal.ogg	36372	game data or archive member	not native code
 main.pak/images/help/Helpgamemode.jpg	36347	game data or archive member	not native code
-main.pak/levels/Tut4.jp2	36151	game data or archive member	not native code
+main.pak/levels/Tut4.jp2	36151	game data or archive member	used by the browser engine
 main.pak/images/upsell/BACKGROUND.jpg	35825	game data or archive member	not native code
 main.pak/sounds/fireballbounce.ogg	35695	game data or archive member	not native code
-main.pak/levels/Tula4.jp2	35302	game data or archive member	not native code
-main.pak/sounds/fireballshoot.ogg	35278	game data or archive member	not native code
-main.pak/sounds/freeball2.ogg	35211	game data or archive member	not native code
+main.pak/levels/Tula4.jp2	35302	game data or archive member	used by the browser engine
+main.pak/sounds/fireballshoot.ogg	35278	game data or archive member	used by the browser engine
+main.pak/sounds/freeball2.ogg	35211	game data or archive member	used by the browser engine
 main.pak/images/game/pulse_score.jp2	34698	game data or archive member	not native code
-main.pak/levels/Kalah3.jp2	34697	game data or archive member	not native code
-main.pak/levels/Jimmy5.jp2	34628	game data or archive member	not native code
+main.pak/levels/Kalah3.jp2	34697	game data or archive member	used by the browser engine
+main.pak/levels/Jimmy5.jp2	34628	game data or archive member	used by the browser engine
 main.pak/images/credits/adventure.png	34531	game data or archive member	not native code
 main.pak/characters/Eel.jpg	34116	game data or archive member	not native code
-main.pak/sounds/powerup_spaceblast.ogg	33620	game data or archive member	not native code
-main.pak/images/game/UEF.jp2	33447	game data or archive member	not native code
+main.pak/sounds/powerup_spaceblast.ogg	33620	game data or archive member	used by the browser engine
+main.pak/images/game/UEF.jp2	33447	game data or archive member	used by the browser engine
 main.pak/images/trophy/trophyAdv.png	33375	game data or archive member	not native code
 main.pak/images/dialog/bonusLevelButton.png	33264	game data or archive member	not native code
 main.pak/images/adventure/Adventure.jp2	33204	game data or archive member	not native code
 main.pak/sounds/gong.ogg	32853	game data or archive member	not native code
-main.pak/levels/Bjorn5.jpg	31760	game data or archive member	not native code
+main.pak/levels/Bjorn5.jpg	31760	game data or archive member	used by the browser engine
 main.pak/sounds/lightning_shockstart.ogg	31741	game data or archive member	not native code
 main.pak/images/dialog/DialogBox.jpg	31656	game data or archive member	not native code
-main.pak/levels/Hu3.jp2	31034	game data or archive member	not native code
-main.pak/levels/Master4.jp2	31009	game data or archive member	not native code
+main.pak/levels/Hu3.jp2	31034	game data or archive member	used by the browser engine
+main.pak/levels/Master4.jp2	31009	game data or archive member	used by the browser engine
 main.pak/images/upsell/Blurb6_.jpg	30939	game data or archive member	not native code
-main.pak/levels/Splork4.jp2	30541	game data or archive member	not native code
+main.pak/levels/Splork4.jp2	30541	game data or archive member	used by the browser engine
 main.pak/images/upsell/Blurb8_.jpg	30390	game data or archive member	not native code
-main.pak/images/levels/singhu.jp2	30321	game data or archive member	not native code
+main.pak/images/levels/singhu.jp2	30321	game data or archive member	used by the browser engine
 main.pak/images/upsell/Blurb3_.jpg	29935	game data or archive member	not native code
 main.pak/images/upsell/Blurb4_.jpg	29827	game data or archive member	not native code
 main.pak/images/upsell/Blurb5_.jpg	29361	game data or archive member	not native code
-main.pak/levels/Bjorn2.jp2	28421	game data or archive member	not native code
+main.pak/levels/Bjorn2.jp2	28421	game data or archive member	used by the browser engine
 main.pak/images/upsell/LOGO.jp2	28365	game data or archive member	not native code
 main.pak/images/dialog/Button1.jp2	28311	game data or archive member	not native code
 main.pak/images/upsell/Blurb2_.jpg	27945	game data or archive member	not native code
@@ -238,8 +238,8 @@ levelpacks/z_spring.pak/levels/flowers18.jp2	25718	game data or archive member	n
 main.pak/images/dialog/ButtonOverlay2.png	25609	game data or archive member	not native code
 main.pak/images/loading/loadbar.jpg	25588	game data or archive member	not native code
 main.pak/images/help/ButtonOverlay.jp2	25503	game data or archive member	not native code
-main.pak/sounds/xbump_mod2.ogg	25501	game data or archive member	not native code
-main.pak/sounds/cannonshot.ogg	25421	game data or archive member	not native code
+main.pak/sounds/xbump_mod2.ogg	25501	game data or archive member	used by the browser engine
+main.pak/sounds/cannonshot.ogg	25421	game data or archive member	used by the browser engine
 main.pak/images/loading/SunHead.jpg	25404	game data or archive member	not native code
 main.pak/images/credits/creditlogo.png	24965	game data or archive member	not native code
 main.pak/sounds/coin_spin.ogg	24623	game data or archive member	not native code
@@ -247,38 +247,38 @@ main.pak/characters/ClaudeAltportrait.jpg	24072	game data or archive member	not 
 main.pak/trailer/trailer1.dat	24011	game data or archive member	not native code
 main.pak/trailer/trailer2.dat	23767	game data or archive member	not native code
 main.pak/sounds/coin_freeball_denied.ogg	23761	game data or archive member	not native code
-main.pak/images/levels/Firering1.jp2	23351	game data or archive member	not native code
+main.pak/images/levels/Firering1.jp2	23351	game data or archive member	used by the browser engine
 main.pak/images/game/cointails.jp2	23177	game data or archive member	not native code
 drm/game.jpg	23175	game data or archive member	not native code
 drm/logo.jpg	23053	game data or archive member	not native code
-main.pak/sounds/feverhit.ogg	22904	game data or archive member	not native code
+main.pak/sounds/feverhit.ogg	22904	game data or archive member	used by the browser engine
 main.pak/images/trophy/trophy2.png	22894	game data or archive member	not native code
 main.pak/characters/SplorkAltportrait.jpg	22833	game data or archive member	not native code
 main.pak/images/game/smoke_.gif	22831	game data or archive member	not native code
 main.pak/characters/MasterHuAltportrait.jpg	22759	game data or archive member	not native code
-main.pak/images/ip/TL2.jp2	22697	game data or archive member	not native code
+main.pak/images/ip/TL2.jp2	22697	game data or archive member	used by the browser engine
 main.pak/trailer/trailer3.dat	22509	game data or archive member	not native code
 main.pak/fonts/NeoSansMedium12.txt	22277	game data or archive member	not native code
-main.pak/images/levels/splork3mask.jp2	22252	game data or archive member	not native code
-main.pak/images/ip/TR2.jp2	22230	game data or archive member	not native code
+main.pak/images/levels/splork3mask.jp2	22252	game data or archive member	used by the browser engine
+main.pak/images/ip/TR2.jp2	22230	game data or archive member	used by the browser engine
 main.pak/sounds/FireworkPop.ogg	22060	game data or archive member	not native code
-main.pak/images/levels/tombmask_.gif	22016	game data or archive member	not native code
+main.pak/images/levels/tombmask_.gif	22016	game data or archive member	used by the browser engine
 main.pak/images/levelselect/LevelSelector.jp2	21951	game data or archive member	not native code
 main.pak/images/trophy/HuPic.png	21944	game data or archive member	not native code
 main.pak/images/mainmenu/trophy_cup_menu_gold.png	21802	game data or archive member	not native code
 main.pak/characters/KatAltportrait.jpg	21692	game data or archive member	not native code
 main.pak/sounds/CreditsSpotlightOn.ogg	21526	game data or archive member	not native code
-main.pak/sounds/flipperbounce.ogg	21370	game data or archive member	not native code
+main.pak/sounds/flipperbounce.ogg	21370	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/MMLEFT.jp2	21365	game data or archive member	not native code
 main.pak/images/game/pulse_goal.jpg	21317	game data or archive member	not native code
-main.pak/images/levels/Firering2.jp2	21021	game data or archive member	not native code
+main.pak/images/levels/Firering2.jp2	21021	game data or archive member	used by the browser engine
 main.pak/fonts/ItalianOldStyleMT17_.gif	20715	game data or archive member	not native code
 main.pak/characters/CinderAltportrait.jpg	20674	game data or archive member	not native code
-main.pak/sounds/buckethit.ogg	20627	game data or archive member	not native code
+main.pak/sounds/buckethit.ogg	20627	game data or archive member	used by the browser engine
 main.pak/images/game/BOLTSTRIKE4.png	20615	game data or archive member	not native code
 main.pak/images/mainmenu/trophy_zen_menu_gold.png	20451	game data or archive member	not native code
 main.pak/images/loading/load2.jp2	20191	game data or archive member	not native code
-main.pak/images/ip/B.jp2	19888	game data or archive member	not native code
+main.pak/images/ip/B.jp2	19888	game data or archive member	used by the browser engine
 main.pak/characters/Owl.jpg	19850	game data or archive member	not native code
 main.pak/levels/cached_thumbnails/Tut4.jp2	19822	game data or archive member	not native code
 main.pak/levels/cached_thumbnails/Claude3.jp2	19820	game data or archive member	not native code
@@ -347,17 +347,17 @@ main.pak/images/levels/sunglow_.gif	19402	game data or archive member	not native
 main.pak/images/loading/load1bright_.gif	19375	game data or archive member	not native code
 main.pak/images/loading/load1_.gif	19375	game data or archive member	not native code
 main.pak/images/upsell/Blurb7.gif	19297	game data or archive member	not native code
-main.pak/images/levels/tombmask.jp2	19148	game data or archive member	not native code
+main.pak/images/levels/tombmask.jp2	19148	game data or archive member	used by the browser engine
 main.pak/images/game/flametrail.gif	19142	game data or archive member	not native code
 main.pak/sounds/sigh.ogg	19018	game data or archive member	not native code
-main.pak/images/ip/Fevermeter.jp2	18906	game data or archive member	not native code
+main.pak/images/ip/Fevermeter.jp2	18906	game data or archive member	used by the browser engine
 main.pak/characters/Dragon.jpg	18783	game data or archive member	not native code
-main.pak/images/game/SpookBall_.jpg	18761	game data or archive member	not native code
+main.pak/images/game/SpookBall_.jpg	18761	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Kattut.jp2	18746	game data or archive member	not native code
 main.pak/sounds/LoadLogoBuzzOn.ogg	18741	game data or archive member	not native code
 main.pak/images/game/RBucket.jp2	18580	game data or archive member	not native code
-main.pak/sounds/extremefever2.ogg	18505	game data or archive member	not native code
-main.pak/images/ip/TR1.jp2	18358	game data or archive member	not native code
+main.pak/sounds/extremefever2.ogg	18505	game data or archive member	used by the browser engine
+main.pak/images/ip/TR1.jp2	18358	game data or archive member	used by the browser engine
 main.pak/images/luckyspin/Random.gif	18312	game data or archive member	not native code
 main.pak/images/levels/tombglow_.gif	18287	game data or archive member	not native code
 main.pak/characters/TulaAltportrait.jpg	18144	game data or archive member	not native code
@@ -375,10 +375,10 @@ main.pak/images/credits/ace.png	17461	game data or archive member	not native cod
 main.pak/images/trophy/ClaudePic.png	17405	game data or archive member	not native code
 main.pak/trailer/trailerFever1.dat	17295	game data or archive member	not native code
 main.pak/images/game/flametrail_.gif	17249	game data or archive member	not native code
-main.pak/images/ip/TL1.jp2	17240	game data or archive member	not native code
+main.pak/images/ip/TL1.jp2	17240	game data or archive member	used by the browser engine
 main.pak/sounds/peghit_plus4b.ogg	17224	game data or archive member	not native code
 main.pak/images/credits/beethoven.gif	17184	game data or archive member	not native code
-main.pak/images/ip/L2.jp2	17181	game data or archive member	not native code
+main.pak/images/ip/L2.jp2	17181	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Daisy.jp2	17175	game data or archive member	not native code
 main.pak/images/credits/bjorn2.png	17135	game data or archive member	not native code
 main.pak/fonts/Level UP Font_layer1.gif	17034	game data or archive member	not native code
@@ -390,7 +390,7 @@ main.pak/images/upsell/Blurb6.gif	16606	game data or archive member	not native c
 main.pak/images/trophy/TrophyRoom_.gif	16462	game data or archive member	not native code
 main.pak/sounds/gapbonus1.ogg	16440	game data or archive member	not native code
 main.pak/images/dialog/brownbutton1.jpg	16362	game data or archive member	not native code
-main.pak/levels/trophy.cfg	16271	game data or archive member	not native code
+main.pak/levels/trophy.cfg	16271	game data or archive member	used by the browser engine
 main.pak/images/upsell/Blurb5.gif	16206	game data or archive member	not native code
 main.pak/images/upsell/Blurb4.gif	15858	game data or archive member	not native code
 main.pak/images/mainmenu/UNLOCK-PEGGLE_.jpg	15794	game data or archive member	not native code
@@ -412,14 +412,14 @@ main.pak/characters/Jack.jpg	14619	game data or archive member	not native code
 drm/common/fonts/_Arial12Bold.png	14492	game data or archive member	not native code
 main.pak/images/upsell/Blurb1.gif	14464	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/level10web.jp2	14246	game data or archive member	not native code
-main.pak/sounds/powerup.ogg	14230	game data or archive member	not native code
+main.pak/sounds/powerup.ogg	14230	game data or archive member	used by the browser engine
 main.pak/images/levels/speaker3.png	14187	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/tri.jp2	14141	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/PvZ01.jp2	14114	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/spinners.jp2	14112	game data or archive member	not native code
 drm/logo_.gif	14010	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/backspiral.jp2	13941	game data or archive member	not native code
-main.pak/images/ip/L1.jp2	13900	game data or archive member	not native code
+main.pak/images/ip/L1.jp2	13900	game data or archive member	used by the browser engine
 main.pak/fonts/NeoSansMedium14.txt	13620	game data or archive member	not native code
 main.pak/images/game/GBucket.jp2	13616	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/beans.jp2	13600	game data or archive member	not native code
@@ -430,9 +430,9 @@ main.pak/characters/Hamster.jpg	13546	game data or archive member	not native cod
 main.pak/images/levelselect/littlemaster.jp2	13532	game data or archive member	not native code
 main.pak/sounds/MnE_Dia_pos.ogg	13531	game data or archive member	not native code
 main.pak/images/levels/eyegem.png	13453	game data or archive member	not native code
-main.pak/images/levels/warren4bumpers.png	13453	game data or archive member	not native code
-main.pak/images/game/bonus100000.jp2	13221	game data or archive member	not native code
-main.pak/images/levels/m2_1.png	13213	game data or archive member	not native code
+main.pak/images/levels/warren4bumpers.png	13453	game data or archive member	used by the browser engine
+main.pak/images/game/bonus100000.jp2	13221	game data or archive member	used by the browser engine
+main.pak/images/levels/m2_1.png	13213	game data or archive member	used by the browser engine
 main.pak/images/levels/zenbumper.gif	13183	game data or archive member	not native code
 main.pak/fonts/OverloadGrad24.gif	13055	game data or archive member	not native code
 main.pak/images/trophy/SplorkPic.png	13033	game data or archive member	not native code
@@ -446,28 +446,28 @@ main.pak/characters/Feature_Jimi.jp2	12710	game data or archive member	not nativ
 levelpacks/z_spring.pak/levels/cached_thumbnails/pinwheels.jp2	12603	game data or archive member	not native code
 main.pak/fonts/Overload24.txt	12557	game data or archive member	not native code
 main.pak/images/upsell/Blurb8.gif	12555	game data or archive member	not native code
-main.pak/images/levels/m2_3.png	12534	game data or archive member	not native code
+main.pak/images/levels/m2_3.png	12534	game data or archive member	used by the browser engine
 main.pak/images/loading/Loaderlights.jpg	12514	game data or archive member	not native code
 main.pak/images/mainmenu/trophy_torch_menu_gold.png	12488	game data or archive member	not native code
 main.pak/images/levels/water3_.gif	12330	game data or archive member	not native code
 drm/common/scripts/LuaWidget.luc	12308	game data or archive member	not native code
-main.pak/images/levels/m2_4.png	12299	game data or archive member	not native code
+main.pak/images/levels/m2_4.png	12299	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Dragon.jp2	12277	game data or archive member	not native code
-main.pak/sounds/flipperdown.ogg	12258	game data or archive member	not native code
+main.pak/sounds/flipperdown.ogg	12258	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Fritz.jp2	12242	game data or archive member	not native code
 main.pak/images/trophy/spotlight.jpg	12183	game data or archive member	not native code
 main.pak/fonts/Button12.txt	12165	game data or archive member	not native code
 main.pak/fonts/newlevels.txt	12165	game data or archive member	not native code
-main.pak/images/levels/m2_2.png	12116	game data or archive member	not native code
+main.pak/images/levels/m2_2.png	12116	game data or archive member	used by the browser engine
 main.pak/trailer/TrailerFever.dat	12105	game data or archive member	not native code
 main.pak/trailer/trailerFever2.dat	12105	game data or archive member	not native code
 levelpacks/z_spring.pak/levels/cached_thumbnails/level15web.jp2	12080	game data or archive member	not native code
 main.pak/images/dialog/Connector.jpg	12024	game data or archive member	not native code
-main.pak/images/levels/dice2.png	11991	game data or archive member	not native code
-main.pak/characters/characters.cfg	11983	game data or archive member	not native code
+main.pak/images/levels/dice2.png	11991	game data or archive member	used by the browser engine
+main.pak/characters/characters.cfg	11983	game data or archive member	used by the browser engine
 main.pak/images/loading/nightslogo_moon_.gif	11966	game data or archive member	not native code
 main.pak/images/upsell/Swoosh.gif	11962	game data or archive member	not native code
-main.pak/images/levels/BumperA.jp2	11952	game data or archive member	not native code
+main.pak/images/levels/BumperA.jp2	11952	game data or archive member	used by the browser engine
 main.pak/images/screenframeright.jpg	11934	game data or archive member	not native code
 main.pak/images/trophy/JimmyPic.png	11884	game data or archive member	not native code
 main.pak/characters/Lobster.jpg	11832	game data or archive member	not native code
@@ -479,14 +479,14 @@ main.pak/images/trophy/trophy1.png	11520	game data or archive member	not native 
 main.pak/images/luckyspin/Random2_.gif	11491	game data or archive member	not native code
 main.pak/images/luckyspin/RandomON_.gif	11491	game data or archive member	not native code
 main.pak/images/luckyspin/Random_.gif	11491	game data or archive member	not native code
-main.pak/images/ip/BallOtron.jp2	11459	game data or archive member	not native code
+main.pak/images/ip/BallOtron.jp2	11459	game data or archive member	used by the browser engine
 main.pak/images/screenframeleft.jpg	11452	game data or archive member	not native code
 main.pak/images/screenframebottom.jpg	11444	game data or archive member	not native code
-main.pak/sounds/flipperup.ogg	11406	game data or archive member	not native code
-main.pak/images/levels/dice1.png	11395	game data or archive member	not native code
+main.pak/sounds/flipperup.ogg	11406	game data or archive member	used by the browser engine
+main.pak/images/levels/dice1.png	11395	game data or archive member	used by the browser engine
 main.pak/images/dialog/segment.jpg	11365	game data or archive member	not native code
-main.pak/sounds/ultra2.ogg	11352	game data or archive member	not native code
-main.pak/images/levels/roundgem.png	11291	game data or archive member	not native code
+main.pak/sounds/ultra2.ogg	11352	game data or archive member	used by the browser engine
+main.pak/images/levels/roundgem.png	11291	game data or archive member	used by the browser engine
 main.pak/images/levels/speaker4.png	11199	game data or archive member	not native code
 main.pak/characters/BjornAltPortrait2.jpg	11170	game data or archive member	not native code
 main.pak/characters/Horney.jpg	11117	game data or archive member	not native code
@@ -500,13 +500,13 @@ main.pak/images/loading/load3bright_.gif	10805	game data or archive member	not n
 main.pak/images/levelselect/LevelScreen_.jp2	10729	game data or archive member	not native code
 levelpacks/z_spring.pak/images/levels/guardian2.png	10686	game data or archive member	not native code
 main.pak/characters/Feature_Renfield.jp2	10666	game data or archive member	not native code
-main.pak/images/levels/redmarble.png	10632	game data or archive member	not native code
+main.pak/images/levels/redmarble.png	10632	game data or archive member	used by the browser engine
 main.pak/images/game/BOLTSTRIKE.gif	10630	game data or archive member	not native code
-main.pak/images/levels/greenmarble.png	10627	game data or archive member	not native code
-main.pak/images/levels/m4right.png	10573	game data or archive member	not native code
-main.pak/images/levels/bluemarble.png	10551	game data or archive member	not native code
-main.pak/images/levels/m4left.png	10501	game data or archive member	not native code
-main.pak/images/interface/backshadow_.jp2	10497	game data or archive member	not native code
+main.pak/images/levels/greenmarble.png	10627	game data or archive member	used by the browser engine
+main.pak/images/levels/m4right.png	10573	game data or archive member	used by the browser engine
+main.pak/images/levels/bluemarble.png	10551	game data or archive member	used by the browser engine
+main.pak/images/levels/m4left.png	10501	game data or archive member	used by the browser engine
+main.pak/images/interface/backshadow_.jp2	10497	game data or archive member	used by the browser engine
 main.pak/characters/Alien.jpg	10447	game data or archive member	not native code
 drm/common/fonts/_Arial9Bold.png	10368	game data or archive member	not native code
 main.pak/images/screenframetop.jpg	10360	game data or archive member	not native code
@@ -526,55 +526,55 @@ main.pak/images/credits/warren2.jp2	9849	game data or archive member	not native 
 main.pak/images/credits/cinder2.jp2	9841	game data or archive member	not native code
 main.pak/images/credits/danger2.jp2	9806	game data or archive member	not native code
 main.pak/sounds/button2.ogg	9737	game data or archive member	not native code
-main.pak/sounds/pegpop.ogg	9736	game data or archive member	not native code
+main.pak/sounds/pegpop.ogg	9736	game data or archive member	used by the browser engine
 main.pak/images/upsell/Swoosh_.gif	9725	game data or archive member	not native code
 license.txt	9661	game data or archive member	not native code
-main.pak/images/ip/R1.jp2	9646	game data or archive member	not native code
+main.pak/images/ip/R1.jp2	9646	game data or archive member	used by the browser engine
 main.pak/images/credits/danger1.jp2	9640	game data or archive member	not native code
-main.pak/images/game/bonus50000.jp2	9627	game data or archive member	not native code
+main.pak/images/game/bonus50000.jp2	9627	game data or archive member	used by the browser engine
 main.pak/fonts/arcade10.txt	9516	game data or archive member	not native code
 main.pak/images/trophy/BjornPic.png	9449	game data or archive member	not native code
 main.pak/images/credits/creditsbeethoven.jp2	9413	game data or archive member	not native code
 main.pak/images/credits/light.jp2	9391	game data or archive member	not native code
-main.pak/images/game/bonus25000.jp2	9364	game data or archive member	not native code
+main.pak/images/game/bonus25000.jp2	9364	game data or archive member	used by the browser engine
 drm/common/scripts/main.luc	9361	game data or archive member	not native code
-main.pak/images/levels/circusball.png	9360	game data or archive member	not native code
+main.pak/images/levels/circusball.png	9360	game data or archive member	used by the browser engine
 main.pak/images/credits/anarchy1.jp2	9344	game data or archive member	not native code
 main.pak/images/dialog/PlayButton2.jp2	9342	game data or archive member	not native code
 main.pak/images/trophy/TulaPic.png	9299	game data or archive member	not native code
 main.pak/fonts/ItalianOldStyleMT13.txt	9291	game data or archive member	not native code
-main.pak/levels/Kalah4.dat	9276	game data or archive member	not native code
+main.pak/levels/Kalah4.dat	9276	level file	every byte read by level_format.py
 drm/common/scripts/Screen.luc	9270	game data or archive member	not native code
 main.pak/fonts/silkscreen7.txt	9243	game data or archive member	not native code
 main.pak/images/credits/anarchy2.jp2	9221	game data or archive member	not native code
 main.pak/fonts/ItalianOldStyleMT17.txt	9207	game data or archive member	not native code
 main.pak/images/trophy/CinderPic.png	9203	game data or archive member	not native code
 main.pak/images/levels/unicall.jp2	9192	game data or archive member	not native code
-main.pak/images/levels/rightpool.png	9165	game data or archive member	not native code
+main.pak/images/levels/rightpool.png	9165	game data or archive member	used by the browser engine
 main.pak/characters/Feature_Bjorn.jp2	9080	game data or archive member	not native code
 main.pak/images/trophy/WarrenPic.png	9072	game data or archive member	not native code
 main.pak/fonts/argontight9.txt	9056	game data or archive member	not native code
 main.pak/fonts/mini76.txt	9055	game data or archive member	not native code
 main.pak/fonts/mini7condensed5.txt	9042	game data or archive member	not native code
 main.pak/fonts/silkscreen8.txt	9032	game data or archive member	not native code
-main.pak/sounds/button.ogg	9001	game data or archive member	not native code
-main.pak/images/levels/leftpool.png	8963	game data or archive member	not native code
+main.pak/sounds/button.ogg	9001	game data or archive member	used by the browser engine
+main.pak/images/levels/leftpool.png	8963	game data or archive member	used by the browser engine
 main.pak/sounds/MnE_Dia_n.ogg	8955	game data or archive member	not native code
-main.pak/images/levels/meter.png	8923	game data or archive member	not native code
+main.pak/images/levels/meter.png	8923	game data or archive member	used by the browser engine
 main.pak/images/trophy/SplorkPicHidden.png	8923	game data or archive member	not native code
 main.pak/images/trophy/MaruPic.png	8913	game data or archive member	not native code
-main.pak/images/levels/hu4bumpers.png	8898	game data or archive member	not native code
-main.pak/images/levels/pinkballoon.png	8861	game data or archive member	not native code
+main.pak/images/levels/hu4bumpers.png	8898	game data or archive member	used by the browser engine
+main.pak/images/levels/pinkballoon.png	8861	game data or archive member	used by the browser engine
 main.pak/images/levelselect/LevelScreenLeft.jpg	8840	game data or archive member	not native code
-main.pak/levels/Claude1.dat	8825	game data or archive member	not native code
+main.pak/levels/Claude1.dat	8825	level file	every byte read by level_format.py
 main.pak/sounds/BoardLevelTitleWoosh.ogg	8792	game data or archive member	not native code
 main.pak/sounds/BoardLevelTitleWooshOut.ogg	8792	game data or archive member	not native code
-main.pak/sounds/penalty.ogg	8792	game data or archive member	not native code
-main.pak/levels/Master1.dat	8776	game data or archive member	not native code
+main.pak/sounds/penalty.ogg	8792	game data or archive member	used by the browser engine
+main.pak/levels/Master1.dat	8776	level file	every byte read by level_format.py
 main.pak/images/dialog/stageprogress.jp2	8697	game data or archive member	not native code
 drm/common/fonts/_Arial10.png	8676	game data or archive member	not native code
-main.pak/images/game/bonus10000.jp2	8659	game data or archive member	not native code
-main.pak/images/ip/Shooter.jp2	8642	game data or archive member	not native code
+main.pak/images/game/bonus10000.jp2	8659	game data or archive member	used by the browser engine
+main.pak/images/ip/Shooter.jp2	8642	game data or archive member	used by the browser engine
 main.pak/images/trophy/RenfieldPic.png	8552	game data or archive member	not native code
 main.pak/images/credits/bowling.jp2	8526	game data or archive member	not native code
 main.pak/images/credits/splork.jp2	8484	game data or archive member	not native code
@@ -582,7 +582,7 @@ main.pak/images/credits/claude.jp2	8409	game data or archive member	not native c
 main.pak/fonts/OverloadGrad24.txt	8397	game data or archive member	not native code
 levelpacks/z_spring.pak/images/flake1.png	8368	game data or archive member	not native code
 main.pak/fonts/Tahoma8.txt	8295	game data or archive member	not native code
-main.pak/images/ip/R2.jp2	8218	game data or archive member	not native code
+main.pak/images/ip/R2.jp2	8218	game data or archive member	used by the browser engine
 main.pak/images/trophy/HuPicHidden.png	8206	game data or archive member	not native code
 main.pak/sounds/guncock.ogg	8191	game data or archive member	not native code
 main.pak/fonts/Bonk60.gif	8146	game data or archive member	not native code
@@ -608,10 +608,10 @@ main.pak/images/credits/chachacha2.jp2	7760	game data or archive member	not nati
 main.pak/images/game/lightningRodZap.png	7736	game data or archive member	not native code
 main.pak/images/trophy/ClaudePicHidden.png	7710	game data or archive member	not native code
 main.pak/images/credits/shocker1.jp2	7700	game data or archive member	not native code
-main.pak/images/levels/singhu_.gif	7678	game data or archive member	not native code
+main.pak/images/levels/singhu_.gif	7678	game data or archive member	used by the browser engine
 main.pak/fonts/Overload12.txt	7671	game data or archive member	not native code
 main.pak/fonts/Overload10.txt	7652	game data or archive member	not native code
-main.pak/images/game/bonus5000.jp2	7632	game data or archive member	not native code
+main.pak/images/game/bonus5000.jp2	7632	game data or archive member	used by the browser engine
 drm/common/scripts/Common.luc	7600	game data or archive member	not native code
 main.pak/images/dialog/Instructions4.jpg	7547	game data or archive member	not native code
 main.pak/images/dialog/PlayButton1.jp2	7520	game data or archive member	not native code
@@ -619,172 +619,172 @@ main.pak/images/levels/particlepink.png	7519	game data or archive member	not nat
 drm/common/scripts/Default.luc	7507	game data or archive member	not native code
 main.pak/sounds/aah.ogg	7472	game data or archive member	not native code
 main.pak/images/game/FEVERCAM.jp2	7467	game data or archive member	not native code
-main.pak/images/levels/triangleleft.png	7460	game data or archive member	not native code
-main.pak/sounds/peghit.ogg	7431	game data or archive member	not native code
+main.pak/images/levels/triangleleft.png	7460	game data or archive member	used by the browser engine
+main.pak/sounds/peghit.ogg	7431	game data or archive member	used by the browser engine
 main.pak/images/credits/ericart.jp2	7392	game data or archive member	not native code
-main.pak/images/levels/triangleright.png	7383	game data or archive member	not native code
+main.pak/images/levels/triangleright.png	7383	game data or archive member	used by the browser engine
 main.pak/images/credits/shocker2.jp2	7378	game data or archive member	not native code
 main.pak/images/credits/prehistoric.jp2	7356	game data or archive member	not native code
 main.pak/images/game/sparkle_large_red.jpg	7333	game data or archive member	not native code
 main.pak/images/mainmenu/UNLOCK-PEGGLE.gif	7303	game data or archive member	not native code
 main.pak/images/mainmenu/steam.png	7245	game data or archive member	not native code
-main.pak/images/game/brick.png	7206	game data or archive member	not native code
-main.pak/levels/Master4.dat	7202	game data or archive member	not native code
-main.pak/levels/Renfield3.dat	7184	game data or archive member	not native code
+main.pak/images/game/brick.png	7206	game data or archive member	used by the browser engine
+main.pak/levels/Master4.dat	7202	level file	every byte read by level_format.py
+main.pak/levels/Renfield3.dat	7184	level file	every byte read by level_format.py
 main.pak/images/upsell/PEG.jpg	7154	game data or archive member	not native code
-main.pak/images/levels/trianglecenter.png	7118	game data or archive member	not native code
-main.pak/sounds/miss.ogg	7098	game data or archive member	not native code
+main.pak/images/levels/trianglecenter.png	7118	game data or archive member	used by the browser engine
+main.pak/sounds/miss.ogg	7098	game data or archive member	used by the browser engine
 main.pak/fonts/CourierFinalDraft8.txt	7095	game data or archive member	not native code
 main.pak/images/mainmenu/flame2.png	7037	game data or archive member	not native code
 levelpacks/z_spring.pak/images/flame2.png	7037	game data or archive member	not native code
 main.pak/images/credits/kahla.jp2	7013	game data or archive member	not native code
 main.pak/images/dialog/Instructions1.jpg	6982	game data or archive member	not native code
-main.pak/images/luckyspin/HatON.gif	6976	game data or archive member	not native code
-main.pak/levels/Hu2.dat	6974	game data or archive member	not native code
+main.pak/images/luckyspin/HatON.gif	6976	game data or archive member	used by the browser engine
+main.pak/levels/Hu2.dat	6974	level file	every byte read by level_format.py
 main.pak/fonts/_overload24-outline.gif	6964	game data or archive member	not native code
-main.pak/levels/Tut5.dat	6913	game data or archive member	not native code
+main.pak/levels/Tut5.dat	6913	level file	every byte read by level_format.py
 drm/common/scripts/DProps.luc	6882	game data or archive member	not native code
 main.pak/images/game/blueribbon_.jp2	6873	game data or archive member	not native code
-main.pak/images/luckyspin/ExtraON.gif	6856	game data or archive member	not native code
+main.pak/images/luckyspin/ExtraON.gif	6856	game data or archive member	used by the browser engine
 drm/common/drm.xml	6790	game data or archive member	not native code
 main.pak/images/game/feverstar_blue.jpg	6751	game data or archive member	not native code
 levelpacks/z_spring.pak/images/decals/sundecal.png	6737	game data or archive member	not native code
 main.pak/images/credits/willy.jp2	6663	game data or archive member	not native code
-main.pak/images/levels/marina5bumper.png	6659	game data or archive member	not native code
+main.pak/images/levels/marina5bumper.png	6659	game data or archive member	used by the browser engine
 drm/common/images/ssframe.png	6653	game data or archive member	not native code
-main.pak/images/levels/lockpolygon.png	6652	game data or archive member	not native code
-main.pak/levels/Hu5.dat	6650	game data or archive member	not native code
+main.pak/images/levels/lockpolygon.png	6652	game data or archive member	used by the browser engine
+main.pak/levels/Hu5.dat	6650	level file	every byte read by level_format.py
 main.pak/images/credits/creditstar.png	6605	game data or archive member	not native code
-main.pak/images/levels/roundflame.png	6599	game data or archive member	not native code
-main.pak/images/levels/lockpolygonright.png	6557	game data or archive member	not native code
+main.pak/images/levels/roundflame.png	6599	game data or archive member	used by the browser engine
+main.pak/images/levels/lockpolygonright.png	6557	game data or archive member	used by the browser engine
 main.pak/images/loading/nightslogo_moon.jpg	6529	game data or archive member	not native code
-main.pak/levels/Master2.dat	6527	game data or archive member	not native code
+main.pak/levels/Master2.dat	6527	level file	every byte read by level_format.py
 main.pak/images/game/cornerjimmy.jp2	6517	game data or archive member	not native code
 levelpacks/z_spring.pak/images/decals/sundecal2.png	6512	game data or archive member	not native code
 main.pak/images/credits/science1.jp2	6476	game data or archive member	not native code
 main.pak/images/credits/science2.jp2	6466	game data or archive member	not native code
-main.pak/levels/Hu3.dat	6447	game data or archive member	not native code
+main.pak/levels/Hu3.dat	6447	level file	every byte read by level_format.py
 main.pak/images/game/lightningRodOn.png	6446	game data or archive member	not native code
-main.pak/images/game/lightningRod.png	6438	game data or archive member	not native code
-main.pak/levels/Renfield4.dat	6436	game data or archive member	not native code
+main.pak/images/game/lightningRod.png	6438	game data or archive member	used by the browser engine
+main.pak/levels/Renfield4.dat	6436	level file	every byte read by level_format.py
 main.pak/images/game/pulse_normal.jpg	6434	game data or archive member	not native code
-main.pak/images/luckyspin/TripleON.gif	6427	game data or archive member	not native code
-main.pak/images/ip/ShooterOrb.jp2	6426	game data or archive member	not native code
+main.pak/images/luckyspin/TripleON.gif	6427	game data or archive member	used by the browser engine
+main.pak/images/ip/ShooterOrb.jp2	6426	game data or archive member	used by the browser engine
 main.pak/images/credits/warren.jp2	6422	game data or archive member	not native code
 main.pak/images/levelselect/mastar.png	6413	game data or archive member	not native code
 drm/common/scripts/LuaApp.luc	6333	game data or archive member	not native code
 main.pak/fonts/NeoSansMedium12_layer0_.gif	6320	game data or archive member	not native code
 drm/common/scripts/Bullets.luc	6307	game data or archive member	not native code
-main.pak/levels/Cinder2.dat	6297	game data or archive member	not native code
+main.pak/levels/Cinder2.dat	6297	level file	every byte read by level_format.py
 main.pak/images/game/PAUSED.gif	6287	game data or archive member	not native code
-main.pak/sounds/scorecounter.ogg	6271	game data or archive member	not native code
+main.pak/sounds/scorecounter.ogg	6271	game data or archive member	used by the browser engine
 main.pak/images/credits/kahla2.jp2	6270	game data or archive member	not native code
-main.pak/images/levels/vanmask1.jp2	6205	game data or archive member	not native code
-main.pak/images/levels/flame3_.gif	6134	game data or archive member	not native code
+main.pak/images/levels/vanmask1.jp2	6205	game data or archive member	used by the browser engine
+main.pak/images/levels/flame3_.gif	6134	game data or archive member	used by the browser engine
 main.pak/characters/Charactershadows.gif	6090	game data or archive member	not native code
 main.pak/sounds/SpeechBubblePopup.ogg	6058	game data or archive member	not native code
 main.pak/images/trophy/rightpoint.png	6051	game data or archive member	not native code
 main.pak/images/game/UEFglow.jp2	6034	game data or archive member	not native code
-main.pak/levels/Kalah2.dat	5997	game data or archive member	not native code
-main.pak/images/luckyspin/RandomON.gif	5959	game data or archive member	not native code
-main.pak/levels/Kalah3.dat	5932	game data or archive member	not native code
+main.pak/levels/Kalah2.dat	5997	level file	every byte read by level_format.py
+main.pak/images/luckyspin/RandomON.gif	5959	game data or archive member	used by the browser engine
+main.pak/levels/Kalah3.dat	5932	level file	every byte read by level_format.py
 main.pak/images/trophy/bottompoint.png	5931	game data or archive member	not native code
 main.pak/images/credits/ticker2.png	5914	game data or archive member	not native code
 levelpacks/z_spring.pak/images/smokepuff.png	5880	game data or archive member	not native code
-main.pak/levels/Splork2.dat	5875	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/tri.dat	5865	game data or archive member	not native code
+main.pak/levels/Splork2.dat	5875	level file	every byte read by level_format.py
+levelpacks/z_spring.pak/levels/tri.dat	5865	level file	every byte read by level_format.py
 main.pak/fonts/_overload24.gif	5861	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/spinners.dat	5852	game data or archive member	not native code
-main.pak/images/interface/FBfreeball.gif	5784	game data or archive member	not native code
-main.pak/levels/Cinder4.dat	5713	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/spinners.dat	5852	level file	every byte read by level_format.py
+main.pak/images/interface/FBfreeball.gif	5784	game data or archive member	used by the browser engine
+main.pak/levels/Cinder4.dat	5713	level file	every byte read by level_format.py
 main.pak/images/game/feverscoretop_.gif	5711	game data or archive member	not native code
 main.pak/sounds/tone.ogg	5667	game data or archive member	not native code
-main.pak/images/levels/vanmask2.jp2	5642	game data or archive member	not native code
-main.pak/levels/Warren3.dat	5639	game data or archive member	not native code
+main.pak/images/levels/vanmask2.jp2	5642	game data or archive member	used by the browser engine
+main.pak/levels/Warren3.dat	5639	level file	every byte read by level_format.py
 main.pak/images/credits/beethoven_.gif	5634	game data or archive member	not native code
-main.pak/levels/Jimmy2.dat	5579	game data or archive member	not native code
-main.pak/levels/Splork1.dat	5577	game data or archive member	not native code
-main.pak/levels/Renfield5.dat	5572	game data or archive member	not native code
+main.pak/levels/Jimmy2.dat	5579	level file	every byte read by level_format.py
+main.pak/levels/Splork1.dat	5577	level file	every byte read by level_format.py
+main.pak/levels/Renfield5.dat	5572	level file	every byte read by level_format.py
 main.pak/images/game/feverstar_green.jpg	5546	game data or archive member	not native code
 main.pak/images/game/jimmybubble.gif	5543	game data or archive member	not native code
 properties/partner_logo.jpg	5499	game data or archive member	not native code
-main.pak/images/levels/cinder2left.png	5495	game data or archive member	not native code
-main.pak/images/levels/cinder2right.png	5426	game data or archive member	not native code
-main.pak/levels/Hu4.dat	5424	game data or archive member	not native code
+main.pak/images/levels/cinder2left.png	5495	game data or archive member	used by the browser engine
+main.pak/images/levels/cinder2right.png	5426	game data or archive member	used by the browser engine
+main.pak/levels/Hu4.dat	5424	level file	every byte read by level_format.py
 drm/common/fonts/Arial10Bold.txt	5420	game data or archive member	not native code
 main.pak/images/levelselect/LevelScreenRight.jp2	5411	game data or archive member	not native code
 main.pak/fonts/NeoSansMedium12_layer1_.gif	5402	game data or archive member	not native code
 main.pak/sounds/tonelo.ogg	5402	game data or archive member	not native code
-main.pak/levels/Warren5.dat	5393	game data or archive member	not native code
+main.pak/levels/Warren5.dat	5393	level file	every byte read by level_format.py
 drm/common/fonts/Arial10.txt	5386	game data or archive member	not native code
 drm/common/fonts/Arial9.txt	5383	game data or archive member	not native code
-main.pak/levels/Jimmy5.dat	5380	game data or archive member	not native code
+main.pak/levels/Jimmy5.dat	5380	level file	every byte read by level_format.py
 main.pak/images/levels/water1.png	5364	game data or archive member	not native code
 levelpacks/z_spring.pak/images/water1.png	5364	game data or archive member	not native code
 levelpacks/z_spring.pak/z_spring.cfg	5351	game data or archive member	not native code
-main.pak/images/levels/bobbyhat.png	5329	game data or archive member	not native code
+main.pak/images/levels/bobbyhat.png	5329	game data or archive member	used by the browser engine
 main.pak/images/story/bigsparkle_.gif	5316	game data or archive member	not native code
 main.pak/images/upsell/BALL.jpg	5310	game data or archive member	not native code
-main.pak/levels/Cinder1.dat	5296	game data or archive member	not native code
-main.pak/images/game/ballpeg.jpg	5259	game data or archive member	not native code
-main.pak/levels/Splork3.dat	5256	game data or archive member	not native code
-main.pak/levels/Kalah5.dat	5254	game data or archive member	not native code
+main.pak/levels/Cinder1.dat	5296	level file	every byte read by level_format.py
+main.pak/images/game/ballpeg.jpg	5259	game data or archive member	used by the browser engine
+main.pak/levels/Splork3.dat	5256	level file	every byte read by level_format.py
+main.pak/levels/Kalah5.dat	5254	level file	every byte read by level_format.py
 main.pak/fonts/Overload16Outline_.png	5205	game data or archive member	not native code
 main.pak/images/levelselect/RandomButton.jp2	5205	game data or archive member	not native code
 main.pak/images/credits/ticker1.png	5201	game data or archive member	not native code
 main.pak/images/trophy/TulaPicHidden.png	5201	game data or archive member	not native code
 main.pak/images/credits/creditcloud.png	5181	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/level10web.dat	5174	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/level10web.dat	5174	level file	every byte read by level_format.py
 main.pak/images/game/Masterbadge_.jp2	5168	game data or archive member	not native code
 drm/common/images/btn_buynow2.gif	5163	game data or archive member	not native code
 main.pak/images/loading/SunsetBG.jpg	5135	game data or archive member	not native code
-main.pak/levels/Tut1.dat	5122	game data or archive member	not native code
-main.pak/images/levels/flame2_.gif	5111	game data or archive member	not native code
+main.pak/levels/Tut1.dat	5122	level file	every byte read by level_format.py
+main.pak/images/levels/flame2_.gif	5111	game data or archive member	used by the browser engine
 main.pak/images/game/ballpegcb.jpg	5104	game data or archive member	not native code
 main.pak/fonts/Button12_Outline_.gif	5097	game data or archive member	not native code
-main.pak/levels/Claude3.dat	5081	game data or archive member	not native code
-main.pak/levels/Jimmy1.dat	5078	game data or archive member	not native code
+main.pak/levels/Claude3.dat	5081	level file	every byte read by level_format.py
+main.pak/levels/Jimmy1.dat	5078	level file	every byte read by level_format.py
 main.pak/images/levels/twinkle1.png	5067	game data or archive member	not native code
 levelpacks/z_spring.pak/images/twinkle1.png	5067	game data or archive member	not native code
 main.pak/images/trophy/TableBottom.png	5062	game data or archive member	not native code
 drm/common/images/btn_continue2.gif	5045	game data or archive member	not native code
-main.pak/levels/Tut2.dat	5035	game data or archive member	not native code
-main.pak/levels/Kalah1.dat	5020	game data or archive member	not native code
-main.pak/levels/Warren2.dat	4999	game data or archive member	not native code
+main.pak/levels/Tut2.dat	5035	level file	every byte read by level_format.py
+main.pak/levels/Kalah1.dat	5020	level file	every byte read by level_format.py
+main.pak/levels/Warren2.dat	4999	level file	every byte read by level_format.py
 main.pak/images/interface/cannon.gif	4922	game data or archive member	not native code
-main.pak/levels/Tilt.dat	4922	game data or archive member	not native code
-main.pak/levels/Jimmy3.dat	4910	game data or archive member	not native code
-main.pak/images/luckyspin/Spinner_.jpg	4908	game data or archive member	not native code
-main.pak/images/levels/flame1_.gif	4890	game data or archive member	not native code
+main.pak/levels/Tilt.dat	4922	level file	every byte read by level_format.py
+main.pak/levels/Jimmy3.dat	4910	level file	every byte read by level_format.py
+main.pak/images/luckyspin/Spinner_.jpg	4908	game data or archive member	used by the browser engine
+main.pak/images/levels/flame1_.gif	4890	game data or archive member	used by the browser engine
 main.pak/images/screenframeleft_.gif	4888	game data or archive member	not native code
 drm/common/images/btn_finish2.gif	4882	game data or archive member	not native code
-main.pak/levels/Tut3.dat	4870	game data or archive member	not native code
+main.pak/levels/Tut3.dat	4870	level file	every byte read by level_format.py
 main.pak/images/trophy/bottomleft.png	4867	game data or archive member	not native code
 main.pak/images/dialog/Purplebutton.jpg	4861	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/flowers18.dat	4842	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/flowers18.dat	4842	level file	every byte read by level_format.py
 main.pak/images/levels/frogshot.png	4834	game data or archive member	not native code
 levelpacks/z_spring.pak/images/frogshot.png	4834	game data or archive member	not native code
-main.pak/levels/Hu1.dat	4816	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/level14web.dat	4816	game data or archive member	not native code
-main.pak/levels/Renfield1.dat	4776	game data or archive member	not native code
+main.pak/levels/Hu1.dat	4816	level file	every byte read by level_format.py
+levelpacks/z_spring.pak/levels/level14web.dat	4816	level file	every byte read by level_format.py
+main.pak/levels/Renfield1.dat	4776	level file	every byte read by level_format.py
 main.pak/images/dialog/Button3.gif	4773	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/pinwheels.dat	4757	game data or archive member	not native code
-main.pak/levels/Tula2.dat	4751	game data or archive member	not native code
-main.pak/levels/Claude5.dat	4718	game data or archive member	not native code
-main.pak/levels/Cinder5.dat	4707	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/beans.dat	4699	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/pinwheels.dat	4757	level file	every byte read by level_format.py
+main.pak/levels/Tula2.dat	4751	level file	every byte read by level_format.py
+main.pak/levels/Claude5.dat	4718	level file	every byte read by level_format.py
+main.pak/levels/Cinder5.dat	4707	level file	every byte read by level_format.py
+levelpacks/z_spring.pak/levels/beans.dat	4699	level file	every byte read by level_format.py
 drm/common/images/btn_play2.gif	4699	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/level15web.dat	4689	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/Copy of PvZ01.dat	4686	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/PvZ01.dat	4686	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/level15web.dat	4689	level file	every byte read by level_format.py
+levelpacks/z_spring.pak/levels/Copy of PvZ01.dat	4686	level file	every byte read by level_format.py
+levelpacks/z_spring.pak/levels/PvZ01.dat	4686	level file	every byte read by level_format.py
 main.pak/images/levels/particleorangeMedRound.png	4684	game data or archive member	not native code
-main.pak/levels/Tut4.dat	4677	game data or archive member	not native code
-main.pak/images/levels/flame2.jp2	4668	game data or archive member	not native code
+main.pak/levels/Tut4.dat	4677	level file	every byte read by level_format.py
+main.pak/images/levels/flame2.jp2	4668	game data or archive member	used by the browser engine
 main.pak/fonts/_overload24-gradient.gif	4663	game data or archive member	not native code
 main.pak/images/trophy/bottomright.png	4650	game data or archive member	not native code
-levelpacks/z_spring.pak/levels/backspiral.dat	4650	game data or archive member	not native code
+levelpacks/z_spring.pak/levels/backspiral.dat	4650	level file	every byte read by level_format.py
 main.pak/images/screenframeright_.gif	4649	game data or archive member	not native code
-main.pak/levels/Claude4.dat	4592	game data or archive member	not native code
+main.pak/levels/Claude4.dat	4592	level file	every byte read by level_format.py
 main.pak/fonts/Overload16_.png	4570	game data or archive member	not native code
 main.pak/images/levels/twitcheye1.png	4569	game data or archive member	not native code
 main.pak/images/levels/flame4.png	4567	game data or archive member	not native code
@@ -792,96 +792,96 @@ main.pak/images/mainmenu/flame4.png	4567	game data or archive member	not native 
 levelpacks/z_spring.pak/images/flame4.png	4567	game data or archive member	not native code
 main.pak/sounds/dinghi.ogg	4566	game data or archive member	not native code
 main.pak/sounds/tonehi.ogg	4566	game data or archive member	not native code
-main.pak/images/levels/flame3.jp2	4556	game data or archive member	not native code
+main.pak/images/levels/flame3.jp2	4556	game data or archive member	used by the browser engine
 drm/common/images/btn_buynow.gif	4467	game data or archive member	not native code
-main.pak/levels/Tula1.dat	4423	game data or archive member	not native code
+main.pak/levels/Tula1.dat	4423	level file	every byte read by level_format.py
 main.pak/images/trophy/topright.png	4412	game data or archive member	not native code
 main.pak/images/game/grittyblurry.png	4403	game data or archive member	not native code
-main.pak/images/levels/flame1.jp2	4396	game data or archive member	not native code
+main.pak/images/levels/flame1.jp2	4396	game data or archive member	used by the browser engine
 drm/common/images/btn_continue.gif	4391	game data or archive member	not native code
 main.pak/images/trophy/topleft.png	4352	game data or archive member	not native code
-main.pak/images/interface/RGlass_.gif	4329	game data or archive member	not native code
-main.pak/levels/Claude2.dat	4319	game data or archive member	not native code
+main.pak/images/interface/RGlass_.gif	4329	game data or archive member	used by the browser engine
+main.pak/levels/Claude2.dat	4319	level file	every byte read by level_format.py
 main.pak/sounds/Typing.ogg	4317	game data or archive member	not native code
 main.pak/images/levels/twitcheye2.png	4313	game data or archive member	not native code
 main.pak/images/loading/firefly1.png	4298	game data or archive member	not native code
 main.pak/images/game/PyramidPower.gif	4291	game data or archive member	not native code
-main.pak/images/levels/twirlp.png	4282	game data or archive member	not native code
-main.pak/images/levels/twirl.png	4267	game data or archive member	not native code
-main.pak/levels/Splork5.dat	4266	game data or archive member	not native code
+main.pak/images/levels/twirlp.png	4282	game data or archive member	used by the browser engine
+main.pak/images/levels/twirl.png	4267	game data or archive member	used by the browser engine
+main.pak/levels/Splork5.dat	4266	level file	every byte read by level_format.py
 main.pak/images/loading/firefly0.png	4262	game data or archive member	not native code
 main.pak/images/levels/greendot2.png	4204	game data or archive member	not native code
-main.pak/levels/Bjorn2.dat	4177	game data or archive member	not native code
-main.pak/images/levels/swingbumper.png	4171	game data or archive member	not native code
+main.pak/levels/Bjorn2.dat	4177	level file	every byte read by level_format.py
+main.pak/images/levels/swingbumper.png	4171	game data or archive member	used by the browser engine
 main.pak/images/levels/infinity1.png	4161	game data or archive member	not native code
-main.pak/levels/Warren1.dat	4159	game data or archive member	not native code
+main.pak/levels/Warren1.dat	4159	level file	every byte read by level_format.py
 main.pak/images/dialog/Ok.jp2	4156	game data or archive member	not native code
 main.pak/images/levels/twitcheye3.png	4156	game data or archive member	not native code
 main.pak/images/game/tinyaced.jp2	4138	game data or archive member	not native code
-main.pak/levels/Tula3.dat	4137	game data or archive member	not native code
+main.pak/levels/Tula3.dat	4137	level file	every byte read by level_format.py
 main.pak/images/game/jimmybubble_.jp2	4131	game data or archive member	not native code
 main.pak/images/trophy/leftpoint.png	4127	game data or archive member	not native code
 main.pak/sounds/Typing2.ogg	4079	game data or archive member	not native code
 main.pak/sounds/tonesuperhi.ogg	4073	game data or archive member	not native code
-main.pak/images/game/UEF_.gif	4052	game data or archive member	not native code
+main.pak/images/game/UEF_.gif	4052	game data or archive member	used by the browser engine
 drm/common/images/btn_finish.gif	4044	game data or archive member	not native code
-main.pak/levels/Splork4.dat	4043	game data or archive member	not native code
-main.pak/levels/Tula5.dat	4025	game data or archive member	not native code
+main.pak/levels/Splork4.dat	4043	level file	every byte read by level_format.py
+main.pak/levels/Tula5.dat	4025	level file	every byte read by level_format.py
 main.pak/images/trophy/trophybutton_.png	4019	game data or archive member	not native code
 main.pak/images/mainmenu/MMRIGHT_.gif	4016	game data or archive member	not native code
-main.pak/levels/Renfield2.dat	3974	game data or archive member	not native code
-main.pak/levels/Tula4.dat	3967	game data or archive member	not native code
-main.pak/levels/Master3.dat	3954	game data or archive member	not native code
+main.pak/levels/Renfield2.dat	3974	level file	every byte read by level_format.py
+main.pak/levels/Tula4.dat	3967	level file	every byte read by level_format.py
+main.pak/levels/Master3.dat	3954	level file	every byte read by level_format.py
 main.pak/images/trophy/toppoint.png	3953	game data or archive member	not native code
 main.pak/images/trophy/MaruPicHidden.png	3951	game data or archive member	not native code
 main.pak/images/levels/blackdot.png	3935	game data or archive member	not native code
-main.pak/images/levels/darkswirl2.png	3921	game data or archive member	not native code
-main.pak/images/levels/LobsterclawR.jpg	3902	game data or archive member	not native code
+main.pak/images/levels/darkswirl2.png	3921	game data or archive member	used by the browser engine
+main.pak/images/levels/LobsterclawR.jpg	3902	game data or archive member	used by the browser engine
 main.pak/images/levelselect/Nextbutton.jp2	3902	game data or archive member	not native code
 drm/common/images/btn_play.gif	3888	game data or archive member	not native code
 main.pak/images/dialog/replaytop.jpg	3848	game data or archive member	not native code
 main.pak/images/levels/greenring.png	3839	game data or archive member	not native code
 main.pak/images/levels/greendot3.png	3838	game data or archive member	not native code
-main.pak/images/levels/LobsterclawL.jpg	3823	game data or archive member	not native code
+main.pak/images/levels/LobsterclawL.jpg	3823	game data or archive member	used by the browser engine
 main.pak/images/levelselect/Backbutton.jp2	3794	game data or archive member	not native code
-main.pak/levels/Warren4.dat	3789	game data or archive member	not native code
+main.pak/levels/Warren4.dat	3789	level file	every byte read by level_format.py
 main.pak/images/interface/FBPOINTS.gif	3783	game data or archive member	not native code
 main.pak/images/game/lightningRodRing.png	3762	game data or archive member	not native code
 main.pak/sounds/multiball.ogg	3754	game data or archive member	not native code
 main.pak/images/levels/darkswirl.png	3730	game data or archive member	not native code
-main.pak/images/levels/m4middle.jp2	3728	game data or archive member	not native code
+main.pak/images/levels/m4middle.jp2	3728	game data or archive member	used by the browser engine
 main.pak/images/game/brickcb.gif	3710	game data or archive member	not native code
 drm/common/images/btn_play3.gif	3696	game data or archive member	not native code
 main.pak/images/trophy/BjornPicHidden.png	3646	game data or archive member	not native code
-main.pak/levels/Jimmy4.dat	3633	game data or archive member	not native code
-main.pak/images/luckyspin/Arrow.jpg	3616	game data or archive member	not native code
-main.pak/levels/Bjorn5.dat	3615	game data or archive member	not native code
+main.pak/levels/Jimmy4.dat	3633	level file	every byte read by level_format.py
+main.pak/images/luckyspin/Arrow.jpg	3616	game data or archive member	used by the browser engine
+main.pak/levels/Bjorn5.dat	3615	level file	every byte read by level_format.py
 main.pak/images/loading/sparklez.png	3602	game data or archive member	not native code
 main.pak/fonts/Button12_Grad_.gif	3598	game data or archive member	not native code
 main.pak/fonts/Overload12Outline_.png	3565	game data or archive member	not native code
 main.pak/images/levels/spark.png	3550	game data or archive member	not native code
 main.pak/images/game/Super.png	3482	game data or archive member	not native code
 main.pak/images/game/cape.png	3475	game data or archive member	not native code
-main.pak/images/levels/inhale.jp2	3474	game data or archive member	not native code
+main.pak/images/levels/inhale.jp2	3474	game data or archive member	used by the browser engine
 main.pak/fonts/button12_.gif	3441	game data or archive member	not native code
 main.pak/fonts/Overload12_.png	3425	game data or archive member	not native code
 main.pak/images/trophy/sparklez.png	3410	game data or archive member	not native code
-main.pak/levels/Master5.dat	3383	game data or archive member	not native code
+main.pak/levels/Master5.dat	3383	level file	every byte read by level_format.py
 main.pak/sounds/flip2.ogg	3370	game data or archive member	not native code
-main.pak/levels/Bjorn4.dat	3354	game data or archive member	not native code
-main.pak/sounds/flip.ogg	3349	game data or archive member	not native code
+main.pak/levels/Bjorn4.dat	3354	level file	every byte read by level_format.py
+main.pak/sounds/flip.ogg	3349	game data or archive member	used by the browser engine
 main.pak/images/trophy/WarrenPicHidden.png	3334	game data or archive member	not native code
-main.pak/images/ip/BallOtron_.gif	3329	game data or archive member	not native code
+main.pak/images/ip/BallOtron_.gif	3329	game data or archive member	used by the browser engine
 main.pak/images/game/sparkle_medium.jpg	3328	game data or archive member	not native code
 main.pak/images/dialog/Button1_.jpg	3322	game data or archive member	not native code
 main.pak/images/levels/greendot1.png	3300	game data or archive member	not native code
-main.pak/images/ip/ShooterOrb_.gif	3279	game data or archive member	not native code
+main.pak/images/ip/ShooterOrb_.gif	3279	game data or archive member	used by the browser engine
 main.pak/images/credits/creditstars.png	3268	game data or archive member	not native code
-main.pak/images/game/MagicHat_.png	3265	game data or archive member	not native code
+main.pak/images/game/MagicHat_.png	3265	game data or archive member	used by the browser engine
 main.pak/images/trophy/left.png	3217	game data or archive member	not native code
 main.pak/images/screenframebottom_.gif	3197	game data or archive member	not native code
 main.pak/images/mainmenu/Bicycle.png	3187	game data or archive member	not native code
-main.pak/levels/Bjorn3.dat	3179	game data or archive member	not native code
+main.pak/levels/Bjorn3.dat	3179	level file	every byte read by level_format.py
 main.pak/images/game/coinhilight.gif	3171	game data or archive member	not native code
 main.pak/fonts/Overload32.gif	3146	game data or archive member	not native code
 main.pak/images/screenframetop_.gif	3134	game data or archive member	not native code
@@ -900,19 +900,19 @@ main.pak/fonts/Overload10_.png	3014	game data or archive member	not native code
 main.pak/images/interface/FBLightup.jp2	3011	game data or archive member	not native code
 main.pak/images/mainmenu/flame1.png	3004	game data or archive member	not native code
 levelpacks/z_spring.pak/images/flame1.png	3004	game data or archive member	not native code
-main.pak/levels/Cinder3.dat	2987	game data or archive member	not native code
+main.pak/levels/Cinder3.dat	2987	level file	every byte read by level_format.py
 main.pak/images/mainmenu/MMLEFT_.gif	2986	game data or archive member	not native code
 main.pak/fonts/Overload11.txt	2976	game data or archive member	not native code
 main.pak/images/trophy/CinderPicHidden.png	2943	game data or archive member	not native code
-main.pak/images/levels/catchercover.gif	2927	game data or archive member	not native code
-main.pak/images/levels/middle.png	2927	game data or archive member	not native code
+main.pak/images/levels/catchercover.gif	2927	game data or archive member	used by the browser engine
+main.pak/images/levels/middle.png	2927	game data or archive member	used by the browser engine
 main.pak/images/trophy/top.png	2927	game data or archive member	not native code
 main.pak/images/trophy/bottom.png	2905	game data or archive member	not native code
 main.pak/images/trophy/TutPicHidden.png	2888	game data or archive member	not native code
-main.pak/images/levels/topbottom.png	2880	game data or archive member	not native code
-main.pak/images/levels/bottombottom.png	2879	game data or archive member	not native code
-main.pak/images/levels/bottomtop.png	2879	game data or archive member	not native code
-main.pak/images/levels/toptop.png	2878	game data or archive member	not native code
+main.pak/images/levels/topbottom.png	2880	game data or archive member	used by the browser engine
+main.pak/images/levels/bottombottom.png	2879	game data or archive member	used by the browser engine
+main.pak/images/levels/bottomtop.png	2879	game data or archive member	used by the browser engine
+main.pak/images/levels/toptop.png	2878	game data or archive member	used by the browser engine
 main.pak/images/game/coin_.gif	2877	game data or archive member	not native code
 main.pak/images/trophy/JimmyPicHidden.png	2863	game data or archive member	not native code
 main.pak/images/levels/tombglow.jp2	2848	game data or archive member	not native code
@@ -922,30 +922,30 @@ drm/esrb.gif	2814	game data or archive member	not native code
 main.pak/images/levelselect/LevelSelector_.jp2	2783	game data or archive member	not native code
 main.pak/images/dialog/Slider.gif	2763	game data or archive member	not native code
 main.pak/images/levelselect/littlemaster_.jp2	2763	game data or archive member	not native code
-main.pak/images/levels/m4middle_.gif	2752	game data or archive member	not native code
-main.pak/images/levels/inhale_.gif	2737	game data or archive member	not native code
-main.pak/levels/_base.dat	2735	game data or archive member	not native code
-main.pak/levels/Bjorn1.dat	2734	game data or archive member	not native code
+main.pak/images/levels/m4middle_.gif	2752	game data or archive member	used by the browser engine
+main.pak/images/levels/inhale_.gif	2737	game data or archive member	used by the browser engine
+main.pak/levels/_base.dat	2735	level file	every byte read by level_format.py
+main.pak/levels/Bjorn1.dat	2734	level file	every byte read by level_format.py
 main.pak/fonts/Overload10Outline_.png	2727	game data or archive member	not native code
 main.pak/images/game/PAUSED_.jpg	2721	game data or archive member	not native code
 main.pak/images/ip/Seams.gif	2645	game data or archive member	not native code
 main.pak/images/game/DefOuterPeg.gif	2595	game data or archive member	not native code
-main.pak/images/levels/BumperB.jp2	2583	game data or archive member	not native code
+main.pak/images/levels/BumperB.jp2	2583	game data or archive member	used by the browser engine
 main.pak/images/dialog/Button3_.jpg	2551	game data or archive member	not native code
 main.pak/images/dialog/menubutton.jpg	2492	game data or archive member	not native code
-main.pak/images/ip/LWindow.jp2	2471	game data or archive member	not native code
+main.pak/images/ip/LWindow.jp2	2471	game data or archive member	used by the browser engine
 main.pak/images/loading/loadbar_.gif	2466	game data or archive member	not native code
 main.pak/images/dialog/Randomgif.gif	2438	game data or archive member	not native code
 main.pak/images/levelselect/Locked.gif	2437	game data or archive member	not native code
-main.pak/images/ip/RWindow.jp2	2407	game data or archive member	not native code
+main.pak/images/ip/RWindow.jp2	2407	game data or archive member	used by the browser engine
 drm/common/scripts/Consts.luc	2396	game data or archive member	not native code
-main.pak/images/interface/Feverbars.gif	2373	game data or archive member	not native code
+main.pak/images/interface/Feverbars.gif	2373	game data or archive member	used by the browser engine
 main.pak/images/game/bonusglow_blue.jpg	2363	game data or archive member	not native code
-main.pak/images/levels/vanmask2_.gif	2363	game data or archive member	not native code
+main.pak/images/levels/vanmask2_.gif	2363	game data or archive member	used by the browser engine
 main.pak/images/trophy/6.png	2363	game data or archive member	not native code
 main.pak/images/game/bonusglow_green.jpg	2359	game data or archive member	not native code
 main.pak/images/adventure/RestartOverlay.gif	2356	game data or archive member	not native code
-main.pak/images/luckyspin/RandomON_.jpg	2344	game data or archive member	not native code
+main.pak/images/luckyspin/RandomON_.jpg	2344	game data or archive member	used by the browser engine
 main.pak/images/game/ember.gif	2311	game data or archive member	not native code
 main.pak/characters/feature_random.gif	2304	game data or archive member	not native code
 main.pak/images/levels/water3.jp2	2302	game data or archive member	not native code
@@ -953,37 +953,37 @@ main.pak/fonts/Bonk60_.gif	2272	game data or archive member	not native code
 main.pak/images/levels/sunglow.jp2	2269	game data or archive member	not native code
 main.pak/images/game/spacebubble.jpg	2264	game data or archive member	not native code
 main.pak/images/game/coinhilight_.jpg	2262	game data or archive member	not native code
-main.pak/images/levels/CatcherA.jp2	2220	game data or archive member	not native code
+main.pak/images/levels/CatcherA.jp2	2220	game data or archive member	used by the browser engine
 main.pak/fonts/Overload11_.gif	2203	game data or archive member	not native code
-main.pak/images/luckyspin/TripleON_.jpg	2160	game data or archive member	not native code
+main.pak/images/luckyspin/TripleON_.jpg	2160	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/[archive index]	2158	game data or archive member	not native code
-main.pak/images/luckyspin/HatON_.jpg	2152	game data or archive member	not native code
-main.pak/images/luckyspin/ExtraON_.jpg	2146	game data or archive member	not native code
+main.pak/images/luckyspin/HatON_.jpg	2152	game data or archive member	used by the browser engine
+main.pak/images/luckyspin/ExtraON_.jpg	2146	game data or archive member	used by the browser engine
 main.pak/images/interface/ButtonCover.gif	2103	game data or archive member	not native code
 main.pak/images/game/spaceburst_.jpg	2008	game data or archive member	not native code
-main.pak/images/interface/RGlass.jpg	1995	game data or archive member	not native code
-main.pak/images/interface/ScoreHilight.jpg	1981	game data or archive member	not native code
+main.pak/images/interface/RGlass.jpg	1995	game data or archive member	used by the browser engine
+main.pak/images/interface/ScoreHilight.jpg	1981	game data or archive member	used by the browser engine
 main.pak/fonts/_Overload32.gif	1947	game data or archive member	not native code
 main.pak/images/levelselect/Locked_small.gif	1946	game data or archive member	not native code
 main.pak/images/game/bonus5000light.gif	1913	game data or archive member	not native code
 main.pak/fonts/argontight9_layer0_.gif	1910	game data or archive member	not native code
 main.pak/characters/Alien_.gif	1893	game data or archive member	not native code
 main.pak/characters/Lobster_.gif	1884	game data or archive member	not native code
-main.pak/images/ip/Fevermeter_.gif	1879	game data or archive member	not native code
+main.pak/images/ip/Fevermeter_.gif	1879	game data or archive member	used by the browser engine
 main.pak/fonts/_CourierFinalDraft8.png	1873	game data or archive member	not native code
-main.pak/images/levels/vanmask1_.gif	1868	game data or archive member	not native code
+main.pak/images/levels/vanmask1_.gif	1868	game data or archive member	used by the browser engine
 levelpacks/z_spring.pak/images/CobraBumper.gif	1861	game data or archive member	not native code
 main.pak/fonts/_Tahoma8.png	1857	game data or archive member	not native code
 main.pak/images/trophy/RenfieldPicHidden.png	1847	game data or archive member	not native code
 main.pak/images/interface/FBGlow.jpg	1846	game data or archive member	not native code
-main.pak/images/levels/CatcherB.jp2	1843	game data or archive member	not native code
+main.pak/images/levels/CatcherB.jp2	1843	game data or archive member	used by the browser engine
 main.pak/images/game/bigball.jpg	1837	game data or archive member	not native code
-main.pak/images/interface/FBfreeball_.gif	1834	game data or archive member	not native code
+main.pak/images/interface/FBfreeball_.gif	1834	game data or archive member	used by the browser engine
 main.pak/images/levelselect/tinyaced.gif	1806	game data or archive member	not native code
 main.pak/characters/Dragon_.gif	1798	game data or archive member	not native code
-main.pak/images/interface/Plunger.gif	1769	game data or archive member	not native code
+main.pak/images/interface/Plunger.gif	1769	game data or archive member	used by the browser engine
 drm/common/images/btn_mask.gif	1756	game data or archive member	not native code
-main.pak/images/game/MagicHat.jp2	1754	game data or archive member	not native code
+main.pak/images/game/MagicHat.jp2	1754	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/Approvedstamp_.gif	1723	game data or archive member	not native code
 main.pak/images/levels/water2.jp2	1717	game data or archive member	not native code
 levelpacks/z_spring.pak/images/water2.jp2	1717	game data or archive member	not native code
@@ -1000,24 +1000,24 @@ main.pak/images/game/pyramidray.jp2	1635	game data or archive member	not native 
 main.pak/images/trophy/particleWhiteMedRound.png	1634	game data or archive member	not native code
 main.pak/images/dialog/DialogBox_.gif	1630	game data or archive member	not native code
 main.pak/images/levelselect/tinyribbon.gif	1602	game data or archive member	not native code
-main.pak/images/levels/bonusbumper.jpg	1587	game data or archive member	not native code
+main.pak/images/levels/bonusbumper.jpg	1587	game data or archive member	used by the browser engine
 main.pak/characters/Eel_.gif	1582	game data or archive member	not native code
 main.pak/images/game/feverscoretop.gif	1576	game data or archive member	not native code
 main.pak/images/cursor_pointer_.gif	1566	game data or archive member	not native code
 main.pak/images/dialog/tip_orig.gif	1563	game data or archive member	not native code
 main.pak/images/dialog/Button2_.jpg	1523	game data or archive member	not native code
 main.pak/fonts/Overload11.gif	1514	game data or archive member	not native code
-main.pak/images/game/feverray.jpg	1514	game data or archive member	not native code
+main.pak/images/game/feverray.jpg	1514	game data or archive member	used by the browser engine
 main.pak/characters/Horney_.gif	1495	game data or archive member	not native code
 drm/common/scripts/Game.luc	1481	game data or archive member	not native code
 main.pak/images/levels/zenbumper_.jpg	1476	game data or archive member	not native code
 main.pak/images/interface/feverglow.jpg	1470	game data or archive member	not native code
-main.pak/images/mainmenu/Challenge_.gif	1470	game data or archive member	not native code
-main.pak/images/ip/Shooter_.gif	1469	game data or archive member	not native code
+main.pak/images/mainmenu/Challenge_.gif	1470	game data or archive member	used by the browser engine
+main.pak/images/ip/Shooter_.gif	1469	game data or archive member	used by the browser engine
 main.pak/images/interface/FBPOINTS_.gif	1465	game data or archive member	not native code
 main.pak/images/interface/RPBTop.gif	1460	game data or archive member	not native code
 main.pak/images/dialog/stageprogressbar.gif	1449	game data or archive member	not native code
-main.pak/images/mainmenu/Adventure_.gif	1448	game data or archive member	not native code
+main.pak/images/mainmenu/Adventure_.gif	1448	game data or archive member	used by the browser engine
 main.pak/images/dialog/masterstageprogbar.gif	1447	game data or archive member	not native code
 main.pak/images/mainmenu/MMTOP_.gif	1435	game data or archive member	not native code
 main.pak/characters/bunny_.gif	1434	game data or archive member	not native code
@@ -1030,17 +1030,17 @@ drm/game_.gif	1380	game data or archive member	not native code
 main.pak/images/game/RainbowChaser.gif	1364	game data or archive member	not native code
 main.pak/images/game/feverglowstar.jpg	1360	game data or archive member	not native code
 levelpacks/z_spring.pak/images/feverglowstar.jpg	1360	game data or archive member	not native code
-main.pak/images/mainmenu/Duel_.gif	1333	game data or archive member	not native code
-main.pak/images/mainmenu/Solo_.gif	1333	game data or archive member	not native code
+main.pak/images/mainmenu/Duel_.gif	1333	game data or archive member	used by the browser engine
+main.pak/images/mainmenu/Solo_.gif	1333	game data or archive member	used by the browser engine
 drm/custom/images/bullet1.jpg	1327	game data or archive member	not native code
 main.pak/characters/Owl_.gif	1314	game data or archive member	not native code
 main.pak/fonts/silkscreen7_layer0_.gif	1309	game data or archive member	not native code
-main.pak/images/interface/ballback.gif	1292	game data or archive member	not native code
-main.pak/images/levels/BumperA_.gif	1283	game data or archive member	not native code
+main.pak/images/interface/ballback.gif	1292	game data or archive member	used by the browser engine
+main.pak/images/levels/BumperA_.gif	1283	game data or archive member	used by the browser engine
 main.pak/characters/kattut_.gif	1266	game data or archive member	not native code
-main.pak/images/game/guidehit_.png	1266	game data or archive member	not native code
+main.pak/images/game/guidehit_.png	1266	game data or archive member	used by the browser engine
 main.pak/images/game/CatcherGlow_.jpg	1244	game data or archive member	not native code
-main.pak/images/levels/BumperC.jp2	1238	game data or archive member	not native code
+main.pak/images/levels/BumperC.jp2	1238	game data or archive member	used by the browser engine
 drm/custom/drm.xml	1235	game data or archive member	not native code
 main.pak/images/game/starstreak.gif	1222	game data or archive member	not native code
 main.pak/images/levelselect/Locked_.gif	1213	game data or archive member	not native code
@@ -1050,7 +1050,7 @@ main.pak/images/levelselect/Locked_small_.gif	1180	game data or archive member	n
 levelpacks/z_spring.pak/images/CobraBumper_.jp2	1179	game data or archive member	not native code
 main.pak/images/game/BOLTOLITE.jpg	1173	game data or archive member	not native code
 main.pak/images/game/circle.gif	1172	game data or archive member	not native code
-main.pak/images/game/Fireball.gif	1172	game data or archive member	not native code
+main.pak/images/game/Fireball.gif	1172	game data or archive member	used by the browser engine
 main.pak/images/game/spacehalo.jpg	1172	game data or archive member	not native code
 main.pak/characters/Hamster_.gif	1171	game data or archive member	not native code
 main.pak/fonts/Level UP Font_layer0.gif	1170	game data or archive member	not native code
@@ -1067,21 +1067,21 @@ main.pak/images/trophy/TrophyHole.jpg	1113	game data or archive member	not nativ
 main.pak/fonts/OverloadMono12.txt	1112	game data or archive member	not native code
 main.pak/images/game/lightningRodRingBack.png	1093	game data or archive member	not native code
 main.pak/images/game/RainbowChaser_.gif	1089	game data or archive member	not native code
-main.pak/images/game/bonus100000_.gif	1087	game data or archive member	not native code
+main.pak/images/game/bonus100000_.gif	1087	game data or archive member	used by the browser engine
 main.pak/fonts/arcade10_layer0_.gif	1078	game data or archive member	not native code
 main.pak/images/winbutton_unmax.gif	1061	game data or archive member	not native code
 main.pak/fonts/OCRAExtended9fat.txt	1055	game data or archive member	not native code
 drm/common/scripts/DRMApp.luc	1055	game data or archive member	not native code
-main.pak/images/luckyspin/Arrow_.gif	1024	game data or archive member	not native code
+main.pak/images/luckyspin/Arrow_.gif	1024	game data or archive member	used by the browser engine
 main.pak/fonts/_Overload18.gif	1015	game data or archive member	not native code
 main.pak/images/interface/FBLightup_.gif	1009	game data or archive member	not native code
 main.pak/fonts/Overload18.txt	990	game data or archive member	not native code
-main.pak/images/game/ball.gif	989	game data or archive member	not native code
+main.pak/images/game/ball.gif	989	game data or archive member	used by the browser engine
 main.pak/images/game/RBucket_.gif	987	game data or archive member	not native code
 main.pak/fonts/Bonk60.txt	985	game data or archive member	not native code
 main.pak/images/winbutton_close.png	977	game data or archive member	not native code
-main.pak/images/game/guidehit.png	974	game data or archive member	not native code
-main.pak/images/game/Pegglow.jp2	970	game data or archive member	not native code
+main.pak/images/game/guidehit.png	974	game data or archive member	used by the browser engine
+main.pak/images/game/Pegglow.jp2	970	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/firelight.jp2	966	game data or archive member	not native code
 main.pak/images/game/SpookyPoof2_.gif	962	game data or archive member	not native code
 main.pak/images/ip/Seams_.gif	962	game data or archive member	not native code
@@ -1100,24 +1100,24 @@ main.pak/images/loading/SunHead_.gif	905	game data or archive member	not native 
 main.pak/images/game/Streak.gif	904	game data or archive member	not native code
 main.pak/images/game/fevertrail.gif	898	game data or archive member	not native code
 main.pak/images/dialog/TextBox.jpg	897	game data or archive member	not native code
-main.pak/images/levels/CatcherC.jp2	880	game data or archive member	not native code
-main.pak/images/game/bonus25000_.gif	869	game data or archive member	not native code
+main.pak/images/levels/CatcherC.jp2	880	game data or archive member	used by the browser engine
+main.pak/images/game/bonus25000_.gif	869	game data or archive member	used by the browser engine
 main.pak/images/trophy/3.png	864	game data or archive member	not native code
 main.pak/characters/LobsterMASK_.gif	854	game data or archive member	not native code
 main.pak/images/dialog/PopupBox_.gif	853	game data or archive member	not native code
-main.pak/images/game/bonus50000_.gif	845	game data or archive member	not native code
-main.pak/images/interface/Feverbarlites.gif	840	game data or archive member	not native code
+main.pak/images/game/bonus50000_.gif	845	game data or archive member	used by the browser engine
+main.pak/images/interface/Feverbarlites.gif	840	game data or archive member	used by the browser engine
 main.pak/images/game/BLUR_.jpg	839	game data or archive member	not native code
 main.pak/images/dialog/frameb2.png	831	game data or archive member	not native code
 main.pak/characters/FlowerMask2_.gif	824	game data or archive member	not native code
 main.pak/images/game/SpookyPoof1_.gif	824	game data or archive member	not native code
 main.pak/images/game/guidepoint.gif	816	game data or archive member	not native code
-main.pak/images/ip/Shooterbacks_.gif	808	game data or archive member	not native code
+main.pak/images/ip/Shooterbacks_.gif	808	game data or archive member	used by the browser engine
 main.pak/images/game/feverspark.gif	805	game data or archive member	not native code
 main.pak/images/dialog/frameb1.png	801	game data or archive member	not native code
 main.pak/characters/kattutmask2_.gif	800	game data or archive member	not native code
-main.pak/images/interface/Plunger_.gif	793	game data or archive member	not native code
-main.pak/images/game/Flower.gif	791	game data or archive member	not native code
+main.pak/images/interface/Plunger_.gif	793	game data or archive member	used by the browser engine
+main.pak/images/game/Flower.gif	791	game data or archive member	used by the browser engine
 main.pak/images/interface/feverglow2.gif	788	game data or archive member	not native code
 main.pak/images/dialog/Questionmark.gif	785	game data or archive member	not native code
 main.pak/images/dialog/frameb3.png	782	game data or archive member	not native code
@@ -1130,7 +1130,7 @@ main.pak/images/game/bigballshadow_.gif	744	game data or archive member	not nati
 main.pak/images/game/bigball_.gif	744	game data or archive member	not native code
 main.pak/images/game/BBucket_.gif	743	game data or archive member	not native code
 main.pak/characters/AlienMask2_.gif	741	game data or archive member	not native code
-main.pak/images/game/bonus10000_.gif	740	game data or archive member	not native code
+main.pak/images/game/bonus10000_.gif	740	game data or archive member	used by the browser engine
 main.pak/images/game/cornerjimmy_.gif	739	game data or archive member	not native code
 main.pak/images/game/bubbles.gif	734	game data or archive member	not native code
 main.pak/images/dialog/PopupBox.gif	732	game data or archive member	not native code
@@ -1140,14 +1140,14 @@ main.pak/characters/kattutmask_.gif	725	game data or archive member	not native c
 main.pak/fonts/silkscreen8_layer0_.gif	713	game data or archive member	not native code
 main.pak/characters/HamsterMASK2_.gif	695	game data or archive member	not native code
 properties/partner.xml	688	game data or archive member	not native code
-main.pak/images/game/bonus5000_.gif	686	game data or archive member	not native code
+main.pak/images/game/bonus5000_.gif	686	game data or archive member	used by the browser engine
 main.pak/images/interface/feverglow3.gif	685	game data or archive member	not native code
-main.pak/images/interface/Feverbars_.gif	683	game data or archive member	not native code
+main.pak/images/interface/Feverbars_.gif	683	game data or archive member	used by the browser engine
 main.pak/images/dialog/BlueFrame_.gif	680	game data or archive member	not native code
 main.pak/characters/HorneyMASK2_.gif	676	game data or archive member	not native code
 main.pak/characters/AlienMask_.gif	673	game data or archive member	not native code
 main.pak/images/dialog/Slider_.gif	670	game data or archive member	not native code
-main.pak/images/game/superguidehit.gif	664	game data or archive member	not native code
+main.pak/images/game/superguidehit.gif	664	game data or archive member	used by the browser engine
 main.pak/characters/HamsterMASK_.gif	663	game data or archive member	not native code
 main.pak/images/dialog/Questionmark_.jpg	662	game data or archive member	not native code
 drm/price_.gif	659	game data or archive member	not native code
@@ -1156,7 +1156,7 @@ main.pak/images/game/DefOuterPeg_.gif	635	game data or archive member	not native
 main.pak/images/interface/RPBTopalpha.gif	626	game data or archive member	not native code
 main.pak/images/upsell/BALL_.gif	620	game data or archive member	not native code
 main.pak/images/dialog/segment_.gif	604	game data or archive member	not native code
-main.pak/images/interface/oldBall.jpg	602	game data or archive member	not native code
+main.pak/images/interface/oldBall.jpg	602	game data or archive member	used by the browser engine
 main.pak/characters/HorneyMASK_.gif	600	game data or archive member	not native code
 main.pak/images/dialog/PlayWidget2_.gif	598	game data or archive member	not native code
 main.pak/images/dialog/SelectorFrame.gif	596	game data or archive member	not native code
@@ -1173,32 +1173,32 @@ main.pak/characters/Dragonmask_.gif	569	game data or archive member	not native c
 main.pak/images/dialog/TinyLocked_.gif	569	game data or archive member	not native code
 main.pak/images/dialog/masterstageprogbar_.gif	565	game data or archive member	not native code
 main.pak/fonts/OverloadMono12.gif	561	game data or archive member	not native code
-main.pak/images/game/Flower_.gif	561	game data or archive member	not native code
+main.pak/images/game/Flower_.gif	561	game data or archive member	used by the browser engine
 main.pak/images/game/YangBall_.jpg	547	game data or archive member	not native code
 main.pak/images/cursor_hand_.gif	533	game data or archive member	not native code
 main.pak/images/dialog/BlueFrame.gif	533	game data or archive member	not native code
-main.pak/images/game/ballpeg_.gif	524	game data or archive member	not native code
+main.pak/images/game/ballpeg_.gif	524	game data or archive member	used by the browser engine
 main.pak/images/luckyspin/Corner-Light_.gif	519	game data or archive member	not native code
-main.pak/images/interface/Feverbarlites_.gif	516	game data or archive member	not native code
+main.pak/images/interface/Feverbarlites_.gif	516	game data or archive member	used by the browser engine
 main.pak/images/dialog/brownbutton2_.gif	513	game data or archive member	not native code
 main.pak/images/cursor_hand.gif	501	game data or archive member	not native code
-main.pak/images/levels/LobsterclawL_.gif	494	game data or archive member	not native code
-main.pak/images/levels/LobsterclawR_.gif	493	game data or archive member	not native code
-main.pak/images/interface/Counter.gif	492	game data or archive member	not native code
+main.pak/images/levels/LobsterclawL_.gif	494	game data or archive member	used by the browser engine
+main.pak/images/levels/LobsterclawR_.gif	493	game data or archive member	used by the browser engine
+main.pak/images/interface/Counter.gif	492	game data or archive member	used by the browser engine
 main.pak/images/mainmenu/CertificateOK_.gif	490	game data or archive member	not native code
-main.pak/images/levels/catchercover_.gif	489	game data or archive member	not native code
+main.pak/images/levels/catchercover_.gif	489	game data or archive member	used by the browser engine
 main.pak/images/cursor_dragging_.gif	485	game data or archive member	not native code
 main.pak/characters/EelMASK2_.gif	482	game data or archive member	not native code
 main.pak/fonts/mini7condensed5bold_layer0_.gif	480	game data or archive member	not native code
 main.pak/images/dialog/PlayWidget1_.gif	480	game data or archive member	not native code
 main.pak/images/interface/FBCenterdisc.gif	480	game data or archive member	not native code
-main.pak/images/ip/BLC_.gif	475	game data or archive member	not native code
+main.pak/images/ip/BLC_.gif	475	game data or archive member	used by the browser engine
 main.pak/characters/bunnyMask_.gif	473	game data or archive member	not native code
 main.pak/images/dialog/Connector_.gif	472	game data or archive member	not native code
 main.pak/images/dialog/stageprogress_.gif	471	game data or archive member	not native code
 main.pak/images/dialog/stagebar.gif	470	game data or archive member	not native code
 main.pak/images/interface/feverglow1_.gif	470	game data or archive member	not native code
-main.pak/images/ip/BRC_.gif	469	game data or archive member	not native code
+main.pak/images/ip/BRC_.gif	469	game data or archive member	used by the browser engine
 main.pak/images/game/FEVERCAM_.gif	465	game data or archive member	not native code
 main.pak/characters/bunnyMask2_.gif	464	game data or archive member	not native code
 main.pak/images/dialog/Sliderhighlight.gif	455	game data or archive member	not native code
@@ -1216,80 +1216,80 @@ main.pak/images/loading/PlayNOw_.gif	408	game data or archive member	not native 
 main.pak/images/dialog/Sliderorb_.gif	406	game data or archive member	not native code
 main.pak/images/dialog/TextBox_.gif	406	game data or archive member	not native code
 main.pak/images/dialog/StarbadgeIcon_.gif	397	game data or archive member	not native code
-main.pak/images/ip/LWindow_.gif	389	game data or archive member	not native code
+main.pak/images/ip/LWindow_.gif	389	game data or archive member	used by the browser engine
 main.pak/images/game/Bonus-Halo_.gif	385	game data or archive member	not native code
 main.pak/images/game/guidearrow.gif	380	game data or archive member	not native code
-main.pak/images/levels/CatcherA_.gif	380	game data or archive member	not native code
+main.pak/images/levels/CatcherA_.gif	380	game data or archive member	used by the browser engine
 main.pak/images/dialog/replaytop_.gif	377	game data or archive member	not native code
 main.pak/images/levels/swirl_.gif	377	game data or archive member	not native code
-main.pak/images/ip/Rwindow_.gif	371	game data or archive member	not native code
+main.pak/images/ip/Rwindow_.gif	371	game data or archive member	used by the browser engine
 main.pak/images/levels/leftbumper_.gif	371	game data or archive member	not native code
 main.pak/images/loading/star.jpg	369	game data or archive member	not native code
 main.pak/images/luckyspin/Corner-Light.gif	369	game data or archive member	not native code
-main.pak/images/levels/BumperB_.gif	365	game data or archive member	not native code
+main.pak/images/levels/BumperB_.gif	365	game data or archive member	used by the browser engine
 main.pak/images/loading/Loaderlights_.gif	360	game data or archive member	not native code
 main.pak/images/game/DefInnerPeg_.gif	356	game data or archive member	not native code
-main.pak/images/levels/CatcherB_.gif	354	game data or archive member	not native code
+main.pak/images/levels/CatcherB_.gif	354	game data or archive member	used by the browser engine
 main.pak/images/game/scoreicon.gif	351	game data or archive member	not native code
 main.pak/images/dialog/Ljoint_.gif	350	game data or archive member	not native code
-main.pak/images/game/Hat.gif	348	game data or archive member	not native code
+main.pak/images/game/Hat.gif	348	game data or archive member	used by the browser engine
 main.pak/images/game/SpookyGhost_.gif	346	game data or archive member	not native code
 main.pak/images/game/powerupicon.gif	334	game data or archive member	not native code
 main.pak/images/levels/rightbumper_.gif	320	game data or archive member	not native code
-main.pak/images/interface/LPTop.gif	316	game data or archive member	not native code
+main.pak/images/interface/LPTop.gif	316	game data or archive member	used by the browser engine
 main.pak/images/levelselect/mainmenubutton_.gif	311	game data or archive member	not native code
 main.pak/images/levelselect/RandomButton_.gif	311	game data or archive member	not native code
 main.pak/images/game/tinyblueribbon_.gif	308	game data or archive member	not native code
 main.pak/images/levelselect/tinyaced_.gif	308	game data or archive member	not native code
-main.pak/images/interface/LProgressBar.gif	307	game data or archive member	not native code
+main.pak/images/interface/LProgressBar.gif	307	game data or archive member	used by the browser engine
 main.pak/images/game/ballshadow_.gif	302	game data or archive member	not native code
-main.pak/images/game/ball_.gif	302	game data or archive member	not native code
-main.pak/images/interface/Counter_.gif	300	game data or archive member	not native code
+main.pak/images/game/ball_.gif	302	game data or archive member	used by the browser engine
+main.pak/images/interface/Counter_.gif	300	game data or archive member	used by the browser engine
 main.pak/images/levelselect/tinyribbon_.gif	300	game data or archive member	not native code
 main.pak/images/dialog/BottomBar.gif	298	game data or archive member	not native code
 main.pak/images/luckyspin/RimLight_.gif	293	game data or archive member	not native code
 main.pak/images/dialog/Ok_.gif	292	game data or archive member	not native code
-main.pak/images/ip/TLC_.gif	290	game data or archive member	not native code
-main.pak/images/ip/TRC_.gif	286	game data or archive member	not native code
+main.pak/images/ip/TLC_.gif	290	game data or archive member	used by the browser engine
+main.pak/images/ip/TRC_.gif	286	game data or archive member	used by the browser engine
 main.pak/images/dialog/stagebar_.gif	283	game data or archive member	not native code
 main.pak/images/levelselect/Nextbutton_.gif	281	game data or archive member	not native code
 main.pak/images/interface/feverrailing.gif	278	game data or archive member	not native code
 main.pak/images/levelselect/Backbutton_.gif	278	game data or archive member	not native code
-main.pak/images/ip/B_.gif	275	game data or archive member	not native code
-main.pak/images/ip/TR1_.gif	269	game data or archive member	not native code
+main.pak/images/ip/B_.gif	275	game data or archive member	used by the browser engine
+main.pak/images/ip/TR1_.gif	269	game data or archive member	used by the browser engine
 main.pak/images/game/guiderect2.gif	267	game data or archive member	not native code
-main.pak/images/levels/bonushole.gif	267	game data or archive member	not native code
+main.pak/images/levels/bonushole.gif	267	game data or archive member	used by the browser engine
 main.pak/images/levelselect/LevelScreenRight_.gif	264	game data or archive member	not native code
 main.pak/images/interface/feverrailing_.gif	263	game data or archive member	not native code
 main.pak/images/ip/Orbglow_.gif	262	game data or archive member	not native code
-main.pak/images/ip/TL1_.gif	261	game data or archive member	not native code
-main.pak/images/levels/bonusbumper_.gif	253	game data or archive member	not native code
+main.pak/images/ip/TL1_.gif	261	game data or archive member	used by the browser engine
+main.pak/images/levels/bonusbumper_.gif	253	game data or archive member	used by the browser engine
 main.pak/images/dialog/Ljoint.gif	248	game data or archive member	not native code
 main.pak/images/game/guiderect.gif	248	game data or archive member	not native code
 main.pak/images/dialog/replaysegment_.gif	246	game data or archive member	not native code
-main.pak/images/interface/LPBottom.gif	242	game data or archive member	not native code
+main.pak/images/interface/LPBottom.gif	242	game data or archive member	used by the browser engine
 main.pak/images/dialog/textrect_.gif	234	game data or archive member	not native code
-main.pak/images/interface/LPBottom_.gif	233	game data or archive member	not native code
-main.pak/images/ip/Banners_.gif	230	game data or archive member	not native code
+main.pak/images/interface/LPBottom_.gif	233	game data or archive member	used by the browser engine
+main.pak/images/ip/Banners_.gif	230	game data or archive member	used by the browser engine
 main.pak/images/interface/RightProgressBarAlpha.gif	223	game data or archive member	not native code
-main.pak/images/interface/LPTop_.gif	221	game data or archive member	not native code
-main.pak/images/levels/bonushole_.gif	219	game data or archive member	not native code
+main.pak/images/interface/LPTop_.gif	221	game data or archive member	used by the browser engine
+main.pak/images/levels/bonushole_.gif	219	game data or archive member	used by the browser engine
 main.pak/images/game/powerupicon_.gif	216	game data or archive member	not native code
 main.pak/images/interface/feverglow3_.gif	211	game data or archive member	not native code
 main.pak/images/game/scoreicon_.gif	209	game data or archive member	not native code
-main.pak/images/interface/ScoreHilight_.gif	207	game data or archive member	not native code
+main.pak/images/interface/ScoreHilight_.gif	207	game data or archive member	used by the browser engine
 main.pak/images/dialog/Sliderhighlight_.gif	205	game data or archive member	not native code
 main.pak/images/credits/dark.gif	201	game data or archive member	not native code
-main.pak/images/interface/LProgressBar_.gif	197	game data or archive member	not native code
+main.pak/images/interface/LProgressBar_.gif	197	game data or archive member	used by the browser engine
 main.pak/images/trophy/TrophyHole_.gif	192	game data or archive member	not native code
-main.pak/images/game/Fireball_.gif	186	game data or archive member	not native code
+main.pak/images/game/Fireball_.gif	186	game data or archive member	used by the browser engine
 main.pak/images/game/Curve.gif	182	game data or archive member	not native code
-main.pak/images/game/pegshadow_.gif	181	game data or archive member	not native code
-main.pak/images/levels/BumperC_.gif	179	game data or archive member	not native code
-main.pak/images/game/SpookBall.gif	176	game data or archive member	not native code
-main.pak/images/ip/TL2_.gif	172	game data or archive member	not native code
-main.pak/images/ip/TR2_.gif	171	game data or archive member	not native code
-main.pak/images/levels/CatcherC_.gif	171	game data or archive member	not native code
+main.pak/images/game/pegshadow_.gif	181	game data or archive member	used by the browser engine
+main.pak/images/levels/BumperC_.gif	179	game data or archive member	used by the browser engine
+main.pak/images/game/SpookBall.gif	176	game data or archive member	used by the browser engine
+main.pak/images/ip/TL2_.gif	172	game data or archive member	used by the browser engine
+main.pak/images/ip/TR2_.gif	171	game data or archive member	used by the browser engine
+main.pak/images/levels/CatcherC_.gif	171	game data or archive member	used by the browser engine
 main.pak/characters/yinyangeye.gif	169	game data or archive member	not native code
 main.pak/images/interface/button_.gif	165	game data or archive member	not native code
 main.pak/characters/AlienEye.gif	163	game data or archive member	not native code
@@ -1298,7 +1298,7 @@ main.pak/images/luckyspin/RimLight.gif	161	game data or archive member	not nativ
 main.pak/characters/LobsterEye.gif	154	game data or archive member	not native code
 main.pak/images/game/YangBall.gif	154	game data or archive member	not native code
 main.pak/characters/EelEye.gif	152	game data or archive member	not native code
-main.pak/images/interface/oldBall_.gif	152	game data or archive member	not native code
+main.pak/images/interface/oldBall_.gif	152	game data or archive member	used by the browser engine
 main.pak/images/interface/BallomaskBL_.gif	151	game data or archive member	not native code
 main.pak/images/dialog/HorzBar.gif	150	game data or archive member	not native code
 main.pak/images/dialog/Roundbutton_.gif	150	game data or archive member	not native code
@@ -1333,7 +1333,7 @@ main.pak/characters/JackEye.gif	103	game data or archive member	not native code
 main.pak/images/dialog/EditButton_.gif	102	game data or archive member	not native code
 main.pak/characters/JackEye_.gif	99	game data or archive member	not native code
 main.pak/images/interface/CannonCover_.gif	96	game data or archive member	not native code
-main.pak/images/game/Hat_.gif	95	game data or archive member	not native code
+main.pak/images/game/Hat_.gif	95	game data or archive member	used by the browser engine
 main.pak/characters/EelEye_.gif	94	game data or archive member	not native code
 main.pak/images/loading/tm_.gif	94	game data or archive member	not native code
 main.pak/characters/Flowereye_.gif	82	game data or archive member	not native code
