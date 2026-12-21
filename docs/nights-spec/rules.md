@@ -9,7 +9,7 @@
 | At level start every peg becomes unhit, solid and visible, whatever the file says | `00468e50`, `0049f6c0` |
 | Only `variable` pegs are recoloured (7,329 of 7,768). Others keep the colour in the file | `00468e50` |
 | Variable pegs are shuffled with 1,000 random swaps, then taken until the board has 25 orange, or `NumOrange` | `00468e50`, `00466b10`, `00408460` |
-| Green: 2 (1 in Duel, replaced each turn after a green is hit), chosen from blue variable pegs above y = 350 when possible and at least 150 apart. From the second Adventure board on | `004692c0`, `0046b6f0` |
+| Green: 2 (1 in Duel, replaced once per board, at the turn after it is hit), chosen from blue variable pegs above y = 350 when possible and at least 150 apart. From the second Adventure board on | `004692c0`, `0046b6f0` |
 | Purple: 1, a random blue peg, moved every turn. From the third Adventure board on | `00469600` |
 
 ## Shot score (`004701b0`, `00468200`, `0046a060`)
@@ -65,7 +65,7 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 | Hot Stuff | 25,000 | 5,000 | Caught after touching the bucket cover with a fireball |
 | Free Ball Frenzy | 100,000 | 10,000 | Second bucket catch in a shot |
 | Free Ball Skills | 5,000 | 2,500 | Caught after hitting exactly one peg, or two hit within 20 ticks of each other and caught within 50 |
-| Mad Skillz / Crazy Mad Skillz | 25,000 / 100,000 | 5,000 / 10,000 | 5th / 10th Free Ball Skills in a row |
+| Mad Skillz / Crazy Mad Skillz | 25,000 / 100,000 | 5,000 / 10,000 | 5th / 10th turn in a row with a peg hit and a bucket catch |
 | Hat Trick | 10,000 | 2,500 | Caught while wearing the magic hat, with a peg hit |
 | Pyramid Pickup | 10,000 | 5,000 | Caught after touching a pyramid ramp |
 | Eye of the Pyramid | 10,000 | 5,000 | Caught directly with the pyramid active, with a peg hit |
@@ -83,7 +83,7 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 - Each unused ball pays 10,000, or 5,000 in Duel.
 - Near the last orange the game looks 4 ticks ahead with a test ball. If it will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`). A green peg that would finish the board with Space Blast or Flower Power counts too.
 - That slow motion holds for 100 ticks, then speeds up by 2% a tick and is back to normal 45 ticks later (`0040e2c0`).
-- Fever then restarts at a tenth, climbs by 0.1% a tick to half speed, and stays there until the ball is gone (`0046f1d0`, `00474a60`).
+- Fever then restarts at a tenth, climbs by 0.1% a tick to half speed (`0046f1d0`, `00474a60`). It returns to normal speed once every ball is below y = 400 and moving at 3 a tick or less.
 
 ## End of a board
 
@@ -97,3 +97,4 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 ## Unknown
 
 - The camera zoom path.
+- A tenth power slot (`0046aa40` case 9, `00475060`) pushes every ball up by 0.1 a tick while a button is held. No Master uses it.

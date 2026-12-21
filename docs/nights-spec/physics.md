@@ -23,7 +23,7 @@ results are 32-bit floats; see "Rounding".
 | Muzzle | Ball starts at pivot + (92, 1) turned to the aim angle, 92.005 from the pivot. Straight down is (324, 122) | `00497cc0` | Confirmed (run) |
 | Launch speed | 4 a tick, times `ProjSpeedMod` in a challenge | `00497860`, `00498e70`, `00469890` | Confirmed (run) / modifier Likely |
 | Aim range | The cannon can point up to 7 degrees **above** level on each side. Only the 166 degrees around straight up are blocked, and an angle in there moves to the nearer limit. Player and CPU alike | `00428210`, `00468d00`, `0044dda0` | Confirmed (run, every whole degree) |
-| Aim help | The angle is corrected for the ball's drop, so the free flight passes through the pointer. See below | `004689d0` | Confirmed (run): 1,500 random pointers within 0.0000003 rad of `powers-model.mjs` |
+| Aim help | The angle is corrected for the ball's drop, so the free flight passes through the pointer. See below | `004689d0` | Confirmed (run): 1,500 random pointers within 0.0000003 rad of `engine/powers.js` |
 
 **Aim help.** First guess: the angle from the pivot to the pointer, plus `min(1, d^2 x 0.0000013 x |angle from straight down|)` towards the outside, where `d` is the distance to the pointer. If the pointer is more than 102 units from the unturned muzzle point (417, 31), try 20 angles from -0.10 to +0.09 rad around the guess in steps of 0.01. Keep the one whose flight is closest in height when it reaches the pointer's x.
 
@@ -74,8 +74,8 @@ Confirmed by the ball test, except flippers and `maxbouncevel`, which are Likely
 ## Pegs during a shot
 
 - A hit peg stays solid. Likely (`004701b0`, `004937f0`).
-- `crumble` pegs switch off about 100 ticks after being hit. Likely (`0049e980`). 600 pegs have this flag.
-- **Stuck ball** (`00493950`, `004729f0`): the ball counts ticks and records its position every 10. Moving 2 units or more from a recorded position resets the count. At 50, hit pegs are cleared one by one. The same happens after 1,500 ticks of a shot, then every further 1,000. Hitting a new peg pulls that counter back to 1,000. Likely (`00475060`, `004701b0`).
+- `crumble` pegs switch off about 97 ticks after their third touch. Likely (`0049e980`). 600 pegs have this flag.
+- **Stuck ball** (`00493950`, `004729f0`): the ball counts ticks and records its position every 10. Moving 2 units or more from a recorded position resets the count, and creeping 0.2 units or more takes 5 off it, once in a row. When every ball reaches 50, the pegs hit so far vanish in order, 1 to 5 ticks apart as at the end of a shot, while the balls stay in play. If no peg was hit, the balls are removed (`0040adb0`). A second counter does the same after 1,500 ticks of a shot, then every further 1,000. Hitting a new peg pulls that counter back to 1,000, a flipper touch to 500. Likely (`00475060`, `00471ca0`, `004701b0`).
 
 ## Portals
 

@@ -23,7 +23,7 @@ The active native target is **Peggle Nights**. The chart is a WizTree-style tree
 
 The game reads local assets from your installed copies. Those assets are intentionally excluded from this repository; generate them locally with the setup script.
 
-Requirements: Windows, Python 3.10 or newer, and the three Steam folders `Peggle Deluxe`, `Peggle Nights`, and `Peggle Extreme` under one common install directory.
+Requirements: Windows, Python 3.10 or newer, and at least one of the Steam folders `Peggle Nights`, `Peggle Deluxe` and `Peggle Extreme`. Setup builds the ones it finds, so Nights alone is enough. The Nights board music also needs a full [ffmpeg](https://ffmpeg.org/) build with `libopenmpt` on your PATH; without it setup says so and the boards are silent.
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -32,7 +32,7 @@ python setup.py
 python -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000), then choose an edition. For a non-default Steam library, set `PEGGLE_INSTALL_ROOT` to the directory containing the three `Peggle ...` folders, or pass `--install-root` to `setup.py`.
+Open [http://localhost:8000](http://localhost:8000), then choose an edition. For a non-default Steam library, set `PEGGLE_INSTALL_ROOT` to the directory containing the `Peggle ...` folders, or pass `--install-root` to `setup.py`. `--games Nights` builds one edition only.
 
 The generated `Deluxe/`, `Nights/`, and `Extreme/` folders stay local and are ignored by Git. Setup reads each game's `main.pak` and embedded executable; it does not modify the installed games.
 
@@ -48,8 +48,10 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `game.html`, `play.js`, `modes.js` | Browser launcher and game implementation |
-| `setup.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
+| `index.html`, `game.html`, `bootstrap.js`, `modes.js` | Launcher, page and menus for every edition |
+| `engine/` | Nights engine, written from `docs/nights-spec/` |
+| `play.js`, `motion.js`, `portals.js` | Earlier engine, still used by Deluxe and Extreme |
+| `setup.py`, `nights_data.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
 | `Decompiled/Nights/game.c` | Active Peggle Nights Ghidra pseudocode export |
 | `Decompiled/Nights/functions.tsv`, `review.tsv` | Nights function inventory and Ghidra warnings |
 | `Decompiled/{Deluxe,Extreme}/` | Separate-game reference exports; excluded from active status counts |
@@ -66,14 +68,16 @@ After generating local game data, the existing browser checks can be run with No
 
 ```powershell
 npm install
-npm run verify
+npm run nights           # Nights rules on made-up boards; needs no game data
+npm run nights-browser   # the Nights page with your own boards
+npm run verify           # this and the next three: Deluxe and Extreme
 npm run regression
 npm run scoring
 npm run smoke
 npm run source-viewer
 ```
 
-These exercise browser implementation paths. They do not establish parity with the Windows executables. The physics, level parser, moving-object timing, obstacle behavior, unlock rules, CPU strategy, and several challenge and bonus details remain approximate. The specifics are listed in [docs/browser-port.md](docs/browser-port.md).
+These exercise browser implementation paths. They do not establish parity with the Windows executables. For Nights, the ball, bricks, movers, three powers and the aim were compared with the native functions; the results and what was not compared are in [docs/nights-spec](docs/nights-spec/README.md). Deluxe and Extreme remain approximate throughout. See [docs/browser-port.md](docs/browser-port.md).
 
 ## Project status
 

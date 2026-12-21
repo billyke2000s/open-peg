@@ -1,13 +1,36 @@
-# Guesses in the current browser game
+# Guesses in the old browser version, and what replaced them
 
-Everything in the Nights version of the browser game that was estimated, and what the game does. Nothing
-here has been changed yet. "Wrong" means the finding contradicts it.
+Everything the first Nights version estimated, and what the game does. Every row marked Wrong, Missing or Close
+has been replaced in the Nights engine by the finding beside it. Deluxe and Extreme still use the old code.
+
+| System | Now in | Spec |
+| --- | --- | --- |
+| Levels | `level_format.py`, `nights_data.py` | [level-format.md](level-format.md) |
+| Movers, bricks, contacts, launch, bucket shapes | `engine/physics.js` | [physics.md](physics.md) |
+| Space Blast, Flower Power, Electrobolt, aim help and limits | `engine/powers.js` | [modes.md](modes.md), [physics.md](physics.md) |
+| Colours, turns, scoring, style shots, bucket, Fever, other powers, Duel | `engine/game.js` | [rules.md](rules.md), [modes.md](modes.md) |
+| CPU and Zen Ball | `engine/cpu.js` | [modes.md](modes.md) |
+| Screen, music | `engine/view.js`, `engine/music.js` | [screen.md](screen.md) |
+| Page, input, bonuses, unlocks | `engine/play.js`, `modes.js` | [modes.md](modes.md), [rules.md](rules.md) |
+
+## Estimates that remain
+
+Unknowns, not findings:
+
+- the ball speeds at which a CPU player decides to flip;
+- how long the score count at the end of a shot takes (60 ticks);
+- the Electrobolt target height with a charged bucket (512);
+- which sound a level's bumper number means, apart from number 4;
+- contact order when two things are hit at exactly the same time (file order);
+- the list on [screen.md](screen.md).
+
+The tables below describe the **old** version.
 
 ## Levels
 
 Measured on the 61 boards in `main.pak`.
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | `build.py` splits files with byte patterns and searches for plausible numbers | One exact format ([level-format.md](level-format.md)) | Wrong: all pegs found on only 43 of 61 boards, 201 pegs missing, 147 invented |
 | `motion.py` guesses where a movement record starts | Exact record, with pauses, second radius, swing angle and parents | Wrong for 334 of 792 moving pegs |
@@ -24,7 +47,7 @@ Measured on the 61 boards in `main.pak`.
 
 Browser speeds are per second. At 100 ticks a second Nights' values are 400 launch, 500 gravity and 1,500 cap.
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | Launch speed 530 | 400 | Wrong |
 | Gravity 430 | 500 | Wrong |
@@ -42,7 +65,7 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 
 ## Bucket and Fever
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | `323 + 263 sin(1.35 t)`, a 4.65 s cycle | `326 + 260 cos`, a 6 s cycle | Wrong |
 | Rim is a box that multiplies speed by 0.84 and adds 55 sideways | Two solid shapes, `bouncy` 0.75 | Wrong |
@@ -52,7 +75,7 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 
 ## Scoring and balls
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | Shot score is the sum of peg points. The notes call the hit-count multiplier a corrected bug | Sum **times pegs hit** | Wrong |
 | Free balls at 25,000 / 75,000 / 125,000, but tested on the unmultiplied score with style points | Same thresholds on the multiplied score | Wrong input |
@@ -65,11 +88,11 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 | Orange Attack: 65% of the oranges left | A fixed table | Wrong |
 | Off the Wall: 129 units from the wall | More than 40 ticks after it | Wrong |
 | Free Ball Skills, Extreme Slide, Kick the Bucket, Lucky Bounce and Mad Skillz conditions | See [rules.md](rules.md) | Partly wrong |
-| Two greens per Duel board | One, replaced each turn | Wrong |
+| Two greens per Duel board | One, replaced once | Wrong |
 
 ## Powers
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | Multiball copies the first ball with its speed reversed | New ball from the green peg at (±0.75, -3.5) | Wrong |
 | Space Blast radius 85 | 100 | Wrong |
@@ -85,16 +108,16 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 
 ## Modes
 
-| Browser today | Nights | Verdict |
+| Old browser version | Nights | Verdict |
 | --- | --- | --- |
 | CPU tries 9, 19, 33 or 47 evenly spaced angles and ignores its own bounce errors | Aims at pegs, simulates, weights and adds error | Wrong |
 | First player always starts | Random | Wrong |
-| Unlocks at 1, 5 and 15 boards | Duel after stage 1, demo after stage 2, Challenge after stage 3 | Wrong |
+| Unlocks at 1, 5 and 15 boards | Quick Play after a board, Duel after stage 1 (5), Challenge after stage 3 (15) | Right |
 | `ScoreCeil` allows an equal score | Must be below | Wrong |
 | Challenges read from `trophy.cfg` | Same fields | Right |
 
 ## Setup and pages
 
-`setup.py` needs all three games. Beyond that, `catalog.py`, `geometry.py`, `interface.py`, `story.py` and
-`bonuses.py` loop over all three, `play.js` takes sounds from `Deluxe/`, `modes.js` takes portraits from
-`Deluxe/`, and `game.html` shows the Deluxe logo.
+`setup.py` needed all three games. It now builds whichever are installed. Before that, `catalog.py`, `geometry.py`, `interface.py`, `story.py` and
+`bonuses.py` looped over all three, `play.js` took sounds from `Deluxe/`, `modes.js` took portraits from
+`Deluxe/`, and `game.html` showed the Deluxe logo.

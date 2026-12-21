@@ -1,6 +1,6 @@
 # Peggle Nights behaviour spec
 
-What the installed game does, written for an original JavaScript engine. It covers one build only: the
+What the installed game does, written for the original JavaScript engine in `engine/`. It covers one build only: the
 image embedded in `PeggleNights.exe` with SHA-256
 `63831a348ef9f3f0af8637aa9a86fc615ace184002b846e13bce9647b4551e4c`. Addresses are virtual addresses in it.
 
@@ -10,7 +10,8 @@ image embedded in `PeggleNights.exe` with SHA-256
 | [physics.md](physics.md) | Tick, launch, gravity, contacts, bounces, movers, stuck balls |
 | [rules.md](rules.md) | Peg colours, bucket, scoring, free balls, style shots, Fever |
 | [modes.md](modes.md) | Powers, Duel, CPU opponents, challenges, unlocks |
-| [browser-guesses.md](browser-guesses.md) | Every guess in the current browser game, with the finding that replaces it |
+| [screen.md](screen.md) | Where artwork is drawn, and how the music follows the board |
+| [browser-guesses.md](browser-guesses.md) | Every guess in the old browser version, the finding that replaced it, and the estimates that remain |
 
 ## Confidence
 
@@ -29,13 +30,16 @@ is never started and no Windows API runs.
 | Mover position and angle, 61 boards at 6 times each | 14,148 of 14,148 within 0.01 units |
 | Brick outlines | 3,011 of 3,011 within 0.001 units |
 | Ball, one tick at a time, 488 flights on 61 boards | 334,327 of 334,526 ticks within 0.01 units; 71,425 of 71,619 ticks with a contact. The largest miss was 0.85 units |
-
 | Space Blast, Flower Power: 366 runs each on 61 boards (`compare_powers.mjs`) | 366 of 366 each, same pegs in the same order |
 | Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
 | Aim limit, multiplier, board unlocks, flipper swing, Lucky Spin wheel, Try Bonus (`check_rules.py`) | Match the spec |
 
-The mover, brick and ball rows use the reference model in `physics-model.mjs`, which is not wired into the game.
+The mover, brick and ball rows use the reference model in `physics-model.mjs`. `compare_engine.mjs` repeats the brick and ball
+rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The power rows use `engine/powers.js`.
+
+**Not compared with native code:** scoring order, style shots, turn flow, CPU and Zen choices, Fever timing, the hat, flippers, ball-to-ball hits and everything on
+[screen.md](screen.md). They follow the spec, and `npm run nights` checks that they do.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no
@@ -49,6 +53,7 @@ python level_format.py
 python tools/nights/compare_levels.py
 python tools/nights/record_shots.py C:\temp\peggle     # must be outside this repository
 node tools/nights/compare_physics.mjs C:\temp\peggle
+node tools/nights/compare_engine.mjs C:\temp\peggle
 python tools/nights/check_rules.py
 python tools/nights/record_powers.py C:\temp\peggle
 node tools/nights/compare_powers.mjs C:\temp\peggle
