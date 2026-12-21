@@ -81,6 +81,18 @@ The CPU then discounts later hits. For the nth peg hit the value becomes `10 x v
 - at skill 1, when none of the three tests held, and otherwise 25% of the time;
 - never at skill 10. With Super Guide it is cancelled 70% of the time.
 
+**Flippers (`00473a00`).** With the Flippers active, each tick the CPU looks at every ball that is between y = 400 and 550 and either left of x = 170 or right of x = 640. It then flips by chance:
+
+| Ball speed squared, whole number | First flip of the shot | Later flips |
+| --- | ---: | ---: |
+| Up to 5 | 11% | 3% |
+| 6 to 10 | 21% | 6% |
+| 11 or more | 41% | 11% |
+
+It holds for 5 ticks. If the ball is within 40 of the inner limit and moving inward faster than 0.2, that is all. Otherwise it holds 100 ticks longer 10% of the time and 50 ticks longer 30% of the time. The next flip can come 50 ticks after the release. Likely.
+
+**When it starts.** The search begins 100 ticks into the turn for the first shot of a board, and 150 ticks into later turns (`00473790`). Likely.
+
 ## Challenges
 
 `trophy.cfg` has 60 challenges. The game reads (`0047c0f0`):

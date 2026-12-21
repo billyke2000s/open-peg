@@ -5,7 +5,7 @@
 <rect width="1240" height="1120" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">82 installed files · 1,261 packed entries · 31,385,190 bytes · tile area follows file size</text>
-<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">37.6%</text>
+<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">40.4%</text>
 <text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of the map is green, teal or blue</text>
 <text x="980" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by file size, not whole-game completion</text>
 <rect x="32.00" y="100.00" width="33.56" height="44.28" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/12-3dragon.jp2 · 68,464 bytes · game data, not used by the engine</title></rect>
@@ -1251,12 +1251,12 @@
 <rect x="1137.00" y="328.47" width="70.00" height="60.92" fill="#4a4666" stroke="#171124" stroke-width="1"><title>music/opening.ogg · 192,342 bytes · game data, not used by the engine</title></rect>
 <text x="1142.00" y="342.47" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">opening.o…</text>
 <rect x="702.74" y="390.40" width="504.26" height="237.80" fill="#ed6675" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · 5,278,776 bytes · 12,421/12,421 detected functions exported · 0 detected export failures · analysis image hash matches installed executable</title></rect>
-<rect x="704.74" y="392.40" width="49.42" height="234.80" fill="#43bd84"><title>459 game functions read</title></rect>
-<rect x="754.16" y="392.40" width="44.32" height="234.80" fill="#a6d98f"><title>131 game functions partly read, 893 sorted by pattern</title></rect>
-<rect x="798.47" y="392.40" width="85.99" height="234.80" fill="#ffc45c"><title>1,664 game functions not read yet</title></rect>
+<rect x="704.74" y="392.40" width="151.57" height="234.80" fill="#43bd84"><title>2,003 game functions read</title></rect>
+<rect x="856.31" y="392.40" width="28.16" height="234.80" fill="#a6d98f"><title>0 game functions partly read, 1,144 sorted by pattern</title></rect>
+<rect x="884.47" y="392.40" width="0.00" height="234.80" fill="#ffc45c"><title>0 game functions not read yet</title></rect>
 <rect x="884.47" y="392.40" width="321.53" height="234.80" fill="#8a6fb0"><title>9,274 framework, library, runtime and compiler functions, not read</title></rect>
 <text x="711.74" y="410.40" fill="#211832" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>
-<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">459 of 3,147 game functions read</text>
+<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">2,003 of 3,147 game functions read</text>
 <rect x="702.74" y="629.19" width="14.60" height="19.87" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/level10web.jp2 · 14,246 bytes · game data, not used by the engine</title></rect>
 <rect x="718.34" y="629.19" width="14.48" height="19.87" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/tri.jp2 · 14,141 bytes · game data, not used by the engine</title></rect>
 <rect x="702.74" y="650.07" width="30.08" height="9.38" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/PvZ01.jp2 · 14,114 bytes · game data, not used by the engine</title></rect>
@@ -1381,15 +1381,15 @@
 <rect x="1206.38" y="709.66" width="0.62" height="0.00" fill="#4a4666" stroke="#171124" stroke-width="1"><title>properties/partner.xml.sig · 24 bytes · game data, not used by the engine</title></rect>
 <text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DECOMPILE STATUS COLORS</text>
 <rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 459 / 3,147 game functions read</text>
+<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 2,003 / 3,147 game functions read</text>
 <rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 1,664 game functions not read yet</text>
+<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 0 game functions not read yet</text>
 <rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>
 <text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · 9,274 library and compiler functions</text>
 <rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>
 <text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLLs, no decompiler output</text>
 <rect x="350" y="827" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · 131 partly read, 893 sorted by pattern</text>
+<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · 1,144 small helpers sorted by pattern</text>
 <rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>
 <text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · 73 level files, every byte read</text>
 <rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>
@@ -1405,7 +1405,7 @@
 <text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">9,673 no-warning outputs</text>
 <text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">2,748 warning-flagged outputs</text>
 <text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>
-<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">459 of 3,147 game functions read, 131 partly · 52% of game code sorted</text>
+<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,003 of 3,147 game functions read once · 1,144 sorted by pattern</text>
 <text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>
 <text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>
 <text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Whole flights within 1 unit · 204 / 488</text>

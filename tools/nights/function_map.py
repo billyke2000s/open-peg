@@ -3,8 +3,9 @@
 The class names come from the RTTI the compiler left in the image. The linker kept each source file's code together, so
 a function between two methods of one class is put with that class as a guess ("near"); that is not proof of ownership.
 The "read" column: "read" is a function described in docs/nights-spec or Decompiled/Nights/notes.tsv after reading its
-pseudocode; "partly read" is one described from its first part, its texts and its calls; "pattern" was sorted by a
-strict automatic rule (getters, containers, clean-up code). None of them means every line is understood.
+pseudocode once; "partly read" is one described from its first part, its texts and its calls; "pattern" was sorted by an
+automatic rule (getters, containers, clean-up code) that was checked on samples. None of them means every line is
+understood, or that the description was tested against the running code.
 """
 import bisect
 import collections
@@ -23,6 +24,22 @@ BASE = 0x400000
 BLOCKS = [(0x401000, "game"), (0x4E0000, "PopCap framework"), (0x580000, "framework and image or data libraries"),
           (0x630000, "C and C++ runtime"), (0x650000, "compiler clean-up and start-up code")]
 LAST_CODE = 0x66F000
+
+
+def missed_starts(image, known):
+    """Aligned game addresses after padding or a return that are called, loaded as a constant or held in data."""
+    game, end = BLOCKS[0][0], BLOCKS[1][0]
+    found = set()
+    for at in range(game - BASE, LAST_CODE - BASE):
+        op = image[at]
+        if op == 0xE8:                                                  # call
+            found.add((at + BASE + 5 + struct.unpack_from("<i", image, at + 1)[0]) & 0xFFFFFFFF)
+        elif op in (0x68, 0xB8, 0xB9, 0xBA, 0xBE, 0xBF, 0xC7):          # push or mov of a constant
+            found.add(struct.unpack_from("<I", image, at + (2 if op == 0xC7 else 1))[0])
+    found.update(struct.unpack_from("<I", image, at)[0] for at in range(LAST_CODE - BASE + 0x1000, len(image) - 3, 4))
+    # exception returns also look like this; they begin by restoring a frame and are not functions
+    return sorted(a for a in found if game <= a < end and a % 16 == 0 and a not in known
+                  and image[a - BASE - 1] in (0xCC, 0x90, 0xC3) and image[a - BASE - 2] in (0xCC, 0x90, 0xC3, 0x5D, 0x5F, 0x5E, 0x5B, 0xC9))
 
 
 def main():
@@ -78,6 +95,8 @@ def main():
     print(f"{'block':42}{'functions':>10}{'bytes':>10}{'read':>7}{'bytes read':>12}")
     for name, (n, size, r, rs) in total.items():
         print(f"{name:42}{n:>10,}{size:>10,}{r:>7}{rs:>12,}")
+    missed = missed_starts(image, known)
+    print(f"\nStarts in the game block that Ghidra did not list: {len(missed)} " + " ".join(f"{a:08x}" for a in missed))
     print("\nGame block, largest unread first")
     for name, (n, size, r, rs) in sorted(classes.items(), key=lambda c: c[1][3] - c[1][1])[:45]:
         print(f"{name:42}{n:>10,}{size:>10,}{r:>7}{rs:>12,}")

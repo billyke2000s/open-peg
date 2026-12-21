@@ -48,6 +48,16 @@ Read in full in `0040d660` and `0040bfd0`; the browser engine does not use it ye
 
 `0040c530`: while a shake runs, the board is drawn up to 2 units off in each direction, picked again every frame, or up to 1 unit for a weak shake. A Fireball blast shakes for 20 ticks (`0045db10`), a landing Fever word for 10 (`0045c2c0`).
 
+## Peg flashes and help tips
+
+Likely, from `00473790` and `0046b100`.
+
+- Before the first shot, 50 ticks after aiming begins, all pegs of one colour flash. After that they flash 140 ticks into each turn.
+- The colour is normally orange, but only when 10 or fewer oranges are left. While the player's furthest level is still one of the first two, the first flash is orange whatever the number.
+- On the newest level a player has reached, the first flash instead shows greens on the third level and on the first level of stages 2 to 6, and the purple peg on the fourth level.
+- 75 ticks into a turn with 6 or fewer oranges left, each remaining orange blinks.
+- Help tips appear once for each player, at most one a turn, and never in a Duel or for a CPU player. They are checked in this order: first bucket catch, first free ball for points, first coin flip, 4 balls left, 10 or fewer oranges in Adventure stage 1 level 1, Super Guide, and aiming with the mouse.
+
 ## Estimates in the engine
 
 These were not found, so the values are ours:

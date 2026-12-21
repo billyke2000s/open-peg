@@ -1,12 +1,12 @@
 address	bytes_to_next	block	class	class_evidence	read
-00401000	176	game			
+00401000	176	game			read
 004010b0	48	game	std::bad_alloc	vtable	pattern
-004010e0	112	game			
-00401150	16	game	std::length_error|std::logic_error|std::out_of_range	shared vtable entry	
-00401160	32	game	DropTargetImpl	vtable	
-00401180	48	game	DropTargetImpl	vtable	
-004011b0	96	game	DropTargetImpl	vtable	
-00401210	128	game			
+004010e0	112	game			read
+00401150	16	game	std::length_error|std::logic_error|std::out_of_range	shared vtable entry	read
+00401160	32	game	DropTargetImpl	vtable	read
+00401180	48	game	DropTargetImpl	vtable	read
+004011b0	96	game	DropTargetImpl	vtable	read
+00401210	128	game			read
 00401290	16	game	DragDropListener|Sexy::ThunderballApp	shared vtable entry	pattern
 004012a0	16	game	DragDropListener|Sexy::ThunderballApp	shared vtable entry	pattern
 004012b0	16	game	DragDropListener|Sexy::ThunderballApp	shared vtable entry	pattern
@@ -16,101 +16,101 @@ address	bytes_to_next	block	class	class_evidence	read
 00401320	16	game	DragDropListener	vtable	pattern
 00401330	16	game	DragDropListener	vtable	pattern
 00401340	16	game	DragDropListener	vtable	pattern
-00401350	80	game			
+00401350	80	game			read
 004013a0	48	game	DropTargetImpl	vtable	pattern
-004013d0	112	game	DropTargetImpl	near	
-00401440	128	game	DropTargetImpl	near	
-004014c0	688	game	DropTargetImpl	vtable	
-00401770	96	game	DropTargetImpl	vtable	
-004017d0	64	game	DropTargetImpl	vtable	
-00401810	560	game	DropTargetImpl	vtable	
-00401a40	176	game			
-00401af0	128	game			
+004013d0	112	game	DropTargetImpl	near	read
+00401440	128	game	DropTargetImpl	near	read
+004014c0	688	game	DropTargetImpl	vtable	read
+00401770	96	game	DropTargetImpl	vtable	read
+004017d0	64	game	DropTargetImpl	vtable	read
+00401810	560	game	DropTargetImpl	vtable	read
+00401a40	176	game			read
+00401af0	128	game			read
 00401b70	16	game			pattern
-00401b80	32	game			
+00401b80	32	game			read
 00401ba0	48	game	DragDropListener	vtable	pattern
-00401bd0	32	game			
-00401bf0	48	game			
+00401bd0	32	game			read
+00401bf0	48	game			read
 00401c20	48	game			pattern
-00401c50	16	game			
-00401c60	32	game			
+00401c50	16	game			read
+00401c60	32	game			read
 00401c80	240	game			pattern
-00401d70	80	game			
-00401dc0	144	game			
-00401e50	48	game			
-00401e80	208	game			
-00401f50	32	game			
-00401f70	112	game			
+00401d70	80	game			read
+00401dc0	144	game			read
+00401e50	48	game			read
+00401e80	208	game			read
+00401f50	32	game			read
+00401f70	112	game			read
 00401fe0	64	game			pattern
-00402020	125	game			
+00402020	125	game			read
 0040209d	40	game			pattern
-004020c5	105	game			
+004020c5	105	game			read
 0040212e	50	game			pattern
-00402160	48	game			
+00402160	48	game			read
 00402190	32	game			pattern
 004021b0	208	game			pattern
-00402280	96	game			
-004022e0	32	game			
-00402300	48	game			
-00402330	48	game			
-00402360	64	game			
-004023a0	144	game			
-00402430	64	game			
-00402470	80	game	std::length_error|std::logic_error|std::out_of_range	shared vtable entry	
-004024c0	32	game			
-004024e0	80	game			
-00402530	64	game			
-00402570	80	game			
-004025c0	496	game			
-004027b0	560	game			
-004029e0	480	game			
-00402bc0	448	game			
-00402d80	496	game			
-00402f70	496	game			
-00403160	32	game			
-00403180	32	game	Sexy::AdventureScreen|Sexy::Board|Sexy::ButtonListener	shared vtable entry	
+00402280	96	game			read
+004022e0	32	game			read
+00402300	48	game			read
+00402330	48	game			read
+00402360	64	game			read
+004023a0	144	game			read
+00402430	64	game			read
+00402470	80	game	std::length_error|std::logic_error|std::out_of_range	shared vtable entry	read
+004024c0	32	game			read
+004024e0	80	game			read
+00402530	64	game			read
+00402570	80	game			read
+004025c0	496	game			read
+004027b0	560	game			read
+004029e0	480	game			read
+00402bc0	448	game			read
+00402d80	496	game			read
+00402f70	496	game			read
+00403160	32	game			read
+00403180	32	game	Sexy::AdventureScreen|Sexy::Board|Sexy::ButtonListener	shared vtable entry	read
 004031a0	32	game			pattern
-004031c0	32	game			
-004031e0	32	game			
-00403200	32	game			
-00403220	80	game			
+004031c0	32	game			read
+004031e0	32	game			read
+00403200	32	game			read
+00403220	80	game			read
 00403270	48	game	Sexy::BlendedImage	vtable	pattern
 004032a0	48	game			pattern
-004032d0	48	game			
+004032d0	48	game			read
 00403300	256	game			read
-00403400	16	game			
-00403410	64	game			
+00403400	16	game			read
+00403410	64	game			read
 00403450	160	game			read
 004034f0	16	game			pattern
 00403500	48	game	Sexy::RefCount	vtable	pattern
-00403530	96	game			
+00403530	96	game			read
 00403590	416	game			read
 00403730	432	game			read
 004038e0	272	game			read
-004039f0	32	game			
-00403a10	48	game			
+004039f0	32	game			read
+00403a10	48	game			read
 00403a40	832	game			read
 00403d80	112	game			read
-00403df0	80	game	Sexy::DataReaderException|Sexy::ParserException	shared vtable entry	
-00403e40	48	game			
+00403df0	80	game	Sexy::DataReaderException|Sexy::ParserException	shared vtable entry	read
+00403e40	48	game			read
 00403e70	16	game	DragDropListener|FileDialog|Sexy::SexyFileDialog	shared vtable entry	pattern
 00403e80	272	game			read
-00403f90	32	game			
+00403f90	32	game			read
 00403fb0	2208	game			read
 00404850	48	game	Sexy::Board	vtable	pattern
 00404880	1552	game	Sexy::Board	near	read
 00404e90	192	game	Sexy::Board	near	read
 00404f50	16	game	Sexy::Board	near	pattern
 00404f60	128	game	Sexy::Board	near	read
-00404fe0	2288	game	Sexy::Board	near	partly read
+00404fe0	2288	game	Sexy::Board	near	read
 004058d0	112	game	Sexy::Board	near	read
 00405940	256	game	Sexy::Board	near	read
 00405a40	302	game	Sexy::Board	near	read
 00405b6e	50	game	Sexy::Board	near	pattern
 00405ba0	208	game	Sexy::Board	near	read
-00405c70	96	game	Sexy::Board	near	
-00405cd0	16	game	Sexy::Board	near	
-00405ce0	32	game	Sexy::Board	near	
+00405c70	96	game	Sexy::Board	near	read
+00405cd0	16	game	Sexy::Board	near	read
+00405ce0	32	game	Sexy::Board	near	read
 00405d00	176	game	Sexy::Board	near	read
 00405db0	302	game	Sexy::Board	near	read
 00405ede	50	game	Sexy::Board	near	pattern
@@ -120,7 +120,7 @@ address	bytes_to_next	block	class	class_evidence	read
 00406080	224	game	Sexy::Board	near	read
 00406160	368	game	Sexy::Board	near	read
 004062d0	128	game	Sexy::Board	near	read
-00406350	96	game	Sexy::Board	near	
+00406350	96	game	Sexy::Board	near	read
 004063b0	272	game	Sexy::Board	near	read
 004064c0	336	game	Sexy::Board	near	read
 00406610	208	game	Sexy::Board	near	read
@@ -129,20 +129,20 @@ address	bytes_to_next	block	class	class_evidence	read
 004067c0	224	game	Sexy::Board	near	read
 004068a0	400	game	Sexy::Board	near	read
 00406a30	112	game	Sexy::Board	near	read
-00406aa0	80	game	Sexy::Board	near	
+00406aa0	80	game	Sexy::Board	near	read
 00406af0	176	game	Sexy::Board	near	read
 00406ba0	208	game	Sexy::Board	near	read
 00406c70	160	game	Sexy::Board	near	read
 00406d10	459	game	Sexy::Board	near	read
 00406edb	53	game	Sexy::Board	near	pattern
-00406f10	16	game	Sexy::Board	near	
+00406f10	16	game	Sexy::Board	near	read
 00406f20	16	game	Sexy::Board|Sexy::LevelEditor	shared vtable entry	pattern
-00406f30	32	game	Sexy::Board	vtable	
+00406f30	32	game	Sexy::Board	vtable	read
 00406f50	160	game	Sexy::Board	near	read
 00406ff0	16	game	Sexy::Board	vtable	pattern
 00407000	16	game	Sexy::Board	vtable	pattern
 00407010	304	game	Sexy::Board	near	read
-00407140	64	game	Sexy::Board	near	
+00407140	64	game	Sexy::Board	near	read
 00407180	416	game	Sexy::Board	near	read
 00407320	1680	game	Sexy::Board	near	read
 004079b0	1072	game	Sexy::Board	near	read
@@ -150,15 +150,15 @@ address	bytes_to_next	block	class	class_evidence	read
 00407f70	832	game	Sexy::Board	near	read
 004082b0	432	game	Sexy::Board	near	read
 00408460	688	game	Sexy::Board	near	read
-00408710	96	game	Sexy::Board	near	
+00408710	96	game	Sexy::Board	near	read
 00408770	315	game	Sexy::Board	near	read
 004088ab	245	game	Sexy::Board	near	read
 004089a0	256	game	Sexy::Board	near	read
 00408aa0	128	game	Sexy::Board	near	read
 00408b20	304	game	Sexy::Board	near	read
 00408c50	3360	game	Sexy::Board	near	read
-00409970	16	game	Sexy::Board	near	
-00409980	32	game	Sexy::Board	near	
+00409970	16	game	Sexy::Board	near	read
+00409980	32	game	Sexy::Board	near	read
 004099a0	128	game	Sexy::Board	near	read
 00409a20	320	game	Sexy::Board	near	read
 00409b60	880	game	Sexy::Board	near	read
@@ -174,29 +174,29 @@ address	bytes_to_next	block	class	class_evidence	read
 0040ab80	352	game	Sexy::Board	near	read
 0040ace0	208	game	Sexy::Board	near	read
 0040adb0	128	game	Sexy::Board	near	read
-0040ae30	48	game	Sexy::Board	near	
-0040ae60	48	game	Sexy::Board	vtable	
-0040ae90	48	game	Sexy::Board	vtable	
+0040ae30	48	game	Sexy::Board	near	read
+0040ae60	48	game	Sexy::Board	vtable	read
+0040ae90	48	game	Sexy::Board	vtable	read
 0040aec0	432	game	Sexy::Board	vtable	read
 0040b070	352	game	Sexy::Board	vtable	read
 0040b1d0	16	game	Sexy::Board	vtable	pattern
 0040b1e0	16	game	Sexy::Board	vtable	pattern
-0040b1f0	48	game	Sexy::Board	vtable	
+0040b1f0	48	game	Sexy::Board	vtable	read
 0040b220	32	game	Sexy::Board	near	pattern
 0040b240	208	game	Sexy::Board	vtable	read
 0040b310	128	game	Sexy::Board	vtable	read
-0040b390	64	game	Sexy::Board	vtable	
+0040b390	64	game	Sexy::Board	vtable	read
 0040b3d0	848	game	Sexy::Board	near	read
-0040b720	1856	game	Sexy::Board	near	partly read
+0040b720	1856	game	Sexy::Board	near	read
 0040be60	368	game	Sexy::Board	near	read
 0040bfd0	208	game	Sexy::Board	near	read
 0040c0a0	1168	game	Sexy::Board	near	read
 0040c530	3360	game	Sexy::Board	vtable	read
 0040d250	1040	game	Sexy::Board	vtable	read
 0040d660	528	game	Sexy::Board	near	read
-0040d870	32	game	Sexy::Board	near	
+0040d870	32	game	Sexy::Board	near	read
 0040d890	496	game	Sexy::Board	near	read
-0040da80	64	game	Sexy::Board	near	
+0040da80	64	game	Sexy::Board	near	read
 0040dac0	864	game	Sexy::Board	near	read
 0040de20	768	game	Sexy::Board	near	read
 0040e120	192	game	Sexy::Board	near	read
@@ -204,26 +204,26 @@ address	bytes_to_next	block	class	class_evidence	read
 0040e2c0	288	game	Sexy::Board	near	read
 0040e3e0	128	game	Sexy::Board	near	read
 0040e460	1744	game	Sexy::Board	vtable	read
-0040eb30	32	game	Sexy::Board	near	
+0040eb30	32	game	Sexy::Board	near	read
 0040eb50	880	game	Sexy::Board	near	read
 0040eec0	208	game	Sexy::Board	near	read
-0040ef90	32	game	Sexy::Board	near	
-0040efb0	32	game	Sexy::Board	near	
+0040ef90	32	game	Sexy::Board	near	read
+0040efb0	32	game	Sexy::Board	near	read
 0040efd0	144	game	Sexy::Board	vtable	read
 0040f060	128	game			read
 0040f0e0	112	game			read
-0040f150	48	game			
+0040f150	48	game			read
 0040f180	16	game			pattern
-0040f190	2352	game			partly read
+0040f190	2352	game			read
 0040fac0	1056	game			read
 0040fee0	272	game			read
-0040fff0	32	game			
-00410010	32	game			
-00410030	48	game			
+0040fff0	32	game			read
+00410010	32	game			read
+00410030	48	game			read
 00410060	112	game			read
-004100d0	64	game			
+004100d0	64	game			read
 00410110	128	game			read
-00410190	32	game			
+00410190	32	game			read
 004101b0	48	game	Sexy::EditValObj	vtable	pattern
 004101e0	176	game	Sexy::EditValObj	near	read
 00410290	224	game	Sexy::EditValObj	near	read
@@ -232,157 +232,157 @@ address	bytes_to_next	block	class	class_evidence	read
 00410500	272	game	Sexy::EditValObj	near	read
 00410610	224	game	Sexy::EditValObj	near	read
 004106f0	176	game	Sexy::EditValObj	near	read
-004107a0	32	game	Sexy::EditValObj	near	
+004107a0	32	game	Sexy::EditValObj	near	read
 004107c0	176	game	Sexy::EditValObj	near	read
-00410870	80	game	Sexy::EditValObj	near	
+00410870	80	game	Sexy::EditValObj	near	read
 004108c0	16	game	Sexy::EditValObj	near	pattern
 004108d0	16	game	Sexy::EditValObj	near	pattern
-004108e0	48	game	Sexy::EditValObj	near	
-00410910	32	game	Sexy::EditValObj	near	
+004108e0	48	game	Sexy::EditValObj	near	read
+00410910	32	game	Sexy::EditValObj	near	read
 00410930	16	game	Sexy::EditValObj	vtable	pattern
 00410940	16	game			pattern
-00410950	96	game			
+00410950	96	game			read
 004109b0	176	game			read
 00410a60	16	game			pattern
 00410a70	128	game			read
-00410af0	16	game			
-00410b00	48	game			
-00410b30	48	game			
-00410b60	32	game			
+00410af0	16	game			read
+00410b00	48	game			read
+00410b30	48	game			read
+00410b60	32	game			read
 00410b80	48	game	Sexy::GlobalEditVal	vtable	pattern
-00410bb0	16	game	Sexy::GlobalEditVal	near	
+00410bb0	16	game	Sexy::GlobalEditVal	near	read
 00410bc0	1328	game	Sexy::GlobalEditVal	vtable	read
-004110f0	752	game			
+004110f0	752	game			read
 004113e0	48	game	Sexy::LevelEditor	vtable	pattern
 00411410	16	game	Sexy::LevelEditor	near	pattern
-00411420	352	game	Sexy::LevelEditor	near	
-00411580	1968	game	Sexy::LevelEditor	near	
-00411d30	80	game	Sexy::LevelEditor	near	
-00411d80	320	game	Sexy::LevelEditor	near	
-00411ec0	464	game	Sexy::LevelEditor	near	
-00412090	1184	game	Sexy::LevelEditor	near	
+00411420	352	game	Sexy::LevelEditor	near	read
+00411580	1968	game	Sexy::LevelEditor	near	read
+00411d30	80	game	Sexy::LevelEditor	near	read
+00411d80	320	game	Sexy::LevelEditor	near	read
+00411ec0	464	game	Sexy::LevelEditor	near	read
+00412090	1184	game	Sexy::LevelEditor	near	read
 00412530	16	game	Sexy::LevelEditor	near	pattern
-00412540	512	game	Sexy::LevelEditor	near	
-00412740	352	game	Sexy::LevelEditor	vtable	
-004128a0	48	game	Sexy::LevelEditor	near	
-004128d0	160	game	Sexy::LevelEditor	near	
-00412970	416	game	Sexy::LevelEditor	near	
-00412b10	224	game	Sexy::LevelEditor	near	
-00412bf0	32	game	Sexy::LevelEditor	near	
-00412c10	32	game	Sexy::LevelEditor	near	
-00412c30	224	game	Sexy::LevelEditor	near	
-00412d10	192	game	Sexy::LevelEditor	near	
-00412dd0	272	game	Sexy::LevelEditor	near	
-00412ee0	192	game	Sexy::LevelEditor	near	
-00412fa0	1152	game	Sexy::LevelEditor	near	
+00412540	512	game	Sexy::LevelEditor	near	read
+00412740	352	game	Sexy::LevelEditor	vtable	read
+004128a0	48	game	Sexy::LevelEditor	near	read
+004128d0	160	game	Sexy::LevelEditor	near	read
+00412970	416	game	Sexy::LevelEditor	near	read
+00412b10	224	game	Sexy::LevelEditor	near	read
+00412bf0	32	game	Sexy::LevelEditor	near	read
+00412c10	32	game	Sexy::LevelEditor	near	read
+00412c30	224	game	Sexy::LevelEditor	near	read
+00412d10	192	game	Sexy::LevelEditor	near	read
+00412dd0	272	game	Sexy::LevelEditor	near	read
+00412ee0	192	game	Sexy::LevelEditor	near	read
+00412fa0	1152	game	Sexy::LevelEditor	near	read
 00413420	16	game	Sexy::LevelEditor	near	pattern
-00413430	112	game	Sexy::LevelEditor	near	
-004134a0	112	game	Sexy::LevelEditor	near	
-00413510	80	game	Sexy::LevelEditor	near	
-00413560	1308	game	Sexy::LevelEditor	near	
+00413430	112	game	Sexy::LevelEditor	near	read
+004134a0	112	game	Sexy::LevelEditor	near	read
+00413510	80	game	Sexy::LevelEditor	near	read
+00413560	1308	game	Sexy::LevelEditor	near	read
 00413a7c	68	game	Sexy::LevelEditor	near	pattern
-00413ac0	176	game	Sexy::LevelEditor	near	
-00413b70	336	game	Sexy::LevelEditor	near	
-00413cc0	352	game	Sexy::LevelEditor	near	
-00413e20	160	game	Sexy::LevelEditor	near	
-00413ec0	192	game	Sexy::LevelEditor	near	
-00413f80	160	game	Sexy::LevelEditor	near	
-00414020	736	game	Sexy::LevelEditor	near	
-00414300	336	game	Sexy::LevelEditor	near	
-00414450	176	game	Sexy::LevelEditor	near	
-00414500	176	game	Sexy::LevelEditor	near	
-004145b0	48	game	Sexy::LevelEditor	near	
-004145e0	400	game	Sexy::LevelEditor	near	
-00414770	704	game	Sexy::LevelEditor	near	
-00414a30	64	game	Sexy::LevelEditor	near	
-00414a70	192	game	Sexy::LevelEditor	near	
-00414b30	560	game	Sexy::LevelEditor	near	
-00414d60	288	game	Sexy::LevelEditor	near	
-00414e80	512	game	Sexy::LevelEditor	near	
-00415080	432	game	Sexy::LevelEditor	near	
-00415230	64	game	Sexy::LevelEditor	near	
-00415270	352	game	Sexy::LevelEditor	near	
-004153d0	864	game	Sexy::LevelEditor	near	
-00415730	128	game	Sexy::LevelEditor	near	
-004157b0	448	game	Sexy::LevelEditor	near	
-00415970	64	game	Sexy::LevelEditor	near	
-004159b0	416	game	Sexy::LevelEditor	near	
-00415b50	336	game	Sexy::LevelEditor	near	
-00415ca0	384	game	Sexy::LevelEditor	near	
-00415e20	112	game	Sexy::LevelEditor	near	
-00415e90	848	game	Sexy::LevelEditor	near	
-004161e0	96	game	Sexy::LevelEditor	vtable	
-00416240	1696	game	Sexy::LevelEditor	vtable	
-004168e0	416	game	Sexy::LevelEditor	vtable	
-00416a80	208	game	Sexy::LevelEditor	near	
-00416b50	32	game	Sexy::LevelEditor	near	
-00416b70	48	game	Sexy::LevelEditor	near	
-00416ba0	144	game	Sexy::LevelEditor	near	
-00416c30	240	game	Sexy::LevelEditor	vtable	
+00413ac0	176	game	Sexy::LevelEditor	near	read
+00413b70	336	game	Sexy::LevelEditor	near	read
+00413cc0	352	game	Sexy::LevelEditor	near	read
+00413e20	160	game	Sexy::LevelEditor	near	read
+00413ec0	192	game	Sexy::LevelEditor	near	read
+00413f80	160	game	Sexy::LevelEditor	near	read
+00414020	736	game	Sexy::LevelEditor	near	read
+00414300	336	game	Sexy::LevelEditor	near	read
+00414450	176	game	Sexy::LevelEditor	near	read
+00414500	176	game	Sexy::LevelEditor	near	read
+004145b0	48	game	Sexy::LevelEditor	near	read
+004145e0	400	game	Sexy::LevelEditor	near	read
+00414770	704	game	Sexy::LevelEditor	near	read
+00414a30	64	game	Sexy::LevelEditor	near	read
+00414a70	192	game	Sexy::LevelEditor	near	read
+00414b30	560	game	Sexy::LevelEditor	near	read
+00414d60	288	game	Sexy::LevelEditor	near	read
+00414e80	512	game	Sexy::LevelEditor	near	read
+00415080	432	game	Sexy::LevelEditor	near	read
+00415230	64	game	Sexy::LevelEditor	near	read
+00415270	352	game	Sexy::LevelEditor	near	read
+004153d0	864	game	Sexy::LevelEditor	near	read
+00415730	128	game	Sexy::LevelEditor	near	read
+004157b0	448	game	Sexy::LevelEditor	near	read
+00415970	64	game	Sexy::LevelEditor	near	read
+004159b0	416	game	Sexy::LevelEditor	near	read
+00415b50	336	game	Sexy::LevelEditor	near	read
+00415ca0	384	game	Sexy::LevelEditor	near	read
+00415e20	112	game	Sexy::LevelEditor	near	read
+00415e90	848	game	Sexy::LevelEditor	near	read
+004161e0	96	game	Sexy::LevelEditor	vtable	read
+00416240	1696	game	Sexy::LevelEditor	vtable	read
+004168e0	416	game	Sexy::LevelEditor	vtable	read
+00416a80	208	game	Sexy::LevelEditor	near	read
+00416b50	32	game	Sexy::LevelEditor	near	read
+00416b70	48	game	Sexy::LevelEditor	near	read
+00416ba0	144	game	Sexy::LevelEditor	near	read
+00416c30	240	game	Sexy::LevelEditor	vtable	read
 00416d20	16	game	Sexy::LevelEditor	near	pattern
-00416d30	2304	game	Sexy::LevelEditor	vtable	
-00417630	1056	game	Sexy::LevelEditor	vtable	
-00417a50	1328	game	Sexy::LevelEditor	vtable	
-00417f80	352	game	Sexy::LevelEditor	near	
-004180e0	208	game	Sexy::LevelEditor	near	
-004181b0	112	game	Sexy::LevelEditor	near	
-00418220	112	game	Sexy::LevelEditor	near	
-00418290	1632	game	Sexy::LevelEditor	near	
-004188f0	336	game	Sexy::LevelEditor	near	
-00418a40	80	game	Sexy::LevelEditor	near	
-00418a90	176	game	Sexy::LevelEditor	near	
-00418b40	304	game	Sexy::LevelEditor	near	
-00418c70	112	game	Sexy::LevelEditor	near	
-00418ce0	272	game	Sexy::LevelEditor	near	
-00418df0	288	game	Sexy::LevelEditor	near	
-00418f10	256	game	Sexy::LevelEditor	near	
-00419010	2624	game	Sexy::LevelEditor	vtable	
-00419a50	32	game			
-00419a70	32	game			
-00419a90	64	game			
-00419ad0	320	game			
-00419c10	624	game			
+00416d30	2304	game	Sexy::LevelEditor	vtable	read
+00417630	1056	game	Sexy::LevelEditor	vtable	read
+00417a50	1328	game	Sexy::LevelEditor	vtable	read
+00417f80	352	game	Sexy::LevelEditor	near	read
+004180e0	208	game	Sexy::LevelEditor	near	read
+004181b0	112	game	Sexy::LevelEditor	near	read
+00418220	112	game	Sexy::LevelEditor	near	read
+00418290	1632	game	Sexy::LevelEditor	near	read
+004188f0	336	game	Sexy::LevelEditor	near	read
+00418a40	80	game	Sexy::LevelEditor	near	read
+00418a90	176	game	Sexy::LevelEditor	near	read
+00418b40	304	game	Sexy::LevelEditor	near	read
+00418c70	112	game	Sexy::LevelEditor	near	read
+00418ce0	272	game	Sexy::LevelEditor	near	read
+00418df0	288	game	Sexy::LevelEditor	near	read
+00418f10	256	game	Sexy::LevelEditor	near	read
+00419010	2624	game	Sexy::LevelEditor	vtable	read
+00419a50	32	game			read
+00419a70	32	game			read
+00419a90	64	game			read
+00419ad0	320	game			read
+00419c10	624	game			read
 00419e80	48	game	Sexy::PlayerInfo	vtable	pattern
 00419eb0	16	game			pattern
 00419ec0	16	game			pattern
 00419ed0	16	game			pattern
-00419ee0	512	game			
-0041a0e0	656	game			
-0041a370	64	game			
-0041a3b0	48	game			
-0041a3e0	1248	game			
+00419ee0	512	game			read
+0041a0e0	656	game			read
+0041a370	64	game			read
+0041a3b0	48	game			read
+0041a3e0	1248	game			read
 0041a8c0	378	game			read
-0041aa3a	22	game			
+0041aa3a	22	game			read
 0041aa50	432	game			read
-0041ac00	32	game			
+0041ac00	32	game			read
 0041ac20	432	game			read
-0041add0	96	game			
+0041add0	96	game			read
 0041ae30	240	game			read
-0041af20	96	game			
-0041af80	48	game			
+0041af20	96	game			read
+0041af80	48	game			read
 0041afb0	48	game			read
-0041afe0	16	game			
-0041aff0	32	game			
-0041b010	32	game			
-0041b030	16	game			
-0041b040	16	game			
-0041b050	16	game			
+0041afe0	16	game			read
+0041aff0	32	game			read
+0041b010	32	game			read
+0041b030	16	game			read
+0041b040	16	game			read
+0041b050	16	game			read
 0041b060	144	game			read
-0041b0f0	96	game			
-0041b150	48	game			
+0041b0f0	96	game			read
+0041b150	48	game			read
 0041b180	16	game			read
 0041b190	32	game			read
-0041b1b0	96	game			
-0041b210	48	game			
-0041b240	48	game			
+0041b1b0	96	game			read
+0041b210	48	game			read
+0041b240	48	game			read
 0041b270	480	game			read
-0041b450	128	game			
-0041b4d0	128	game			
-0041b550	112	game			
-0041b5c0	32	game			
-0041b5e0	16	game			
-0041b5f0	48	game			
-0041b620	496	game			partly read
+0041b450	128	game			read
+0041b4d0	128	game			read
+0041b550	112	game			read
+0041b5c0	32	game			read
+0041b5e0	16	game			read
+0041b5f0	48	game			read
+0041b620	496	game			read
 0041b810	16	game			pattern
 0041b820	254	game			read
 0041b91e	34	game			pattern
@@ -406,7 +406,7 @@ address	bytes_to_next	block	class	class_evidence	read
 00421ce0	32	game			pattern
 00421d00	2144	game			read
 00422560	32	game			pattern
-00422580	7045	game			
+00422580	7045	game			read
 00424105	27	game			pattern
 00424120	974	game			read
 004244ee	34	game			pattern
@@ -418,17 +418,17 @@ address	bytes_to_next	block	class	class_evidence	read
 004260f1	31	game			pattern
 00426110	1964	game			read
 004268bc	36	game			pattern
-004268e0	192	game			
-004269a0	192	game			
-00426a60	16	game			
-00426a70	5664	game			
-00428090	48	game			
-004280c0	32	game			
-004280e0	32	game			
+004268e0	192	game			read
+004269a0	192	game			read
+00426a60	16	game			read
+00426a70	5664	game			read
+00428090	48	game			read
+004280c0	32	game			read
+004280e0	32	game			read
 00428100	272	game			read
 00428210	16	game			read
-00428220	32	game			
-00428240	32	game			
+00428220	32	game			read
+00428240	32	game			read
 00428260	16	game			pattern
 00428270	32	game			pattern
 00428290	32	game			pattern
@@ -437,123 +437,123 @@ address	bytes_to_next	block	class	class_evidence	read
 00428380	640	game			read
 00428600	256	game			read
 00428700	336	game			read
-00428850	144	game			
+00428850	144	game			read
 004288e0	224	game			read
 004289c0	256	game			read
 00428ac0	272	game			read
-00428bd0	160	game			
-00428c70	112	game			
+00428bd0	160	game			read
+00428c70	112	game			read
 00428ce0	304	game			read
-00428e10	80	game			
-00428e60	2448	game			partly read
+00428e10	80	game			read
+00428e60	2448	game			read
 004297f0	224	game			read
 004298d0	208	game			read
-004299a0	64	game			
+004299a0	64	game			read
 004299e0	352	game			read
-00429b40	112	game			
+00429b40	112	game			read
 00429bb0	176	game			read
 00429c60	480	game			read
-00429e40	80	game			
-00429e90	16	game			
+00429e40	80	game			read
+00429e90	16	game			read
 00429ea0	352	game			read
-0042a000	32	game			
+0042a000	32	game			read
 0042a020	208	game			read
-0042a0f0	112	game			
-0042a160	96	game			
+0042a0f0	112	game			read
+0042a160	96	game			read
 0042a1c0	336	game			read
-0042a310	96	game			
+0042a310	96	game			read
 0042a370	208	game			read
 0042a440	1472	game			read
 0042aa00	48	game	Sexy::ThunderballApp	vtable	pattern
-0042aa30	736	game	Sexy::ThunderballApp	near	partly read
-0042ad10	144	game	Sexy::ThunderballApp	near	
+0042aa30	736	game	Sexy::ThunderballApp	near	read
+0042ad10	144	game	Sexy::ThunderballApp	near	read
 0042ada0	16	game	Sexy::ThunderballApp	near	pattern
 0042adb0	16	game	Sexy::ThunderballApp	near	pattern
-0042adc0	128	game	Sexy::ThunderballApp	near	
+0042adc0	128	game	Sexy::ThunderballApp	near	read
 0042ae40	528	game	Sexy::ThunderballApp	near	read
-0042b050	2160	game	Sexy::ThunderballApp	vtable	partly read
-0042b8c0	32	game	Sexy::ThunderballApp	near	
+0042b050	2160	game	Sexy::ThunderballApp	vtable	read
+0042b8c0	32	game	Sexy::ThunderballApp	near	read
 0042b8e0	544	game	Sexy::ThunderballApp	vtable	read
 0042bb00	272	game	Sexy::ThunderballApp	vtable	read
-0042bc10	96	game	Sexy::ThunderballApp	vtable	
-0042bc70	128	game	Sexy::ThunderballApp	vtable	
+0042bc10	96	game	Sexy::ThunderballApp	vtable	read
+0042bc70	128	game	Sexy::ThunderballApp	vtable	read
 0042bcf0	784	game	Sexy::ThunderballApp	vtable	read
 0042c000	208	game	Sexy::ThunderballApp	vtable	read
 0042c0d0	304	game	Sexy::ThunderballApp	vtable	read
-0042c200	32	game	Sexy::ThunderballApp	near	
+0042c200	32	game	Sexy::ThunderballApp	near	read
 0042c220	176	game	Sexy::ThunderballApp	near	read
 0042c2d0	176	game	Sexy::ThunderballApp	near	read
-0042c380	96	game	Sexy::ThunderballApp	vtable	
-0042c3e0	32	game	Sexy::ThunderballApp	near	
-0042c400	80	game	Sexy::ThunderballApp	near	
-0042c450	48	game	Sexy::ThunderballApp	near	
-0042c480	32	game	Sexy::ThunderballApp	vtable	
-0042c4a0	64	game	Sexy::ThunderballApp	near	
-0042c4e0	32	game	Sexy::ThunderballApp	vtable	
+0042c380	96	game	Sexy::ThunderballApp	vtable	read
+0042c3e0	32	game	Sexy::ThunderballApp	near	read
+0042c400	80	game	Sexy::ThunderballApp	near	read
+0042c450	48	game	Sexy::ThunderballApp	near	read
+0042c480	32	game	Sexy::ThunderballApp	vtable	read
+0042c4a0	64	game	Sexy::ThunderballApp	near	read
+0042c4e0	32	game	Sexy::ThunderballApp	vtable	read
 0042c500	32	game	Sexy::ThunderballApp	vtable	pattern
-0042c520	32	game	Sexy::ThunderballApp	near	
-0042c540	16	game	Sexy::ThunderballApp	near	
-0042c550	128	game	Sexy::ThunderballApp	near	
+0042c520	32	game	Sexy::ThunderballApp	near	read
+0042c540	16	game	Sexy::ThunderballApp	near	read
+0042c550	128	game	Sexy::ThunderballApp	near	read
 0042c5d0	144	game	Sexy::ThunderballApp	near	read
-0042c660	96	game	Sexy::ThunderballApp	near	
+0042c660	96	game	Sexy::ThunderballApp	near	read
 0042c6c0	80	game	Sexy::ThunderballApp	near	read
-0042c710	160	game	Sexy::ThunderballApp	near	
+0042c710	160	game	Sexy::ThunderballApp	near	read
 0042c7b0	192	game	Sexy::ThunderballApp	near	read
-0042c870	1008	game	Sexy::ThunderballApp	near	partly read
+0042c870	1008	game	Sexy::ThunderballApp	near	read
 0042cc60	192	game	Sexy::ThunderballApp	near	read
 0042cd20	192	game	Sexy::ThunderballApp	near	read
-0042cde0	48	game	Sexy::ThunderballApp	near	
-0042ce10	96	game	Sexy::ThunderballApp	near	
-0042ce70	80	game	Sexy::ThunderballApp	near	
-0042cec0	80	game	Sexy::ThunderballApp	vtable	
+0042cde0	48	game	Sexy::ThunderballApp	near	read
+0042ce10	96	game	Sexy::ThunderballApp	near	read
+0042ce70	80	game	Sexy::ThunderballApp	near	read
+0042cec0	80	game	Sexy::ThunderballApp	vtable	read
 0042cf10	496	game	Sexy::ThunderballApp	vtable	read
 0042d100	496	game	Sexy::ThunderballApp	vtable	read
-0042d2f0	64	game	Sexy::ThunderballApp	near	
+0042d2f0	64	game	Sexy::ThunderballApp	near	read
 0042d330	16	game	Sexy::ThunderballApp	vtable	pattern
 0042d340	496	game	Sexy::ThunderballApp	near	read
-0042d530	160	game	Sexy::ThunderballApp	near	
+0042d530	160	game	Sexy::ThunderballApp	near	read
 0042d5d0	400	game	Sexy::ThunderballApp	near	read
-0042d760	48	game	Sexy::ThunderballApp	near	
+0042d760	48	game	Sexy::ThunderballApp	near	read
 0042d790	944	game	Sexy::ThunderballApp	vtable	read
-0042db40	64	game	Sexy::ThunderballApp	vtable	
-0042db80	96	game	Sexy::ThunderballApp	vtable	
-0042dbe0	48	game	Sexy::ThunderballApp	vtable	
-0042dc10	80	game	Sexy::ThunderballApp	near	
-0042dc60	48	game	Sexy::ThunderballApp	near	
-0042dc90	32	game	Sexy::ThunderballApp	near	
-0042dcb0	16	game	Sexy::ThunderballApp	near	
-0042dcc0	48	game	Sexy::ThunderballApp	near	
+0042db40	64	game	Sexy::ThunderballApp	vtable	read
+0042db80	96	game	Sexy::ThunderballApp	vtable	read
+0042dbe0	48	game	Sexy::ThunderballApp	vtable	read
+0042dc10	80	game	Sexy::ThunderballApp	near	read
+0042dc60	48	game	Sexy::ThunderballApp	near	read
+0042dc90	32	game	Sexy::ThunderballApp	near	read
+0042dcb0	16	game	Sexy::ThunderballApp	near	read
+0042dcc0	48	game	Sexy::ThunderballApp	near	read
 0042dcf0	496	game	Sexy::ThunderballApp	near	read
-0042dee0	160	game	Sexy::ThunderballApp	vtable	
-0042df80	48	game	Sexy::ThunderballApp	near	
-0042dfb0	48	game	Sexy::ThunderballApp	near	
-0042dfe0	32	game	Sexy::ThunderballApp	near	
-0042e000	48	game	Sexy::ThunderballApp	near	
-0042e030	64	game	Sexy::ThunderballApp	near	
+0042dee0	160	game	Sexy::ThunderballApp	vtable	read
+0042df80	48	game	Sexy::ThunderballApp	near	read
+0042dfb0	48	game	Sexy::ThunderballApp	near	read
+0042dfe0	32	game	Sexy::ThunderballApp	near	read
+0042e000	48	game	Sexy::ThunderballApp	near	read
+0042e030	64	game	Sexy::ThunderballApp	near	read
 0042e070	352	game	Sexy::ThunderballApp	near	read
 0042e1d0	496	game	Sexy::ThunderballApp	near	read
-0042e3c0	96	game	Sexy::ThunderballApp	near	
+0042e3c0	96	game	Sexy::ThunderballApp	near	read
 0042e420	272	game	Sexy::ThunderballApp	near	read
 0042e530	304	game	Sexy::ThunderballApp	near	read
-0042e660	976	game	Sexy::ThunderballApp	near	partly read
+0042e660	976	game	Sexy::ThunderballApp	near	read
 0042ea30	240	game	Sexy::ThunderballApp	near	read
-0042eb20	128	game	Sexy::ThunderballApp	near	
-0042eba0	80	game	Sexy::ThunderballApp	near	
-0042ebf0	64	game	Sexy::ThunderballApp	near	
-0042ec30	80	game	Sexy::ThunderballApp	near	
-0042ec80	128	game	Sexy::ThunderballApp	near	
-0042ed00	48	game	Sexy::ThunderballApp	near	
-0042ed30	48	game	Sexy::ThunderballApp	near	
+0042eb20	128	game	Sexy::ThunderballApp	near	read
+0042eba0	80	game	Sexy::ThunderballApp	near	read
+0042ebf0	64	game	Sexy::ThunderballApp	near	read
+0042ec30	80	game	Sexy::ThunderballApp	near	read
+0042ec80	128	game	Sexy::ThunderballApp	near	read
+0042ed00	48	game	Sexy::ThunderballApp	near	read
+0042ed30	48	game	Sexy::ThunderballApp	near	read
 0042ed60	464	game	Sexy::ThunderballApp	near	read
-0042ef30	48	game	Sexy::ThunderballApp	near	
-0042ef60	64	game	Sexy::ThunderballApp	near	
+0042ef30	48	game	Sexy::ThunderballApp	near	read
+0042ef60	64	game	Sexy::ThunderballApp	near	read
 0042efa0	288	game	Sexy::ThunderballApp	near	read
 0042f0c0	192	game	Sexy::ThunderballApp	near	read
 0042f180	592	game	Sexy::ThunderballApp	near	read
 0042f3d0	288	game	Sexy::ThunderballApp	near	read
 0042f4f0	336	game	Sexy::ThunderballApp	near	read
 0042f640	272	game	Sexy::ThunderballApp	near	read
-0042f750	64	game	Sexy::ThunderballApp	near	
+0042f750	64	game	Sexy::ThunderballApp	near	read
 0042f790	304	game	Sexy::ThunderballApp	near	read
 0042f8c0	256	game	Sexy::ThunderballApp	near	read
 0042f9c0	192	game	Sexy::ThunderballApp	near	read
@@ -564,164 +564,164 @@ address	bytes_to_next	block	class	class_evidence	read
 0042fdd0	256	game	Sexy::ThunderballApp	near	read
 0042fed0	176	game	Sexy::ThunderballApp	vtable	read
 0042ff80	304	game	Sexy::ThunderballApp	near	read
-004300b0	64	game	Sexy::ThunderballApp	near	
+004300b0	64	game	Sexy::ThunderballApp	near	read
 004300f0	208	game	Sexy::ThunderballApp	near	read
-004301c0	112	game	Sexy::ThunderballApp	near	
+004301c0	112	game	Sexy::ThunderballApp	near	read
 00430230	304	game	Sexy::ThunderballApp	near	read
-00430360	32	game	Sexy::ThunderballApp	near	
-00430380	2535	game	Sexy::ThunderballApp	near	partly read
+00430360	32	game	Sexy::ThunderballApp	near	read
+00430380	2535	game	Sexy::ThunderballApp	near	read
 00430d67	25	game	Sexy::ThunderballApp	near	pattern
-00430d80	48	game	Sexy::ThunderballApp	near	
+00430d80	48	game	Sexy::ThunderballApp	near	read
 00430db0	432	game	Sexy::ThunderballApp	near	read
 00430f60	448	game	Sexy::ThunderballApp	near	read
-00431120	80	game	Sexy::ThunderballApp	near	
+00431120	80	game	Sexy::ThunderballApp	near	read
 00431170	608	game	Sexy::ThunderballApp	near	read
 004313d0	208	game	Sexy::ThunderballApp	near	read
 004314a0	336	game	Sexy::ThunderballApp	near	read
-004315f0	64	game	Sexy::ThunderballApp	near	
+004315f0	64	game	Sexy::ThunderballApp	near	read
 00431630	352	game	Sexy::ThunderballApp	near	read
-00431790	80	game	Sexy::ThunderballApp	near	
+00431790	80	game	Sexy::ThunderballApp	near	read
 004317e0	192	game	Sexy::ThunderballApp	near	read
 004318a0	256	game	Sexy::ThunderballApp	near	read
 004319a0	224	game	Sexy::ThunderballApp	near	read
-00431a80	816	game	Sexy::ThunderballApp	near	partly read
-00431db0	32	game	Sexy::ThunderballApp	near	
+00431a80	816	game	Sexy::ThunderballApp	near	read
+00431db0	32	game	Sexy::ThunderballApp	near	read
 00431dd0	272	game	Sexy::ThunderballApp	near	read
-00431ee0	880	game	Sexy::ThunderballApp	near	partly read
+00431ee0	880	game	Sexy::ThunderballApp	near	read
 00432250	368	game	Sexy::ThunderballApp	near	read
 004323c0	608	game	Sexy::ThunderballApp	near	read
 00432620	192	game	Sexy::ThunderballApp	near	read
 004326e0	528	game	Sexy::ThunderballApp	near	read
-004328f0	64	game	Sexy::ThunderballApp	near	
+004328f0	64	game	Sexy::ThunderballApp	near	read
 00432930	208	game	Sexy::ThunderballApp	near	read
-00432a00	32	game	Sexy::ThunderballApp	near	
+00432a00	32	game	Sexy::ThunderballApp	near	read
 00432a20	592	game	Sexy::ThunderballApp	vtable	read
-00432c70	96	game	Sexy::ThunderballApp	vtable	
-00432cd0	32	game	Sexy::ThunderballApp	vtable	
-00432cf0	112	game	Sexy::ThunderballApp	vtable	
-00432d60	448	game	Sexy::ThunderballApp	vtable	partly read
+00432c70	96	game	Sexy::ThunderballApp	vtable	read
+00432cd0	32	game	Sexy::ThunderballApp	vtable	read
+00432cf0	112	game	Sexy::ThunderballApp	vtable	read
+00432d60	448	game	Sexy::ThunderballApp	vtable	read
 00432f20	16	game	Sexy::ThunderballApp	vtable	pattern
 00432f30	464	game			read
-00433100	96	game			
-00433160	32	game			
-00433180	112	game			
-004331f0	48	game			
+00433100	96	game			read
+00433160	32	game			read
+00433180	112	game			read
+004331f0	48	game			read
 00433220	304	game			read
-00433350	32	game			
+00433350	32	game			read
 00433370	48	game	Sexy::WidgetMover	vtable	pattern
-004333a0	48	game			
+004333a0	48	game			read
 004333d0	176	game			read
 00433480	352	game			read
 004335e0	336	game			read
 00433730	224	game			read
-00433810	160	game			
-004338b0	16	game			
-004338c0	96	game			
-00433920	48	game			
-00433950	128	game			
-004339d0	80	game			
-00433a20	160	game			
+00433810	160	game			read
+004338b0	16	game			read
+004338c0	96	game			read
+00433920	48	game			read
+00433950	128	game			read
+004339d0	80	game			read
+00433a20	160	game			read
 00433ac0	176	game			read
-00433b70	64	game			
-00433bb0	32	game			
+00433b70	64	game			read
+00433bb0	32	game			read
 00433bd0	352	game			read
 00433d30	480	game			read
-00433f10	48	game			
-00433f40	16	game			
-00433f50	144	game			
-00433fe0	112	game			
-00434050	1360	game			partly read
-004345a0	144	game			
-00434630	1488	game			partly read
-00434c00	112	game			
-00434c70	80	game			
-00434cc0	48	game			
-00434cf0	80	game			
-00434d40	48	game			
-00434d70	16	game			
-00434d80	144	game			
-00434e10	160	game			
+00433f10	48	game			read
+00433f40	16	game			read
+00433f50	144	game			read
+00433fe0	112	game			read
+00434050	1360	game			read
+004345a0	144	game			read
+00434630	1488	game			read
+00434c00	112	game			read
+00434c70	80	game			read
+00434cc0	48	game			read
+00434cf0	80	game			read
+00434d40	48	game			read
+00434d70	16	game			read
+00434d80	144	game			read
+00434e10	160	game			read
 00434eb0	16	game			pattern
 00434ec0	32	game			pattern
-00434ee0	880	game			partly read
-00435250	48	game			
+00434ee0	880	game			read
+00435250	48	game			read
 00435280	176	game			read
-00435330	80	game			
-00435380	80	game			
-004353d0	64	game			
-00435410	96	game			
-00435470	32	game			
-00435490	48	game			
-004354c0	112	game			
-00435530	32	game			
-00435550	416	game			
-004356f0	144	game			
-00435780	64	game			
-004357c0	64	game			
-00435800	1104	game			
-00435c50	672	game			
-00435ef0	64	game			
-00435f30	48	game			
-00435f60	320	game			
+00435330	80	game			read
+00435380	80	game			read
+004353d0	64	game			read
+00435410	96	game			read
+00435470	32	game			read
+00435490	48	game			read
+004354c0	112	game			read
+00435530	32	game			read
+00435550	416	game			read
+004356f0	144	game			read
+00435780	64	game			read
+004357c0	64	game			read
+00435800	1104	game			read
+00435c50	672	game			read
+00435ef0	64	game			read
+00435f30	48	game			read
+00435f60	320	game			read
 004360a0	32	game			pattern
 004360c0	32	game			pattern
-004360e0	608	game			
-00436340	1264	game			
-00436830	416	game			
-004369d0	32	game			
-004369f0	112	game			
-00436a60	1088	game			
-00436ea0	256	game			
-00436fa0	64	game			
-00436fe0	496	game			
-004371d0	2160	game			
-00437a40	80	game			
-00437a90	16	game			
-00437aa0	32	game			
-00437ac0	192	game			
-00437b80	32	game			
-00437ba0	32	game			
-00437bc0	224	game			
+004360e0	608	game			read
+00436340	1264	game			read
+00436830	416	game			read
+004369d0	32	game			read
+004369f0	112	game			read
+00436a60	1088	game			read
+00436ea0	256	game			read
+00436fa0	64	game			read
+00436fe0	496	game			read
+004371d0	2160	game			read
+00437a40	80	game			read
+00437a90	16	game			read
+00437aa0	32	game			read
+00437ac0	192	game			read
+00437b80	32	game			read
+00437ba0	32	game			read
+00437bc0	224	game			read
 00437ca0	32	game			pattern
-00437cc0	256	game			
-00437dc0	160	game			
-00437e60	240	game			
-00437f50	80	game			
-00437fa0	448	game			
-00438160	1392	game			
-004386d0	32	game			
-004386f0	336	game			
-00438840	112	game			
-004388b0	48	game			
-004388e0	48	game			
+00437cc0	256	game			read
+00437dc0	160	game			read
+00437e60	240	game			read
+00437f50	80	game			read
+00437fa0	448	game			read
+00438160	1392	game			read
+004386d0	32	game			read
+004386f0	336	game			read
+00438840	112	game			read
+004388b0	48	game			read
+004388e0	48	game			read
 00438910	1808	game			read
-00439020	352	game			
-00439180	432	game			
+00439020	352	game			read
+00439180	432	game			read
 00439330	416	game			read
-004394d0	64	game			
-00439510	32	game			
-00439530	704	game			
+004394d0	64	game			read
+00439510	32	game			read
+00439530	704	game			read
 004397f0	48	game	Sexy::InstituteLounge	vtable	pattern
-00439820	432	game	Sexy::InstituteLounge	near	
+00439820	432	game	Sexy::InstituteLounge	near	read
 004399d0	32	game	Sexy::InstituteLounge	vtable	pattern
-004399f0	2352	game	Sexy::InstituteLounge	near	
-0043a320	320	game	Sexy::InstituteLounge|Sexy::IntroScreen	shared vtable entry	
+004399f0	2352	game	Sexy::InstituteLounge	near	read
+0043a320	320	game	Sexy::InstituteLounge|Sexy::IntroScreen	shared vtable entry	read
 0043a460	16	game	Sexy::InstituteLounge	vtable	pattern
-0043a470	2368	game	Sexy::InstituteLounge	near	
-0043adb0	3888	game	Sexy::InstituteLounge	near	
-0043bce0	32	game	Sexy::InstituteLounge	near	
-0043bd00	80	game	Sexy::InstituteLounge	near	
-0043bd50	3776	game	Sexy::InstituteLounge	near	
-0043cc10	320	game	Sexy::InstituteLounge|Sexy::UpsellScreen	shared vtable entry	
-0043cd50	304	game	Sexy::InstituteLounge	near	
-0043ce80	48	game	Sexy::InstituteLounge	vtable	
-0043ceb0	32	game			
+0043a470	2368	game	Sexy::InstituteLounge	near	read
+0043adb0	3888	game	Sexy::InstituteLounge	near	read
+0043bce0	32	game	Sexy::InstituteLounge	near	read
+0043bd00	80	game	Sexy::InstituteLounge	near	read
+0043bd50	3776	game	Sexy::InstituteLounge	near	read
+0043cc10	320	game	Sexy::InstituteLounge|Sexy::UpsellScreen	shared vtable entry	read
+0043cd50	304	game	Sexy::InstituteLounge	near	read
+0043ce80	48	game	Sexy::InstituteLounge	vtable	read
+0043ceb0	32	game			read
 0043ced0	32	game			pattern
 0043cef0	32	game			pattern
-0043cf10	48	game			
-0043cf40	96	game			
-0043cfa0	64	game			
-0043cfe0	48	game			
+0043cf10	48	game			read
+0043cf40	96	game			read
+0043cfa0	64	game			read
+0043cfe0	48	game			read
 0043d010	48	game			pattern
 0043d040	80	game			pattern
 0043d090	64	game			pattern
@@ -865,7 +865,7 @@ address	bytes_to_next	block	class	class_evidence	read
 00441870	32	game			pattern
 00441890	32	game			pattern
 004418b0	32	game			pattern
-004418d0	112	game			
+004418d0	112	game			read
 00441940	432	game			pattern
 00441af0	144	game			pattern
 00441b80	144	game			pattern
@@ -1046,7 +1046,7 @@ address	bytes_to_next	block	class	class_evidence	read
 00448b80	96	game			pattern
 00448be0	80	game			pattern
 00448c30	288	game			read
-00448d50	128	game			
+00448d50	128	game			read
 00448dd0	176	game			read
 00448e80	272	game			read
 00448f90	288	game			pattern
@@ -1068,60 +1068,60 @@ address	bytes_to_next	block	class	class_evidence	read
 00449bc0	192	game			pattern
 00449c80	384	game			pattern
 00449e00	512	game			pattern
-0044a000	16	game			
-0044a010	432	game			
-0044a1c0	432	game			
-0044a370	160	game			
-0044a410	80	game			
-0044a460	149	game			
+0044a000	16	game			read
+0044a010	432	game			read
+0044a1c0	432	game			read
+0044a370	160	game			read
+0044a410	80	game			read
+0044a460	149	game			read
 0044a4f5	91	game			pattern
 0044a550	144	game			read
-0044a5e0	448	game			
-0044a7a0	80	game			
-0044a7f0	80	game			
-0044a840	128	game			
-0044a8c0	128	game			
-0044a940	48	game			
-0044a970	32	game			
-0044a990	112	game			
-0044aa00	160	game			
+0044a5e0	448	game			read
+0044a7a0	80	game			read
+0044a7f0	80	game			read
+0044a840	128	game			read
+0044a8c0	128	game			read
+0044a940	48	game			read
+0044a970	32	game			read
+0044a990	112	game			read
+0044aa00	160	game			read
 0044aaa0	16	game	Sexy::ThunderballApp	vtable	pattern
 0044aab0	160	game			read
-0044ab50	96	game			
-0044abb0	80	game			
-0044ac00	112	game			
-0044ac70	48	game			
-0044aca0	48	game			
-0044acd0	48	game			
-0044ad00	48	game			
+0044ab50	96	game			read
+0044abb0	80	game			read
+0044ac00	112	game			read
+0044ac70	48	game			read
+0044aca0	48	game			read
+0044acd0	48	game			read
+0044ad00	48	game			read
 0044ad30	176	game			read
 0044ade0	144	game			read
-0044ae70	96	game			
+0044ae70	96	game			read
 0044aed0	256	game			read
-0044afd0	96	game			
-0044b030	48	game			
-0044b060	32	game			
-0044b080	48	game			
-0044b0b0	112	game			
+0044afd0	96	game			read
+0044b030	48	game			read
+0044b060	32	game			read
+0044b080	48	game			read
+0044b0b0	112	game			read
 0044b120	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	pattern
-0044b130	80	game			
-0044b180	16	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
-0044b190	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Line	shared vtable entry	
-0044b1a0	16	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
+0044b130	80	game			read
+0044b180	16	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
+0044b190	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Line	shared vtable entry	read
+0044b1a0	16	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
 0044b1b0	384	game			read
 0044b330	48	game	Sexy::AIBall	vtable	pattern
 0044b360	176	game	Sexy::AIBall	near	read
 0044b410	208	game	Sexy::AIBall	near	read
 0044b4e0	287	game	Sexy::AIBall	near	read
-0044b5ff	33	game	Sexy::AIBall	near	
+0044b5ff	33	game	Sexy::AIBall	near	read
 0044b620	256	game	Sexy::AIBall	vtable	read
 0044b720	576	game	Sexy::AIBall	near	read
 0044b960	208	game	Sexy::AIBall	near	read
 0044ba30	720	game	Sexy::AIBall	near	read
-0044bd00	2800	game	Sexy::AIBall	near	partly read
+0044bd00	2800	game	Sexy::AIBall	near	read
 0044c7f0	480	game	Sexy::AIBall	near	read
 0044c9d0	1808	game	Sexy::AIBall	vtable	read
-0044d0e0	960	game	Sexy::AIBall	vtable	partly read
+0044d0e0	960	game	Sexy::AIBall	vtable	read
 0044d4a0	272	game			read
 0044d5b0	48	game	Sexy::AIMgr	vtable	pattern
 0044d5e0	448	game			read
@@ -1129,277 +1129,277 @@ address	bytes_to_next	block	class	class_evidence	read
 0044d880	256	game			read
 0044d980	144	game			read
 0044da10	400	game			read
-0044dba0	48	game			
+0044dba0	48	game			read
 0044dbd0	336	game			read
-0044dd20	128	game			
+0044dd20	128	game			read
 0044dda0	5392	game			read
-0044f2b0	32	game			
-0044f2d0	64	game			
-0044f310	16	game			
+0044f2b0	32	game			read
+0044f2d0	64	game			read
+0044f310	16	game			read
 0044f320	1456	game			read
-0044f8d0	112	game			
+0044f8d0	112	game			read
 0044f940	3056	game			read
 00450530	16	game			pattern
-00450540	48	game			
-00450570	96	game			
+00450540	48	game			read
+00450570	96	game			read
 004505d0	288	game			read
 004506f0	400	game			read
-00450880	112	game			
+00450880	112	game			read
 004508f0	224	game			read
 004509d0	48	game	Sexy::CharacterMgr	vtable	pattern
-00450a00	128	game	Sexy::CharacterMgr	near	
-00450a80	144	game	Sexy::CharacterMgr	near	
+00450a00	128	game	Sexy::CharacterMgr	near	read
+00450a80	144	game	Sexy::CharacterMgr	near	read
 00450b10	336	game	Sexy::CharacterMgr	near	read
-00450c60	112	game	Sexy::CharacterMgr	near	
-00450cd0	144	game	Sexy::CharacterMgr	near	
-00450d60	16	game	Sexy::CharacterMgr	near	
-00450d70	96	game	Sexy::CharacterMgr	near	
+00450c60	112	game	Sexy::CharacterMgr	near	read
+00450cd0	144	game	Sexy::CharacterMgr	near	read
+00450d60	16	game	Sexy::CharacterMgr	near	read
+00450d70	96	game	Sexy::CharacterMgr	near	read
 00450dd0	208	game	Sexy::CharacterMgr	near	read
-00450ea0	4080	game	Sexy::CharacterMgr	near	partly read
-00451e90	662	game	Sexy::CharacterMgr	near	partly read
+00450ea0	4080	game	Sexy::CharacterMgr	near	read
+00451e90	662	game	Sexy::CharacterMgr	near	read
 00452126	98	game	Sexy::CharacterMgr	near	pattern
 00452188	136	game	Sexy::CharacterMgr	near	pattern
 00452210	192	game	Sexy::CharacterMgr	near	read
 004522d0	160	game	Sexy::CharacterMgr	near	read
-00452370	128	game	Sexy::CharacterMgr	near	
-004523f0	80	game	Sexy::CharacterMgr	near	
-00452440	80	game	Sexy::CharacterMgr	near	
+00452370	128	game	Sexy::CharacterMgr	near	read
+004523f0	80	game	Sexy::CharacterMgr	near	read
+00452440	80	game	Sexy::CharacterMgr	near	read
 00452490	176	game	Sexy::CharacterMgr	near	read
 00452540	176	game	Sexy::CharacterMgr	near	read
 004525f0	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	pattern
 00452600	288	game	Sexy::CharacterMgr	near	read
-00452720	560	game	Sexy::CharacterMgr	near	partly read
+00452720	560	game	Sexy::CharacterMgr	near	read
 00452950	224	game	Sexy::CharacterMgr	near	read
 00452a30	16	game	Sexy::CharacterMgr	near	pattern
 00452a40	384	game	Sexy::CharacterMgr	near	read
 00452bc0	336	game	Sexy::CharacterMgr	near	read
-00452d10	816	game	Sexy::CharacterMgr	near	partly read
-00453040	304	game	Sexy::CharacterMgr	near	partly read
+00452d10	816	game	Sexy::CharacterMgr	near	read
+00453040	304	game	Sexy::CharacterMgr	near	read
 00453170	832	game	Sexy::CharacterMgr	near	read
-004534b0	64	game	Sexy::CharacterMgr	near	
-004534f0	1248	game	Sexy::CharacterMgr	near	partly read
+004534b0	64	game	Sexy::CharacterMgr	near	read
+004534f0	1248	game	Sexy::CharacterMgr	near	read
 004539d0	496	game	Sexy::CharacterMgr	near	read
 00453bc0	16	game	Sexy::CharacterMgr	near	pattern
 00453bd0	16	game	Sexy::CharacterMgr	near	pattern
 00453be0	416	game	Sexy::CharacterMgr	vtable	read
 00453d80	208	game			read
-00453e50	32	game			
+00453e50	32	game			read
 00453e70	176	game			read
 00453f20	160	game			read
 00453fc0	176	game			read
 00454070	192	game			read
-00454130	400	game			partly read
+00454130	400	game			read
 004542c0	208	game			read
-00454390	832	game			partly read
+00454390	832	game			read
 004546d0	240	game			read
 004547c0	384	game			read
-00454940	432	game			partly read
-00454af0	1072	game			partly read
-00454f20	112	game			
+00454940	432	game			read
+00454af0	1072	game			read
+00454f20	112	game			read
 00454f90	48	game	Sexy::DebugMgr	vtable	pattern
-00454fc0	48	game			
-00454ff0	64	game			
+00454fc0	48	game			read
+00454ff0	64	game			read
 00455030	240	game			read
-00455120	96	game			
+00455120	96	game			read
 00455180	256	game			read
 00455280	432	game			read
-00455430	400	game			partly read
+00455430	400	game			read
 004555c0	240	game			read
-004556b0	128	game			
+004556b0	128	game			read
 00455730	16	game			pattern
-00455740	48	game			
+00455740	48	game			read
 00455770	176	game			read
-00455820	32	game			
-00455840	32	game			
-00455860	32	game			
-00455880	80	game			
+00455820	32	game			read
+00455840	32	game			read
+00455860	32	game			read
+00455880	80	game			read
 004558d0	32	game			pattern
 004558f0	48	game			pattern
-00455920	96	game			
+00455920	96	game			read
 00455980	48	game	Sexy::Effect	vtable	pattern
 004559b0	224	game			read
-00455a90	96	game			
-00455af0	96	game			
-00455b50	352	game			partly read
+00455a90	96	game			read
+00455af0	96	game			read
+00455b50	352	game			read
 00455cb0	16	game			pattern
-00455cc0	128	game			
+00455cc0	128	game			read
 00455d40	368	game			read
 00455eb0	176	game			read
-00455f60	144	game			
-00455ff0	944	game			partly read
+00455f60	144	game			read
+00455ff0	944	game			read
 004563a0	192	game			read
 00456460	208	game			read
 00456530	336	game			read
-00456680	720	game			partly read
+00456680	720	game			read
 00456950	240	game			read
-00456a40	1008	game			partly read
+00456a40	1008	game			read
 00456e30	160	game			read
 00456ed0	256	game			read
-00456fd0	1008	game			partly read
-004573c0	1136	game			partly read
+00456fd0	1008	game			read
+004573c0	1136	game			read
 00457830	304	game			read
 00457960	368	game			read
 00457ad0	288	game			read
 00457bf0	288	game			read
-00457d10	624	game			partly read
-00457f80	448	game			partly read
-00458140	784	game			partly read
+00457d10	624	game			read
+00457f80	448	game			read
+00458140	784	game			read
 00458450	224	game			read
-00458530	432	game			partly read
+00458530	432	game			read
 004586e0	528	game			read
 004588f0	208	game			read
 004589c0	160	game			read
 00458a60	192	game			read
-00458b20	544	game			partly read
-00458d40	2768	game			partly read
-00459810	832	game			partly read
-00459b50	448	game			partly read
+00458b20	544	game			read
+00458d40	2768	game			read
+00459810	832	game			read
+00459b50	448	game			read
 00459d10	496	game			read
 00459f00	192	game			read
-00459fc0	928	game			partly read
+00459fc0	928	game			read
 0045a360	560	game			read
-0045a590	592	game			partly read
+0045a590	592	game			read
 0045a7e0	256	game			read
 0045a8e0	512	game			read
-0045aae0	320	game			partly read
+0045aae0	320	game			read
 0045ac20	256	game			read
 0045ad20	208	game			read
 0045adf0	224	game			read
 0045aed0	240	game			read
 0045afc0	272	game			read
 0045b0d0	224	game			read
-0045b1b0	768	game			partly read
-0045b4b0	128	game			
-0045b530	32	game			
-0045b550	64	game			
-0045b590	80	game			
-0045b5e0	384	game			partly read
-0045b760	32	game			
+0045b1b0	768	game			read
+0045b4b0	128	game			read
+0045b530	32	game			read
+0045b550	64	game			read
+0045b590	80	game			read
+0045b5e0	384	game			read
+0045b760	32	game			read
 0045b780	240	game			read
-0045b870	576	game			partly read
-0045bab0	480	game			partly read
-0045bc90	32	game			
-0045bcb0	608	game			partly read
-0045bf10	16	game			
-0045bf20	32	game			
-0045bf40	128	game			
-0045bfc0	544	game			partly read
-0045c1e0	224	game			partly read
+0045b870	576	game			read
+0045bab0	480	game			read
+0045bc90	32	game			read
+0045bcb0	608	game			read
+0045bf10	16	game			read
+0045bf20	32	game			read
+0045bf40	128	game			read
+0045bfc0	544	game			read
+0045c1e0	224	game			read
 0045c2c0	928	game			read
-0045c660	32	game			
+0045c660	32	game			read
 0045c680	176	game			read
 0045c730	304	game			read
 0045c860	272	game			read
 0045c970	240	game			read
-0045ca60	400	game			partly read
-0045cbf0	560	game			partly read
-0045ce20	144	game			
-0045ceb0	672	game			partly read
-0045d150	32	game			
+0045ca60	400	game			read
+0045cbf0	560	game			read
+0045ce20	144	game			read
+0045ceb0	672	game			read
+0045d150	32	game			read
 0045d170	48	game	Sexy::EffectMgr	vtable	pattern
-0045d1a0	32	game			
-0045d1c0	96	game			
-0045d220	96	game			
+0045d1a0	32	game			read
+0045d1c0	96	game			read
+0045d220	96	game			read
 0045d280	16	game			pattern
-0045d290	32	game			
-0045d2b0	256	game			partly read
+0045d290	32	game			read
+0045d2b0	256	game			read
 0045d3b0	288	game			read
-0045d4d0	64	game			
-0045d510	48	game			
-0045d540	80	game			
+0045d4d0	64	game			read
+0045d510	48	game			read
+0045d540	80	game			read
 0045d590	304	game			read
-0045d6c0	880	game			partly read
+0045d6c0	880	game			read
 0045da30	176	game			read
-0045dae0	48	game			
+0045dae0	48	game			read
 0045db10	656	game			read
-0045dda0	656	game			partly read
-0045e030	1312	game			partly read
+0045dda0	656	game			read
+0045e030	1312	game			read
 0045e550	352	game			read
-0045e6b0	464	game			partly read
-0045e880	128	game			
-0045e900	1728	game			partly read
+0045e6b0	464	game			read
+0045e880	128	game			read
+0045e900	1728	game			read
 0045efc0	176	game			read
-0045f070	112	game			
+0045f070	112	game			read
 0045f0e0	224	game			read
-0045f1c0	544	game			partly read
+0045f1c0	544	game			read
 0045f3e0	256	game			read
 0045f4e0	288	game			read
 0045f600	304	game			read
-0045f730	96	game			
-0045f790	576	game			partly read
-0045f9d0	128	game			
+0045f730	96	game			read
+0045f790	576	game			read
+0045f9d0	128	game			read
 0045fa50	224	game			read
 0045fb30	240	game			read
-0045fc20	128	game			
+0045fc20	128	game			read
 0045fca0	176	game			read
 0045fd50	176	game			read
-0045fe00	128	game			
+0045fe00	128	game			read
 0045fe80	48	game	Sexy::FloatingText	vtable	pattern
 0045feb0	256	game			read
-0045ffb0	352	game			partly read
-00460110	32	game			
-00460130	48	game			
-00460160	800	game			partly read
-00460480	912	game			partly read
-00460810	64	game			
+0045ffb0	352	game			read
+00460110	32	game			read
+00460130	48	game			read
+00460160	800	game			read
+00460480	912	game			read
+00460810	64	game			read
 00460850	224	game			read
 00460930	192	game			read
-004609f0	112	game			
-00460a60	416	game			partly read
+004609f0	112	game			read
+00460a60	416	game			read
 00460c00	176	game			read
-00460cb0	400	game			partly read
-00460e40	304	game			partly read
-00460f70	160	game			
-00461010	1984	game			partly read
-004617d0	32	game			
+00460cb0	400	game			read
+00460e40	304	game			read
+00460f70	160	game			read
+00461010	1984	game			read
+004617d0	32	game			read
 004617f0	48	game	Sexy::FloatingTextMgr	vtable	pattern
-00461820	48	game			
-00461850	48	game			
+00461820	48	game			read
+00461850	48	game			read
 00461880	16	game			pattern
 00461890	192	game			read
-00461950	96	game			
-004619b0	96	game			
-00461a10	160	game			
-00461ab0	96	game			
-00461b10	32	game			
-00461b30	32	game			
-00461b50	48	game			
+00461950	96	game			read
+004619b0	96	game			read
+00461a10	160	game			read
+00461ab0	96	game			read
+00461b10	32	game			read
+00461b30	32	game			read
+00461b50	48	game			read
 00461b80	48	game	Sexy::HighScoreMgr	vtable	pattern
-00461bb0	16	game			
-00461bc0	80	game			
+00461bb0	16	game			read
+00461bc0	80	game			read
 00461c10	300	game			read
 00461d3c	52	game			pattern
 00461d70	432	game			read
-00461f20	768	game			partly read
-00462220	544	game			partly read
+00461f20	768	game			read
+00462220	544	game			read
 00462440	208	game			read
-00462510	144	game			
+00462510	144	game			read
 004625a0	48	game	Sexy::ImageMgr	vtable	pattern
-004625d0	16	game			
-004625e0	16	game			
-004625f0	112	game			
+004625d0	16	game			read
+004625e0	16	game			read
+004625f0	112	game			read
 00462660	336	game			read
 004627b0	272	game			read
-004628c0	48	game			
-004628f0	48	game			
-00462920	48	game			
-00462950	64	game			
+004628c0	48	game			read
+004628f0	48	game			read
+00462920	48	game			read
+00462950	64	game			read
 00462990	16	game			pattern
-004629a0	16	game			
+004629a0	16	game			read
 004629b0	16	game			pattern
-004629c0	96	game			
-00462a20	64	game			
-00462a60	560	game			partly read
+004629c0	96	game			read
+00462a20	64	game			read
+00462a60	560	game			read
 00462c90	48	game	Sexy::InterfaceMgr	vtable	pattern
-00462cc0	496	game			partly read
-00462eb0	960	game			partly read
-00463270	32	game			
-00463290	464	game			partly read
+00462cc0	496	game			read
+00462eb0	960	game			read
+00463270	32	game			read
+00463290	464	game			read
 00463460	32	game			pattern
-00463480	32	game			
+00463480	32	game			read
 004634a0	1440	game			read
-00463a40	384	game			partly read
-00463bc0	80	game			
+00463a40	384	game			read
+00463bc0	80	game			read
 00463c10	176	game			read
 00463cc0	224	game			read
 00463da0	224	game			read
@@ -1407,122 +1407,122 @@ address	bytes_to_next	block	class	class_evidence	read
 00463e90	112	game			read
 00463f00	16	game			pattern
 00463f10	112	game			read
-00463f80	112	game			
+00463f80	112	game			read
 00463ff0	320	game			read
-00464130	336	game			partly read
-00464280	912	game			partly read
+00464130	336	game			read
+00464280	912	game			read
 00464610	512	game			read
-00464810	848	game			partly read
-00464b60	752	game			partly read
+00464810	848	game			read
+00464b60	752	game			read
 00464e50	1104	game			read
-004652a0	688	game			partly read
+004652a0	688	game			read
 00465550	16	game			pattern
 00465560	176	game			read
-00465610	64	game			
+00465610	64	game			read
 00465650	736	game			read
-00465930	992	game			partly read
-00465d10	48	game			
-00465d40	32	game			
+00465930	992	game			read
+00465d10	48	game			read
+00465d40	32	game			read
 00465d60	16	game			pattern
-00465d70	32	game			
+00465d70	32	game			read
 00465d90	320	game			read
-00465ed0	64	game			
-00465f10	384	game			partly read
-00466090	1264	game			partly read
-00466580	80	game			
-004665d0	256	game			partly read
-004666d0	64	game			
-00466710	48	game			
+00465ed0	64	game			read
+00465f10	384	game			read
+00466090	1264	game			read
+00466580	80	game			read
+004665d0	256	game			read
+004666d0	64	game			read
+00466710	48	game			read
 00466740	16	game			pattern
-00466750	160	game			
-004667f0	800	game			partly read
+00466750	160	game			read
+004667f0	800	game			read
 00466b10	160	game			read
 00466bb0	16	game			pattern
-00466bc0	112	game			
-00466c30	544	game			partly read
+00466bc0	112	game			read
+00466c30	544	game			read
 00466e50	48	game	Sexy::LogicMgr	vtable	pattern
 00466e80	496	game			read
-00467070	80	game			
-004670c0	2800	game			partly read
-00467bb0	1200	game			partly read
-00468060	64	game			
-004680a0	48	game			
-004680d0	48	game			
-00468100	144	game			
-00468190	32	game			
-004681b0	80	game			
+00467070	80	game			read
+004670c0	2800	game			read
+00467bb0	1200	game			read
+00468060	64	game			read
+004680a0	48	game			read
+004680d0	48	game			read
+00468100	144	game			read
+00468190	32	game			read
+004681b0	80	game			read
 00468200	352	game			read
-00468360	112	game			
-004683d0	1392	game			partly read
-00468940	144	game			
+00468360	112	game			read
+004683d0	1392	game			read
+00468940	144	game			read
 004689d0	816	game			read
 00468d00	208	game			read
-00468dd0	128	game			
+00468dd0	128	game			read
 00468e50	1136	game			read
 004692c0	832	game			read
 00469600	640	game			read
 00469880	16	game			pattern
 00469890	1856	game			read
-00469fd0	144	game			
+00469fd0	144	game			read
 0046a060	80	game			read
 0046a0b0	64	game			read
-0046a0f0	160	game			
-0046a190	1728	game			partly read
-0046a850	336	game			partly read
-0046a9a0	160	game			
+0046a0f0	160	game			read
+0046a190	1728	game			read
+0046a850	336	game			read
+0046a9a0	160	game			read
 0046aa40	672	game			read
-0046ace0	192	game			partly read
-0046ada0	64	game			
-0046ade0	64	game			
-0046ae20	736	game			partly read
-0046b100	1216	game			partly read
-0046b5c0	304	game			partly read
+0046ace0	192	game			read
+0046ada0	64	game			read
+0046ade0	64	game			read
+0046ae20	736	game			read
+0046b100	1216	game			read
+0046b5c0	304	game			read
 0046b6f0	608	game			read
-0046b950	320	game			partly read
-0046ba90	80	game			
-0046bae0	128	game			
-0046bb60	32	game			
-0046bb80	80	game			
-0046bbd0	656	game			partly read
+0046b950	320	game			read
+0046ba90	80	game			read
+0046bae0	128	game			read
+0046bb60	32	game			read
+0046bb80	80	game			read
+0046bbd0	656	game			read
 0046be60	240	game			read
-0046bf50	80	game			
-0046bfa0	656	game			partly read
-0046c230	464	game			partly read
+0046bf50	80	game			read
+0046bfa0	656	game			read
+0046c230	464	game			read
 0046c400	528	game			read
 0046c610	480	game			read
-0046c7f0	464	game			partly read
+0046c7f0	464	game			read
 0046c9c0	848	game			read
-0046cd10	1408	game			partly read
+0046cd10	1408	game			read
 0046d290	4144	game			read
-0046e2c0	32	game			
+0046e2c0	32	game			read
 0046e2e0	336	game			read
-0046e430	256	game			partly read
-0046e530	128	game			
+0046e430	256	game			read
+0046e530	128	game			read
 0046e5b0	672	game			read
-0046e850	32	game			
-0046e870	32	game			
+0046e850	32	game			read
+0046e870	32	game			read
 0046e890	304	game			read
 0046e9c0	1808	game			read
 0046f0d0	176	game			read
-0046f180	32	game			
-0046f1a0	48	game			
+0046f180	32	game			read
+0046f1a0	48	game			read
 0046f1d0	624	game			read
-0046f440	352	game			partly read
-0046f5a0	80	game			
-0046f5f0	1968	game			partly read
-0046fda0	64	game			
-0046fde0	976	game			partly read
+0046f440	352	game			read
+0046f5a0	80	game			read
+0046f5f0	1968	game			read
+0046fda0	64	game			read
+0046fde0	976	game			read
 004701b0	3312	game			read
 00470ea0	1312	game			read
 004713c0	608	game			read
 00471620	1296	game			read
-00471b30	80	game			
+00471b30	80	game			read
 00471b80	288	game			read
 00471ca0	960	game			read
 00472060	304	game			read
-00472190	64	game			
-004721d0	112	game			
-00472240	1488	game			partly read
+00472190	64	game			read
+004721d0	112	game			read
+00472240	1488	game			read
 00472810	224	game			read
 004728f0	240	game			read
 004729e0	16	game	MyEdit	vtable	pattern
@@ -1532,224 +1532,224 @@ address	bytes_to_next	block	class	class_evidence	read
 00473100	224	game			read
 004731e0	192	game			read
 004732a0	176	game			read
-00473350	32	game			
-00473370	288	game			partly read
-00473490	688	game			partly read
-00473740	80	game			
-00473790	624	game			partly read
-00473a00	688	game			partly read
-00473cb0	1552	game			partly read
-004742c0	1952	game			partly read
+00473350	32	game			read
+00473370	288	game			read
+00473490	688	game			read
+00473740	80	game			read
+00473790	624	game			read
+00473a00	688	game			read
+00473cb0	1552	game			read
+004742c0	1952	game			read
 00474a60	1472	game			read
-00475020	64	game			
+00475020	64	game			read
 00475060	320	game			read
-004751a0	400	game			partly read
-00475330	32	game			
+004751a0	400	game			read
+00475330	32	game			read
 00475350	640	game			read
 004755d0	336	game			read
 00475720	400	game			read
-004758b0	736	game			partly read
+004758b0	736	game			read
 00475b90	1728	game			read
 00476250	112	game			read
 004762c0	272	game			read
-004763d0	80	game			
-00476420	640	game			partly read
+004763d0	80	game			read
+00476420	640	game			read
 004766a0	1232	game			read
 00476b70	48	game			read
 00476ba0	256	game			read
 00476ca0	192	game			read
-00476d60	1088	game			partly read
-004771a0	448	game			partly read
-00477360	448	game			partly read
-00477520	656	game			partly read
-004777b0	32	game			
-004777d0	112	game			
+00476d60	1088	game			read
+004771a0	448	game			read
+00477360	448	game			read
+00477520	656	game			read
+004777b0	32	game			read
+004777d0	112	game			read
 00477840	48	game	Sexy::ProfileMgr	vtable	pattern
 00477870	16	game			pattern
-00477880	16	game			
-00477890	48	game			
-004778c0	64	game			
-00477900	464	game			partly read
-00477ad0	1008	game			partly read
+00477880	16	game			read
+00477890	48	game			read
+004778c0	64	game			read
+00477900	464	game			read
+00477ad0	1008	game			read
 00477ec0	305	game			read
-00477ff1	15	game			
+00477ff1	15	game			read
 00478000	368	game			read
-00478170	80	game			
-004781c0	80	game			
-00478210	368	game			partly read
-00478380	112	game			
+00478170	80	game			read
+004781c0	80	game			read
+00478210	368	game			read
+00478380	112	game			read
 004783f0	208	game			read
-004784c0	48	game			
-004784f0	128	game			
+004784c0	48	game			read
+004784f0	128	game			read
 00478570	304	game			read
-004786a0	64	game			
-004786e0	64	game			
+004786a0	64	game			read
+004786e0	64	game			read
 00478720	176	game			read
 004787d0	48	game	Sexy::SoundMgr	vtable	pattern
 00478800	16	game			pattern
-00478810	128	game			
-00478890	112	game			
-00478900	64	game			
-00478940	64	game			
-00478980	32	game			
+00478810	128	game			read
+00478890	112	game			read
+00478900	64	game			read
+00478940	64	game			read
+00478980	32	game			read
 004789a0	176	game			read
-00478a50	160	game			
+00478a50	160	game			read
 00478af0	32	game			pattern
-00478b10	160	game			
-00478bb0	416	game			partly read
-00478d50	112	game			
+00478b10	160	game			read
+00478bb0	416	game			read
+00478d50	112	game			read
 00478dc0	176	game			read
-00478e70	96	game			
+00478e70	96	game			read
 00478ed0	48	game	Sexy::LevelInfo	vtable	pattern
-00478f00	144	game			
-00478f90	80	game			
+00478f00	144	game			read
+00478f90	80	game			read
 00478fe0	48	game	Sexy::StageMgr	vtable	pattern
 00479010	16	game			pattern
-00479020	160	game			
+00479020	160	game			read
 004790c0	304	game			read
 004791f0	176	game			read
-004792a0	64	game			
-004792e0	96	game			
-00479340	144	game			
+004792a0	64	game			read
+004792e0	96	game			read
+00479340	144	game			read
 004793d0	224	game			read
-004794b0	160	game			
-00479550	640	game			partly read
-004797d0	16	game			
-004797e0	48	game			
-00479810	80	game			
-00479860	96	game			
-004798c0	2224	game			partly read
-0047a170	48	game			
-0047a1a0	880	game			partly read
-0047a510	463	game			partly read
+004794b0	160	game			read
+00479550	640	game			read
+004797d0	16	game			read
+004797e0	48	game			read
+00479810	80	game			read
+00479860	96	game			read
+004798c0	2224	game			read
+0047a170	48	game			read
+0047a1a0	880	game			read
+0047a510	463	game			read
 0047a6df	114	game			pattern
 0047a751	31	game			pattern
 0047a770	176	game			read
 0047a820	48	game	Sexy::StageInfo	vtable	pattern
 0047a850	240	game			read
-0047a940	1360	game			partly read
-0047ae90	240	game			
-0047af80	16	game			
-0047af90	48	game			
-0047afc0	112	game			
-0047b030	80	game			
+0047a940	1360	game			read
+0047ae90	240	game			read
+0047af80	16	game			read
+0047af90	48	game			read
+0047afc0	112	game			read
+0047b030	80	game			read
 0047b080	16	game			pattern
-0047b090	32	game			
-0047b0b0	208	game			
-0047b180	176	game			
-0047b230	336	game			
-0047b380	786	game			
+0047b090	32	game			read
+0047b0b0	208	game			read
+0047b180	176	game			read
+0047b230	336	game			read
+0047b380	786	game			read
 0047b692	64	game			pattern
 0047b6d2	62	game			pattern
-0047b710	816	game			
+0047b710	816	game			read
 0047ba40	16	game			pattern
 0047ba50	16	game			pattern
 0047ba60	32	game			pattern
-0047ba80	16	game			
-0047ba90	16	game			
-0047baa0	16	game			
-0047bab0	16	game			
-0047bac0	16	game			
-0047bad0	16	game			
-0047bae0	576	game			
+0047ba80	16	game			read
+0047ba90	16	game			read
+0047baa0	16	game			read
+0047bab0	16	game			read
+0047bac0	16	game			read
+0047bad0	16	game			read
+0047bae0	576	game			read
 0047bd20	48	game	Sexy::TrophyInfo	vtable	pattern
-0047bd50	368	game			
-0047bec0	112	game			
-0047bf30	48	game			
-0047bf60	128	game			
+0047bd50	368	game			read
+0047bec0	112	game			read
+0047bf30	48	game			read
+0047bf60	128	game			read
 0047bfe0	48	game	Sexy::TrophyMgr	vtable	pattern
 0047c010	16	game			pattern
-0047c020	96	game			
-0047c080	112	game			
+0047c020	96	game			read
+0047c080	112	game			read
 0047c0f0	3920	game			read
-0047d040	1296	game			
-0047d550	112	game			
-0047d5c0	208	game			
-0047d690	48	game			
-0047d6c0	279	game			
+0047d040	1296	game			read
+0047d550	112	game			read
+0047d5c0	208	game			read
+0047d690	48	game			read
+0047d6c0	279	game			read
 0047d7d7	153	game			pattern
-0047d870	64	game			
-0047d8b0	64	game			
-0047d8f0	128	game			
-0047d970	96	game			
-0047d9d0	112	game			
-0047da40	160	game			
-0047dae0	224	game			
-0047dbc0	112	game			
-0047dc30	176	game			
-0047dce0	112	game			
-0047dd50	128	game			
-0047ddd0	80	game			
-0047de20	64	game			
-0047de60	64	game			
-0047dea0	112	game			
-0047df10	192	game			
-0047dfd0	32	game			
-0047dff0	48	game			
-0047e020	64	game			
-0047e060	80	game			
-0047e0b0	160	game			
-0047e150	64	game			
-0047e190	416	game			
-0047e330	16	game			
-0047e340	48	game			
-0047e370	64	game			
-0047e3b0	80	game			
-0047e400	176	game			
-0047e4b0	288	game			
-0047e5d0	112	game			
-0047e640	128	game			
-0047e6c0	32	game			
-0047e6e0	80	game			
-0047e730	128	game			
-0047e7b0	256	game			
-0047e8b0	144	game			
-0047e940	128	game			
-0047e9c0	48	game			
-0047e9f0	291	game			
+0047d870	64	game			read
+0047d8b0	64	game			read
+0047d8f0	128	game			read
+0047d970	96	game			read
+0047d9d0	112	game			read
+0047da40	160	game			read
+0047dae0	224	game			read
+0047dbc0	112	game			pattern
+0047dc30	176	game			pattern
+0047dce0	112	game			pattern
+0047dd50	128	game			pattern
+0047ddd0	80	game			pattern
+0047de20	64	game			pattern
+0047de60	64	game			pattern
+0047dea0	112	game			pattern
+0047df10	192	game			pattern
+0047dfd0	32	game			pattern
+0047dff0	48	game			pattern
+0047e020	64	game			pattern
+0047e060	80	game			pattern
+0047e0b0	160	game			pattern
+0047e150	64	game			pattern
+0047e190	416	game			pattern
+0047e330	16	game			pattern
+0047e340	48	game			pattern
+0047e370	64	game			pattern
+0047e3b0	80	game			pattern
+0047e400	176	game			pattern
+0047e4b0	288	game			pattern
+0047e5d0	112	game			pattern
+0047e640	128	game			pattern
+0047e6c0	32	game			pattern
+0047e6e0	80	game			pattern
+0047e730	128	game			pattern
+0047e7b0	256	game			pattern
+0047e8b0	144	game			pattern
+0047e940	128	game			pattern
+0047e9c0	48	game			pattern
+0047e9f0	291	game			pattern
 0047eb13	29	game			pattern
-0047eb30	80	game			
-0047eb80	160	game			
-0047ec20	96	game			
-0047ec80	277	game			
+0047eb30	80	game			pattern
+0047eb80	160	game			pattern
+0047ec20	96	game			pattern
+0047ec80	277	game			pattern
 0047ed95	27	game			pattern
-0047edb0	96	game			
-0047ee10	224	game			
-0047eef0	240	game			
-0047efe0	128	game			
-0047f060	144	game			
-0047f0f0	64	game			
-0047f130	64	game			
-0047f170	80	game			
-0047f1c0	64	game			
-0047f200	64	game			
-0047f240	112	game			
-0047f2b0	64	game			
-0047f2f0	288	game			
-0047f410	80	game			
-0047f460	32	game			
-0047f480	128	game			
-0047f500	16	game			
-0047f510	128	game			
-0047f590	80	game			
-0047f5e0	208	game			
-0047f6b0	96	game			
-0047f710	32	game			
-0047f730	80	game			
-0047f780	80	game			
-0047f7d0	128	game			
-0047f850	16	game			
-0047f860	32	game			
-0047f880	160	game			
-0047f920	224	game			
-0047fa00	720	game			
-0047fcd0	144	game			
-0047fd60	48	game			
-0047fd90	64	game			
-0047fdd0	112	game			
-0047fe40	64	game			
-0047fe80	96	game			
-0047fee0	304	game			
+0047edb0	96	game			pattern
+0047ee10	224	game			pattern
+0047eef0	240	game			pattern
+0047efe0	128	game			pattern
+0047f060	144	game			pattern
+0047f0f0	64	game			pattern
+0047f130	64	game			pattern
+0047f170	80	game			pattern
+0047f1c0	64	game			pattern
+0047f200	64	game			pattern
+0047f240	112	game			pattern
+0047f2b0	64	game			pattern
+0047f2f0	288	game			pattern
+0047f410	80	game			pattern
+0047f460	32	game			pattern
+0047f480	128	game			pattern
+0047f500	16	game			pattern
+0047f510	128	game			pattern
+0047f590	80	game			pattern
+0047f5e0	208	game			pattern
+0047f6b0	96	game			pattern
+0047f710	32	game			pattern
+0047f730	80	game			pattern
+0047f780	80	game			pattern
+0047f7d0	128	game			pattern
+0047f850	16	game			pattern
+0047f860	32	game			pattern
+0047f880	160	game			pattern
+0047f920	224	game			pattern
+0047fa00	720	game			pattern
+0047fcd0	144	game			pattern
+0047fd60	48	game			pattern
+0047fd90	64	game			pattern
+0047fdd0	112	game			pattern
+0047fe40	64	game			pattern
+0047fe80	96	game			pattern
+0047fee0	304	game			pattern
 00480010	206	game			pattern
 004800de	34	game			pattern
 00480100	128	game			pattern
@@ -2003,1149 +2003,1149 @@ address	bytes_to_next	block	class	class_evidence	read
 0048af20	64	game			pattern
 0048af60	96	game			pattern
 0048afc0	96	game			pattern
-0048b020	128	game			
-0048b0a0	720	game			
-0048b370	64	game			
-0048b3b0	48	game			
-0048b3e0	64	game			
-0048b420	144	game			
-0048b4b0	208	game			
-0048b580	64	game			
-0048b5c0	80	game			
-0048b610	128	game			
-0048b690	544	game			
-0048b8b0	32	game			
-0048b8d0	32	game			
-0048b8f0	32	game			
-0048b910	32	game			
-0048b930	64	game			
-0048b970	32	game			
-0048b990	128	game			
-0048ba10	128	game			
-0048ba90	128	game			
-0048bb10	128	game			
-0048bb90	128	game			
-0048bc10	112	game			
-0048bc80	96	game			
-0048bce0	112	game			
-0048bd50	112	game			
-0048bdc0	96	game			
-0048be20	48	game			
+0048b020	128	game			pattern
+0048b0a0	720	game			pattern
+0048b370	64	game			pattern
+0048b3b0	48	game			pattern
+0048b3e0	64	game			pattern
+0048b420	144	game			pattern
+0048b4b0	208	game			pattern
+0048b580	64	game			pattern
+0048b5c0	80	game			pattern
+0048b610	128	game			pattern
+0048b690	544	game			pattern
+0048b8b0	32	game			pattern
+0048b8d0	32	game			pattern
+0048b8f0	32	game			pattern
+0048b910	32	game			pattern
+0048b930	64	game			pattern
+0048b970	32	game			pattern
+0048b990	128	game			pattern
+0048ba10	128	game			pattern
+0048ba90	128	game			pattern
+0048bb10	128	game			pattern
+0048bb90	128	game			pattern
+0048bc10	112	game			pattern
+0048bc80	96	game			pattern
+0048bce0	112	game			pattern
+0048bd50	112	game			pattern
+0048bdc0	96	game			pattern
+0048be20	48	game			pattern
 0048be50	32	game			pattern
-0048be70	48	game			
-0048bea0	48	game			
-0048bed0	48	game			
+0048be70	48	game			pattern
+0048bea0	48	game			pattern
+0048bed0	48	game			pattern
 0048bf00	32	game			pattern
-0048bf20	48	game			
-0048bf50	48	game			
-0048bf80	64	game			
-0048bfc0	48	game			
-0048bff0	48	game			
+0048bf20	48	game			pattern
+0048bf50	48	game			pattern
+0048bf80	64	game			pattern
+0048bfc0	48	game			pattern
+0048bff0	48	game			pattern
 0048c020	32	game			pattern
 0048c040	32	game			pattern
-0048c060	48	game			
-0048c090	48	game			
-0048c0c0	48	game			
-0048c0f0	256	game			
-0048c1f0	176	game			
+0048c060	48	game			pattern
+0048c090	48	game			pattern
+0048c0c0	48	game			pattern
+0048c0f0	256	game			pattern
+0048c1f0	176	game			pattern
 0048c2a0	48	game			pattern
 0048c2d0	48	game			pattern
-0048c300	80	game			
-0048c350	64	game			
-0048c390	64	game			
-0048c3d0	160	game			
-0048c470	96	game			
-0048c4d0	48	game			
-0048c500	80	game			
-0048c550	160	game			
-0048c5f0	80	game			
-0048c640	48	game			
-0048c670	48	game			
-0048c6a0	80	game			
+0048c300	80	game			pattern
+0048c350	64	game			pattern
+0048c390	64	game			pattern
+0048c3d0	160	game			pattern
+0048c470	96	game			pattern
+0048c4d0	48	game			pattern
+0048c500	80	game			pattern
+0048c550	160	game			pattern
+0048c5f0	80	game			pattern
+0048c640	48	game			pattern
+0048c670	48	game			pattern
+0048c6a0	80	game			pattern
 0048c6f0	48	game			pattern
-0048c720	48	game			
-0048c750	48	game			
-0048c780	80	game			
+0048c720	48	game			pattern
+0048c750	48	game			pattern
+0048c780	80	game			pattern
 0048c7d0	48	game			pattern
-0048c800	48	game			
+0048c800	48	game			pattern
 0048c830	48	game			pattern
-0048c860	80	game			
-0048c8b0	48	game			
-0048c8e0	64	game			
+0048c860	80	game			pattern
+0048c8b0	48	game			pattern
+0048c8e0	64	game			pattern
 0048c920	48	game			pattern
-0048c950	64	game			
-0048c990	48	game			
-0048c9c0	80	game			
-0048ca10	80	game			
-0048ca60	48	game			
-0048ca90	80	game			
+0048c950	64	game			pattern
+0048c990	48	game			pattern
+0048c9c0	80	game			pattern
+0048ca10	80	game			pattern
+0048ca60	48	game			pattern
+0048ca90	80	game			pattern
 0048cae0	48	game			pattern
 0048cb10	48	game			pattern
-0048cb40	80	game			
-0048cb90	80	game			
-0048cbe0	80	game			
-0048cc30	112	game			
-0048cca0	80	game			
-0048ccf0	80	game			
-0048cd40	80	game			
-0048cd90	96	game			
-0048cdf0	96	game			
-0048ce50	464	game			
-0048d020	236	game			
-0048d10c	20	game			
-0048d120	224	game			
-0048d200	96	game			
-0048d260	272	game			
-0048d370	256	game			
-0048d470	416	game			
-0048d610	336	game			
-0048d760	400	game			
-0048d8f0	256	game			
-0048d9f0	288	game			
-0048db10	592	game			
-0048dd60	352	game			
-0048dec0	400	game			
-0048e050	384	game			
-0048e1d0	176	game			
-0048e280	208	game			
-0048e350	384	game			
-0048e4d0	576	game			
-0048e710	384	game			
-0048e890	96	game			
-0048e8f0	96	game			
-0048e950	192	game			
-0048ea10	256	game			
-0048eb10	48	game			
-0048eb40	96	game			
-0048eba0	106	game			
+0048cb40	80	game			pattern
+0048cb90	80	game			pattern
+0048cbe0	80	game			pattern
+0048cc30	112	game			pattern
+0048cca0	80	game			pattern
+0048ccf0	80	game			pattern
+0048cd40	80	game			pattern
+0048cd90	96	game			pattern
+0048cdf0	96	game			pattern
+0048ce50	464	game			pattern
+0048d020	236	game			pattern
+0048d10c	20	game			pattern
+0048d120	224	game			pattern
+0048d200	96	game			pattern
+0048d260	272	game			pattern
+0048d370	256	game			pattern
+0048d470	416	game			pattern
+0048d610	336	game			pattern
+0048d760	400	game			pattern
+0048d8f0	256	game			pattern
+0048d9f0	288	game			pattern
+0048db10	592	game			pattern
+0048dd60	352	game			pattern
+0048dec0	400	game			pattern
+0048e050	384	game			pattern
+0048e1d0	176	game			pattern
+0048e280	208	game			pattern
+0048e350	384	game			pattern
+0048e4d0	576	game			pattern
+0048e710	384	game			pattern
+0048e890	96	game			pattern
+0048e8f0	96	game			pattern
+0048e950	192	game			pattern
+0048ea10	256	game			pattern
+0048eb10	48	game			pattern
+0048eb40	96	game			pattern
+0048eba0	106	game			pattern
 0048ec0a	54	game			pattern
-0048ec40	80	game			
-0048ec90	96	game			
-0048ecf0	124	game			
+0048ec40	80	game			pattern
+0048ec90	96	game			pattern
+0048ecf0	124	game			pattern
 0048ed6c	52	game			pattern
-0048eda0	64	game			
-0048ede0	64	game			
-0048ee20	32	game			
-0048ee40	97	game			
+0048eda0	64	game			pattern
+0048ede0	64	game			pattern
+0048ee20	32	game			pattern
+0048ee40	97	game			pattern
 0048eea1	63	game			pattern
-0048eee0	192	game			
-0048efa0	48	game			
-0048efd0	64	game			
-0048f010	96	game			
-0048f070	64	game			
-0048f0b0	80	game			
-0048f100	96	game			
-0048f160	96	game			
-0048f1c0	161	game			
+0048eee0	192	game			pattern
+0048efa0	48	game			pattern
+0048efd0	64	game			pattern
+0048f010	96	game			pattern
+0048f070	64	game			pattern
+0048f0b0	80	game			pattern
+0048f100	96	game			pattern
+0048f160	96	game			pattern
+0048f1c0	161	game			pattern
 0048f261	111	game			pattern
-0048f2d0	106	game			
+0048f2d0	106	game			pattern
 0048f33a	54	game			pattern
-0048f370	97	game			
+0048f370	97	game			pattern
 0048f3d1	63	game			pattern
-0048f410	272	game			
-0048f520	160	game			
-0048f5c0	144	game			
-0048f650	400	game			
-0048f7e0	312	game			
+0048f410	272	game			pattern
+0048f520	160	game			pattern
+0048f5c0	144	game			pattern
+0048f650	400	game			pattern
+0048f7e0	312	game			pattern
 0048f918	24	game			pattern
-0048f930	432	game			
-0048fae0	368	game			
-0048fc50	252	game			
+0048f930	432	game			pattern
+0048fae0	368	game			pattern
+0048fc50	252	game			pattern
 0048fd4c	36	game			pattern
-0048fd70	275	game			
+0048fd70	275	game			pattern
 0048fe83	29	game			pattern
-0048fea0	96	game			
+0048fea0	96	game			pattern
 0048ff00	32	game			pattern
 0048ff20	32	game			pattern
-0048ff40	16	game			
-0048ff50	32	game			
-0048ff70	64	game			
-0048ffb0	64	game			
-0048fff0	432	game			
-004901a0	96	game			
-00490200	128	game			
-00490280	448	game			
-00490440	192	game			
-00490500	528	game			
-00490710	448	game			
-004908d0	113	game			
+0048ff40	16	game			pattern
+0048ff50	32	game			pattern
+0048ff70	64	game			pattern
+0048ffb0	64	game			pattern
+0048fff0	432	game			pattern
+004901a0	96	game			pattern
+00490200	128	game			pattern
+00490280	448	game			pattern
+00490440	192	game			pattern
+00490500	528	game			pattern
+00490710	448	game			pattern
+004908d0	113	game			pattern
 00490941	63	game			pattern
-00490980	96	game			
-004909e0	432	game			
-00490b90	96	game			
-00490bf0	96	game			
-00490c50	80	game			
-00490ca0	96	game			
-00490d00	80	game			
-00490d50	96	game			
-00490db0	150	game			
+00490980	96	game			pattern
+004909e0	432	game			pattern
+00490b90	96	game			pattern
+00490bf0	96	game			pattern
+00490c50	80	game			pattern
+00490ca0	96	game			pattern
+00490d00	80	game			pattern
+00490d50	96	game			pattern
+00490db0	150	game			pattern
 00490e46	90	game			pattern
-00490ea0	64	game			
-00490ee0	48	game			
+00490ea0	64	game			pattern
+00490ee0	48	game			pattern
 00490f10	48	game			pattern
-00490f40	64	game			
-00490f80	160	game			
-00491020	64	game			
-00491060	80	game			
-004910b0	128	game			
-00491130	80	game			
-00491180	80	game			
-004911d0	176	game			
-00491280	112	game			
-004912f0	96	game			
-00491350	80	game			
-004913a0	128	game			
-00491420	112	game			
-00491490	112	game			
-00491500	64	game			
-00491540	101	game			
+00490f40	64	game			pattern
+00490f80	160	game			pattern
+00491020	64	game			pattern
+00491060	80	game			pattern
+004910b0	128	game			pattern
+00491130	80	game			pattern
+00491180	80	game			pattern
+004911d0	176	game			pattern
+00491280	112	game			pattern
+004912f0	96	game			pattern
+00491350	80	game			pattern
+004913a0	128	game			pattern
+00491420	112	game			pattern
+00491490	112	game			pattern
+00491500	64	game			pattern
+00491540	101	game			pattern
 004915a5	59	game			pattern
-004915e0	96	game			
-00491640	48	game			
-00491670	119	game			
+004915e0	96	game			pattern
+00491640	48	game			pattern
+00491670	119	game			pattern
 004916e7	57	game			pattern
-00491720	101	game			
+00491720	101	game			pattern
 00491785	59	game			pattern
-004917c0	97	game			
+004917c0	97	game			pattern
 00491821	63	game			pattern
-00491860	112	game			
-004918d0	112	game			
-00491940	96	game			
+00491860	112	game			pattern
+004918d0	112	game			pattern
+00491940	96	game			pattern
 004919a0	16	game	Sexy::PhysObj	vtable	pattern
-004919b0	32	game	Sexy::PhysObj	vtable	
-004919d0	32	game	Sexy::PhysObj	vtable	
+004919b0	32	game	Sexy::PhysObj	vtable	read
+004919d0	32	game	Sexy::PhysObj	vtable	read
 004919f0	16	game	Sexy::Brick|Sexy::Emitter|Sexy::Gun	shared vtable entry	pattern
 00491a00	32	game			pattern
 00491a20	16	game	Sexy::Emitter	vtable	pattern
-00491a30	16	game	Sexy::Emitter	vtable	
-00491a40	16	game	Sexy::Emitter	vtable	
+00491a30	16	game	Sexy::Emitter	vtable	read
+00491a40	16	game	Sexy::Emitter	vtable	read
 00491a50	16	game	Sexy::Line	vtable	pattern
-00491a60	16	game	Sexy::Hole|Sexy::Line	shared vtable entry	
+00491a60	16	game	Sexy::Hole|Sexy::Line	shared vtable entry	read
 00491a70	16	game	Sexy::Poly	vtable	pattern
-00491a80	16	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-00491a90	16	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-00491aa0	32	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-00491ac0	416	game			
+00491a80	16	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+00491a90	16	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+00491aa0	32	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+00491ac0	416	game			read
 00491c60	48	game	Sexy::Ball	vtable	pattern
-00491c90	240	game	Sexy::Ball	near	
-00491d80	64	game	Sexy::Ball	near	
+00491c90	240	game	Sexy::Ball	near	read
+00491d80	64	game	Sexy::Ball	near	read
 00491dc0	1424	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
-00492350	112	game	Sexy::Ball	near	
+00492350	112	game	Sexy::Ball	near	read
 004923c0	80	game	Sexy::Ball	near	read
-00492410	64	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
-00492450	32	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
-00492470	80	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
+00492410	64	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
+00492450	32	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
+00492470	80	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
 004924c0	32	game	Sexy::AIBall|Sexy::Ball|Sexy::Hole	shared vtable entry	pattern
-004924e0	80	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
-00492530	32	game	Sexy::Ball	near	
-00492550	96	game	Sexy::Ball	near	
-004925b0	48	game	Sexy::Ball	near	
-004925e0	96	game	Sexy::Ball	near	
-00492640	48	game	Sexy::Ball	near	
-00492670	32	game	Sexy::Ball	near	
-00492690	48	game	Sexy::Ball	near	
+004924e0	80	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
+00492530	32	game	Sexy::Ball	near	read
+00492550	96	game	Sexy::Ball	near	read
+004925b0	48	game	Sexy::Ball	near	read
+004925e0	96	game	Sexy::Ball	near	read
+00492640	48	game	Sexy::Ball	near	read
+00492670	32	game	Sexy::Ball	near	read
+00492690	48	game	Sexy::Ball	near	read
 004926c0	16	game	Sexy::Ball	near	pattern
 004926d0	272	game	Sexy::Ball	near	read
 004927e0	16	game	Sexy::Ball	near	pattern
-004927f0	64	game	Sexy::Ball	near	
-00492830	144	game	Sexy::Ball	near	
+004927f0	64	game	Sexy::Ball	near	read
+00492830	144	game	Sexy::Ball	near	read
 004928c0	496	game	Sexy::Ball	near	read
 00492ab0	544	game	Sexy::Ball	near	read
 00492cd0	624	game	Sexy::Ball	near	read
-00492f40	80	game	Sexy::Ball	near	
+00492f40	80	game	Sexy::Ball	near	read
 00492f90	1024	game	Sexy::Ball	near	read
 00493390	880	game	Sexy::Ball	near	read
-00493700	208	game	Sexy::Ball	near	
-004937d0	32	game	Sexy::Ball	near	
+00493700	208	game	Sexy::Ball	near	read
+004937d0	32	game	Sexy::Ball	near	read
 004937f0	96	game	Sexy::Ball	vtable	read
-00493850	32	game	Sexy::Ball	near	
-00493870	224	game	Sexy::Ball	near	
+00493850	32	game	Sexy::Ball	near	read
+00493870	224	game	Sexy::Ball	near	read
 00493950	1136	game	Sexy::Ball	vtable	read
-00493dc0	96	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
+00493dc0	96	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
 00493e20	240	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
-00493f10	512	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
-00494110	240	game			
-00494200	1472	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	
+00493f10	512	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
+00494110	240	game			read
+00494200	1472	game	Sexy::AIBall|Sexy::Ball	shared vtable entry	read
 004947c0	16	game	Sexy::Brick	vtable	pattern
-004947d0	304	game	Sexy::Brick	near	
+004947d0	304	game	Sexy::Brick	near	read
 00494900	48	game	Sexy::Brick	vtable	pattern
-00494930	160	game	Sexy::Brick	near	
+00494930	160	game	Sexy::Brick	near	read
 004949d0	16	game	Sexy::Brick	vtable	pattern
-004949e0	32	game	Sexy::Brick	vtable	
-00494a00	2880	game	Sexy::Brick	near	
-00495540	64	game	Sexy::Brick	near	
+004949e0	32	game	Sexy::Brick	vtable	read
+00494a00	2880	game	Sexy::Brick	near	read
+00495540	64	game	Sexy::Brick	near	read
 00495580	656	game	Sexy::Brick	vtable	read
 00495810	3760	game	Sexy::Brick	near	read
 004966c0	16	game	Sexy::Brick	vtable	pattern
-004966d0	80	game	Sexy::Brick	vtable	
-00496720	176	game	Sexy::Brick	near	
-004967d0	608	game	Sexy::Brick	near	
-00496a30	160	game	Sexy::Brick	near	
-00496ad0	720	game	Sexy::Brick	near	
-00496da0	144	game	Sexy::Brick	near	
-00496e30	224	game	Sexy::Brick	near	
-00496f10	64	game	Sexy::Brick	near	
-00496f50	304	game	Sexy::Brick	near	
-00497080	336	game	Sexy::Brick	near	
-004971d0	176	game	Sexy::Brick	vtable	
-00497280	176	game	Sexy::Brick	vtable	
-00497330	128	game	Sexy::Brick	vtable	
+004966d0	80	game	Sexy::Brick	vtable	read
+00496720	176	game	Sexy::Brick	near	read
+004967d0	608	game	Sexy::Brick	near	read
+00496a30	160	game	Sexy::Brick	near	read
+00496ad0	720	game	Sexy::Brick	near	read
+00496da0	144	game	Sexy::Brick	near	read
+00496e30	224	game	Sexy::Brick	near	read
+00496f10	64	game	Sexy::Brick	near	read
+00496f50	304	game	Sexy::Brick	near	read
+00497080	336	game	Sexy::Brick	near	read
+004971d0	176	game	Sexy::Brick	vtable	read
+00497280	176	game	Sexy::Brick	vtable	read
+00497330	128	game	Sexy::Brick	vtable	read
 004973b0	672	game	Sexy::Brick	vtable	read
-00497650	240	game	Sexy::Brick	near	
-00497740	208	game	Sexy::Brick	vtable	
-00497810	64	game	Sexy::Brick	vtable	
+00497650	240	game	Sexy::Brick	near	read
+00497740	208	game	Sexy::Brick	vtable	read
+00497810	64	game	Sexy::Brick	vtable	read
 00497850	16	game	Sexy::Gun	vtable	pattern
 00497860	368	game	Sexy::Gun	near	read
 004979d0	48	game	Sexy::Gun	vtable	pattern
-00497a00	192	game	Sexy::Gun	near	
-00497ac0	128	game	Sexy::Gun	near	
+00497a00	192	game	Sexy::Gun	near	read
+00497ac0	128	game	Sexy::Gun	near	read
 00497b40	304	game	Sexy::Gun	vtable	read
-00497c70	80	game	Sexy::Gun	near	
+00497c70	80	game	Sexy::Gun	near	read
 00497cc0	928	game	Sexy::Gun	near	read
-00498060	256	game	Sexy::Gun	near	
-00498160	96	game	Sexy::Gun	near	
-004981c0	1248	game	Sexy::Gun	near	
-004986a0	48	game	Sexy::Gun	near	
-004986d0	544	game	Sexy::Gun	near	
-004988f0	656	game	Sexy::Gun	vtable	
-00498b80	32	game	Sexy::Gun	vtable	
-00498ba0	128	game	Sexy::Gun	near	
-00498c20	48	game	Sexy::Gun	near	
-00498c50	336	game	Sexy::Gun	near	
-00498da0	112	game	Sexy::Gun	near	
-00498e10	64	game	Sexy::Gun	near	
-00498e50	32	game	Sexy::Gun	near	
+00498060	256	game	Sexy::Gun	near	read
+00498160	96	game	Sexy::Gun	near	read
+004981c0	1248	game	Sexy::Gun	near	read
+004986a0	48	game	Sexy::Gun	near	read
+004986d0	544	game	Sexy::Gun	near	read
+004988f0	656	game	Sexy::Gun	vtable	read
+00498b80	32	game	Sexy::Gun	vtable	read
+00498ba0	128	game	Sexy::Gun	near	read
+00498c20	48	game	Sexy::Gun	near	read
+00498c50	336	game	Sexy::Gun	near	read
+00498da0	112	game	Sexy::Gun	near	read
+00498e10	64	game	Sexy::Gun	near	read
+00498e50	32	game	Sexy::Gun	near	read
 00498e70	480	game	Sexy::Gun	near	read
-00499050	16	game	Sexy::Gun	near	
-00499060	112	game	Sexy::Gun	near	
-004990d0	112	game	Sexy::Gun	near	
-00499140	1344	game	Sexy::Gun	near	
-00499680	32	game	Sexy::Gun	near	
-004996a0	1584	game	Sexy::Gun	near	
-00499cd0	48	game	Sexy::Gun	near	
-00499d00	336	game	Sexy::Gun	near	
+00499050	16	game	Sexy::Gun	near	read
+00499060	112	game	Sexy::Gun	near	read
+004990d0	112	game	Sexy::Gun	near	read
+00499140	1344	game	Sexy::Gun	near	read
+00499680	32	game	Sexy::Gun	near	read
+004996a0	1584	game	Sexy::Gun	near	read
+00499cd0	48	game	Sexy::Gun	near	read
+00499d00	336	game	Sexy::Gun	near	read
 00499e50	16	game	Sexy::Gun	vtable	pattern
 00499e60	16	game	Sexy::Hole	vtable	pattern
-00499e70	16	game	Sexy::Hole	vtable	
-00499e80	112	game	Sexy::Hole	near	
+00499e70	16	game	Sexy::Hole	vtable	read
+00499e80	112	game	Sexy::Hole	near	read
 00499ef0	48	game	Sexy::Hole	vtable	pattern
-00499f20	128	game	Sexy::Hole	near	
+00499f20	128	game	Sexy::Hole	near	read
 00499fa0	560	game	Sexy::Hole	vtable	read
 0049a1d0	320	game	Sexy::Hole	vtable	read
-0049a310	176	game	Sexy::Hole	vtable	
-0049a3c0	80	game	Sexy::Hole	vtable	
-0049a410	64	game	Sexy::Hole	vtable	
-0049a450	112	game	Sexy::Hole	vtable	
+0049a310	176	game	Sexy::Hole	vtable	read
+0049a3c0	80	game	Sexy::Hole	vtable	read
+0049a410	64	game	Sexy::Hole	vtable	read
+0049a450	112	game	Sexy::Hole	vtable	read
 0049a4c0	288	game	Sexy::Hole	near	read
 0049a5e0	16	game	Sexy::Hole	near	pattern
-0049a5f0	48	game	Sexy::Hole	vtable	
-0049a620	880	game	Sexy::Hole	near	
-0049a990	976	game	Sexy::Hole	vtable	
+0049a5f0	48	game	Sexy::Hole	vtable	read
+0049a620	880	game	Sexy::Hole	near	read
+0049a990	976	game	Sexy::Hole	vtable	read
 0049ad60	16	game	Sexy::Brick|Sexy::Emitter|Sexy::Gun	shared vtable entry	pattern
-0049ad70	64	game			
+0049ad70	64	game			read
 0049adb0	48	game	Sexy::Line	vtable	pattern
-0049ade0	112	game	Sexy::Line	near	
-0049ae50	16	game	Sexy::Line	near	
+0049ade0	112	game	Sexy::Line	near	read
+0049ae50	16	game	Sexy::Line	near	read
 0049ae60	384	game	Sexy::Line	vtable	read
-0049afe0	368	game	Sexy::Line	near	
-0049b150	64	game	Sexy::Line	vtable	
-0049b190	192	game	Sexy::Line	vtable	
-0049b250	80	game	Sexy::Line	near	
+0049afe0	368	game	Sexy::Line	near	read
+0049b150	64	game	Sexy::Line	vtable	read
+0049b190	192	game	Sexy::Line	vtable	read
+0049b250	80	game	Sexy::Line	near	read
 0049b2a0	448	game	Sexy::Line	near	read
 0049b460	864	game	Sexy::Line	near	read
 0049b7c0	1184	game	Sexy::Line	near	read
-0049bc60	400	game	Sexy::Line	near	
-0049bdf0	512	game	Sexy::Line	near	
-0049bff0	336	game	Sexy::Line	near	
-0049c140	128	game	Sexy::Line	near	
-0049c1c0	384	game	Sexy::Line	near	
-0049c340	432	game	Sexy::Line	near	
-0049c4f0	448	game	Sexy::Line	vtable	
-0049c6b0	112	game	Sexy::Line	vtable	
-0049c720	192	game	Sexy::Line	vtable	
-0049c7e0	112	game	Sexy::Line	vtable	
-0049c850	160	game	Sexy::Line	vtable	
-0049c8f0	64	game	Sexy::Line	vtable	
+0049bc60	400	game	Sexy::Line	near	read
+0049bdf0	512	game	Sexy::Line	near	read
+0049bff0	336	game	Sexy::Line	near	read
+0049c140	128	game	Sexy::Line	near	read
+0049c1c0	384	game	Sexy::Line	near	read
+0049c340	432	game	Sexy::Line	near	read
+0049c4f0	448	game	Sexy::Line	vtable	read
+0049c6b0	112	game	Sexy::Line	vtable	read
+0049c720	192	game	Sexy::Line	vtable	read
+0049c7e0	112	game	Sexy::Line	vtable	read
+0049c850	160	game	Sexy::Line	vtable	read
+0049c8f0	64	game	Sexy::Line	vtable	read
 0049c930	32	game	Sexy::Line	vtable	pattern
-0049c950	112	game	Sexy::Line	vtable	
-0049c9c0	32	game			
-0049c9e0	96	game			
+0049c950	112	game	Sexy::Line	vtable	read
+0049c9c0	32	game			read
+0049c9e0	96	game			read
 0049ca40	48	game	Sexy::Mover	vtable	pattern
-0049ca70	112	game	Sexy::Mover	near	
-0049cae0	128	game	Sexy::Mover	near	
+0049ca70	112	game	Sexy::Mover	near	read
+0049cae0	128	game	Sexy::Mover	near	read
 0049cb60	784	game	Sexy::Mover	near	read
 0049ce70	928	game	Sexy::Mover	vtable	read
 0049d210	48	game			pattern
-0049d240	64	game			
-0049d280	144	game			
+0049d240	64	game			read
+0049d280	144	game			read
 0049d310	288	game			read
 0049d430	2160	game			read
-0049dca0	256	game			
-0049dda0	64	game			
+0049dca0	256	game			read
+0049dda0	64	game			read
 0049dde0	48	game	Sexy::PegInfo	vtable	pattern
-0049de10	80	game	Sexy::PegInfo	near	
-0049de60	32	game	Sexy::PegInfo	near	
+0049de10	80	game	Sexy::PegInfo	near	read
+0049de60	32	game	Sexy::PegInfo	near	read
 0049de80	16	game	Sexy::PegInfo	near	pattern
 0049de90	288	game	Sexy::PegInfo	vtable	read
 0049dfb0	208	game	Sexy::PegInfo	vtable	read
 0049e080	16	game			pattern
 0049e090	32	game			pattern
-0049e0b0	256	game			
-0049e1b0	672	game			
-0049e450	384	game			
-0049e5d0	544	game			
-0049e7f0	384	game			
-0049e970	16	game			
+0049e0b0	256	game			read
+0049e1b0	672	game			read
+0049e450	384	game			read
+0049e5d0	544	game			read
+0049e7f0	384	game			read
+0049e970	16	game			read
 0049e980	464	game			read
-0049eb50	256	game			
+0049eb50	256	game			read
 0049ec50	48	game	Sexy::PhysObj	vtable	pattern
-0049ec80	240	game	Sexy::PhysObj	near	
-0049ed70	288	game	Sexy::PhysObj	near	
+0049ec80	240	game	Sexy::PhysObj	near	read
+0049ed70	288	game	Sexy::PhysObj	near	read
 0049ee90	1312	game	Sexy::PhysObj	vtable	read
-0049f3b0	336	game	Sexy::PhysObj	near	
+0049f3b0	336	game	Sexy::PhysObj	near	read
 0049f500	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	pattern
-0049f510	48	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	
-0049f540	96	game	Sexy::PhysObj	near	
-0049f5a0	160	game	Sexy::PhysObj	near	
-0049f640	128	game	Sexy::PhysObj	near	
+0049f510	48	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	read
+0049f540	96	game	Sexy::PhysObj	near	read
+0049f5a0	160	game	Sexy::PhysObj	near	read
+0049f640	128	game	Sexy::PhysObj	near	read
 0049f6c0	16	game	Sexy::PhysObj	near	read
-0049f6d0	48	game	Sexy::Emitter|Sexy::Hole|Sexy::Line	shared vtable entry	
-0049f700	32	game	Sexy::PhysObj	near	
-0049f720	32	game	Sexy::PhysObj	near	
-0049f740	112	game	Sexy::PhysObj	near	
-0049f7b0	80	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	
-0049f800	128	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	
-0049f880	64	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	
-0049f8c0	112	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	
+0049f6d0	48	game	Sexy::Emitter|Sexy::Hole|Sexy::Line	shared vtable entry	read
+0049f700	32	game	Sexy::PhysObj	near	read
+0049f720	32	game	Sexy::PhysObj	near	read
+0049f740	112	game	Sexy::PhysObj	near	read
+0049f7b0	80	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	read
+0049f800	128	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	read
+0049f880	64	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	read
+0049f8c0	112	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	read
 0049f930	16	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	pattern
-0049f940	112	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	
+0049f940	112	game	Sexy::AIBall|Sexy::Ball|Sexy::Emitter	shared vtable entry	read
 0049f9b0	2624	game	Sexy::Line|Sexy::PhysObj	shared vtable entry	read
 004a03f0	16	game	MyEdit|MyLevelEdit|MyReplayEdit	shared vtable entry	pattern
-004a0400	48	game	Sexy::PhysObj	vtable	
-004a0430	160	game			
-004a04d0	32	game			
-004a04f0	208	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	
-004a05c0	32	game			
-004a05e0	64	game			
-004a0620	16	game			
-004a0630	128	game			
-004a06b0	208	game	Sexy::Line|Sexy::PhysObj	shared vtable entry	
-004a0780	112	game	Sexy::Emitter|Sexy::Hole|Sexy::Line	shared vtable entry	
-004a07f0	32	game	Sexy::AIBall|Sexy::Ball|Sexy::Line	shared vtable entry	
-004a0810	416	game			
-004a09b0	608	game			
+004a0400	48	game	Sexy::PhysObj	vtable	read
+004a0430	160	game			read
+004a04d0	32	game			read
+004a04f0	208	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	read
+004a05c0	32	game			read
+004a05e0	64	game			read
+004a0620	16	game			read
+004a0630	128	game			read
+004a06b0	208	game	Sexy::Line|Sexy::PhysObj	shared vtable entry	read
+004a0780	112	game	Sexy::Emitter|Sexy::Hole|Sexy::Line	shared vtable entry	read
+004a07f0	32	game	Sexy::AIBall|Sexy::Ball|Sexy::Line	shared vtable entry	read
+004a0810	416	game			read
+004a09b0	608	game			read
 004a0c10	48	game			pattern
-004a0c40	32	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	
-004a0c60	80	game	Sexy::AIBall|Sexy::Ball|Sexy::PhysObj	shared vtable entry	
-004a0cb0	192	game			
+004a0c40	32	game	Sexy::AIBall|Sexy::Ball|Sexy::Brick	shared vtable entry	read
+004a0c60	80	game	Sexy::AIBall|Sexy::Ball|Sexy::PhysObj	shared vtable entry	read
+004a0cb0	192	game			read
 004a0d70	48	game	Sexy::Poly	vtable	pattern
-004a0da0	208	game	Sexy::Poly	near	
-004a0e70	96	game	Sexy::Poly	near	
+004a0da0	208	game	Sexy::Poly	near	read
+004a0e70	96	game	Sexy::Poly	near	read
 004a0ed0	768	game	Sexy::Poly	near	read
 004a11d0	32	game	Sexy::Poly	vtable	pattern
-004a11f0	240	game	Sexy::Poly	near	
-004a12e0	224	game	Sexy::Poly	near	
-004a13c0	256	game	Sexy::Poly	near	
-004a14c0	176	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
+004a11f0	240	game	Sexy::Poly	near	read
+004a12e0	224	game	Sexy::Poly	near	read
+004a13c0	256	game	Sexy::Poly	near	read
+004a14c0	176	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
 004a1570	48	game	Sexy::Poly	near	pattern
-004a15a0	896	game	Sexy::Poly	near	
-004a1920	528	game	Sexy::Poly	near	
-004a1b30	656	game	Sexy::Poly	near	
-004a1dc0	368	game	Sexy::Poly	near	
-004a1f30	224	game	Sexy::Poly	near	
-004a2010	160	game	Sexy::Poly	near	
+004a15a0	896	game	Sexy::Poly	near	read
+004a1920	528	game	Sexy::Poly	near	read
+004a1b30	656	game	Sexy::Poly	near	read
+004a1dc0	368	game	Sexy::Poly	near	read
+004a1f30	224	game	Sexy::Poly	near	read
+004a2010	160	game	Sexy::Poly	near	read
 004a20b0	944	game	Sexy::Poly	near	read
-004a2460	64	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a24a0	320	game	Sexy::Poly	near	
-004a25e0	112	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a2650	128	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a26d0	128	game	Sexy::Poly	near	
-004a2750	160	game	Sexy::Poly	near	
-004a27f0	240	game	Sexy::Poly	near	
-004a28e0	400	game	Sexy::Poly	near	
-004a2a70	176	game	Sexy::Poly	near	
-004a2b20	288	game	Sexy::Poly	near	
-004a2c40	80	game	Sexy::Poly	near	
-004a2c90	304	game	Sexy::Poly	near	
-004a2dc0	256	game	Sexy::Poly	near	
-004a2ec0	112	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a2f30	96	game	Sexy::Poly	near	
-004a2f90	528	game	Sexy::Poly	near	
-004a31a0	192	game	Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a3260	880	game	Sexy::Poly	vtable	
-004a35d0	400	game	Sexy::Brick|Sexy::Poly	shared vtable entry	
-004a3760	112	game	Sexy::Brick|Sexy::Poly	shared vtable entry	
-004a37d0	176	game			
-004a3880	240	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a3970	576	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a3bb0	1872	game	Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a4300	720	game	Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a45d0	288	game			
-004a46f0	528	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a4900	336	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	
-004a4a50	320	game	Sexy::Gun|Sexy::Poly	shared vtable entry	
+004a2460	64	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a24a0	320	game	Sexy::Poly	near	read
+004a25e0	112	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a2650	128	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a26d0	128	game	Sexy::Poly	near	read
+004a2750	160	game	Sexy::Poly	near	read
+004a27f0	240	game	Sexy::Poly	near	read
+004a28e0	400	game	Sexy::Poly	near	read
+004a2a70	176	game	Sexy::Poly	near	read
+004a2b20	288	game	Sexy::Poly	near	read
+004a2c40	80	game	Sexy::Poly	near	read
+004a2c90	304	game	Sexy::Poly	near	read
+004a2dc0	256	game	Sexy::Poly	near	read
+004a2ec0	112	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a2f30	96	game	Sexy::Poly	near	read
+004a2f90	528	game	Sexy::Poly	near	read
+004a31a0	192	game	Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a3260	880	game	Sexy::Poly	vtable	read
+004a35d0	400	game	Sexy::Brick|Sexy::Poly	shared vtable entry	read
+004a3760	112	game	Sexy::Brick|Sexy::Poly	shared vtable entry	read
+004a37d0	176	game			read
+004a3880	240	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a3970	576	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a3bb0	1872	game	Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a4300	720	game	Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a45d0	288	game			read
+004a46f0	528	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a4900	336	game	Sexy::Brick|Sexy::Gun|Sexy::Poly	shared vtable entry	read
+004a4a50	320	game	Sexy::Gun|Sexy::Poly	shared vtable entry	read
 004a4b90	1040	game	Sexy::Gun|Sexy::Poly	shared vtable entry	read
-004a4fa0	1024	game			
+004a4fa0	1024	game			read
 004a53a0	48	game	Sexy::Emitter	vtable	pattern
-004a53d0	816	game	Sexy::Emitter	near	
-004a5700	144	game	Sexy::Emitter	near	
+004a53d0	816	game	Sexy::Emitter	near	read
+004a5700	144	game	Sexy::Emitter	near	read
 004a5790	2112	game	Sexy::Emitter	vtable	read
-004a5fd0	352	game	Sexy::Emitter	near	
+004a5fd0	352	game	Sexy::Emitter	near	read
 004a6130	2048	game	Sexy::Emitter	vtable	read
-004a6930	96	game	Sexy::Emitter	vtable	
-004a6990	80	game	Sexy::Emitter	vtable	
-004a69e0	64	game	Sexy::Emitter	vtable	
-004a6a20	112	game	Sexy::Emitter	vtable	
+004a6930	96	game	Sexy::Emitter	vtable	read
+004a6990	80	game	Sexy::Emitter	vtable	read
+004a69e0	64	game	Sexy::Emitter	vtable	read
+004a6a20	112	game	Sexy::Emitter	vtable	read
 004a6a90	32	game	Sexy::Emitter	vtable	pattern
-004a6ab0	128	game	Sexy::Emitter	vtable	
-004a6b30	928	game	Sexy::Emitter	near	
-004a6ed0	224	game	Sexy::Emitter	vtable	
-004a6fb0	592	game			
-004a7200	272	game			
-004a7310	304	game			
-004a7440	896	game			
-004a77c0	176	game			
-004a7870	48	game			
-004a78a0	64	game			
-004a78e0	256	game			
-004a79e0	1232	game			
-004a7eb0	64	game			
-004a7ef0	64	game			
-004a7f30	128	game			
-004a7fb0	160	game			
-004a8050	32	game			
-004a8070	32	game			
-004a8090	224	game			
-004a8170	208	game			
-004a8240	144	game			
-004a82d0	176	game			
-004a8380	544	game			
-004a85a0	440	game			
+004a6ab0	128	game	Sexy::Emitter	vtable	read
+004a6b30	928	game	Sexy::Emitter	near	read
+004a6ed0	224	game	Sexy::Emitter	vtable	read
+004a6fb0	592	game			read
+004a7200	272	game			read
+004a7310	304	game			read
+004a7440	896	game			read
+004a77c0	176	game			read
+004a7870	48	game			read
+004a78a0	64	game			read
+004a78e0	256	game			read
+004a79e0	1232	game			read
+004a7eb0	64	game			read
+004a7ef0	64	game			read
+004a7f30	128	game			read
+004a7fb0	160	game			read
+004a8050	32	game			read
+004a8070	32	game			read
+004a8090	224	game			read
+004a8170	208	game			read
+004a8240	144	game			read
+004a82d0	176	game			read
+004a8380	544	game			read
+004a85a0	440	game			read
 004a8758	111	game			pattern
 004a87c7	137	game			pattern
-004a8850	484	game			
+004a8850	484	game			read
 004a8a34	204	game			pattern
-004a8b00	64	game			
-004a8b40	160	game			
-004a8be0	48	game			
-004a8c10	32	game			
+004a8b00	64	game			read
+004a8b40	160	game			read
+004a8be0	48	game			read
+004a8c10	32	game			read
 004a8c30	32	game			pattern
 004a8c50	32	game			pattern
-004a8c70	64	game			
+004a8c70	64	game			read
 004a8cb0	48	game			pattern
-004a8ce0	272	game			
-004a8df0	384	game			
-004a8f70	416	game			
-004a9110	64	game			
-004a9150	252	game			
+004a8ce0	272	game			read
+004a8df0	384	game			read
+004a8f70	416	game			read
+004a9110	64	game			read
+004a9150	252	game			read
 004a924c	36	game			pattern
-004a9270	279	game			
+004a9270	279	game			read
 004a9387	25	game			pattern
 004a93a0	16	game			pattern
-004a93b0	96	game			
-004a9410	48	game			
-004a9440	272	game			
-004a9550	64	game			
-004a9590	64	game			
+004a93b0	96	game			read
+004a9410	48	game			read
+004a9440	272	game			read
+004a9550	64	game			read
+004a9590	64	game			read
 004a95d0	16	game	Sexy::ButtonWidget|Sexy::Checkbox|Sexy::Dialog	shared vtable entry	pattern
-004a95e0	608	game			
+004a95e0	608	game			read
 004a9840	48	game	Sexy::AdventureScreen	vtable	pattern
-004a9870	128	game	Sexy::AdventureScreen	near	
-004a98f0	128	game	Sexy::AdventureScreen	vtable	
-004a9970	256	game	Sexy::AdventureScreen	near	
-004a9a70	736	game	Sexy::AdventureScreen	near	
-004a9d50	800	game	Sexy::AdventureScreen	near	
-004aa070	128	game	Sexy::AdventureScreen	near	
-004aa0f0	272	game	Sexy::AdventureScreen	near	
-004aa200	768	game	Sexy::AdventureScreen	near	
-004aa500	464	game	Sexy::AdventureScreen	near	
-004aa6d0	48	game	Sexy::AdventureScreen	vtable	
-004aa700	48	game	Sexy::AdventureScreen	vtable	
+004a9870	128	game	Sexy::AdventureScreen	near	read
+004a98f0	128	game	Sexy::AdventureScreen	vtable	read
+004a9970	256	game	Sexy::AdventureScreen	near	read
+004a9a70	736	game	Sexy::AdventureScreen	near	read
+004a9d50	800	game	Sexy::AdventureScreen	near	read
+004aa070	128	game	Sexy::AdventureScreen	near	read
+004aa0f0	272	game	Sexy::AdventureScreen	near	read
+004aa200	768	game	Sexy::AdventureScreen	near	read
+004aa500	464	game	Sexy::AdventureScreen	near	read
+004aa6d0	48	game	Sexy::AdventureScreen	vtable	read
+004aa700	48	game	Sexy::AdventureScreen	vtable	read
 004aa730	16	game	Sexy::EditDialog|Sexy::EditListener|Sexy::EditorWidget	shared vtable entry	pattern
 004aa740	16	game	Sexy::ButtonWidget|Sexy::CharacterDialog|Sexy::ContinueDialog	shared vtable entry	pattern
-004aa750	176	game			
+004aa750	176	game			read
 004aa800	3312	game			read
 004ab4f0	48	game	Sexy::CharacterDialog	vtable	pattern
-004ab520	256	game	Sexy::CharacterDialog	near	
-004ab620	352	game	Sexy::CharacterDialog	vtable	
-004ab780	32	game	Sexy::CharacterDialog	vtable	
-004ab7a0	64	game	Sexy::CharacterDialog	near	
-004ab7e0	240	game	Sexy::CharacterDialog	near	
-004ab8d0	128	game	Sexy::CharacterDialog	near	
-004ab950	800	game	Sexy::CharacterDialog	near	
-004abc70	960	game	Sexy::CharacterDialog	vtable	
-004ac030	2080	game	Sexy::CharacterDialog	vtable	
-004ac850	1040	game	Sexy::CharacterDialog	vtable	
-004acc60	752	game	Sexy::CharacterDialog	near	
-004acf50	64	game	Sexy::CharacterDialog	near	
-004acf90	256	game	Sexy::CharacterDialog	vtable	
-004ad090	320	game	Sexy::CharacterDialog	vtable	
-004ad1d0	848	game	Sexy::CharacterDialog	vtable	
-004ad520	128	game	Sexy::CharacterDialog	vtable	
-004ad5a0	640	game			
+004ab520	256	game	Sexy::CharacterDialog	near	read
+004ab620	352	game	Sexy::CharacterDialog	vtable	read
+004ab780	32	game	Sexy::CharacterDialog	vtable	read
+004ab7a0	64	game	Sexy::CharacterDialog	near	read
+004ab7e0	240	game	Sexy::CharacterDialog	near	read
+004ab8d0	128	game	Sexy::CharacterDialog	near	read
+004ab950	800	game	Sexy::CharacterDialog	near	read
+004abc70	960	game	Sexy::CharacterDialog	vtable	read
+004ac030	2080	game	Sexy::CharacterDialog	vtable	read
+004ac850	1040	game	Sexy::CharacterDialog	vtable	read
+004acc60	752	game	Sexy::CharacterDialog	near	read
+004acf50	64	game	Sexy::CharacterDialog	near	read
+004acf90	256	game	Sexy::CharacterDialog	vtable	read
+004ad090	320	game	Sexy::CharacterDialog	vtable	read
+004ad1d0	848	game	Sexy::CharacterDialog	vtable	read
+004ad520	128	game	Sexy::CharacterDialog	vtable	read
+004ad5a0	640	game			read
 004ad820	48	game	Sexy::ContinueDialog	vtable	pattern
-004ad850	160	game	Sexy::ContinueDialog	near	
-004ad8f0	336	game	Sexy::ContinueDialog	vtable	
-004ada40	80	game	Sexy::ContinueDialog	vtable	
-004ada90	80	game	Sexy::ContinueDialog	vtable	
-004adae0	144	game	Sexy::ContinueDialog	vtable	
-004adb70	288	game			
+004ad850	160	game	Sexy::ContinueDialog	near	read
+004ad8f0	336	game	Sexy::ContinueDialog	vtable	read
+004ada40	80	game	Sexy::ContinueDialog	vtable	read
+004ada90	80	game	Sexy::ContinueDialog	vtable	read
+004adae0	144	game	Sexy::ContinueDialog	vtable	read
+004adb70	288	game			read
 004adc90	48	game	Sexy::EditDialog	vtable	pattern
-004adcc0	128	game	Sexy::EditDialog	near	
-004add40	32	game	Sexy::EditDialog	near	
-004add60	96	game	Sexy::EditDialog	vtable	
-004addc0	32	game	Sexy::ContinueDialog|Sexy::EditDialog	shared vtable entry	
-004adde0	64	game	Sexy::EditDialog	vtable	
-004ade20	48	game	Sexy::EditDialog	vtable	
-004ade50	48	game	Sexy::EditDialog	vtable	
-004ade80	64	game	Sexy::EditDialog	near	
-004adec0	272	game	Sexy::EditDialog	near	
-004adfd0	48	game	Sexy::EditDialog	vtable	
-004ae000	144	game	Sexy::EditDialog	vtable	
-004ae090	64	game			
-004ae0d0	128	game			
-004ae150	304	game			
-004ae280	208	game	MyEdit	vtable	
-004ae350	240	game	MyEdit	vtable	
-004ae440	560	game	MyEdit	vtable	
-004ae670	32	game	MyEdit	vtable	
-004ae690	32	game	MyEdit	vtable	
-004ae6b0	64	game	MyEdit	vtable	
+004adcc0	128	game	Sexy::EditDialog	near	read
+004add40	32	game	Sexy::EditDialog	near	read
+004add60	96	game	Sexy::EditDialog	vtable	read
+004addc0	32	game	Sexy::ContinueDialog|Sexy::EditDialog	shared vtable entry	read
+004adde0	64	game	Sexy::EditDialog	vtable	read
+004ade20	48	game	Sexy::EditDialog	vtable	read
+004ade50	48	game	Sexy::EditDialog	vtable	read
+004ade80	64	game	Sexy::EditDialog	near	read
+004adec0	272	game	Sexy::EditDialog	near	read
+004adfd0	48	game	Sexy::EditDialog	vtable	read
+004ae000	144	game	Sexy::EditDialog	vtable	read
+004ae090	64	game			read
+004ae0d0	128	game			read
+004ae150	304	game			read
+004ae280	208	game	MyEdit	vtable	read
+004ae350	240	game	MyEdit	vtable	read
+004ae440	560	game	MyEdit	vtable	read
+004ae670	32	game	MyEdit	vtable	read
+004ae690	32	game	MyEdit	vtable	read
+004ae6b0	64	game	MyEdit	vtable	read
 004ae6f0	48	game	MyEdit|MyLevelEdit|MyReplayEdit	shared vtable entry	pattern
-004ae720	832	game			
+004ae720	832	game			read
 004aea60	48	game	Sexy::EditorWidget	vtable	pattern
 004aea90	16	game	Sexy::EditorWidget	near	pattern
 004aeaa0	16	game	Sexy::EditorWidget	near	pattern
-004aeab0	624	game	Sexy::EditorWidget	near	
+004aeab0	624	game	Sexy::EditorWidget	near	read
 004aed20	16	game	Sexy::EditorWidget	near	pattern
-004aed30	96	game	Sexy::EditorWidget	near	
-004aed90	112	game	Sexy::EditorWidget	near	
-004aee00	528	game	Sexy::EditorWidget	near	
-004af010	1584	game	Sexy::EditorWidget	near	
-004af640	304	game	Sexy::EditorWidget	near	
-004af770	112	game	Sexy::EditorWidget	near	
-004af7e0	592	game	Sexy::EditorWidget	near	
-004afa30	224	game	Sexy::EditorWidget	near	
-004afb10	32	game	Sexy::EditorWidget	vtable	
-004afb30	32	game	Sexy::EditorWidget	vtable	
-004afb50	64	game	Sexy::EditorWidget	vtable	
-004afb90	48	game	Sexy::EditorWidget	near	
-004afbc0	368	game	Sexy::EditorWidget	near	
-004afd30	640	game	Sexy::EditorWidget	near	
-004affb0	304	game	Sexy::EditorWidget	near	
-004b00e0	304	game	Sexy::EditorWidget	near	
-004b0210	304	game	Sexy::EditorWidget	near	
-004b0340	800	game	Sexy::EditorWidget	near	
+004aed30	96	game	Sexy::EditorWidget	near	read
+004aed90	112	game	Sexy::EditorWidget	near	read
+004aee00	528	game	Sexy::EditorWidget	near	read
+004af010	1584	game	Sexy::EditorWidget	near	read
+004af640	304	game	Sexy::EditorWidget	near	read
+004af770	112	game	Sexy::EditorWidget	near	read
+004af7e0	592	game	Sexy::EditorWidget	near	read
+004afa30	224	game	Sexy::EditorWidget	near	read
+004afb10	32	game	Sexy::EditorWidget	vtable	read
+004afb30	32	game	Sexy::EditorWidget	vtable	read
+004afb50	64	game	Sexy::EditorWidget	vtable	read
+004afb90	48	game	Sexy::EditorWidget	near	read
+004afbc0	368	game	Sexy::EditorWidget	near	read
+004afd30	640	game	Sexy::EditorWidget	near	read
+004affb0	304	game	Sexy::EditorWidget	near	read
+004b00e0	304	game	Sexy::EditorWidget	near	read
+004b0210	304	game	Sexy::EditorWidget	near	read
+004b0340	800	game	Sexy::EditorWidget	near	read
 004b0660	32	game	Sexy::EditorWidget	near	pattern
-004b0680	160	game	Sexy::EditorWidget	vtable	
-004b0720	64	game	Sexy::EditorWidget	vtable	
-004b0760	64	game	Sexy::EditorWidget	vtable	
-004b07a0	80	game	Sexy::EditorWidget	vtable	
-004b07f0	112	game	Sexy::EditorWidget	vtable	
-004b0860	864	game	Sexy::EditorWidget	vtable	
-004b0bc0	80	game	Sexy::EditorWidget	vtable	
+004b0680	160	game	Sexy::EditorWidget	vtable	read
+004b0720	64	game	Sexy::EditorWidget	vtable	read
+004b0760	64	game	Sexy::EditorWidget	vtable	read
+004b07a0	80	game	Sexy::EditorWidget	vtable	read
+004b07f0	112	game	Sexy::EditorWidget	vtable	read
+004b0860	864	game	Sexy::EditorWidget	vtable	read
+004b0bc0	80	game	Sexy::EditorWidget	vtable	read
 004b0c10	32	game	Sexy::EditorWidget	vtable	pattern
-004b0c30	32	game	Sexy::EditorWidget	near	
-004b0c50	640	game	Sexy::EditorWidget	vtable	
-004b0ed0	160	game	Sexy::EditorWidget	near	
-004b0f70	736	game	Sexy::EditorWidget	near	
-004b1250	48	game	Sexy::EditorWidget	near	
+004b0c30	32	game	Sexy::EditorWidget	near	read
+004b0c50	640	game	Sexy::EditorWidget	vtable	read
+004b0ed0	160	game	Sexy::EditorWidget	near	read
+004b0f70	736	game	Sexy::EditorWidget	near	read
+004b1250	48	game	Sexy::EditorWidget	near	read
 004b1280	32	game	Sexy::EditorWidget	vtable	pattern
-004b12a0	560	game			
+004b12a0	560	game			read
 004b14d0	48	game	Sexy::EndLevelDialog	vtable	pattern
-004b1500	208	game	Sexy::EndLevelDialog	near	
-004b15d0	2608	game	Sexy::EndLevelDialog	near	
-004b2000	544	game	Sexy::EndLevelDialog	near	
-004b2220	304	game	Sexy::EndLevelDialog	near	
-004b2350	384	game	Sexy::EndLevelDialog	vtable	
-004b24d0	480	game	Sexy::EndLevelDialog	vtable	
-004b26b0	96	game	Sexy::EndLevelDialog	vtable	
-004b2710	1264	game	Sexy::EndLevelDialog	vtable	
-004b2c00	144	game	Sexy::EndLevelDialog	near	
-004b2c90	16	game	Sexy::EndLevelDialog	near	
-004b2ca0	672	game	Sexy::EndLevelDialog	near	
-004b2f40	80	game	Sexy::EndLevelDialog	vtable	
-004b2f90	944	game	Sexy::EndLevelDialog	near	
-004b3340	256	game	Sexy::EndLevelDialog	near	
-004b3440	272	game	Sexy::EndLevelDialog	near	
-004b3550	1392	game	Sexy::EndLevelDialog	near	
-004b3ac0	432	game	Sexy::EndLevelDialog	near	
-004b3c70	1168	game	Sexy::EndLevelDialog	near	
-004b4100	1552	game	Sexy::EndLevelDialog	near	
-004b4710	176	game	Sexy::EndLevelDialog	near	
-004b47c0	192	game	Sexy::EndLevelDialog	near	
-004b4880	240	game	Sexy::EndLevelDialog	vtable	
-004b4970	80	game	Sexy::EndLevelDialog	vtable	
-004b49c0	128	game	Sexy::EndLevelDialog	vtable	
+004b1500	208	game	Sexy::EndLevelDialog	near	read
+004b15d0	2608	game	Sexy::EndLevelDialog	near	read
+004b2000	544	game	Sexy::EndLevelDialog	near	read
+004b2220	304	game	Sexy::EndLevelDialog	near	read
+004b2350	384	game	Sexy::EndLevelDialog	vtable	read
+004b24d0	480	game	Sexy::EndLevelDialog	vtable	read
+004b26b0	96	game	Sexy::EndLevelDialog	vtable	read
+004b2710	1264	game	Sexy::EndLevelDialog	vtable	read
+004b2c00	144	game	Sexy::EndLevelDialog	near	read
+004b2c90	16	game	Sexy::EndLevelDialog	near	read
+004b2ca0	672	game	Sexy::EndLevelDialog	near	read
+004b2f40	80	game	Sexy::EndLevelDialog	vtable	read
+004b2f90	944	game	Sexy::EndLevelDialog	near	read
+004b3340	256	game	Sexy::EndLevelDialog	near	read
+004b3440	272	game	Sexy::EndLevelDialog	near	read
+004b3550	1392	game	Sexy::EndLevelDialog	near	read
+004b3ac0	432	game	Sexy::EndLevelDialog	near	read
+004b3c70	1168	game	Sexy::EndLevelDialog	near	read
+004b4100	1552	game	Sexy::EndLevelDialog	near	read
+004b4710	176	game	Sexy::EndLevelDialog	near	read
+004b47c0	192	game	Sexy::EndLevelDialog	near	read
+004b4880	240	game	Sexy::EndLevelDialog	vtable	read
+004b4970	80	game	Sexy::EndLevelDialog	vtable	read
+004b49c0	128	game	Sexy::EndLevelDialog	vtable	read
 004b4a40	16	game	Sexy::EndLevelDialog	vtable	pattern
-004b4a50	544	game			
+004b4a50	544	game			read
 004b4c70	48	game	Sexy::HelpScreen	vtable	pattern
-004b4ca0	160	game	Sexy::HelpScreen	near	
-004b4d40	48	game	Sexy::HelpScreen	near	
-004b4d70	80	game	Sexy::HelpScreen	vtable	
-004b4dc0	48	game	Sexy::HelpScreen	near	
-004b4df0	192	game	Sexy::HelpScreen	near	
-004b4eb0	384	game	Sexy::HelpScreen	near	
-004b5030	224	game	Sexy::HelpScreen	near	
-004b5110	528	game	Sexy::HelpScreen	near	
-004b5320	832	game	Sexy::HelpScreen	near	
-004b5660	832	game	Sexy::HelpScreen	near	
-004b59a0	832	game	Sexy::HelpScreen	near	
-004b5ce0	832	game	Sexy::HelpScreen	near	
-004b6020	832	game	Sexy::HelpScreen	near	
-004b6360	832	game	Sexy::HelpScreen	near	
-004b66a0	832	game	Sexy::HelpScreen	near	
-004b69e0	832	game	Sexy::HelpScreen	near	
-004b6d20	1088	game	Sexy::HelpScreen	near	
-004b7160	1088	game	Sexy::HelpScreen	near	
-004b75a0	1088	game	Sexy::HelpScreen	near	
-004b79e0	1088	game	Sexy::HelpScreen	near	
-004b7e20	1088	game	Sexy::HelpScreen	near	
-004b8260	1392	game	Sexy::HelpScreen	vtable	
-004b87d0	64	game	Sexy::HelpScreen	vtable	
+004b4ca0	160	game	Sexy::HelpScreen	near	read
+004b4d40	48	game	Sexy::HelpScreen	near	read
+004b4d70	80	game	Sexy::HelpScreen	vtable	read
+004b4dc0	48	game	Sexy::HelpScreen	near	read
+004b4df0	192	game	Sexy::HelpScreen	near	read
+004b4eb0	384	game	Sexy::HelpScreen	near	read
+004b5030	224	game	Sexy::HelpScreen	near	read
+004b5110	528	game	Sexy::HelpScreen	near	read
+004b5320	832	game	Sexy::HelpScreen	near	read
+004b5660	832	game	Sexy::HelpScreen	near	read
+004b59a0	832	game	Sexy::HelpScreen	near	read
+004b5ce0	832	game	Sexy::HelpScreen	near	read
+004b6020	832	game	Sexy::HelpScreen	near	read
+004b6360	832	game	Sexy::HelpScreen	near	read
+004b66a0	832	game	Sexy::HelpScreen	near	read
+004b69e0	832	game	Sexy::HelpScreen	near	read
+004b6d20	1088	game	Sexy::HelpScreen	near	read
+004b7160	1088	game	Sexy::HelpScreen	near	read
+004b75a0	1088	game	Sexy::HelpScreen	near	read
+004b79e0	1088	game	Sexy::HelpScreen	near	read
+004b7e20	1088	game	Sexy::HelpScreen	near	read
+004b8260	1392	game	Sexy::HelpScreen	vtable	read
+004b87d0	64	game	Sexy::HelpScreen	vtable	read
 004b8810	16	game			pattern
-004b8820	944	game			
+004b8820	944	game			read
 004b8bd0	48	game	Sexy::LevelScreen	vtable	pattern
-004b8c00	128	game	Sexy::LevelScreen	near	
-004b8c80	32	game	Sexy::LevelScreen	near	
-004b8ca0	1200	game	Sexy::LevelScreen	near	
-004b9150	2656	game	Sexy::LevelScreen	near	
-004b9bb0	48	game	Sexy::LevelScreen	vtable	
-004b9be0	32	game	Sexy::LevelScreen	vtable	
-004b9c00	32	game	Sexy::LevelScreen	vtable	
-004b9c20	1872	game	Sexy::LevelScreen	vtable	
-004ba370	192	game	Sexy::LevelScreen	near	
+004b8c00	128	game	Sexy::LevelScreen	near	read
+004b8c80	32	game	Sexy::LevelScreen	near	read
+004b8ca0	1200	game	Sexy::LevelScreen	near	read
+004b9150	2656	game	Sexy::LevelScreen	near	read
+004b9bb0	48	game	Sexy::LevelScreen	vtable	read
+004b9be0	32	game	Sexy::LevelScreen	vtable	read
+004b9c00	32	game	Sexy::LevelScreen	vtable	read
+004b9c20	1872	game	Sexy::LevelScreen	vtable	read
+004ba370	192	game	Sexy::LevelScreen	near	read
 004ba430	176	game	Sexy::LevelScreen	near	read
-004ba4e0	80	game	Sexy::LevelScreen	vtable	
-004ba530	176	game	Sexy::LevelScreen	vtable	
-004ba5e0	32	game			
-004ba600	32	game			
-004ba620	4112	game			
-004bb630	144	game			
-004bb6c0	96	game			
-004bb720	64	game			
-004bb760	48	game			
-004bb790	48	game			
-004bb7c0	48	game			
-004bb7f0	256	game			
+004ba4e0	80	game	Sexy::LevelScreen	vtable	read
+004ba530	176	game	Sexy::LevelScreen	vtable	read
+004ba5e0	32	game			read
+004ba600	32	game			read
+004ba620	4112	game			read
+004bb630	144	game			read
+004bb6c0	96	game			read
+004bb720	64	game			read
+004bb760	48	game			read
+004bb790	48	game			read
+004bb7c0	48	game			read
+004bb7f0	256	game			read
 004bb8f0	48	game	Sexy::LoadingScreen	vtable	pattern
-004bb920	1024	game	Sexy::LoadingScreen	near	
-004bbd20	384	game	Sexy::LoadingScreen	near	
-004bbea0	720	game	Sexy::LoadingScreen	near	
-004bc170	560	game	Sexy::LoadingScreen	near	
-004bc3a0	112	game	Sexy::LoadingScreen	near	
-004bc410	304	game	Sexy::LoadingScreen	near	
-004bc540	3664	game	Sexy::LoadingScreen	vtable	
-004bd390	304	game	Sexy::LoadingScreen	near	
-004bd4c0	272	game	Sexy::LoadingScreen	near	
-004bd5d0	2144	game	Sexy::LoadingScreen	near	
-004bde30	1104	game	Sexy::LoadingScreen	near	
-004be280	736	game	Sexy::LoadingScreen	near	
-004be560	96	game	Sexy::LoadingScreen	near	
-004be5c0	160	game	Sexy::LoadingScreen	near	
-004be660	1680	game	Sexy::LoadingScreen	vtable	
-004becf0	832	game	Sexy::LoadingScreen	near	
-004bf030	3632	game	Sexy::LoadingScreen	vtable	
-004bfe60	32	game	Sexy::LoadingScreen	vtable	
-004bfe80	64	game	Sexy::LoadingScreen	vtable	
-004bfec0	768	game	Sexy::LoadingScreen	vtable	
-004c01c0	2000	game			
+004bb920	1024	game	Sexy::LoadingScreen	near	read
+004bbd20	384	game	Sexy::LoadingScreen	near	read
+004bbea0	720	game	Sexy::LoadingScreen	near	read
+004bc170	560	game	Sexy::LoadingScreen	near	read
+004bc3a0	112	game	Sexy::LoadingScreen	near	read
+004bc410	304	game	Sexy::LoadingScreen	near	read
+004bc540	3664	game	Sexy::LoadingScreen	vtable	read
+004bd390	304	game	Sexy::LoadingScreen	near	read
+004bd4c0	272	game	Sexy::LoadingScreen	near	read
+004bd5d0	2144	game	Sexy::LoadingScreen	near	read
+004bde30	1104	game	Sexy::LoadingScreen	near	read
+004be280	736	game	Sexy::LoadingScreen	near	read
+004be560	96	game	Sexy::LoadingScreen	near	read
+004be5c0	160	game	Sexy::LoadingScreen	near	read
+004be660	1680	game	Sexy::LoadingScreen	vtable	read
+004becf0	832	game	Sexy::LoadingScreen	near	read
+004bf030	3632	game	Sexy::LoadingScreen	vtable	read
+004bfe60	32	game	Sexy::LoadingScreen	vtable	read
+004bfe80	64	game	Sexy::LoadingScreen	vtable	read
+004bfec0	768	game	Sexy::LoadingScreen	vtable	read
+004c01c0	2000	game			read
 004c0990	48	game	Sexy::MainMenu	vtable	pattern
-004c09c0	288	game	Sexy::MainMenu	near	
-004c0ae0	64	game	Sexy::MainMenu	vtable	
-004c0b20	144	game	Sexy::MainMenu	near	
-004c0bb0	112	game	Sexy::MainMenu	vtable	
-004c0c20	880	game	Sexy::MainMenu	vtable	
-004c0f90	1936	game	Sexy::MainMenu	vtable	
-004c1720	672	game	Sexy::MainMenu	vtable	
-004c19c0	16	game	Sexy::MainMenu	near	
-004c19d0	240	game	Sexy::MainMenu	near	
-004c1ac0	32	game	Sexy::MainMenu	vtable	
-004c1ae0	32	game	Sexy::MainMenu	vtable	
+004c09c0	288	game	Sexy::MainMenu	near	read
+004c0ae0	64	game	Sexy::MainMenu	vtable	read
+004c0b20	144	game	Sexy::MainMenu	near	read
+004c0bb0	112	game	Sexy::MainMenu	vtable	read
+004c0c20	880	game	Sexy::MainMenu	vtable	read
+004c0f90	1936	game	Sexy::MainMenu	vtable	read
+004c1720	672	game	Sexy::MainMenu	vtable	read
+004c19c0	16	game	Sexy::MainMenu	near	read
+004c19d0	240	game	Sexy::MainMenu	near	read
+004c1ac0	32	game	Sexy::MainMenu	vtable	read
+004c1ae0	32	game	Sexy::MainMenu	vtable	read
 004c1b00	784	game	Sexy::MainMenu	vtable	read
-004c1e10	96	game	Sexy::MainMenu	vtable	
-004c1e70	48	game			
+004c1e10	96	game	Sexy::MainMenu	vtable	read
+004c1e70	48	game			read
 004c1ea0	480	game			read
 004c2080	32	game			read
-004c20a0	224	game			
-004c2180	512	game			
-004c2380	784	game			
+004c20a0	224	game			read
+004c2180	512	game			read
+004c2380	784	game			read
 004c2690	48	game	Sexy::NewUserDialog	vtable	pattern
-004c26c0	192	game	Sexy::NewUserDialog	near	
-004c2780	48	game	Sexy::NewUserDialog	vtable	
-004c27b0	64	game	Sexy::NewUserDialog	vtable	
-004c27f0	48	game	Sexy::NewUserDialog	vtable	
-004c2820	208	game	Sexy::NewUserDialog	vtable	
-004c28f0	144	game	Sexy::NewUserDialog	vtable	
-004c2980	272	game	Sexy::NewUserDialog	vtable	
-004c2a90	128	game	Sexy::NewUserDialog	vtable	
-004c2b10	48	game	Sexy::NewUserDialog	vtable	
-004c2b40	48	game	Sexy::NewUserDialog	vtable	
-004c2b70	272	game			
-004c2c80	64	game			
-004c2cc0	80	game			
+004c26c0	192	game	Sexy::NewUserDialog	near	read
+004c2780	48	game	Sexy::NewUserDialog	vtable	read
+004c27b0	64	game	Sexy::NewUserDialog	vtable	read
+004c27f0	48	game	Sexy::NewUserDialog	vtable	read
+004c2820	208	game	Sexy::NewUserDialog	vtable	read
+004c28f0	144	game	Sexy::NewUserDialog	vtable	read
+004c2980	272	game	Sexy::NewUserDialog	vtable	read
+004c2a90	128	game	Sexy::NewUserDialog	vtable	read
+004c2b10	48	game	Sexy::NewUserDialog	vtable	read
+004c2b40	48	game	Sexy::NewUserDialog	vtable	read
+004c2b70	272	game			read
+004c2c80	64	game			read
+004c2cc0	80	game			read
 004c2d10	16	game	Sexy::AdventureScreen|Sexy::Board|Sexy::ButtonListener	shared vtable entry	pattern
-004c2d20	2480	game			
+004c2d20	2480	game			read
 004c36d0	48	game	Sexy::OptionsDialog	vtable	pattern
-004c3700	352	game	Sexy::OptionsDialog	near	
-004c3860	752	game	Sexy::OptionsDialog	vtable	
-004c3b50	32	game	Sexy::OptionsDialog	vtable	
-004c3b70	240	game	Sexy::OptionsDialog	vtable	
-004c3c60	240	game	Sexy::OptionsDialog	vtable	
-004c3d50	240	game	Sexy::OptionsDialog	vtable	
-004c3e40	80	game	Sexy::OptionsDialog	vtable	
-004c3e90	176	game	Sexy::OptionsDialog	vtable	
-004c3f40	608	game	Sexy::OptionsDialog	vtable	
-004c41a0	656	game	Sexy::OptionsDialog	vtable	
-004c4430	656	game			
+004c3700	352	game	Sexy::OptionsDialog	near	read
+004c3860	752	game	Sexy::OptionsDialog	vtable	read
+004c3b50	32	game	Sexy::OptionsDialog	vtable	read
+004c3b70	240	game	Sexy::OptionsDialog	vtable	read
+004c3c60	240	game	Sexy::OptionsDialog	vtable	read
+004c3d50	240	game	Sexy::OptionsDialog	vtable	read
+004c3e40	80	game	Sexy::OptionsDialog	vtable	read
+004c3e90	176	game	Sexy::OptionsDialog	vtable	read
+004c3f40	608	game	Sexy::OptionsDialog	vtable	read
+004c41a0	656	game	Sexy::OptionsDialog	vtable	read
+004c4430	656	game			read
 004c46c0	48	game	Sexy::PopupListWidget	vtable	pattern
-004c46f0	256	game	Sexy::PopupListWidget	near	
-004c47f0	48	game	Sexy::PopupListWidget	vtable	
-004c4820	80	game	Sexy::PopupListWidget	vtable	
-004c4870	48	game	Sexy::PopupListWidget	near	
-004c48a0	432	game	Sexy::PopupListWidget	near	
-004c4a50	48	game	Sexy::PopupListWidget	near	
-004c4a80	32	game	Sexy::PopupListWidget	near	
-004c4aa0	48	game	Sexy::PopupListWidget	near	
-004c4ad0	16	game	Sexy::PopupListWidget	vtable	
-004c4ae0	432	game	Sexy::PopupListWidget	vtable	
-004c4c90	32	game	Sexy::PopupListWidget	vtable	
-004c4cb0	160	game	Sexy::PopupListWidget	vtable	
-004c4d50	64	game	Sexy::PopupListWidget	vtable	
-004c4d90	32	game	Sexy::PopupListWidget	vtable	
-004c4db0	80	game	Sexy::PopupListWidget	vtable	
-004c4e00	32	game	Sexy::PopupListWidget	vtable	
-004c4e20	96	game			
-004c4e80	48	game			
-004c4eb0	560	game			
+004c46f0	256	game	Sexy::PopupListWidget	near	read
+004c47f0	48	game	Sexy::PopupListWidget	vtable	read
+004c4820	80	game	Sexy::PopupListWidget	vtable	read
+004c4870	48	game	Sexy::PopupListWidget	near	read
+004c48a0	432	game	Sexy::PopupListWidget	near	read
+004c4a50	48	game	Sexy::PopupListWidget	near	read
+004c4a80	32	game	Sexy::PopupListWidget	near	read
+004c4aa0	48	game	Sexy::PopupListWidget	near	read
+004c4ad0	16	game	Sexy::PopupListWidget	vtable	read
+004c4ae0	432	game	Sexy::PopupListWidget	vtable	read
+004c4c90	32	game	Sexy::PopupListWidget	vtable	read
+004c4cb0	160	game	Sexy::PopupListWidget	vtable	read
+004c4d50	64	game	Sexy::PopupListWidget	vtable	read
+004c4d90	32	game	Sexy::PopupListWidget	vtable	read
+004c4db0	80	game	Sexy::PopupListWidget	vtable	read
+004c4e00	32	game	Sexy::PopupListWidget	vtable	read
+004c4e20	96	game			read
+004c4e80	48	game			read
+004c4eb0	560	game			read
 004c50e0	48	game	Sexy::ReplayDialog	vtable	pattern
-004c5110	288	game	Sexy::ReplayDialog	near	
-004c5230	112	game	Sexy::ReplayDialog	near	
-004c52a0	48	game	Sexy::ReplayDialog	near	
-004c52d0	128	game	Sexy::ReplayDialog	vtable	
-004c5350	112	game	Sexy::ReplayDialog	vtable	
-004c53c0	48	game	Sexy::ReplayDialog	near	
+004c5110	288	game	Sexy::ReplayDialog	near	read
+004c5230	112	game	Sexy::ReplayDialog	near	read
+004c52a0	48	game	Sexy::ReplayDialog	near	read
+004c52d0	128	game	Sexy::ReplayDialog	vtable	read
+004c5350	112	game	Sexy::ReplayDialog	vtable	read
+004c53c0	48	game	Sexy::ReplayDialog	near	read
 004c53f0	16	game	Sexy::ReplayDialog	near	pattern
 004c5400	32	game	Sexy::ReplayDialog	near	pattern
-004c5420	48	game	Sexy::ReplayDialog	vtable	
-004c5450	368	game	Sexy::ReplayDialog	vtable	
-004c55c0	144	game	Sexy::ReplayDialog	vtable	
-004c5650	272	game	Sexy::ReplayDialog	vtable	
-004c5760	112	game	Sexy::ReplayDialog	vtable	
-004c57d0	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c57f0	48	game	MyReplayEdit	vtable	
-004c5820	48	game	MyReplayEdit	vtable	
-004c5850	128	game			
-004c58d0	1984	game			
+004c5420	48	game	Sexy::ReplayDialog	vtable	read
+004c5450	368	game	Sexy::ReplayDialog	vtable	read
+004c55c0	144	game	Sexy::ReplayDialog	vtable	read
+004c5650	272	game	Sexy::ReplayDialog	vtable	read
+004c5760	112	game	Sexy::ReplayDialog	vtable	read
+004c57d0	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c57f0	48	game	MyReplayEdit	vtable	read
+004c5820	48	game	MyReplayEdit	vtable	read
+004c5850	128	game			read
+004c58d0	1984	game			read
 004c6090	48	game	Sexy::ReplayFileDialog	vtable	pattern
-004c60c0	448	game	Sexy::ReplayFileDialog	near	
-004c6280	464	game	Sexy::ReplayFileDialog	near	
-004c6450	1424	game	Sexy::ReplayFileDialog	near	
-004c69e0	80	game	Sexy::ReplayFileDialog	near	
-004c6a30	32	game	Sexy::ReplayFileDialog	near	
-004c6a50	640	game	Sexy::ReplayFileDialog	vtable	
-004c6cd0	48	game	Sexy::ReplayFileDialog	vtable	
-004c6d00	208	game	Sexy::ReplayFileDialog	vtable	
-004c6dd0	176	game	Sexy::ReplayFileDialog	vtable	
-004c6e80	608	game	Sexy::ReplayFileDialog	near	
-004c70e0	576	game	Sexy::ReplayFileDialog	near	
-004c7320	272	game	Sexy::ReplayFileDialog	near	
-004c7430	304	game	Sexy::ReplayFileDialog	near	
-004c7560	128	game	Sexy::ReplayFileDialog	near	
-004c75e0	464	game	Sexy::ReplayFileDialog	near	
-004c77b0	688	game	Sexy::ReplayFileDialog	near	
-004c7a60	256	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	
-004c7b60	96	game	Sexy::ReplayFileDialog	vtable	
-004c7bc0	112	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	
-004c7c30	96	game	Sexy::ReplayFileDialog	vtable	
-004c7c90	208	game	Sexy::ReplayFileDialog	vtable	
+004c60c0	448	game	Sexy::ReplayFileDialog	near	read
+004c6280	464	game	Sexy::ReplayFileDialog	near	read
+004c6450	1424	game	Sexy::ReplayFileDialog	near	read
+004c69e0	80	game	Sexy::ReplayFileDialog	near	read
+004c6a30	32	game	Sexy::ReplayFileDialog	near	read
+004c6a50	640	game	Sexy::ReplayFileDialog	vtable	read
+004c6cd0	48	game	Sexy::ReplayFileDialog	vtable	read
+004c6d00	208	game	Sexy::ReplayFileDialog	vtable	read
+004c6dd0	176	game	Sexy::ReplayFileDialog	vtable	read
+004c6e80	608	game	Sexy::ReplayFileDialog	near	read
+004c70e0	576	game	Sexy::ReplayFileDialog	near	read
+004c7320	272	game	Sexy::ReplayFileDialog	near	read
+004c7430	304	game	Sexy::ReplayFileDialog	near	read
+004c7560	128	game	Sexy::ReplayFileDialog	near	read
+004c75e0	464	game	Sexy::ReplayFileDialog	near	read
+004c77b0	688	game	Sexy::ReplayFileDialog	near	read
+004c7a60	256	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	read
+004c7b60	96	game	Sexy::ReplayFileDialog	vtable	read
+004c7bc0	112	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	read
+004c7c30	96	game	Sexy::ReplayFileDialog	vtable	read
+004c7c90	208	game	Sexy::ReplayFileDialog	vtable	read
 004c7d60	16	game	Sexy::ReplayFileDialog	near	pattern
-004c7d70	544	game	Sexy::ReplayFileDialog	near	
-004c7f90	1248	game	Sexy::ReplayFileDialog	near	
-004c8470	176	game	Sexy::ReplayFileDialog	vtable	
-004c8520	80	game	Sexy::ReplayFileDialog	near	
-004c8570	2144	game	Sexy::ReplayFileDialog	vtable	
-004c8dd0	160	game			
-004c8e70	224	game			
-004c8f50	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c8f70	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c8f90	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c8fb0	48	game	MyLevelEdit	vtable	
-004c8fe0	48	game	MyLevelEdit	vtable	
-004c9010	48	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c9040	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c9060	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	
-004c9080	976	game			
+004c7d70	544	game	Sexy::ReplayFileDialog	near	read
+004c7f90	1248	game	Sexy::ReplayFileDialog	near	read
+004c8470	176	game	Sexy::ReplayFileDialog	vtable	read
+004c8520	80	game	Sexy::ReplayFileDialog	near	read
+004c8570	2144	game	Sexy::ReplayFileDialog	vtable	read
+004c8dd0	160	game			read
+004c8e70	224	game			read
+004c8f50	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c8f70	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c8f90	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c8fb0	48	game	MyLevelEdit	vtable	read
+004c8fe0	48	game	MyLevelEdit	vtable	read
+004c9010	48	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c9040	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c9060	32	game	MyLevelEdit|MyReplayEdit	shared vtable entry	read
+004c9080	976	game			read
 004c9450	48	game	Sexy::LevelFileDialog	vtable	pattern
-004c9480	336	game	Sexy::LevelFileDialog	near	
-004c95d0	320	game	Sexy::LevelFileDialog	near	
-004c9710	832	game	Sexy::LevelFileDialog	near	
-004c9a50	48	game	Sexy::LevelFileDialog	near	
-004c9a80	448	game	Sexy::LevelFileDialog	vtable	
-004c9c40	32	game	Sexy::LevelFileDialog	vtable	
-004c9c60	128	game	Sexy::LevelFileDialog	vtable	
-004c9ce0	112	game	Sexy::LevelFileDialog	vtable	
-004c9d50	544	game	Sexy::LevelFileDialog	near	
-004c9f70	240	game	Sexy::LevelFileDialog	near	
-004ca060	336	game	Sexy::LevelFileDialog	near	
-004ca1b0	48	game	Sexy::LevelFileDialog	near	
-004ca1e0	96	game	Sexy::LevelFileDialog	vtable	
-004ca240	96	game	Sexy::LevelFileDialog	vtable	
+004c9480	336	game	Sexy::LevelFileDialog	near	read
+004c95d0	320	game	Sexy::LevelFileDialog	near	read
+004c9710	832	game	Sexy::LevelFileDialog	near	read
+004c9a50	48	game	Sexy::LevelFileDialog	near	read
+004c9a80	448	game	Sexy::LevelFileDialog	vtable	read
+004c9c40	32	game	Sexy::LevelFileDialog	vtable	read
+004c9c60	128	game	Sexy::LevelFileDialog	vtable	read
+004c9ce0	112	game	Sexy::LevelFileDialog	vtable	read
+004c9d50	544	game	Sexy::LevelFileDialog	near	read
+004c9f70	240	game	Sexy::LevelFileDialog	near	read
+004ca060	336	game	Sexy::LevelFileDialog	near	read
+004ca1b0	48	game	Sexy::LevelFileDialog	near	read
+004ca1e0	96	game	Sexy::LevelFileDialog	vtable	read
+004ca240	96	game	Sexy::LevelFileDialog	vtable	read
 004ca2a0	32	game	Sexy::LevelFileDialog	vtable	pattern
-004ca2c0	272	game	Sexy::LevelFileDialog	near	
-004ca3d0	32	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	
-004ca3f0	64	game	Sexy::LevelFileDialog	near	
-004ca430	1264	game	Sexy::LevelFileDialog	vtable	
-004ca920	160	game			
-004ca9c0	128	game			
-004caa40	224	game			
-004cab20	304	game			
+004ca2c0	272	game	Sexy::LevelFileDialog	near	read
+004ca3d0	32	game	Sexy::LevelFileDialog|Sexy::ReplayFileDialog	shared vtable entry	read
+004ca3f0	64	game	Sexy::LevelFileDialog	near	read
+004ca430	1264	game	Sexy::LevelFileDialog	vtable	read
+004ca920	160	game			read
+004ca9c0	128	game			read
+004caa40	224	game			read
+004cab20	304	game			read
 004cac50	48	game	Sexy::SlotMachineDialog	vtable	pattern
-004cac80	752	game	Sexy::SlotMachineDialog	near	
-004caf70	192	game	Sexy::SlotMachineDialog	near	
-004cb030	272	game	Sexy::SlotMachineDialog	near	
+004cac80	752	game	Sexy::SlotMachineDialog	near	read
+004caf70	192	game	Sexy::SlotMachineDialog	near	read
+004cb030	272	game	Sexy::SlotMachineDialog	near	read
 004cb140	16	game	Sexy::SlotMachineDialog|Sexy::StageDialog	shared vtable entry	pattern
 004cb150	16	game	Sexy::SlotMachineDialog	vtable	pattern
-004cb160	1344	game	Sexy::SlotMachineDialog	vtable	
-004cb6a0	624	game	Sexy::SlotMachineDialog	near	
-004cb910	368	game	Sexy::SlotMachineDialog	vtable	
+004cb160	1344	game	Sexy::SlotMachineDialog	vtable	read
+004cb6a0	624	game	Sexy::SlotMachineDialog	near	read
+004cb910	368	game	Sexy::SlotMachineDialog	vtable	read
 004cba80	464	game	Sexy::SlotMachineDialog	near	read
-004cbc50	336	game	Sexy::SlotMachineDialog	vtable	
-004cbda0	400	game			
+004cbc50	336	game	Sexy::SlotMachineDialog	vtable	read
+004cbda0	400	game			read
 004cbf30	48	game	Sexy::StageDialog	vtable	pattern
-004cbf60	32	game	Sexy::StageDialog	near	
-004cbf80	144	game	Sexy::StageDialog	near	
+004cbf60	32	game	Sexy::StageDialog	near	read
+004cbf80	144	game	Sexy::StageDialog	near	read
 004cc010	16	game	Sexy::StageDialog	vtable	pattern
 004cc020	16	game	Sexy::CharacterDialog|Sexy::StageDialog	shared vtable entry	pattern
 004cc030	16	game	Sexy::CharacterDialog|Sexy::ReplayDialog|Sexy::StageDialog	shared vtable entry	pattern
-004cc040	656	game	Sexy::StageDialog	vtable	
-004cc2d0	112	game	Sexy::StageDialog	vtable	
-004cc340	160	game			
-004cc3e0	64	game			
+004cc040	656	game	Sexy::StageDialog	vtable	read
+004cc2d0	112	game	Sexy::StageDialog	vtable	read
+004cc340	160	game			read
+004cc3e0	64	game			read
 004cc420	16	game			pattern
-004cc430	192	game	Sexy::ThunderButton	vtable	
-004cc4f0	64	game	Sexy::ThunderButton	vtable	
-004cc530	48	game	Sexy::ThunderButton	vtable	
-004cc560	64	game	Sexy::ThunderButton	vtable	
-004cc5a0	512	game	Sexy::ThunderButton	vtable	
-004cc7a0	80	game			
+004cc430	192	game	Sexy::ThunderButton	vtable	read
+004cc4f0	64	game	Sexy::ThunderButton	vtable	read
+004cc530	48	game	Sexy::ThunderButton	vtable	read
+004cc560	64	game	Sexy::ThunderButton	vtable	read
+004cc5a0	512	game	Sexy::ThunderButton	vtable	read
+004cc7a0	80	game			read
 004cc7f0	48	game	Sexy::SimpleButton|Sexy::ThunderButton	shared vtable entry	pattern
-004cc820	208	game	Sexy::SimpleButton	vtable	
-004cc8f0	64	game	Sexy::SimpleButton	vtable	
-004cc930	16	game	Sexy::SimpleButton	vtable	
-004cc940	32	game	Sexy::SimpleButton	vtable	
-004cc960	32	game	Sexy::SimpleButton	vtable	
-004cc980	192	game			
-004cca40	96	game	Sexy::ThunderCheckbox	vtable	
-004ccaa0	624	game	Sexy::ThunderCheckbox	vtable	
-004ccd10	48	game	Sexy::ThunderCheckbox	vtable	
-004ccd40	96	game	Sexy::ThunderCheckbox	vtable	
-004ccda0	80	game	Sexy::ThunderCheckbox	vtable	
-004ccdf0	48	game	Sexy::ThunderCheckbox	vtable	
-004cce20	176	game	Sexy::ThunderCheckbox	vtable	
-004cced0	128	game			
-004ccf50	96	game	Sexy::ThunderSlider	vtable	
+004cc820	208	game	Sexy::SimpleButton	vtable	read
+004cc8f0	64	game	Sexy::SimpleButton	vtable	read
+004cc930	16	game	Sexy::SimpleButton	vtable	read
+004cc940	32	game	Sexy::SimpleButton	vtable	read
+004cc960	32	game	Sexy::SimpleButton	vtable	read
+004cc980	192	game			read
+004cca40	96	game	Sexy::ThunderCheckbox	vtable	read
+004ccaa0	624	game	Sexy::ThunderCheckbox	vtable	read
+004ccd10	48	game	Sexy::ThunderCheckbox	vtable	read
+004ccd40	96	game	Sexy::ThunderCheckbox	vtable	read
+004ccda0	80	game	Sexy::ThunderCheckbox	vtable	read
+004ccdf0	48	game	Sexy::ThunderCheckbox	vtable	read
+004cce20	176	game	Sexy::ThunderCheckbox	vtable	read
+004cced0	128	game			read
+004ccf50	96	game	Sexy::ThunderSlider	vtable	read
 004ccfb0	16	game	Sexy::ThunderSlider	near	pattern
-004ccfc0	240	game	Sexy::ThunderSlider	vtable	
-004cd0b0	32	game			
+004ccfc0	240	game	Sexy::ThunderSlider	vtable	read
+004cd0b0	32	game			read
 004cd0d0	48	game	Sexy::ThunderFrame	vtable	pattern
 004cd100	64	game	Sexy::ThunderFrame	vtable	pattern
-004cd140	96	game			
-004cd1a0	496	game			
+004cd140	96	game			read
+004cd1a0	496	game			read
 004cd390	48	game	Sexy::ThunderDialog	vtable	pattern
-004cd3c0	32	game			
-004cd3e0	16	game			
-004cd3f0	160	game			
-004cd490	112	game			
-004cd500	32	game			
-004cd520	48	game			
-004cd550	16	game			
-004cd560	32	game			
-004cd580	48	game			
-004cd5b0	32	game			
-004cd5d0	336	game	Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog|Sexy::EditDialog	shared vtable entry	
-004cd720	176	game	Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog|Sexy::ThunderDialog	shared vtable entry	
-004cd7d0	32	game	Sexy::CharacterDialog|Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog	shared vtable entry	
+004cd3c0	32	game			read
+004cd3e0	16	game			read
+004cd3f0	160	game			read
+004cd490	112	game			read
+004cd500	32	game			read
+004cd520	48	game			read
+004cd550	16	game			read
+004cd560	32	game			read
+004cd580	48	game			read
+004cd5b0	32	game			read
+004cd5d0	336	game	Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog|Sexy::EditDialog	shared vtable entry	read
+004cd720	176	game	Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog|Sexy::ThunderDialog	shared vtable entry	read
+004cd7d0	32	game	Sexy::CharacterDialog|Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog	shared vtable entry	read
 004cd7f0	16	game	Sexy::CharacterDialog|Sexy::ContinueDialog|Sexy::DownloadOrPlayDialog	shared vtable entry	pattern
-004cd800	704	game			
+004cd800	704	game			read
 004cdac0	48	game	Sexy::TrophyScreen	vtable	pattern
-004cdaf0	128	game	Sexy::TrophyScreen	near	
-004cdb70	48	game	Sexy::TrophyScreen	near	
-004cdba0	352	game	Sexy::TrophyScreen	near	
-004cdd00	80	game	Sexy::TrophyScreen	near	
-004cdd50	1984	game	Sexy::TrophyScreen	near	
-004ce510	208	game	Sexy::TrophyScreen	vtable	
-004ce5e0	32	game	Sexy::TrophyScreen	vtable	
-004ce600	32	game	Sexy::TrophyScreen	vtable	
-004ce620	1072	game	Sexy::TrophyScreen	near	
-004cea50	320	game	Sexy::TrophyScreen	near	
-004ceb90	1408	game	Sexy::TrophyScreen	vtable	
-004cf110	128	game	Sexy::TrophyScreen	vtable	
-004cf190	240	game	Sexy::TrophyScreen	near	
+004cdaf0	128	game	Sexy::TrophyScreen	near	read
+004cdb70	48	game	Sexy::TrophyScreen	near	read
+004cdba0	352	game	Sexy::TrophyScreen	near	read
+004cdd00	80	game	Sexy::TrophyScreen	near	read
+004cdd50	1984	game	Sexy::TrophyScreen	near	read
+004ce510	208	game	Sexy::TrophyScreen	vtable	read
+004ce5e0	32	game	Sexy::TrophyScreen	vtable	read
+004ce600	32	game	Sexy::TrophyScreen	vtable	read
+004ce620	1072	game	Sexy::TrophyScreen	near	read
+004cea50	320	game	Sexy::TrophyScreen	near	read
+004ceb90	1408	game	Sexy::TrophyScreen	vtable	read
+004cf110	128	game	Sexy::TrophyScreen	vtable	read
+004cf190	240	game	Sexy::TrophyScreen	near	read
 004cf280	16	game	Sexy::TrophyScreen	near	pattern
-004cf290	48	game	Sexy::TrophyScreen	vtable	
+004cf290	48	game	Sexy::TrophyScreen	vtable	read
 004cf2c0	672	game	Sexy::TrophyScreen	vtable	read
-004cf560	1184	game			
+004cf560	1184	game			read
 004cfa00	48	game	Sexy::UserDialog	vtable	pattern
-004cfa30	128	game	Sexy::UserDialog	near	
-004cfab0	432	game	Sexy::UserDialog	vtable	
-004cfc60	32	game	Sexy::UserDialog	vtable	
-004cfc80	64	game	Sexy::UserDialog	near	
-004cfcc0	48	game	Sexy::UserDialog	vtable	
-004cfcf0	112	game	Sexy::UserDialog	near	
-004cfd60	96	game	Sexy::UserDialog	near	
-004cfdc0	48	game	Sexy::UserDialog	near	
+004cfa30	128	game	Sexy::UserDialog	near	read
+004cfab0	432	game	Sexy::UserDialog	vtable	read
+004cfc60	32	game	Sexy::UserDialog	vtable	read
+004cfc80	64	game	Sexy::UserDialog	near	read
+004cfcc0	48	game	Sexy::UserDialog	vtable	read
+004cfcf0	112	game	Sexy::UserDialog	near	read
+004cfd60	96	game	Sexy::UserDialog	near	read
+004cfdc0	48	game	Sexy::UserDialog	near	read
 004cfdf0	16	game	Sexy::UserDialog	vtable	pattern
-004cfe00	96	game	Sexy::UserDialog	vtable	
-004cfe60	208	game	Sexy::UserDialog	vtable	
-004cff30	1744	game			
+004cfe00	96	game	Sexy::UserDialog	vtable	read
+004cfe60	208	game	Sexy::UserDialog	vtable	read
+004cff30	1744	game			read
 004d0600	48	game	Sexy::StoryScreen	vtable	pattern
-004d0630	464	game	Sexy::StoryScreen	near	
-004d0800	496	game	Sexy::StoryScreen	near	
-004d09f0	960	game	Sexy::StoryScreen	near	
-004d0db0	144	game	Sexy::StoryScreen	vtable	
-004d0e40	112	game	Sexy::StoryScreen	near	
-004d0eb0	192	game	Sexy::StoryScreen	near	
-004d0f70	192	game	Sexy::StoryScreen	near	
-004d1030	800	game	Sexy::StoryScreen	vtable	
-004d1350	784	game	Sexy::StoryScreen	near	
-004d1660	128	game	Sexy::StoryScreen	near	
-004d16e0	304	game	Sexy::StoryScreen	near	
-004d1810	2000	game	Sexy::StoryScreen	vtable	
-004d1fe0	48	game	Sexy::StoryScreen	vtable	
-004d2010	160	game	Sexy::StoryScreen	vtable	
+004d0630	464	game	Sexy::StoryScreen	near	read
+004d0800	496	game	Sexy::StoryScreen	near	read
+004d09f0	960	game	Sexy::StoryScreen	near	read
+004d0db0	144	game	Sexy::StoryScreen	vtable	read
+004d0e40	112	game	Sexy::StoryScreen	near	read
+004d0eb0	192	game	Sexy::StoryScreen	near	read
+004d0f70	192	game	Sexy::StoryScreen	near	read
+004d1030	800	game	Sexy::StoryScreen	vtable	read
+004d1350	784	game	Sexy::StoryScreen	near	read
+004d1660	128	game	Sexy::StoryScreen	near	read
+004d16e0	304	game	Sexy::StoryScreen	near	read
+004d1810	2000	game	Sexy::StoryScreen	vtable	read
+004d1fe0	48	game	Sexy::StoryScreen	vtable	read
+004d2010	160	game	Sexy::StoryScreen	vtable	read
 004d20b0	16	game	FileDialog|MyEdit|Sexy::AIBall	shared vtable entry	pattern
-004d20c0	224	game			
-004d21a0	208	game			
-004d2270	1168	game			
+004d20c0	224	game			read
+004d21a0	208	game			read
+004d2270	1168	game			read
 004d2700	48	game	Sexy::UpsellScreen	vtable	pattern
-004d2730	1200	game	Sexy::UpsellScreen	near	
-004d2be0	416	game	Sexy::UpsellScreen	near	
-004d2d80	48	game	Sexy::UpsellScreen	near	
-004d2db0	32	game	Sexy::UpsellScreen	vtable	
-004d2dd0	4096	game	Sexy::UpsellScreen	near	
+004d2730	1200	game	Sexy::UpsellScreen	near	read
+004d2be0	416	game	Sexy::UpsellScreen	near	read
+004d2d80	48	game	Sexy::UpsellScreen	near	read
+004d2db0	32	game	Sexy::UpsellScreen	vtable	read
+004d2dd0	4096	game	Sexy::UpsellScreen	near	read
 004d3dd0	32	game	Sexy::UpsellScreen	near	pattern
-004d3df0	1808	game	Sexy::UpsellScreen	vtable	
-004d4500	320	game	Sexy::UpsellScreen	near	
-004d4640	1072	game	Sexy::UpsellScreen	near	
-004d4a70	288	game	Sexy::UpsellScreen	near	
-004d4b90	480	game	Sexy::UpsellScreen	near	
-004d4d70	272	game	Sexy::UpsellScreen	vtable	
-004d4e80	432	game			
+004d3df0	1808	game	Sexy::UpsellScreen	vtable	read
+004d4500	320	game	Sexy::UpsellScreen	near	read
+004d4640	1072	game	Sexy::UpsellScreen	near	read
+004d4a70	288	game	Sexy::UpsellScreen	near	read
+004d4b90	480	game	Sexy::UpsellScreen	near	read
+004d4d70	272	game	Sexy::UpsellScreen	vtable	read
+004d4e80	432	game			read
 004d5030	48	game	Sexy::IntroScreen	vtable	pattern
-004d5060	1376	game	Sexy::IntroScreen	near	
-004d55c0	144	game	Sexy::IntroScreen	near	
-004d5650	224	game	Sexy::IntroScreen	vtable	
-004d5730	288	game	Sexy::IntroScreen	near	
-004d5850	832	game	Sexy::IntroScreen	vtable	
-004d5b90	128	game	Sexy::IntroScreen	vtable	
-004d5c10	64	game	Sexy::IntroScreen	vtable	
-004d5c50	224	game			
-004d5d30	224	game			
-004d5e10	608	game			
-004d6070	80	game			
-004d60c0	528	game			
-004d62d0	832	game			
+004d5060	1376	game	Sexy::IntroScreen	near	read
+004d55c0	144	game	Sexy::IntroScreen	near	read
+004d5650	224	game	Sexy::IntroScreen	vtable	read
+004d5730	288	game	Sexy::IntroScreen	near	read
+004d5850	832	game	Sexy::IntroScreen	vtable	read
+004d5b90	128	game	Sexy::IntroScreen	vtable	read
+004d5c10	64	game	Sexy::IntroScreen	vtable	read
+004d5c50	224	game			read
+004d5d30	224	game			read
+004d5e10	608	game			read
+004d6070	80	game			read
+004d60c0	528	game			read
+004d62d0	832	game			read
 004d6610	48	game	Sexy::ProgressScreen	vtable	pattern
-004d6640	176	game	Sexy::ProgressScreen	near	
-004d66f0	1024	game	Sexy::ProgressScreen	near	
-004d6af0	1728	game	Sexy::ProgressScreen	near	
-004d71b0	272	game	Sexy::ProgressScreen	vtable	
-004d72c0	3104	game	Sexy::ProgressScreen	near	
-004d7ee0	560	game	Sexy::ProgressScreen	near	
-004d8110	208	game	Sexy::ProgressScreen	near	
-004d81e0	1312	game	Sexy::ProgressScreen	near	
-004d8700	960	game	Sexy::ProgressScreen	vtable	
-004d8ac0	256	game	Sexy::ProgressScreen	vtable	
-004d8bc0	304	game	Sexy::ProgressScreen	near	
-004d8cf0	720	game	Sexy::ProgressScreen	near	
-004d8fc0	704	game	Sexy::ProgressScreen	near	
-004d9280	112	game	Sexy::ProgressScreen	near	
-004d92f0	352	game	Sexy::ProgressScreen	near	
-004d9450	1120	game	Sexy::ProgressScreen	near	
-004d98b0	416	game	Sexy::ProgressScreen	vtable	
-004d9a50	528	game	Sexy::ProgressScreen	vtable	
-004d9c60	224	game			
-004d9d40	416	game			
-004d9ee0	384	game			
-004da060	144	game			
-004da0f0	416	game			
-004da290	64	game			
-004da2d0	48	game			
-004da300	96	game			
-004da360	736	game			
-004da640	48	game			
-004da670	448	game			
-004da830	32	game			
-004da850	448	game			
-004daa10	1088	game			
-004dae50	672	game			
+004d6640	176	game	Sexy::ProgressScreen	near	read
+004d66f0	1024	game	Sexy::ProgressScreen	near	read
+004d6af0	1728	game	Sexy::ProgressScreen	near	read
+004d71b0	272	game	Sexy::ProgressScreen	vtable	read
+004d72c0	3104	game	Sexy::ProgressScreen	near	read
+004d7ee0	560	game	Sexy::ProgressScreen	near	read
+004d8110	208	game	Sexy::ProgressScreen	near	read
+004d81e0	1312	game	Sexy::ProgressScreen	near	read
+004d8700	960	game	Sexy::ProgressScreen	vtable	read
+004d8ac0	256	game	Sexy::ProgressScreen	vtable	read
+004d8bc0	304	game	Sexy::ProgressScreen	near	read
+004d8cf0	720	game	Sexy::ProgressScreen	near	read
+004d8fc0	704	game	Sexy::ProgressScreen	near	read
+004d9280	112	game	Sexy::ProgressScreen	near	read
+004d92f0	352	game	Sexy::ProgressScreen	near	read
+004d9450	1120	game	Sexy::ProgressScreen	near	read
+004d98b0	416	game	Sexy::ProgressScreen	vtable	read
+004d9a50	528	game	Sexy::ProgressScreen	vtable	read
+004d9c60	224	game			read
+004d9d40	416	game			read
+004d9ee0	384	game			read
+004da060	144	game			read
+004da0f0	416	game			read
+004da290	64	game			read
+004da2d0	48	game			read
+004da300	96	game			read
+004da360	736	game			read
+004da640	48	game			read
+004da670	448	game			read
+004da830	32	game			read
+004da850	448	game			read
+004daa10	1088	game			read
+004dae50	672	game			read
 004db0f0	48	game	Sexy::DownloadOrPlayDialog	vtable	pattern
-004db120	112	game	Sexy::DownloadOrPlayDialog	near	
+004db120	112	game	Sexy::DownloadOrPlayDialog	near	read
 004db190	16	game	Sexy::DownloadOrPlayDialog	vtable	pattern
-004db1a0	80	game	Sexy::DownloadOrPlayDialog	vtable	
-004db1f0	96	game			
-004db250	384	game			
-004db3d0	608	game			
+004db1a0	80	game	Sexy::DownloadOrPlayDialog	vtable	read
+004db1f0	96	game			read
+004db250	384	game			read
+004db3d0	608	game			read
 004db630	48	game	Sexy::CreditsScreen	vtable	pattern
-004db660	400	game	Sexy::CreditsScreen	near	
-004db7f0	576	game	Sexy::CreditsScreen	near	
-004dba30	4816	game	Sexy::CreditsScreen	near	
-004dcd00	320	game	Sexy::CreditsScreen	near	
-004dce40	1440	game	Sexy::CreditsScreen	vtable	
+004db660	400	game	Sexy::CreditsScreen	near	read
+004db7f0	576	game	Sexy::CreditsScreen	near	read
+004dba30	4816	game	Sexy::CreditsScreen	near	read
+004dcd00	320	game	Sexy::CreditsScreen	near	read
+004dce40	1440	game	Sexy::CreditsScreen	vtable	read
 004dd3e0	32	game	Sexy::CreditsScreen	vtable	pattern
-004dd400	432	game	Sexy::CreditsScreen	near	
-004dd5b0	1056	game	Sexy::CreditsScreen	near	
-004dd9d0	144	game	Sexy::CreditsScreen	vtable	
-004dda60	464	game	Sexy::CreditsScreen	vtable	
-004ddc30	32	game	Sexy::CreditsScreen	vtable	
-004ddc50	464	game			
-004dde20	176	game			
+004dd400	432	game	Sexy::CreditsScreen	near	read
+004dd5b0	1056	game	Sexy::CreditsScreen	near	read
+004dd9d0	144	game	Sexy::CreditsScreen	vtable	read
+004dda60	464	game	Sexy::CreditsScreen	vtable	read
+004ddc30	32	game	Sexy::CreditsScreen	vtable	read
+004ddc50	464	game			read
+004dde20	176	game			read
 004dded0	16	game			pattern
-004ddee0	16	game			
-004ddef0	144	game			
-004ddf80	304	game			
-004de0b0	48	game			
-004de0e0	224	game			
-004de1c0	224	game			
-004de2a0	176	game			
-004de350	240	game			
-004de440	1584	game			
-004dea70	1088	game			
-004deeb0	1088	game			
-004df2f0	512	game			
-004df4f0	48	game			
-004df520	32	game			
-004df540	160	game			
-004df5e0	112	game			
-004df650	64	game			
-004df690	48	game			
-004df6c0	128	game			
-004df740	80	game			
-004df790	160	game			
-004df830	112	game			
-004df8a0	176	game			
-004df950	48	game			
-004df980	160	game			
-004dfa20	48	game			
-004dfa50	112	game			
-004dfac0	64	game			
-004dfb00	144	game			
-004dfb90	32	game			
-004dfbb0	48	game			
-004dfbe0	64	game			
-004dfc20	48	game			
-004dfc50	160	game			
-004dfcf0	32	game			
-004dfd10	160	game			
-004dfdb0	48	game			
-004dfde0	64	game			
-004dfe20	32	game			
-004dfe40	160	game			
-004dfee0	64	game			
-004dff20	32	game			
-004dff40	160	game			
-004dffe0	128	game			
+004ddee0	16	game			read
+004ddef0	144	game			read
+004ddf80	304	game			read
+004de0b0	48	game			read
+004de0e0	224	game			read
+004de1c0	224	game			read
+004de2a0	176	game			read
+004de350	240	game			read
+004de440	1584	game			read
+004dea70	1088	game			read
+004deeb0	1088	game			read
+004df2f0	512	game			read
+004df4f0	48	game			read
+004df520	32	game			read
+004df540	160	game			read
+004df5e0	112	game			read
+004df650	64	game			read
+004df690	48	game			read
+004df6c0	128	game			read
+004df740	80	game			read
+004df790	160	game			read
+004df830	112	game			read
+004df8a0	176	game			read
+004df950	48	game			read
+004df980	160	game			read
+004dfa20	48	game			read
+004dfa50	112	game			read
+004dfac0	64	game			read
+004dfb00	144	game			read
+004dfb90	32	game			read
+004dfbb0	48	game			read
+004dfbe0	64	game			read
+004dfc20	48	game			read
+004dfc50	160	game			read
+004dfcf0	32	game			read
+004dfd10	160	game			read
+004dfdb0	48	game			read
+004dfde0	64	game			read
+004dfe20	32	game			read
+004dfe40	160	game			read
+004dfee0	64	game			read
+004dff20	32	game			read
+004dff40	160	game			read
+004dffe0	128	game			read
 004e0060	64	PopCap framework			
 004e00a0	256	PopCap framework			
 004e01a0	752	PopCap framework			
