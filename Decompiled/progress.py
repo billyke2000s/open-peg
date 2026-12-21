@@ -277,6 +277,10 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     todo = seen["game"] - seen["read"] - seen["part"] - seen["pattern"]
     done_bytes = seen["read_bytes"] + seen["part_bytes"] + seen["pattern_bytes"]
     code_bytes = seen["game_bytes"] + seen["other_bytes"]
+    # Share of the map area drawn green, teal or blue. Yellow, purple, red and dark do not count.
+    exe_bytes = sum(size for name, size in files if Path(name).name.lower() == "pegglenights.exe")
+    green_bytes = exe_bytes * done_bytes / code_bytes if image_matches else 0     # both greens: read, partly read, sorted
+    map_pct = 100 * (green_bytes + sum(levels) + sum(engine)) / max(1, total_bytes)
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
         '<title id="title">Peggle Nights installed-file decompilation treemap</title>',
@@ -285,6 +289,9 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
         '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>',
         f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{installed_count} installed files · {archive_count:,} packed entries · {total_bytes:,} bytes · tile area follows file size</text>',
+        f'<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">{map_pct:.1f}%</text>',
+        '<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of the map is green, teal or blue</text>',
+        '<text x="980" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by file size, not whole-game completion</text>',
     ]
     rectangles = layout_install_tree(files, 32, 100, 1176, 610)
     for name, size, x, y, w, h in rectangles:
