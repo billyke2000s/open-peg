@@ -2,8 +2,9 @@
 
 The class names come from the RTTI the compiler left in the image. The linker kept each source file's code together, so
 a function between two methods of one class is put with that class as a guess ("near"); that is not proof of ownership.
-"Read" means only that docs/nights-spec or Decompiled/Nights/notes.tsv describes the function. It does not mean every
-line is understood.
+The "read" column: "read" is a function described in docs/nights-spec or Decompiled/Nights/notes.tsv after reading its
+pseudocode; "partly read" is one described from its first part, its texts and its calls; "pattern" was sorted by a
+strict automatic rule (getters, containers, clean-up code). None of them means every line is understood.
 """
 import bisect
 import collections
@@ -45,9 +46,10 @@ def main():
                         owners[word(slot)].add(name)
                     slot += 4
     text = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "docs/nights-spec").glob("*.md"))
-    read = {int(a, 16) for a in re.findall(r"`(00[0-9a-f]{6})`", text)}
+    read = {int(a, 16): "read" for a in re.findall(r"`(00[0-9a-f]{6})`", text)}
     with (ROOT / "Decompiled/Nights/notes.tsv").open(encoding="utf-8", newline="") as stream:
-        read |= {int(r["address"], 16) for r in csv.DictReader(stream, delimiter="\t")}
+        for r in csv.DictReader(stream, delimiter="\t"):
+            read.setdefault(int(r["address"], 16), r["how"])
     sure = [(a, next(iter(owners[a]))) for a in entries if len(owners.get(a, ())) == 1]
     spots = [a for a, _ in sure]
     total = collections.defaultdict(lambda: [0, 0, 0, 0])
@@ -62,7 +64,7 @@ def main():
             i = bisect.bisect(spots, a)
             if 0 < i < len(sure) and sure[i - 1][1] == sure[i][1]:
                 name, how = sure[i][1], "near"
-        rows.append((f"{a:08x}", size, block, name, how, "yes" if a in read else ""))
+        rows.append((f"{a:08x}", size, block, name, how, read.get(a, "")))
         for t in (total[block], classes[name if how in ("vtable", "near") else "(no class found)"] if block == "game" else [0] * 4):
             t[0] += 1
             t[1] += size

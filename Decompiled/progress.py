@@ -177,10 +177,10 @@ def spec_functions() -> int:
 
 def reading() -> dict[str, int]:
     """Function and byte counts from function-map.tsv, written by tools/nights/function_map.py."""
-    count = dict.fromkeys(("read", "read_bytes", "game", "game_bytes", "other", "other_bytes"), 0)
+    count = dict.fromkeys(("part", "part_bytes", "pattern", "pattern_bytes", "read", "read_bytes", "game", "game_bytes", "other", "other_bytes"), 0)
     for row in read_tsv(ROOT / "Nights" / "function-map.tsv"):
         size = int(row["bytes_to_next"])
-        for key in (("game",) if row["block"] == "game" else ("other",)) + (("read",) if row["read"] and row["block"] == "game" else ()):
+        for key in (("game",) if row["block"] == "game" else ("other",)) + (({"read": "read", "partly read": "part", "pattern": "pattern"}[row["read"]],) if row["read"] and row["block"] == "game" else ()):
             count[key] += 1
             count[key + "_bytes"] += size
     return count
@@ -274,6 +274,8 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     levels = [size for name, size in files if is_level(name)]
     engine = [size for name, size in files if not is_level(name) and name.lower() in USED]
     seen = reading()
+    todo = seen["game"] - seen["read"] - seen["part"] - seen["pattern"]
+    done_bytes = seen["read_bytes"] + seen["part_bytes"] + seen["pattern_bytes"]
     code_bytes = seen["game_bytes"] + seen["other_bytes"]
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
@@ -292,13 +294,15 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
             inner_x, inner_y = x + inset, y + inset
             inner_w, inner_h = max(1, w - 2 * inset), max(1, h - 2 * inset)
             green_w = inner_w * seen["read_bytes"] / code_bytes
-            yellow_w = inner_w * (seen["game_bytes"] - seen["read_bytes"]) / code_bytes
+            light_w = inner_w * (seen["part_bytes"] + seen["pattern_bytes"]) / code_bytes
+            yellow_w = inner_w * (seen["game_bytes"] - done_bytes) / code_bytes
             if image_matches:
                 exe_fill = "#ed6675"
                 status_tiles = [
                     f'<rect x="{inner_x:.2f}" y="{inner_y:.2f}" width="{green_w:.2f}" height="{inner_h:.2f}" fill="#43bd84"><title>{seen["read"]:,} game functions read</title></rect>',
-                    f'<rect x="{inner_x + green_w:.2f}" y="{inner_y:.2f}" width="{yellow_w:.2f}" height="{inner_h:.2f}" fill="#ffc45c"><title>{seen["game"] - seen["read"]:,} game functions not read yet</title></rect>',
-                    f'<rect x="{inner_x + green_w + yellow_w:.2f}" y="{inner_y:.2f}" width="{inner_w - green_w - yellow_w:.2f}" height="{inner_h:.2f}" fill="#8a6fb0"><title>{seen["other"]:,} framework, library, runtime and compiler functions, not read</title></rect>',
+                    f'<rect x="{inner_x + green_w:.2f}" y="{inner_y:.2f}" width="{light_w:.2f}" height="{inner_h:.2f}" fill="#a6d98f"><title>{seen["part"]:,} game functions partly read, {seen["pattern"]:,} sorted by pattern</title></rect>',
+                    f'<rect x="{inner_x + green_w + light_w:.2f}" y="{inner_y:.2f}" width="{yellow_w:.2f}" height="{inner_h:.2f}" fill="#ffc45c"><title>{todo:,} game functions not read yet</title></rect>',
+                    f'<rect x="{inner_x + green_w + light_w + yellow_w:.2f}" y="{inner_y:.2f}" width="{inner_w - green_w - light_w - yellow_w:.2f}" height="{inner_h:.2f}" fill="#8a6fb0"><title>{seen["other"]:,} framework, library, runtime and compiler functions, not read</title></rect>',
                 ]
                 match_note = "analysis image hash matches installed executable"
             else:
@@ -334,11 +338,13 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         '<rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>',
         f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {seen["read"]:,} / {seen["game"]:,} game functions read</text>',
         '<rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>',
-        f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {seen["game"] - seen["read"]:,} game functions not read yet</text>',
+        f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {todo:,} game functions not read yet</text>',
         '<rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>',
         f'<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · {seen["other"]:,} library and compiler functions</text>',
         '<rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>',
         '<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLLs, no decompiler output</text>',
+        '<rect x="350" y="827" width="14" height="14" rx="2" fill="#a6d98f"/>',
+        f'<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · {seen["part"]:,} partly read, {seen["pattern"]:,} sorted by pattern</text>',
         '<rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>',
         f'<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · {len(levels)} level files, every byte read</text>',
         '<rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>',
@@ -354,7 +360,7 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         f'<text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">{clean:,} no-warning outputs</text>',
         f'<text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">{flagged:,} warning-flagged outputs</text>',
         '<text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>',
-        f'<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{seen["read"]:,} of {seen["game"]:,} game functions read · {100 * seen["read_bytes"] / seen["game_bytes"]:.0f}% of game code by size</text>',
+        f'<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{seen["read"]:,} of {seen["game"]:,} game functions read, {seen["part"]:,} partly · {100 * done_bytes / seen["game_bytes"]:.0f}% of game code sorted</text>',
         '<text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>',
         '<text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>',
         '<text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Whole flights within 1 unit · 204 / 488</text>',
@@ -421,7 +427,7 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         "",
         "### How much has been read",
         "",
-        f"**{reading()['read']:,} of {reading()['game']:,} game functions, {100 * reading()['read_bytes'] / reading()['game_bytes']:.0f}% of the game code by size.** Another {reading()['other']:,} functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.",
+        f"Of {reading()['game']:,} game functions, **{reading()['read']:,} are read** ({100 * reading()['read_bytes'] / reading()['game_bytes']:.0f}% of the game code by size), {reading()['part']:,} are partly read ({100 * reading()['part_bytes'] / reading()['game_bytes']:.0f}%), and {reading()['pattern']:,} small helpers are sorted by an automatic rule ({100 * reading()['pattern_bytes'] / reading()['game_bytes']:.0f}%). Descriptions are in [notes.tsv](../Decompiled/Nights/notes.tsv). Another {reading()['other']:,} functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.",
         "",
         "### Function output and warning queue",
         "",

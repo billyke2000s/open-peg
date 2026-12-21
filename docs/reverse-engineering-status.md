@@ -21,7 +21,7 @@ Teal tiles are the 73 level files, which `level_format.py` reads to the last byt
 
 ### How much has been read
 
-**128 of 3,147 game functions, 13% of the game code by size.** Another 9,274 functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.
+Of 3,147 game functions, **459 are read** (27% of the game code by size), 131 are partly read (13%), and 893 small helpers are sorted by an automatic rule (12%). Descriptions are in [notes.tsv](../Decompiled/Nights/notes.tsv). Another 9,274 functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.
 
 ### Function output and warning queue
 
@@ -45,7 +45,7 @@ Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruc
 
 ### Behaviour spec and browser engine
 
-[nights-spec](nights-spec/README.md) cites 127 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
+[nights-spec](nights-spec/README.md) cites 132 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
 
 ## Whole-game 1:1 status
 

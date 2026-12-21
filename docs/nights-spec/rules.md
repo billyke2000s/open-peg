@@ -96,5 +96,4 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 
 ## Unknown
 
-- The camera zoom path.
 - A tenth power slot (`0046aa40` case 9, `00475060`) pushes every ball up by 0.1 a tick while a button is held. No Master uses it.

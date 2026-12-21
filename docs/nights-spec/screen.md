@@ -34,6 +34,20 @@ Ten tunes, `01.mo3` to `10.mo3`. Each has exactly six patterns of 64 rows, and e
 | It only climbs, when a hit crosses a step (`004701b0`), and the new loop starts at the next 16-row bar | `0042c6c0`, `0042c5d0` |
 | Fever stops the tune and plays `odetojoy.ogg` | `0046f1d0` |
 
+## Camera zoom
+
+Read in full in `0040d660` and `0040bfd0`; the browser engine does not use it yet.
+
+- The picture is drawn at (1 + zoom) times its size around a centre point. Zoom runs from 0 to 1, so 2x at most.
+- The centre is the first ball in play, on the screen. Below y = 400 the point moves down twice as fast: `y + (y - 400)`, 610 at most.
+- When slow motion starts and only one ball is in play, zoom grows by 0.02 a tick to 1, then holds for 10 ticks.
+- After that it falls by 0.01 a tick, or by 0.003 once Fever has started. If slow motion ends early it falls by 0.01 at once.
+- With two or more balls it does not zoom in.
+
+## Screen shake
+
+`0040c530`: while a shake runs, the board is drawn up to 2 units off in each direction, picked again every frame, or up to 1 unit for a weak shake. A Fireball blast shakes for 20 ticks (`0045db10`), a landing Fever word for 10 (`0045c2c0`).
+
 ## Estimates in the engine
 
 These were not found, so the values are ours:
@@ -44,4 +58,4 @@ These were not found, so the values are ours:
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the camera zoom, the original fonts, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the camera zoom and shake above, the original fonts, and dialogue pages between stages.
