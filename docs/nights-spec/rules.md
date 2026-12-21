@@ -1,0 +1,90 @@
+# Rules and scoring
+
+**Likely** unless marked: read directly in the code, not run. Values from data files or run functions are **Confirmed**.
+
+## Peg colours
+
+| Finding | Address |
+| --- | --- |
+| At level start every peg becomes unhit, solid and visible, whatever the file says | `00468e50`, `0049f6c0` |
+| Only `variable` pegs are recoloured (7,329 of 7,768). Others keep the colour in the file | `00468e50` |
+| Variable pegs are shuffled with 1,000 random swaps, then taken until the board has 25 orange, or `NumOrange` | `00468e50`, `00466b10`, `00408460` |
+| Green: 2 (1 in Duel, replaced each turn after a green is hit), chosen from blue variable pegs above y = 350 when possible and at least 150 apart. From the second Adventure board on | `004692c0`, `0046b6f0` |
+| Purple: 1, a random blue peg, moved every turn. From the third Adventure board on | `00469600` |
+
+## Shot score (`004701b0`, `00468200`, `0046a060`)
+
+| Peg | Points |
+| --- | ---: |
+| Blue, green | 10 |
+| Orange | 100 |
+| Purple | 500, or 100 when the multiplier is 100 |
+
+| Orange pegs left before the hit | 16+ | 11-15 | 7-10 | 4-6 | 1-3 | 0 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Multiplier | x1 | x2 | x3 | x5 | x10 | x100 |
+
+With `ClearLevel` set, x100 does not apply and the multiplier stays at x10.
+
+**Shot score = (sum of points x multiplier) x number of pegs hit**, plus style points. The game adds
+`hits * value + running sum` on each hit (`004708b4`-`004708d4`), which equals that product, and shows it
+as `"%s x %d Pegs"` (`00471ca0`).
+
+## Balls
+
+| Finding | Address |
+| --- | --- |
+| 10 balls, or 6 each in Duel, or `Balls` in a challenge | `00469890`, `00408460` |
+| Bucket catch: +1 | `00470ea0` |
+| A shot passing 25,000, 75,000 and 125,000: +1 each. Not once the board is won | `00468200` |
+| Total miss: ball returned if `random % 100 <= 60`, or `<= 80` with none left, so 61% or 81%. Always returned until the profile has seen its first miss. Single-player only | `00476250`, `004762c0`, `00475b90` |
+| `NoFreeballs` stops all three | `00470ea0`, `00468200`, `00475b90` |
+
+## Bucket
+
+Confirmed from `_base.dat`; motion covered by the mover test. Catch area 130 x 20 centred at y = 556. `x = 326 + 260 cos(2 pi (t/600 + 0.25))`, a 6-second cycle starting at the centre and moving left. The rims are two solid polys at y = 546.5, `bouncy` 0.75.
+
+The travel narrows to 130 with flippers or 200 with the pyramid, and eases back to 260 (`0046aa40`, `00472b10`). Likely.
+
+## Style shots
+
+Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely, except where marked Unknown.
+
+| Shot | Single | Duel | Condition |
+| --- | ---: | ---: | --- |
+| Long Shot | 25,000 | 5,000 | First two pegs hit are both non-blue and more than 200 apart. Also given if one blue peg is touched within 10 ticks before the second |
+| Super Long Shot | 50,000 | 10,000 | As above, more than 450 apart |
+| Double Long Shot | 25,000 | 10,000 | Third peg also non-blue, both gaps over 200 |
+| Off the Wall | 25,000 | 5,000 | First peg is non-blue and hit more than 40 ticks after the wall |
+| Extreme Slide | 50,000 | 5,000 | 12 brick hits in one slide. The slide timer depends on speed |
+| Flipper Maniac | 25,000 | 5,000 | 4 pegs, each the first after a flipper touch |
+| Orange Attack | 50,000 | 5,000 | Orange hit in one shot, by number left at the start: 31+ needs 15; 21-30, 10; 16-20, 9; 11-15, 8; 7-10, two fewer than all; 5-6, one fewer |
+| Cool Clear | 50,000 | 5,000 | Every peg cleared |
+| Kick the Bucket | 25,000 | 5,000 | Last orange with two balls in play, or after touching the bucket rim |
+| Lucky Bounce | 25,000 | 2,500 | Caught after an earlier rim touch, with a peg hit |
+| Hot Stuff | 25,000 | 5,000 | Caught after touching the bucket cover with a fireball |
+| Free Ball Frenzy | 100,000 | 10,000 | Second bucket catch in a shot |
+| Free Ball Skills | 5,000 | 2,500 | Caught after hitting exactly one peg, or two hit within 20 ticks of each other and caught within 50 |
+| Mad Skillz / Crazy Mad Skillz | 25,000 / 100,000 | 5,000 / 10,000 | 5th / 10th Free Ball Skills in a row |
+| Hat Trick | 10,000 | 2,500 | Caught while wearing the magic hat, with a peg hit |
+| Pyramid Pickup | 10,000 | 5,000 | Caught after touching a pyramid ramp |
+| Eye of the Pyramid | 10,000 | 5,000 | Caught directly with the pyramid active, with a peg hit |
+| Double power | 25,000 | 2,500 | Both greens in one shot. The name depends on the Master |
+| Multiball Madness | 25,000 | 5,000 | Green hit with Multiball after Fever has started, exactly two balls |
+| Shock It to Me | 25,000 | 5,000 | Unknown |
+| Bucket Bonus | 0 | 2,500 | Bucket catch in Duel. How repeat catches grow is Unknown |
+| Mega Shot Bonus | 0 | 2,500 | Passing 25,000, 75,000 or 125,000 in Duel |
+
+## Fever (`0046f1d0`, `004713c0`, `00475350`)
+
+- Starts when the last orange is hit, or every peg with `ClearLevel`. The bucket goes and five holes move half a mover cycle: up 60 units, from y = 622 to 562, in 10 ticks (Likely).
+- Holes are centred at x = 65, 197, 325, 452, 578, each 80 x 18, worth 10,000 / 50,000 / 100,000 / 50,000 / 10,000. Between them are round bumpers of radius 37. Confirmed from `_base.dat`.
+- Clearing every peg makes all five worth 100,000. Duel halves the values in the file.
+- Each unused ball pays 10,000, or 5,000 in Duel.
+- Near the last orange the game looks 4 ticks ahead. If the ball will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`).
+
+## Unknown
+
+- When the slow motion ends, and the camera zoom path.
+- The order pegs vanish in and its exact timing (partly read, `00471ca0`).
+- Ace scores and the final results sums, not traced.

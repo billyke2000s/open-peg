@@ -56,6 +56,8 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | `Decompiled/Nights/installed-files.tsv` | Generated relative-path inventory for the local Nights install and PAK members |
 | `Decompiled/index.html` | Searchable source explorer |
 | `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
+| `docs/nights-spec/` | Peggle Nights behaviour spec with addresses, evidence and open questions |
+| `level_format.py`, `tools/nights/` | Strict Nights level reader and isolated checks against the native functions |
 | `AGENTS.md` | Repository-wide instructions for coding agents |
 
 ## Checks
