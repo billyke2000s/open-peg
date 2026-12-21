@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1120" viewBox="0 0 1240 1120" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights installed-file decompilation treemap</title>
-<desc id="desc">WizTree-style treemap of installed Peggle Nights files and 1,261 entries inside its PAK archives. Rectangle area follows bytes. The executable tile is subdivided by Ghidra warning state; level files are teal, other files used by the browser engine are blue, unused data is dark and unanalysed DLLs are red.</desc>
+<desc id="desc">WizTree-style treemap of installed Peggle Nights files and 1,261 entries inside its PAK archives. Rectangle area follows bytes. The executable tile is split by code size into game code read, game code not read, and library code; level files are teal, other files used by the browser engine are blue, unused data is dark and unanalysed DLLs are red.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="1120" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>
@@ -1248,10 +1248,11 @@
 <rect x="1137.00" y="328.47" width="70.00" height="60.92" fill="#4a4666" stroke="#171124" stroke-width="1"><title>music/opening.ogg · 192,342 bytes · game data, not used by the engine</title></rect>
 <text x="1142.00" y="342.47" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">opening.o…</text>
 <rect x="702.74" y="390.40" width="504.26" height="237.80" fill="#ed6675" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · 5,278,776 bytes · 12,421/12,421 detected functions exported · 0 detected export failures · analysis image hash matches installed executable</title></rect>
-<rect x="704.74" y="392.40" width="390.36" height="234.80" fill="#43bd84"><title>9,673 Ghidra outputs without a warning flag</title></rect>
-<rect x="1095.10" y="392.40" width="110.90" height="234.80" fill="#ffc45c"><title>2,748 Ghidra outputs with warning flags</title></rect>
+<rect x="704.74" y="392.40" width="22.79" height="234.80" fill="#43bd84"><title>128 game functions read</title></rect>
+<rect x="727.53" y="392.40" width="156.94" height="234.80" fill="#ffc45c"><title>3,019 game functions not read yet</title></rect>
+<rect x="884.47" y="392.40" width="321.53" height="234.80" fill="#8a6fb0"><title>9,274 framework, library, runtime and compiler functions, not read</title></rect>
 <text x="711.74" y="410.40" fill="#211832" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>
-<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">12,421 outputs · 2,748 flagged</text>
+<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">128 of 3,147 game functions read</text>
 <rect x="702.74" y="629.19" width="14.60" height="19.87" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/level10web.jp2 · 14,246 bytes · game data, not used by the engine</title></rect>
 <rect x="718.34" y="629.19" width="14.48" height="19.87" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/tri.jp2 · 14,141 bytes · game data, not used by the engine</title></rect>
 <rect x="702.74" y="650.07" width="30.08" height="9.38" fill="#4a4666" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/PvZ01.jp2 · 14,114 bytes · game data, not used by the engine</title></rect>
@@ -1376,9 +1377,11 @@
 <rect x="1206.38" y="709.66" width="0.62" height="0.00" fill="#4a4666" stroke="#171124" stroke-width="1"><title>properties/partner.xml.sig · 24 bytes · game data, not used by the engine</title></rect>
 <text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DECOMPILE STATUS COLORS</text>
 <rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 9,673 / 12,421 (77.9%) with no warning flag</text>
+<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 128 / 3,147 game functions read</text>
 <rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 2,748 / 12,421 (22.1%) with warning flags</text>
+<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 3,019 game functions not read yet</text>
+<rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>
+<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · 9,274 library and compiler functions</text>
 <rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>
 <text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLLs, no decompiler output</text>
 <rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>
@@ -1388,7 +1391,7 @@
 <rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>
 <text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game data the engine does not use</text>
 <path d="M660 738V1024" stroke="#514469"/>
-<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">NIGHTS EXE · FUNCTION EXPORT</text>
+<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RAW GHIDRA EXPORT, NOT UNDERSTANDING</text>
 <text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">12,421 Ghidra outputs / 12,421 functions detected · 0 detected failures</text>
 <rect x="690" y="790" width="470" height="20" rx="8" fill="#ed6675"/>
 <rect x="690" y="790" width="366.02" height="20" rx="8" fill="#43bd84"/>
@@ -1396,7 +1399,7 @@
 <text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">9,673 no-warning outputs</text>
 <text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">2,748 warning-flagged outputs</text>
 <text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>
-<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">127 native functions cited in docs/nights-spec</text>
+<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">128 of 3,147 game functions read · 13% of game code by size</text>
 <text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>
 <text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>
 <text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Whole flights within 1 unit · 204 / 488</text>
@@ -1404,7 +1407,7 @@
 <text x="690" y="1004" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Whole-game 1:1 completion is not measured.</text>
 <text x="690" y="1024" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Installed EXE SHA-256 match: yes</text>
 <text x="44" y="867" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WARNING QUEUE BY CATEGORY</text>
-<text x="44" y="1045" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Green means no Ghidra warning flag, not proof of correct or complete behavior.</text>
+<text x="44" y="1045" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Read means someone described what the function does, not that every line is understood.</text>
 <text x="44" y="893" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="10">nonreturning call</text>
 <rect x="286" y="884" width="310.00" height="11" rx="5" fill="#d79f5c" opacity="1.00"/>
 <text x="605" y="893" fill="#f4e9d2" font-family="Segoe UI,Arial,sans-serif" font-size="10">1,696</text>

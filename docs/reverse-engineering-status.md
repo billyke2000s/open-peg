@@ -19,6 +19,10 @@
 
 Teal tiles are the 73 level files, which `level_format.py` reads to the last byte. Blue tiles are 313 other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are data the engine does not use. None of these colors measures code decompilation progress.
 
+### How much has been read
+
+**128 of 3,147 game functions, 13% of the game code by size.** Another 9,274 functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.
+
 ### Function output and warning queue
 
 Ghidra emitted 12,421 function outputs from 12,421 functions it detected. 0 detected entries have no output. Function discovery itself can miss code, so these counts are not whole-binary coverage.
