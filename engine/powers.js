@@ -1,12 +1,15 @@
-// Reference model of three powers and the aim help, written from docs/nights-spec/modes.md and physics.md.
+// Space Blast, Flower Power, Electrobolt and the aim help, written from docs/nights-spec/modes.md and physics.md.
+// tools/nights/compare_powers.mjs compares this file with the native functions.
+;(function(scope){
+'use strict'
 const f=Math.fround
 /** pegs: [{id,x,y,colour (1 blue, 2 orange, 3 purple, 4 green),pieces:[[x,y]..]|null,corner:[x,y]|null}], not yet hit */
-export function spaceBlast(green,pegs){return pegs.filter(p=>(p.x-green.x)**2+(p.y-green.y)**2<=100*100).map(p=>p.id)}
-export function flowerPower(green,pegs){
+function spaceBlast(green,pegs){return pegs.filter(p=>(p.x-green.x)**2+(p.y-green.y)**2<=100*100).map(p=>p.id)}
+function flowerPower(green,pegs){
  const orange=pegs.filter(p=>p.colour===2),n=orange.length>1?Math.max(2,Math.ceil(orange.length*.2)):Math.ceil(orange.length*.2)
  return orange.map(p=>[(p.x-green.x)**2+(p.y-green.y)**2,p.id]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])
 }
-export function electrobolt(green,target,pegs){
+function electrobolt(green,target,pegs){
  const dx=target.x-green.x,dy=target.y-green.y,L=Math.hypot(dx,dy),half=7,far={x:green.x+dx*10,y:green.y+dy*10}
  const len=Math.hypot(dx-half,dy) // the original divides both lines by the length of the first one
  const line=(x,y,o)=>((dx+o)*(y-green.y)-dy*(x-green.x))/len
@@ -35,7 +38,7 @@ export function electrobolt(green,target,pegs){
  return got.map(p=>[(p.x-green.x)**2+(p.y-green.y)**2,p.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
 }
 /** pointer -> aim angle (radians, y up, 0 = right), before the 7 degree limit */
-export function aim(px,py,{x=325,y=30,length=92,speed=4,gravity=.05}={}){
+function aim(px,py,{x=325,y=30,length=92,speed=4,gravity=.05}={}){
  const dx=px-x,dy=py-y,off=Math.min(1,(dx*dx+dy*dy)*1.3e-6*Math.abs(Math.atan2(dx,dy)))
  const guess=Math.atan2(-dy,dx)+(dx<0?-off:off)
  if(Math.hypot(px-(x+length),py-(y+1))<length+10)return guess   // the game measures from the unturned muzzle
@@ -49,4 +52,6 @@ export function aim(px,py,{x=325,y=30,length=92,speed=4,gravity=.05}={}){
  }
  return out
 }
-export const clampAim=a=>{const T=2*Math.PI,l=7*Math.PI/180,r=((a%T)+T)%T;return r>l&&r<Math.PI-l?(r<=Math.PI/2?l:Math.PI-l):r}
+const clampAim=a=>{const T=2*Math.PI,l=7*Math.PI/180,r=((a%T)+T)%T;return r>l&&r<Math.PI-l?(r<=Math.PI/2?l:Math.PI-l):r}
+scope.NightsPowers={spaceBlast,flowerPower,electrobolt,aim,clampAim}
+})(globalThis)

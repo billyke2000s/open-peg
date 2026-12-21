@@ -1,5 +1,6 @@
-import fs from 'node:fs';import * as M from './powers-model.mjs'
+import fs from 'node:fs';import {createRequire} from 'node:module'
 // node tools/nights/compare_powers.mjs OUT_DIR   (powers.json written by record_powers.py)
+createRequire(import.meta.url)('../../engine/powers.js');const M=globalThis.NightsPowers
 const N=JSON.parse(fs.readFileSync(process.argv[2]+'/powers.json')),T={},bad=[]
 for(const [name,b] of Object.entries(N)){
  if(name==='_aim')continue

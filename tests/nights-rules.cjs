@@ -1,0 +1,94 @@
+// Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
+// It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
+const test=require('node:test'),assert=require('node:assert/strict')
+for(const f of ['physics','powers','game','cpu'])require('../engine/'+f+'.js')
+const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
+
+// ---- made-up boards ------------------------------------------------------
+const peg=(x,y,type=1,variable=true)=>({kind:'circle',position:[x,y],radius:10,visible:true,collidable:true,canmove:true,peg:{type,variable}})
+const wall=(x,y,points)=>({kind:'poly',position:[x,y],points,visible:true,collidable:true,canmove:true})
+const box=(x,y,w,h)=>wall(x,y,[[-w/2,-h/2],[-w/2,h/2],[w/2,h/2],[w/2,-h/2],[-w/2,-h/2]])
+const hole=(id,x,y,w,h)=>({kind:'hole',id,position:[x,y],width:w,height:h,visible:true,collidable:true,canmove:true})
+const seeded=(a=7)=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
+const grid=(n=60)=>Array.from({length:n},(_,i)=>peg(60+(i%12)*48,180+Math.floor(i/12)*55))
+const bucket=()=>({...hole('freeball',326,556,130,20),mover:{type:2,anchor:[326,556],time:600,radius:260,phase:.25,position:[326,556]}})
+const make=(level=grid(),o={})=>new Board({level,base:[bucket()],random:seeded(),...o})
+const run=(b,done,max=20000)=>{let n=0;while(!done()&&n++<max)b.tick();assert.ok(n<=max,'finished in time');return n}
+const events=(b,type)=>b.events.filter(e=>e.type===type)
+
+test('colours: 25 orange, 2 green well apart, 1 purple',()=>{
+ for(let s=0;s<50;s++){
+  const b=make(grid(),{random:seeded(s)}),n=c=>b.world.pegs.filter(p=>p.peg.colour===c)
+  assert.deepEqual([n(2).length,n(4).length,n(3).length],[25,2,1])
+  const [p,q]=n(4);assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>=150)
+ }
+})
+test('fixed pegs keep the colour in the file',()=>{
+ const level=[...grid(),peg(300,470,1,false),peg(350,470,2,false)],b=make(level)
+ assert.deepEqual(b.world.pegs.slice(-2).map(p=>p.peg.colour),[1,2])
+ assert.equal(b.left,25)
+})
+test('multiplier steps',()=>assert.deepEqual([25,16,15,11,10,7,6,4,3,1,0].map(n=>R.multiplier(n)),[1,1,2,2,3,3,5,5,10,10,100]))
+test('shot score is the sum of points times the pegs hit',()=>{
+ const b=make();b.aim(-1.5);b.fire()
+ const ball=b.balllist[0],blue=b.world.pegs.filter(p=>p.peg.colour===1),orange=b.world.pegs.filter(p=>p.peg.colour===2)
+ b.hit(ball,blue[0],true);b.hit(ball,blue[1],true);b.hit(ball,orange[0],true)
+ assert.equal(b.shotTotal,(10+10+100)*3)
+})
+test('launch: starts at (324, 122) going down at 4, gravity adds 0.05 a tick',()=>{
+ const s=P.launch(-Math.PI/2)
+ assert.deepEqual([s.x,s.y,s.vy],[324,122,4]);assert.ok(Math.abs(s.vx)<1e-9)
+ const y=s.vy;P.tick(s,[]);assert.ok(Math.abs(s.vy-y-.05)<1e-5)
+})
+test('aim stops 7 degrees above level on each side',()=>{
+ const up=d=>d*Math.PI/180,near=(a,b)=>assert.ok(Math.abs(Math.sin((a-b)/2))<1e-9,a+' '+b)
+ near(W.clampAim(up(60)),up(7));near(W.clampAim(up(120)),up(173));near(W.clampAim(up(5)),up(5));near(W.clampAim(up(-90)),up(-90));near(W.clampAim(up(-185)),up(-185))
+})
+test('stuck ball: hit pegs vanish while it stays in play',()=>{
+ // a pit with two pegs as its floor; more pegs above keep the board unfinished
+ const level=[...grid(40).filter(p=>Math.abs(p.position[0]-325)>70),peg(317,440),peg(333,440),box(300,415,8,90),box(350,415,8,90)]
+ const b=make(level,{orange:5});b.fire(-Math.PI/2)
+ run(b,()=>events(b,'pop').length>0,4000)
+ assert.equal(b.state,'shot');assert.equal(b.balllist.length,1)
+ run(b,()=>b.state==='aim',6000)
+})
+test('stuck ball with no peg hit: the ball is taken away',()=>{
+ const b=make([...grid(24).map(p=>(p.position[0]+=p.position[0]>300?60:-50,p)),wall(325,400,[[-60,-60],[0,30],[60,-60],[60,60],[-60,60],[-60,-60]])],{orange:5})
+ b.fire(-Math.PI/2);b.o.sureMiss=()=>false
+ run(b,()=>b.state!=='shot',6000);assert.equal(b.hits,0);assert.equal(b.balllist.length,0)
+})
+test('a bucket catch gives a ball; NoFreeballs stops it',()=>{
+ for(const [no,want] of [[false,10],[true,9]]){
+  const b=make(grid(24),{noFreeballs:no,orange:5})
+  for(const p of b.world.pegs)if(Math.abs(p.x-325)<40)p.on=false
+  b.parts.bucket.canmove=false;b.parts.bucket.x=325
+  b.fire(-Math.PI/2);run(b,()=>b.state==='aim');assert.equal(b.balls[0],want)
+ }
+})
+test('power turns: multiball adds a ball, counters drop with each turn',()=>{
+ const b=make(grid(),{masters:['Multiball','Guide']});b.aim(-1.5);b.fire()
+ const g=b.world.pegs.find(p=>p.peg.colour===4);b.hit(b.balllist[0],g,true);assert.equal(b.balllist.length,2)
+ const c=make(grid(),{powerups:{Guide:3}});c.fire(-1.2);run(c,()=>c.state==='aim');assert.equal(c.powers[0].Guide,2)
+})
+test('last orange starts Fever; unused balls pay 10,000 each',()=>{
+ const b=make(grid(),{orange:1});b.fire(-1.5)
+ const o=b.world.pegs.find(p=>p.peg.colour===2);b.hit(b.balllist[0],o,true);assert.ok(b.fever)
+ b.balllist[0].y=700;run(b,()=>b.state==='over')
+ assert.equal(b.result,'cleared');assert.equal(b.balls[0],0);assert.equal(b.score[0],9*10000+100*10)
+})
+test('Duel: missing every orange costs a quarter, in steps of 5',()=>{
+ const b=make(grid(),{duel:true,first:0,balls:6});b.score=[10019,0]
+ for(const p of b.world.pegs)p.on=p.visible=p.peg.colour===2&&p.x<100&&p.y>300
+ b.fire(-1.2);run(b,()=>b.state==='aim'||b.state==='over');assert.equal(b.score[0],10019-2500)
+})
+test('Lucky Spin wheel: two hats, one triple, one random power',()=>{
+ assert.equal(R.WHEEL.length,4);assert.deepEqual([...R.WHEEL].sort(),['MagicHat','MagicHat','Random','TripleScore'])
+})
+test('whole games end for every Master, alone and in Duel',()=>{
+ const all=['Guide','Multiball','Pyramid','SpaceBlast','Flippers','SpookyBall','FlowerPower','LuckySpin','Fireball','ZenBall','ChainLightning']
+ for(const m of all)for(const duel of [false,true]){
+  const random=seeded(all.indexOf(m)+duel*20),b=make(grid(),{random,masters:[m,m],duel,balls:duel?3:4,cpu:[false,duel],skill:[0,0]})
+  run(b,()=>{if(b.state==='aim'&&!b.o.cpu[b.player]){b.aim(-.3-random()*2.5);b.fire()}return b.state==='over'},400000)
+  assert.ok(Number.isFinite(b.score[0])&&b.score[0]%5===0,m+' '+b.score)
+ }
+})

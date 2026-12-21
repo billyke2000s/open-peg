@@ -9,6 +9,8 @@
   "scripts": {
     "serve": "python -m http.server 8000",
     "analysis-status": "python Decompiled/progress.py",
+    "nights": "node --test tests/nights-rules.cjs",
+    "nights-browser": "node tests/nights-browser.cjs",
     "verify": "node verify.cjs",
     "regression": "node regression.cjs",
     "scoring": "node scoring.cjs",
