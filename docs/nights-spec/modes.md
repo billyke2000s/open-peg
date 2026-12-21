@@ -9,18 +9,41 @@ Masters and their powers come from `characters.cfg` (Confirmed). "Turns" is what
 | Power (Master) | Turns | What it does | Status |
 | --- | ---: | --- | --- |
 | Super Guide (Bjorn) | 3 | Longer aiming line. Adds 4 if none is active, since the current shot uses one | Likely |
-| Multiball (Jimmy) | now | New ball at the green peg with velocity (±0.75, -3.5), going to the side away from the first ball | Likely, `0046c400` |
+| Multiball (Jimmy) | now | New ball at the green peg with velocity (±0.75, -3.5), going to the side away from the first ball. If the first ball wears the Magic Hat, so does the new one | Likely, `0046c400` |
 | Pyramid (Kat Tut) | 5 | Ramps from `_base.dat` beside the bucket; bucket travel narrows to 200 | Likely |
-| Space Blast (Splork) | now | Hits every peg whose centre is within **100** of the green peg | Likely, `0046c610` |
-| Flippers (Claude) | 3 | The two flipper polys, turning 30 degrees; bucket travel narrows to 130 | Shapes Confirmed; swing timing Unknown |
+| Space Blast (Splork) | now | Hits every peg whose centre is within **100** of the green peg | Confirmed (run), `0046c610` |
+| Flippers (Claude) | 3 | The two flipper polys, turning 30 degrees; bucket travel narrows to 130. Pressing plays 15 ticks from 0 to 60 degrees and holds; releasing plays 15 ticks back. Pressing on the way down turns it round from where it is | Shapes and swing Confirmed (run); the turn-round Likely, `00472060` |
 | Spooky Ball (Renfield) | 1 | On falling out, the ball returns at the same x and y = 10 with its speed capped at 3. If a simulated drop would hit nothing it adds a random sideways push, trying three times. The bucket is covered | Likely, `00472cb0` |
-| Flower Power (Tula) | now | Hits 20% of the remaining orange pegs, rounded up, at least 2 when 2 or more remain | Count Likely; which pegs Unknown, `0046c9c0` |
-| Lucky Spin (Warren) | now | Magic Hat, Score Tripler or another Master's power | Odds and the later turns Unknown, `0046e5b0` |
-| Fireball (Lord Cinderbottom) | next shot | Passes through pegs, still bounces off walls | Likely, `00492cd0`, `00492f90` |
-| Zen Ball (Master Hu) | next shot | Tests angles around the aim and picks the best | Search range partly read, scoring Unknown |
-| Electrobolt (Marina) | next shot | The first peg hit sends a bolt across the board | Shape and peg choice partly read, `0046d290`; needs more work |
+| Flower Power (Tula) | now | Hits 20% of the remaining orange pegs, rounded up, at least 2 when 2 or more remain, **nearest to the green peg first** | Confirmed with 25 oranges (run); smaller counts Likely, `0046c9c0` |
+| Lucky Spin (Warren) | now | Spins a wheel. See below | Odds Confirmed (run) |
+| Fireball (Lord Cinderbottom) | next shot | Passes through pegs, which **vanish as they are hit**. Still bounces off walls | Likely, `00492cd0`, `00470340` |
+| Zen Ball (Master Hu) | next shot | Plays 241 test shots and uses the best. See below | Likely |
+| Electrobolt (Marina) | next shot | The first peg hit sends a bolt towards the bucket. See below | Confirmed (run) |
 
-The shape and width of the Magic Hat's own collision is Unknown. It does have a second round object of radius 20 that trails the ball.
+### Lucky Spin (`0046e2e0`, `004cba80`, `0046e5b0`)
+
+The wheel has four quarters: Magic Hat, Score Tripler, Magic Hat and Random Powerup. It starts at a random whole degree, turns 0.15 rad a tick, and after a random 0 to 99 ticks starts to slow. Run from every start angle with 15 of the delays (5,400 spins), each quarter won exactly 1,350 times. So the chances are **Magic Hat 50%, Score Tripler 25%, Random Powerup 25%** (Confirmed). A spin takes 232 to 688 ticks.
+
+A Random Powerup is an even pick from the Masters met so far, up to the 11th and leaving out Lucky Spin itself (`0046e890`, Likely).
+
+### Magic Hat (`004926d0`, `00493950`)
+
+Likely. The hat is a second ball-like object of **radius 20** that takes no part in bounces and hits every peg it touches. A follow point moves a quarter of the way to the ball each tick, and never sits lower than 2 units below it. The hat is 21 units above that point. It starts 200 units to the side nearer the middle and 200 above.
+
+### Zen Ball (`004766a0`, `00476ba0`, `0044dda0`)
+
+Likely. It simulates the player's own angle and 120 steps of 0.001 rad each way, so within 0.12 rad (6.9 degrees), scores each with the CPU rules below at skill 10, and uses the best one. If nothing beats the player's angle it says "No Improvement!". Otherwise "N% More Zen!", with N rounded up to a multiple of 10 and "MAXIMUM ZEN ACHIEVED!!" from 500. The shot fires 180 ticks after the button is pressed.
+
+### Electrobolt (`0046d290`)
+
+Confirmed: 365 of 366 runs on 61 boards hit the same pegs in the same order as `powers-model.mjs`.
+
+1. The line runs from the first peg hit to a target below the board: the bucket's x plus up to 32 units of lead towards where it is going, at y = 586 or about 512 once the bucket is charged (`00438910`, `00439330`; target Likely).
+2. A peg counts if it is unhit, in front of the first peg, and within 50 units plus its size of the beam. The beam is two lines 7 units to each side of the target. Size is 10 for a blue round peg and 12 for others. For a brick it is 0.55 of the distance from its middle to its first corner, plus 3 unless blue.
+3. Every peg on the beam is taken. The beam then widens by `w`, from 0 to 50, in steps of 0.25, then 0.5 from 12.5, then 1 from 25. At each width no more pegs join once the total reaches `ceil(15 (1 - w/50)^2.5 + 2)`.
+4. Pegs are then hit from nearest to farthest.
+
+Two slips in the original change the result and are copied in the model: the far end compares a y with an x coordinate, and both beam sides are scaled by the length of the first.
 
 ## Duel
 
@@ -35,13 +58,28 @@ The shape and width of the Magic Hat's own collision is Unknown. It does have a 
 
 ## CPU opponents
 
-The CPU copies the board and plays each candidate angle in the real physics (`0044dda0`, `0044f320`).
+The CPU copies the board and plays each candidate angle in the real physics (`0044dda0`, `0044f320`). Likely throughout.
 
-- Candidates: when fewer than 10 orange pegs remain, angles aimed at each orange peg with offsets of 0.01 rad; always an angle at each green peg; the rest random within an even division of the aim range.
-- Each result is weighted (`0044f940`): times 20 if the first peg hit is orange, times 10 if an orange follows within 25 ticks, times 3 within 150. A bucket catch adds up to 25,000, or up to 100,000 in a close Duel.
-- Below skill 10 the chosen angle can then get a random error of 0.0001 rad, or 0.001 at negative skill.
+| Difficulty in the file | Skill used (`00407320`) |
+| --- | ---: |
+| -1 | -1 |
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 10 |
 
-This much is Likely. How difficulty 0 to 3 maps to that skill number, and the exact scoring of a simulated shot, are **Unknown**.
+**Candidates.** 30 random angles, one in each equal slice of the aim range. With fewer than 10 oranges left, or at skill -1, it also aims straight at every orange, and those replace random ones when 4 or more remain. With 3, 2 or 1 left it adds extra tries 0.01 rad apart on both sides (none, 1 or 4 steps). It always adds one aimed at each green. With Electrobolt loaded it instead aims at up to 15 pegs, each at ten moments of the bucket's cycle, and may wait before firing. Each test shot runs for 500 ticks.
+
+**Score of one test shot (`0044c9d0`).** Values are blue 10, orange 100, purple 500, times the multiplier, with purple capped at 10,000. For the CPU a green is worth 300 with Super Guide, Flippers, Pyramid, Spooky Ball, Fireball or Electrobolt, 10 with Zen Ball, 5,000 with no multiplier for Lucky Spin, and 100 otherwise. Each hit adds the running total again, as the real shot score does.
+
+The CPU then discounts later hits. For the nth peg hit the value becomes `10 x value / (n + 2)`, or `10 x value / (n + 2 + oranges left)` when fewer than 3 remain. Pegs after the 2nd, 3rd, 5th or 6th (skill -1, 0, 1, 10) are worth nothing. In a Duel an orange as the first hit counts four times. At skill 10 a bucket catch adds 2,500, but only outside a Duel. Zen Ball uses full values.
+
+**Choosing (`0044f940`).** A shot that clears the last orange gets 25,000, or 100,000 in a Duel when the CPU is not at least 10,000 ahead. Below skill 10 that is cut to a twentieth unless one of the next three tests holds. Below skill 10 the score is also multiplied by 20 if the first peg hit is orange, by 10 if an orange follows within 25 ticks, or by 3 within 150, and doubled if nothing else was touched first. At skill -1 other shots are divided by 5. In a Duel a shot that hits no orange scores 0. The highest score wins.
+
+**Error.** The angle is turned to a random side by 0.0001 rad, or 0.001 at skill -1:
+
+- almost always at skill -1 and 0. The exception is a test shot whose best moment came partway through;
+- at skill 1, when none of the three tests held, and otherwise 25% of the time;
+- never at skill 10. With Super Guide it is cancelled 70% of the time.
 
 ## Challenges
 
@@ -55,8 +93,23 @@ Completion (`004063b0`, Likely): the board must be won unless `NoForceWin`. The 
 
 `Powerups: X=1000` means the power lasts the whole challenge, as the file's own notes say (Confirmed from the file).
 
+## Unknown
+
+- Whether the CPU's choices match the running game. Its search was read, not run.
+- Bounce weakening: a ball can carry a setting (`+0x1a4`) that makes pegs less springy. Nothing in Nights was seen to set it.
+
 ## Unlocks
 
 - A profile stores the furthest stage and level. Progress is `stage x 5 + level` (`0041b180`). Likely.
 - Greens need progress of at least 1 and the purple peg at least 2 (`004692c0`, `00469600`). Likely.
-- When Quick Play, Duel, Challenge and each Master unlock: **Unknown**. The browser's rules are not backed by any finding.
+
+| What | Unlocks when | Address | Confidence |
+| --- | --- | --- | --- |
+| A board in Quick Play or Duel | It has been beaten in Adventure | `0041afb0` | Confirmed (run, all 3,900 combinations) |
+| Duel | Stage 1 is finished | `004c1ea0` | Likely |
+| The Masters' demo mode | Stage 2 is finished | `004c1b00` | Likely |
+| Challenge | Stage 3 is finished | `004c2080` | Likely |
+| Challenge pages after the first five | Adventure is finished once | `004cf2c0` | Likely |
+| Each Master | Adventure reaches their stage: finished stages + 1, up to 11 | `004aa800`, `00407320` | Likely |
+
+The messages in the game say the same thing as the code for Duel, demo and Challenge. A board can also carry its own unlock stage (`004ba430`).

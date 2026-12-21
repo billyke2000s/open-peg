@@ -30,11 +30,16 @@ is never started and no Windows API runs.
 | Brick outlines | 3,011 of 3,011 within 0.001 units |
 | Ball, one tick at a time, 488 flights on 61 boards | 334,327 of 334,526 ticks within 0.01 units; 71,425 of 71,619 ticks with a contact. The largest miss was 0.85 units |
 
-The last three use the reference model in `physics-model.mjs`, which is not wired into the game.
+| Space Blast, Flower Power: 366 runs each on 61 boards (`compare_powers.mjs`) | 366 of 366 each, same pegs in the same order |
+| Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
+| Aim help, 1,500 random pointers | All within 0.0000003 rad |
+| Aim limit, multiplier, board unlocks, flipper swing, Lucky Spin wheel, Try Bonus (`check_rules.py`) | Match the spec |
+
+The mover, brick and ball rows use the reference model in `physics-model.mjs`, which is not wired into the game.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
-supplies its own nearby-object list instead of the game's. It covers one ball, no powers, no scoring and no
-flippers. It has not been compared with a recording of the running game. Over a whole flight tiny rounding
+supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no
+flippers. The power runs use peg colours drawn by the test, and peg positions at the start of the board. It has not been compared with a recording of the running game. Over a whole flight tiny rounding
 differences grow, so a model that matches each tick can still end elsewhere: 204 of 488 flights stayed
 within 1 unit from launch to exit.
 
@@ -44,4 +49,7 @@ python level_format.py
 python tools/nights/compare_levels.py
 python tools/nights/record_shots.py C:\temp\peggle     # must be outside this repository
 node tools/nights/compare_physics.mjs C:\temp\peggle
+python tools/nights/check_rules.py
+python tools/nights/record_powers.py C:\temp\peggle
+node tools/nights/compare_powers.mjs C:\temp\peggle
 ```

@@ -38,7 +38,7 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 | Moving pegs hit like still ones | Their speed is added | Wrong |
 | A hit peg vanishes when touched again 1.6 s after its first hit | Pegs clear when the ball stays within 2 units for 50 ticks, or after 1,500 ticks | Wrong |
 | A shot ends after 25 s, and that can count as a bucket catch or Fever hole | No such limit found | Wrong |
-| Aim limits 0.04 to 3.10 rad | Player's limit Unknown | Estimate |
+| Aim limits 0.04 to 3.10 rad | -0.122 to 3.264 rad (7 degrees above level) | Wrong |
 
 ## Bucket and Fever
 
@@ -73,23 +73,23 @@ Browser speeds are per second. At 100 ticks a second Nights' values are 400 laun
 | --- | --- | --- |
 | Multiball copies the first ball with its speed reversed | New ball from the green peg at (±0.75, -3.5) | Wrong |
 | Space Blast radius 85 | 100 | Wrong |
-| Flower Power: first pegs in the list | At least 2; order Unknown | Partly wrong |
+| Flower Power: first pegs in the list | At least 2, nearest to the green peg first | Wrong |
 | Spooky Ball returns with a fixed downward speed | Keeps its direction, capped at 3 | Wrong |
-| Fireball removes pegs at once | Passes through them | Wrong |
+| Fireball removes pegs at once | Passes through them and they vanish at once | Right |
 | Pyramid widens the catch range to 95 | Real ramps, and the bucket travels less | Wrong |
 | Flippers are drawn lines that set a fixed speed | Two solid shapes turning 30 degrees | Wrong |
-| Magic Hat adds 6 to the peg radius | Unknown | Estimate |
-| Electrobolt jumps to the nearest peg within 105, 12 times | A bolt across the board | Wrong; details incomplete |
-| Zen tests 33 angles within ±0.096 rad | Partly read | Estimate |
-| Lucky Spin: equal chance of four results | Unknown odds, more results | Wrong |
+| Magic Hat adds 6 to the peg radius | A radius 20 object that trails above the ball | Wrong |
+| Electrobolt jumps to the nearest peg within 105, 12 times | A widening beam towards the bucket | Wrong |
+| Zen tests 33 angles within ±0.096 rad | 241 within ±0.12 rad | Wrong |
+| Lucky Spin: equal chance of four results | Hat 50%, Tripler 25%, random power 25% | Wrong |
 
 ## Modes
 
 | Browser today | Nights | Verdict |
 | --- | --- | --- |
-| CPU tries 9, 19, 33 or 47 evenly spaced angles and ignores its own bounce errors | Aims at pegs, simulates, weights and adds error | Wrong; difficulty mapping Unknown |
+| CPU tries 9, 19, 33 or 47 evenly spaced angles and ignores its own bounce errors | Aims at pegs, simulates, weights and adds error | Wrong |
 | First player always starts | Random | Wrong |
-| Unlocks at 1, 5 and 15 boards | Unknown | Estimate |
+| Unlocks at 1, 5 and 15 boards | Duel after stage 1, demo after stage 2, Challenge after stage 3 | Wrong |
 | `ScoreCeil` allows an equal score | Must be below | Wrong |
 | Challenges read from `trophy.cfg` | Same fields | Right |
 

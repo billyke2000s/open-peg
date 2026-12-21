@@ -24,7 +24,7 @@
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Multiplier | x1 | x2 | x3 | x5 | x10 | x100 |
 
-With `ClearLevel` set, x100 does not apply and the multiplier stays at x10.
+The multiplier table is Confirmed (`0046a060` run for 0 to 25 oranges). With `ClearLevel` set, x100 does not apply and the multiplier stays at x10.
 
 **Shot score = (sum of points x multiplier) x number of pegs hit**, plus style points. The game adds
 `hits * value + running sum` on each hit (`004708b4`-`004708d4`), which equals that product, and shows it
@@ -71,8 +71,8 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 | Eye of the Pyramid | 10,000 | 5,000 | Caught directly with the pyramid active, with a peg hit |
 | Double power | 25,000 | 2,500 | Both greens in one shot. The name depends on the Master |
 | Multiball Madness | 25,000 | 5,000 | Green hit with Multiball after Fever has started, exactly two balls |
-| Shock It to Me | 25,000 | 5,000 | Unknown |
-| Bucket Bonus | 0 | 2,500 | Bucket catch in Duel. How repeat catches grow is Unknown |
+| Shock It to Me | 25,000 | 5,000 | An Electrobolt that hits 12 pegs or more (`0046e1ed`) |
+| Bucket Bonus | 0 | 2,500 | Bucket catch in Duel. The nth bucket catch of the board, both players counted together, pays 2,500 x n (`0046f789`) |
 | Mega Shot Bonus | 0 | 2,500 | Passing 25,000, 75,000 or 125,000 in Duel |
 
 ## Fever (`0046f1d0`, `004713c0`, `00475350`)
@@ -81,10 +81,19 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 - Holes are centred at x = 65, 197, 325, 452, 578, each 80 x 18, worth 10,000 / 50,000 / 100,000 / 50,000 / 10,000. Between them are round bumpers of radius 37. Confirmed from `_base.dat`.
 - Clearing every peg makes all five worth 100,000. Duel halves the values in the file.
 - Each unused ball pays 10,000, or 5,000 in Duel.
-- Near the last orange the game looks 4 ticks ahead. If the ball will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`).
+- Near the last orange the game looks 4 ticks ahead with a test ball. If it will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`). A green peg that would finish the board with Space Blast or Flower Power counts too.
+- That slow motion holds for 100 ticks, then speeds up by 2% a tick and is back to normal 45 ticks later (`0040e2c0`).
+- Fever then restarts at a tenth, climbs by 0.1% a tick to half speed, and stays there until the ball is gone (`0046f1d0`, `00474a60`).
+
+## End of a board
+
+| Finding | Address | Confidence |
+| --- | --- | --- |
+| Hit pegs vanish in the order they were hit, 50 ticks after the shot ends (25 after a Duel shot with no orange). Gap between pegs: `8 - left/10` ticks, kept between 1 and 5 | `00474a60`, `00471ca0` | Likely |
+| Try Bonus: 100,000 on the first try, 50,000 on the second, 25,000 on the third, then nothing. Adventure only | `00476b70` | Confirmed (run) |
+| Efficiency Bonus for finishing Adventure: `(50 - retries) x 200,000`, never below 100,000 | `0041b190` | Likely |
+| Ace score: third column of `stages.cfg`. Reaching it exactly is enough | `0046be60` | Confirmed from the file / comparison Likely |
 
 ## Unknown
 
-- When the slow motion ends, and the camera zoom path.
-- The order pegs vanish in and its exact timing (partly read, `00471ca0`).
-- Ace scores and the final results sums, not traced.
+- The camera zoom path.

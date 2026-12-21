@@ -22,8 +22,10 @@ results are 32-bit floats; see "Rounding".
 | Ball radius | 6 | `00497cc0`, `006c6e0c` | Confirmed |
 | Muzzle | Ball starts at pivot + (92, 1) turned to the aim angle, 92.005 from the pivot. Straight down is (324, 122) | `00497cc0` | Confirmed (run) |
 | Launch speed | 4 a tick, times `ProjSpeedMod` in a challenge | `00497860`, `00498e70`, `00469890` | Confirmed (run) / modifier Likely |
-| Aim range | 5 degrees above level on each side | `00428210`, `0044dda0` | Likely for the CPU; the player's limit is Unknown |
-| Aim help | The angle is corrected for the ball's drop to the pointer, searching 10 steps of 0.01 rad | `004689d0` | Likely, partly read |
+| Aim range | The cannon can point up to 7 degrees **above** level on each side. Only the 166 degrees around straight up are blocked, and an angle in there moves to the nearer limit. Player and CPU alike | `00428210`, `00468d00`, `0044dda0` | Confirmed (run, every whole degree) |
+| Aim help | The angle is corrected for the ball's drop, so the free flight passes through the pointer. See below | `004689d0` | Confirmed (run): 1,500 random pointers within 0.0000003 rad of `powers-model.mjs` |
+
+**Aim help.** First guess: the angle from the pivot to the pointer, plus `min(1, d^2 x 0.0000013 x |angle from straight down|)` towards the outside, where `d` is the distance to the pointer. If the pointer is more than 102 units from the unturned muzzle point (417, 31), try 20 angles from -0.10 to +0.09 rad around the guess in steps of 0.01. Keep the one whose flight is closest in height when it reaches the pointer's x.
 
 ## Each tick (`00493950`)
 
@@ -86,4 +88,4 @@ The game rounds to 32-bit floats after most steps and compares absolute coordina
 ## Unknown
 
 - Contact order when two objects are hit at exactly the same time. The game uses the order of its pair list; the test used file order.
-- The cause of the remaining single-tick misses listed by `compare_physics.mjs`.
+- The cause of the remaining 199 single-tick misses. 102 are one ball resting among moving pegs on `tut2` and 42 are one ball doing the same on `master1`.
