@@ -1,9 +1,9 @@
 ﻿from pak import read,Path
-import json,re,csv
+import json,re,csv,sys
 def clean(text):
  text=re.sub(r'\^(?:[0-9A-Fa-f]{6}|oldclr)\^','',text,flags=re.I)
  return text.replace(r'\n','\n').replace(r'\"','"')
-for g in ['Deluxe','Nights','Extreme']:
+for g in sys.argv[1:] or ['Deluxe','Nights','Extreme']:
  s=re.sub(r'/\*.*?\*/|//[^\n]*','',read(g)['levels/stages.cfg'].decode('cp1252'),flags=re.S)
  chapters=re.split(r'(?m)^\s*Stage\s*\{',s)[1:]
  book=[]

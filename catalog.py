@@ -1,7 +1,8 @@
 from pak import *
-import re,json,csv,io,shutil
+import re,json,csv,io,shutil,sys
 from PIL import Image
-for game in ['Deluxe','Nights','Extreme']:
+games=sys.argv[1:] or ['Deluxe','Nights','Extreme']
+for game in games:
  d=read(game);out=Path(game)
  def cfg(k):return re.sub(r'/\*.*?\*/|//[^\n]*','',d[k+'.cfg'].decode('cp1252'),flags=re.S)
  stages=[]
@@ -21,12 +22,14 @@ for game in ['Deluxe','Nights','Extreme']:
   if k.startswith('sounds/') and k.endswith('.ogg'):(out/Path(k).name).write_bytes(d[k])
  if game=='Deluxe':
   for k in ['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel']:
+   if k=='eel' and not (root/'Peggle Nights/main.pak').exists():continue
    src=read('Nights') if k=='eel' else d
    key='characters/'+k
    im=Image.open(io.BytesIO(src.get(key+'.jpg',src.get(key+'.jp2')))).convert('RGBA')
    if key+'_.gif' in src:im.putalpha(Image.open(io.BytesIO(src[key+'_.gif'])).convert('L'))
    im.thumbnail((160,160));im.save(out/(k+'.png'))
 
+if not (root/'Peggle Nights/main.pak').exists():sys.exit()
 sheet=Image.open(io.BytesIO(read('Nights')['characters/characterset.jp2']))
 for i,k in enumerate(['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel']):
- sheet.crop((61*i,0,61*i+61,61)).save('Deluxe/'+k+'.png')
+ for folder in {'Deluxe','Nights'}&set(games):sheet.crop((61*i,0,61*i+61,61)).save(folder+'/'+k+'.png')

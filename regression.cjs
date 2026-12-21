@@ -1,13 +1,13 @@
-const {chromium}=require('playwright-core')
+const {older,launch}=require('./tests/browser.cjs')
 const {pathToFileURL}=require('node:url')
 const assert=require('node:assert/strict')
 
 ;(async()=>{
- const browser=await chromium.launch({channel:'chrome'})
+ const browser=await launch()
  try{
   const p=await browser.newPage(),errors=[]
   p.on('pageerror',e=>errors.push(String(e)))
-  for(const edition of ['Deluxe','Nights','Extreme']){
+  for(const edition of older){
    const url=pathToFileURL(__dirname+'/game.html').href+'?game='+edition
    await p.goto(url)
    await p.waitForSelector('dialog[open]')

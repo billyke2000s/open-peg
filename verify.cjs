@@ -1,7 +1,7 @@
-const {chromium}=require('playwright-core');
-(async()=>{let b=await chromium.launch({channel:'chrome'});try{
+const {older,launch}=require('./tests/browser.cjs');
+(async()=>{let b=await launch();try{
 let p=await b.newPage({viewport:{width:1100,height:800}});p.on('pageerror',e=>{console.error(e);process.exitCode=1});p.on('requestfailed',r=>{if(!r.failure().errorText.includes('ABORTED'))throw Error(r.url()+r.failure().errorText)})
-for(let i=0;i<3;i++){
+for(const g of older){const i=['Deluxe','Nights','Extreme'].indexOf(g)
 await p.goto(require('url').pathToFileURL(__dirname+'/index.html').href)
 await p.locator('section a').nth(i).click();await p.waitForSelector('dialog[open]',{timeout:4000})
 await p.waitForTimeout(350);await p.screenshot({path:'menu'+i+'.png'})

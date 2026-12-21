@@ -8,7 +8,7 @@ function readProfiles(){
     name:typeof p?.name==='string'?p.name:'Guest',
     stage:Number.isInteger(p?.stage)&&stages[p.stage]?p.stage:0,
     best:p?.best&&typeof p.best==='object'?p.best:{},
-    classic:!!p?.classic,wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
+    classic:!!p?.classic,tries:p?.tries|0,retries:p?.retries|0,total:+p?.total||0,missed:!!p?.missed,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
    }))
    if(!Number.isInteger(saved.active)||!saved.players[saved.active])saved.active=0
    return saved
@@ -22,11 +22,12 @@ let carriedBalls=null,opponentId=0,difficulty=0,duelBank=[0,0]
 function sharedSupply(){return route.length>1&&!!task.Balls}
 function cumulativeDuel(){return cpu&&task.ScoreReset==='false'}
 function chooseOpponent(){
- if(mode==='Duel'){opponentId=rivalMaster.selectedIndex;difficulty=Math.max(0,rival.selectedIndex-1);return}
+ if(mode==='Duel'){opponentId=rivalMaster.selectedIndex;difficulty=Math.max(0,rival.selectedIndex-1);if(game==='Nights')difficulty=[-1,0,1,10][difficulty];return}
  if(!cpu)return
  const name=task.Opponents.split(',')[round]?.trim()
  opponentId=name==='Rand'?Math.floor(Math.random()*masters.length):masters.findIndex(m=>m[0]===name)
  difficulty=Number(task.OpponentDifficulty?.split(',')[round])||0
+ if(game==='Nights')difficulty=difficulty===2?10:Math.max(-1,Math.min(1,difficulty)) // skill used by the native CPU
 }
 function restartRun(){
  round=bank=0;carriedBalls=null;duelBank=[0,0]
@@ -97,9 +98,9 @@ function configure(){
  challenge.hidden=!ch
  let forced=adv?stageMaster(i):ch&&q.Characters?masters.findIndex(m=>m[0]===q.Characters):-1
  master.disabled=forced>=0;if(master.disabled)master.selectedIndex=forced
- portrait.src='Deluxe/'+['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel'][master.selectedIndex]+'.png'
+ portrait.src=(game==='Nights'?'Nights/':'Deluxe/')+['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel'][master.selectedIndex]+'.png'
  description.textContent=masters[master.selectedIndex][2]
- objective.textContent=adv?'Board '+(i+1)+' / '+stages.length+' · '+stages[i][1]+'\nBest '+(player.best[stages[i][0]]||0).toLocaleString():ch?(player.wins.includes(q.Id)?'★ Completed · ':'')+(q.SmallDesc||q.Desc||rules(q)).replaceAll('\\n',' '):proposed==='Duel'?'Six balls each. Missing orange costs '+(game==='Deluxe'?30:25)+'% of your score.':'Choose your board and Master.'
+ objective.textContent=adv?'Board '+(i+1)+' / '+stages.length+' · '+stages[i][1]+'\nBest '+(player.best[stages[i][0]]||0).toLocaleString()+(player.aces?.[stages[i][0]]?' · Ace':''):ch?(player.wins.includes(q.Id)?'★ Completed · ':'')+(q.SmallDesc||q.Desc||rules(q)).replaceAll('\\n',' '):proposed==='Duel'?'Six balls each. Missing orange costs '+(game==='Deluxe'?30:25)+'% of your score.':'Choose your board and Master.'
 }
 function rules(q){return [q.NumOrange&&'Clear '+q.NumOrange+' oranges',q.ClearLevel&&'Clear every peg',q.ScoreReq&&'Score '+q.ScoreReq,q.Opponents&&'Beat '+q.Opponents,q.Balls&&q.Balls+' balls'].filter(Boolean).join(' · ')||'Clear all orange pegs'}
 challenge.onchange=master.onchange=configure
@@ -120,7 +121,7 @@ go.onclick=()=>{
 function result(){
  let total=score+(flag('ScoreReset')?0:bank)
  player.best[level.value]=Math.max(score,player.best[level.value]||0)
- let won=duel?scores[0]>scores[1]:(!left||flag('NoForceWin'))&&(!flag('ClearLevel')||!items.length)&&(!task.ScoreReq||total>=+task.ScoreReq||round+1<route.length&&!flag('ScoreReset'))&&(!task.ScoreCeil||total<=+task.ScoreCeil)&&(!task.StyleScoreReq||stylePoints>=+task.StyleScoreReq)&&(!task.UniqueStyleShotsReq||new Set(styles).size>=+task.UniqueStyleShotsReq)&&(!task.StyleShots||styles.filter(s=>s.includes('Long Shot')).length>=task.StyleShots.split(',').length)
+ let won=duel?scores[0]>scores[1]:(!left||flag('NoForceWin'))&&(!flag('ClearLevel')||!items.length)&&(!task.ScoreReq||total>=+task.ScoreReq||round+1<route.length&&!flag('ScoreReset'))&&(!task.ScoreCeil||(game==='Nights'?total<+task.ScoreCeil:total<=+task.ScoreCeil))&&(!task.StyleScoreReq||stylePoints>=+task.StyleScoreReq)&&(!task.UniqueStyleShotsReq||new Set(styles).size>=+task.UniqueStyleShotsReq)&&(!task.StyleShots||styles.filter(s=>s.includes('Long Shot')).length>=task.StyleShots.split(',').length)
  if(cumulativeDuel()&&round+1<route.length)won=true
  if(sharedSupply()&&round+1<route.length&&!balls)won=false
  end=won?'win':'lose'

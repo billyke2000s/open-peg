@@ -1,8 +1,8 @@
-﻿const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
-;(async()=>{let b=await chromium.launch({channel:'chrome'})
+﻿const {older,launch}=require('./tests/browser.cjs'),assert=require('node:assert/strict')
+;(async()=>{let b=await launch()
 try{let p=await b.newPage({viewport:{width:390,height:780}}),errors=[]
 p.on('pageerror',e=>errors.push(String(e)))
-for(let g of ['Deluxe','Nights','Extreme']){
+for(let g of older){
  await p.goto(require('url').pathToFileURL(__dirname+'/game.html').href+'?game='+g)
  await p.waitForSelector('dialog[open]');await p.waitForTimeout(450)
  await p.screenshot({path:'history/'+g+'-small.png'})

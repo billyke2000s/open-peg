@@ -1,7 +1,7 @@
 ﻿from pak import read,Path,struct
 from motion import motion
 from PIL import Image
-import re,io,json
+import re,io,json,sys
 def emit(game):
  d=read(game);output={}
  def sprite(name):
@@ -44,5 +44,5 @@ def emit(game):
   if gates or segments or solids:output[n]=dict(gates=gates,lines=segments,polys=solids)
  print(game,sum(len(s['lines']) for s in output.values()),sum(len(s['polys']) for s in output.values()))
  Path(game,'geometry.js').write_text('window.geometry='+json.dumps(output,allow_nan=False))
-for game in ['Deluxe','Nights','Extreme']:emit(game)
+for game in sys.argv[1:] or ['Deluxe','Extreme']:emit(game)
 

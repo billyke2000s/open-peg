@@ -1,0 +1,65 @@
+// The Nights page in a real browser with the boards from your own install: npm run nights-browser
+// Shows that the page works. It says nothing about how close the game is to Windows; docs/nights-spec covers that.
+const {launch,built,root}=require('./browser.cjs'),assert=require('node:assert/strict'),path=require('node:path'),{pathToFileURL}=require('node:url')
+const page=pathToFileURL(path.join(root,'game.html')).href+'?game=Nights'
+if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py first.');process.exit(0)}
+;(async()=>{
+ const browser=await launch(),errors=[]
+ const open=async(options={})=>{
+  const p=await(await browser.newContext({viewport:{width:1000,height:800},...options})).newPage()
+  p.on('pageerror',e=>errors.push(e.stack||String(e)));p.on('requestfailed',r=>{if(!/ABORTED/.test(r.failure().errorText))errors.push(r.url().split('/').pop()+' '+r.failure().errorText)})
+  await p.goto(page);await p.waitForSelector('dialog[open]');return p
+ }
+ const step=(name,...x)=>console.log('ok',name,...x)
+ // run the rules without waiting for the clock
+ const tools=()=>{muted=true;music.level(true)
+  window.drive=(done,max=200000)=>{let n=0;while(!done()&&n++<max){view.tick();tick()}if(n>max)throw Error('did not finish: '+level.value+' '+board.state);return n}
+  window.shootAll=()=>drive(()=>{if(board.state==='aim'&&!board.o.cpu[board.player]){board.aim(-.4-Math.random()*2.3);board.fire()}return !!end},900000)}
+ try{
+  let p=await open()
+  // a shot with the mouse, in real time, with music, then a replay that changes nothing
+  await p.locator('#modes button').nth(1).click();await p.click('#go')
+  await p.waitForFunction(()=>nightsTunes.length===0||music.now,null,{timeout:15000})
+  const box=await p.locator('canvas').boundingBox(),at=(x,y)=>[box.x+x*box.width/800,box.y+y*box.height/600]
+  await p.mouse.move(...at(500,300));await p.mouse.click(...at(500,300))
+  await p.waitForFunction(()=>board.state==='shot'&&board.balllist.length,null,{timeout:3000})
+  assert.equal(await p.evaluate(()=>board.balls[0]),9)
+  await p.waitForFunction(()=>board.state==='aim',null,{timeout:60000})
+  const state=()=>p.evaluate(()=>JSON.stringify([board.score,board.balls,board.left,board.powers,board.world.pegs.map(b=>[b.peg.colour,b.peg.hit])]))
+  const before=await state();await p.mouse.click(...at(761,565));assert.notEqual(await p.evaluate(()=>playback),null)
+  await p.waitForFunction(()=>playback===null,null,{timeout:60000});assert.equal(await state(),before);step('mouse shot, music and replay',await p.evaluate(()=>nightsTunes.length)+' tunes')
+  await p.mouse.click(...at(38,565));await p.waitForSelector('dialog[open]');step('menu orb')
+  // every board draws and plays one ball
+  await p.evaluate(tools)
+  const boardsPlayed=await p.evaluate(async()=>{proposed='Quick Play';configure();for(const n of [...names,'tilt'].filter(n=>boards[n])){level.value=n;start();await view.ready();board.aim(-1.2);board.fire();drive(()=>board.state!=='shot'&&board.state!=='spin');render()}return names.length+1})
+  step('boards draw and play',boardsPlayed)
+  const games=await p.evaluate(()=>{const out={};for(let i=0;i<masters.length;i++){proposed='Quick Play';configure();master.selectedIndex=i;boardChoice.selectedIndex=(i*7)%names.length;go.click();shootAll();render();out[masters[i][1]]=[end,score,styles.length]}return out})
+  for(const [k,v] of Object.entries(games))assert.ok(Number.isFinite(v[1]),k);step('whole game with every Master',JSON.stringify(games))
+  // Duel against each CPU level and every challenge
+  step('duels',JSON.stringify(await p.evaluate(()=>[1,2,3,4].map(i=>{proposed='Duel';rival.selectedIndex=i;rivalMaster.selectedIndex=i*2;configure();boardChoice.selectedIndex=i*5;go.click();shootAll();return [rival.options[i].text,...scores]}))))
+  step('challenges',await p.evaluate(()=>{
+   for(let i=0;i<tasks.length;i++){
+    const q=tasks[i];proposed='Challenge';challenge.selectedIndex=i;configure();go.click()
+    if(route.some(n=>!boards[n]))throw Error('missing board in '+q.name)
+    if(q.Balls&&board.balls[0]!==+q.Balls)throw Error('balls '+q.name)
+    if(q.NumOrange&&board.left!==+q.NumOrange)throw Error('oranges '+q.name)
+    if(flag('NoGreens')&&board.world.pegs.some(b=>b.peg.colour===4&&b.peg.variable))throw Error('greens '+q.name)
+    shootAll();render()
+   }
+   return tasks.length
+  }))
+  // Adventure: win, reload, still on board 2
+  await p.evaluate(()=>{proposed='Adventure';configure();go.click();for(const b of board.world.pegs)if(b.peg.colour===2)b.on=false;board.count();const o=board.world.pegs.find(b=>b.peg.colour===2);o.on=true;board.count();board.fire(-1.5);board.hit(board.balllist[0],o,true);drive(()=>!!end)})
+  assert.equal(await p.evaluate(()=>end),'win');assert.match(await p.evaluate(()=>banner[1]),/Try Bonus 100,000/)
+  await p.reload();await p.waitForSelector('dialog[open]');assert.equal(await p.evaluate(()=>player.stage),1);step('Adventure progress is kept')
+  await p.evaluate(()=>localStorage.setItem(key,'{'));await p.reload();await p.waitForSelector('dialog[open]');assert.equal(await p.evaluate(()=>player.name),'Guest');step('broken save is replaced')
+  // phone: drag to aim, let go to fire, nothing wider than the screen
+  p=await open({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await p.locator('#modes button').nth(1).tap();await p.locator('#go').scrollIntoViewIfNeeded();await p.locator('#go').tap()
+  await p.waitForFunction(()=>!lobby.open&&board.state==='aim');await p.locator('canvas').scrollIntoViewIfNeeded()
+  const small=await p.locator('canvas').boundingBox();assert.ok(small.x>=0&&small.x+small.width<=391,'canvas fits '+JSON.stringify(small))
+  await p.touchscreen.tap(small.x+small.width*.6,small.y+small.height*.6);await p.waitForFunction(()=>board.state!=='aim'||board.balls[0]<10,null,{timeout:4000})
+  if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'phone.png')})
+  step('touch on a phone screen')
+  assert.deepEqual(errors,[])
+ }finally{if(errors.length)console.log(errors.slice(0,5));await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

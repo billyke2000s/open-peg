@@ -1,7 +1,7 @@
-﻿const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
-;(async()=>{let browser=await chromium.launch({channel:'chrome'});try{
+﻿const {older,launch}=require('./tests/browser.cjs'),assert=require('node:assert/strict')
+;(async()=>{let browser=await launch();try{
 let p=await browser.newPage({viewport:{width:1000,height:760}}),errors=[];p.on('pageerror',e=>errors.push(String(e)))
-for(let i=0;i<3;i++){
+for(const g of older){const i=['Deluxe','Nights','Extreme'].indexOf(g)
 await p.goto(require('node:url').pathToFileURL(__dirname+'/index.html').href)
 await p.locator('section a').nth(i).click()
 await p.waitForSelector('dialog[open]')

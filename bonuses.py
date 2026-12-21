@@ -1,6 +1,7 @@
-import inspect_game as h,struct,json
+import inspect_game as h,struct,json,sys
 from pathlib import Path
 for g,a,b,c in [('Deluxe',0x4bc4,0x4c08,0x6b84c),('Extreme',0x4c94,0x4cd8,0x6b40c),('Nights',0x28150,0x281b0,0x6fd00)]:
+ if sys.argv[1:] and g not in sys.argv[1:]:continue
  h.load(g)
  def u(i):return struct.unpack_from('<I',h.b,i)[0]
  def ptr(i):return h.pe.get_offset_from_rva(u(i)-h.base)

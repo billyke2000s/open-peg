@@ -1,5 +1,5 @@
-﻿const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
-;(async()=>{let b=await chromium.launch({channel:'chrome'})
+﻿const {launch}=require('./tests/browser.cjs'),assert=require('node:assert/strict')
+;(async()=>{let b=await launch()
 try{let p=await b.newPage(),errors=[]
 p.on('pageerror',e=>errors.push(String(e)))
 await p.goto(require('url').pathToFileURL(__dirname+'/Decompiled/index.html').href)

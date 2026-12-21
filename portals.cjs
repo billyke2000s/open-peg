@@ -1,9 +1,9 @@
-﻿const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
-;(async()=>{const browser=await chromium.launch({channel:'chrome'})
+﻿const {older,launch}=require('./tests/browser.cjs'),assert=require('node:assert/strict')
+;(async()=>{const browser=await launch()
 try{
  const p=await browser.newPage(),errors=[]
  p.on('pageerror',e=>errors.push(String(e)))
- for(const game of ['Deluxe','Nights','Extreme']){
+ for(const game of older){
  await p.goto(require('node:url').pathToFileURL(__dirname+'/game.html').href+'?game='+game)
  await p.waitForSelector('dialog[open]')
  const counts=await p.evaluate(async()=>{

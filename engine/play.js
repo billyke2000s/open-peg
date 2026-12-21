@@ -1,0 +1,158 @@
+// Connects the Nights engine to the page. It provides the names that modes.js uses for every edition.
+const canvas=document.querySelector('canvas'),names=catalog.stages.map(s=>s[0])
+edition.textContent=document.title='Peggle Nights'
+catalog.stages.forEach(([n,t],i)=>level.add(new Option((Math.floor(i/5)+1)+'-'+(i%5+1)+' · '+t,n)))
+if(boards.tilt){const o=new Option('Pinball Wizard','tilt');o.hidden=true;level.add(o)}
+document.querySelector('#hud').hidden=true
+let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starters=[],portraits={}
+// modes.js reads these when a board ends
+let score=0,left=0,balls=0,items=[],styles=[],stylePoints=0
+const view=new NightsView(canvas,'Nights')
+const PORTRAIT=['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel']
+const pool={}
+function fx(n,rate=1,volume=1){
+ if(muted)return
+ const free=(pool[n]??=[]).find(a=>a.paused||a.ended)||(pool[n].length<6?pool[n][pool[n].push(new Audio('Nights/'+n+'.ogg'))-1]:pool[n][0])
+ free.volume=Math.min(1,.45*volume*(nightsVolume[n]??1));free.preservesPitch=false;free.playbackRate=Math.max(.25,Math.min(4,rate));free.currentTime=0;free.play().catch(()=>{})
+}
+const music=new NightsMusic(nightsTunes,'Nights')
+sound.onclick=()=>{muted=!muted;sound.textContent=muted?'Sound off':'Sound on';music.level(muted);if(fever)fever.muted=muted}
+function flag(k){return /^(true|1|yes)$/i.test(task[k])}
+function theme(i=board.player){return duel&&i?opponentId:masterId}
+function clearReplay(){recording=[];playback=null;replay.disabled=true;replay.textContent='Replay'}
+replay.onclick=()=>{
+ if(!recording.length||replay.disabled)return
+ playback=playback===null?0:null;replay.textContent=playback===null?'Replay':'Stop';replay.blur()
+}
+function firstPlayer(){ // random, but never the same one three times running
+ let p=Math.floor(Math.random()*2);if(starters.length>1&&starters.at(-1)===p&&starters.at(-2)===p)p=1-p
+ starters.push(p);return p
+}
+function start(){
+ clearReplay();fever?.pause();fever=null;banner=null;end=null;aiming=false
+ const progress=mode==='Adventure'&&!player.completed?level.selectedIndex:99,powerups={}
+ for(const pair of (task.Powerups||'').split(',')){const [k,v]=pair.trim().split('=');if(k)powerups[k]=+v||1}
+ const power=i=>masters[i][1],reached=Math.min(11,1+Math.floor((player.completed||!player.classic?names.length:player.stage)/5))
+ board=new NightsBoard({level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
+  covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
+  masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
+  gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
+  sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
+ board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0]
+ view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
+ showLesson();if(!resume.hidden)music.board(board.left);sync()
+}
+function sync(){
+ score=board.score[0];scores=board.score;turn=board.player;left=board.left;balls=board.balls[board.player];styles=board.styles;stylePoints=board.stylePoints
+ const p=Object.entries(board.power).filter(([,v])=>v>0).map(([k,v])=>k.replace(/([a-z])([A-Z])/g,'$1 $2')+(v<100?' '+v:'')).join(' • ')
+ let s=task.Id?task.name+' • '+rules(task):p?'Active: '+p:matchMedia('(pointer:coarse)').matches?'Drag to aim, let go to fire':'Move to aim and click to fire • Arrow keys for fine aim • Space to shoot'
+ if(board.has('Flippers')&&board.state==='shot')s='Hold the mouse button or Space to raise the flippers'
+ if(mode==='Challenge'){
+  if(route.length>1)s+=' • Board '+(round+1)+'/'+route.length
+  if(task.ScoreReq)s+=' • Total '+(bank+score).toLocaleString('en-GB')+'/'+Number(task.ScoreReq).toLocaleString('en-GB')
+  if(task.StyleScoreReq)s+=' • Style '+stylePoints.toLocaleString('en-GB')+'/'+Number(task.StyleScoreReq).toLocaleString('en-GB')
+  if(task.UniqueStyleShotsReq)s+=' • Styles '+new Set(styles).size+'/'+task.UniqueStyleShotsReq
+  if(task.StyleShots)s+=' • Long shots '+styles.filter(x=>x.includes('Long Shot')).length+'/'+task.StyleShots.split(',').length
+ }
+ if(hint.textContent!==s)hint.textContent=s
+}
+function finishBoard(){
+ sync();items=board.world.pegs.filter(b=>b.on&&!b.peg.hit)
+ let note=''
+ if(mode==='Adventure'){
+  if(board.won){
+   const bonus=[100000,50000,25000][player.tries||0]||0;if(bonus){board.score[0]+=bonus;score=board.score[0];note='Try Bonus '+bonus.toLocaleString('en-GB')}
+   player.tries=0;player.total=(player.total||0)+score
+   if(player.stage===names.length-1){const e=Math.max(100000,(50-(player.retries||0))*200000);player.total+=e;note+='  Efficiency Bonus '+e.toLocaleString('en-GB')}
+  }else{player.tries=(player.tries||0)+1;player.retries=(player.retries||0)+1}
+ }
+ const ace=!duel&&board.won&&nightsAce[level.value]&&score>=nightsAce[level.value]
+ if(ace)player.aces={...player.aces,[level.value]:true}
+ if(!duel&&board.cleared)player.clears={...player.clears,[level.value]:true}
+ result();if(end==='win')fx('applause')
+ const text=cumulativeDuel()&&round+1<route.length?'Round complete':duel?(scores[0]===scores[1]?'Draw':scores[0]>scores[1]?'Player 1 wins':cpu?masters[opponentId][0]+' wins':'Player 2 wins'):end==='win'?(board.cleared?'100% Clear!':ace?'Ace Score!':'Board cleared!'):task.Id?'Challenge failed':'Out of balls'
+ banner=[text,(note?note+'  •  ':'')+(end==='win'?'Click to continue':'Click to retry')]
+}
+// ---- input ----------------------------------------------------------------------
+const spot=e=>{const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;return [(e.clientX-r.left-canvas.clientLeft)*800/w,(e.clientY-r.top-canvas.clientTop)*600/h]}
+const mine=()=>board.state==='aim'&&!board.o.cpu[board.player]
+function aimAt([x,y]){if(mine())board.aim(NightsPowers.aim(x-75,y-40,{speed:NightsPhysics.LAUNCH*board.o.speed,gravity:NightsPhysics.GRAVITY*board.o.gravity}))}
+function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.fire()}}
+canvas.onpointermove=e=>{if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
+canvas.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ const at=spot(e)
+ if(Math.hypot(at[0]-38,at[1]-565)<30)return menu.click()
+ if(Math.hypot(at[0]-761,at[1]-565)<30&&(playback!==null||mine()||end))return replay.click()
+ if(playback!==null)return replay.click()
+ if(end)return advance()
+ if(board.click())return
+ aimAt(at)
+ if(e.pointerType==='touch'){aiming=true;canvas.setPointerCapture?.(e.pointerId)} // touch: drag to aim, let go to fire
+ else shoot()
+}
+canvas.onpointerup=e=>{if(!e.isPrimary)return;if(aiming){aiming=false;if(playback===null&&!end){aimAt(spot(e));shoot()}}else board.release()}
+canvas.onpointercancel=()=>{aiming=false;board.release()}
+canvas.addEventListener('wheel',e=>{if(mine()&&playback===null){e.preventDefault();board.aim(board.angle+Math.sign(e.deltaY)*.0025)}},{passive:false})
+document.addEventListener('keydown',e=>{
+ if(lobby.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape')return menu.click()
+ if(e.target.closest?.('button,select,input,textarea,a,summary'))return
+ if(playback!==null){if(e.code==='Space'){e.preventDefault();if(!e.repeat)replay.click()}return}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(mine())board.aim(board.angle+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.02:.0025))}
+ if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(end)advance();else if(!board.click())shoot()}
+})
+document.addEventListener('keyup',e=>{if(e.code==='Space'&&board&&!lobby.open)board.release()})
+level.onchange=()=>{if(mode==='Challenge')route[0]=level.value;restartRun();level.blur()}
+reset.onclick=()=>{if(mode==='Adventure'&&!end&&board.state!=='over'&&board.score[0]+board.hits>0){player.tries=(player.tries||0)+1;player.retries=(player.retries||0)+1;save()}restartRun();reset.blur()}
+// ---- the aiming line: the real flight, run ahead in a copy of the board ---------------
+function preview(){
+ if(!mine()||playback!==null)return null
+ const guide=board.has('Guide'),w=board.world.clone(),b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),{fire:board.has('Fireball')}),path=[];let hits=0,pegs=new Set()
+ for(let i=0;i<(guide?700:40)&&b.y<560;i++){
+  w.move();NightsPhysics.tick(b,w.solid,o=>{hits++;if(o.peg)pegs.add(o)},NightsPhysics.GRAVITY*board.o.gravity);path.push([b.x,b.y])
+  if(guide?pegs.size>1:hits)break
+ }
+ return path
+}
+// ---- main loop: 100 ticks a second, less during slow motion ------------------------
+function tick(){
+ for(const b of board.balllist){b.px=b.x;b.py=b.y}
+ board.tick()
+ for(const e of board.events){
+  view.event(e)
+  if(e.type==='sound')fx(e.name,e.rate,e.volume)
+  else if(e.type==='extreme'){music.stop();fever=new Audio('Nights/odetojoy.ogg');fever.muted=muted;fever.volume=.45;fever.play().catch(()=>{})}
+  else if(e.type==='peg')music.oranges(board.left)
+  else if(e.type==='over')finishBoard()
+  else if(e.type==='turn')replay.disabled=!recording.length
+ }
+ board.events.length=0
+ if(['shot','spin','clear'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push(view.capture(board))
+}
+function info(s){
+ const i=duel&&s.player?opponentId:masterId
+ let right=['Ace','Score',(nightsAce[level.value]||0).toLocaleString('en-GB')]
+ if(mode==='Adventure')right=['Stage',level.selectedOptions[0]?.text.split(' ')[0]||'',((player.total||0)+(end?0:score)).toLocaleString('en-GB')]
+ else if(task.ScoreReq)right=['Score','to beat',Number(task.ScoreReq).toLocaleString('en-GB')]
+ return {theme:i,portrait:portraits[i],names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],right,banner:playback===null?banner:null,full:board.cleared&&!duel}
+}
+let last=0,acc=0
+function render(){
+ const s=playback===null?view.capture(board,Math.min(1,acc)):recording[Math.floor(playback)],o=info(s)
+ o.path=preview();o.guide=board.has('Guide');view.draw(s,o)
+ if(playback!==null)view.say('REPLAY',400,130,22,{colour:'#9fe8ff'})
+}
+function draw(){render()}
+function frame(now){
+ requestAnimationFrame(frame)
+ const dt=Math.min(.05,(now-last)/1000||0);last=now
+ if(lobby.open)return
+ if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
+ else{
+  acc+=dt*100*board.speed;for(let i=dt*100;i>0;i--)view.tick()
+  while(acc>=1){acc--;tick()}
+  sync()
+ }
+ render()
+}

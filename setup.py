@@ -22,32 +22,35 @@ def main() -> int:
         "--install-root",
         type=Path,
         default=Path(os.environ.get("PEGGLE_INSTALL_ROOT", r"C:\Program Files (x86)\Steam\steamapps\common")),
-        help="folder containing Peggle Deluxe, Peggle Nights, and Peggle Extreme",
+        help="folder containing Peggle Nights, Peggle Deluxe and/or Peggle Extreme",
     )
+    parser.add_argument("--games", nargs="+", choices=EDITIONS, help="editions to build (default: every one that is installed)")
     args = parser.parse_args()
     install_root = args.install_root.expanduser().resolve()
 
-    missing = [
-        str(install_root / folder / "main.pak")
-        for folder in EDITIONS.values()
-        if not (install_root / folder / "main.pak").is_file()
-    ]
-    if missing:
-        print("Could not find these game data files:", file=sys.stderr)
+    installed = [game for game, folder in EDITIONS.items() if (install_root / folder / "main.pak").is_file()]
+    games = args.games or installed
+    missing = [str(install_root / EDITIONS[game] / "main.pak") for game in games if game not in installed]
+    if missing or not games:
+        print("Could not find these game data files:" if missing else f"No Peggle games found in {install_root}.", file=sys.stderr)
         print("\n".join(f"  {path}" for path in missing), file=sys.stderr)
         print("Set PEGGLE_INSTALL_ROOT or pass --install-root.", file=sys.stderr)
         return 2
+    for game in EDITIONS:
+        if game not in games:
+            print(f"Skipping Peggle {game}: " + ("not selected" if game in installed else "not installed"))
 
     env = os.environ.copy()
     env["PEGGLE_INSTALL_ROOT"] = str(install_root)
-    commands = [
-        ["build.py", *EDITIONS],
-        ["catalog.py"],
-        ["interface.py"],
-        ["geometry.py"],
-        ["story.py"],
-        ["bonuses.py"],
-    ]
+    older = [game for game in games if game != "Nights"]     # these two still use the pattern-based extractor
+    commands = []
+    if "Nights" in games:
+        commands.append(["nights_data.py"])
+    if older:
+        commands.append(["build.py", *older])
+    commands += [[name, *games] for name in ("catalog.py", "interface.py", "story.py", "bonuses.py")]
+    if older:
+        commands.append(["geometry.py", *older])
     for command in commands:
         path = ROOT / command[0]
         print(f"\n==> {sys.executable} {path.name} {' '.join(command[1:])}".rstrip(), flush=True)
