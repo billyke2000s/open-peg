@@ -1,3 +1,113 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6498e78..b56f41c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -199,7 +199,7 @@ target_compile_definitions(pp_ui PUBLIC PP_UI_HAVE_FONT)
+ target_link_libraries(pp_ui PUBLIC pp_core pp_audio pp_mods SDL3::SDL3)
+ 
+ add_executable(peggleport WIN32
+-  src/main.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  src/main.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+   src/mods/overlay.cpp src/editor/screen.cpp)
+ target_link_libraries(peggleport PRIVATE pp_ui pp_core pp_audio pp_mods pp_editor_core SDL3::SDL3)
+ set(PP_PS3_IMPORT_FILES
+@@ -212,7 +212,7 @@ foreach(file IN LISTS PP_PS3_IMPORT_FILES)
+   endforeach()
+ endforeach()
+ add_executable(pp_edition_test EXCLUDE_FROM_ALL
+-  tests/edition_test.cpp tests/launcher_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  tests/edition_test.cpp tests/launcher_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+   src/mods/overlay.cpp src/editor/screen.cpp)
+ target_link_libraries(pp_edition_test PRIVATE pp_ui pp_editor_core)
+ add_executable(pp_wow_pack EXCLUDE_FROM_ALL examples/mods/build_wow_pack.cpp)
+@@ -226,22 +226,22 @@ if(PP_HD_TOOLS)
+   enable_testing()
+   add_executable(pp_build_hd_mod tools/build_hd_mod.cpp)
+   target_link_libraries(pp_build_hd_mod PRIVATE pp_core)
+-  add_executable(pp_hd_art_test tests/hd_art_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp src/ui/sparkle.cpp)
++  add_executable(pp_hd_art_test tests/hd_art_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp src/ui/sparkle.cpp)
+   target_link_libraries(pp_hd_art_test PRIVATE pp_core SDL3::SDL3)
+   set_target_properties(pp_build_hd_mod PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+   add_test(NAME hd_art COMMAND pp_hd_art_test "${CMAKE_CURRENT_BINARY_DIR}/hd-art-fixtures")
+   foreach(_test title_launch dialog_position online_invite_controls shot_meter claude_board_render instant_replay_input fever_cam_render super_guide_composition custom_picker how_to_play_input)
+-    add_executable(pp_${_test}_test tests/${_test}_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    add_executable(pp_${_test}_test tests/${_test}_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+       src/mods/overlay.cpp src/editor/screen.cpp)
+     target_link_libraries(pp_${_test}_test PRIVATE pp_ui pp_editor_core)
+   endforeach()
+-  add_executable(pp_console_menu_test tests/console_menu_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_console_menu_test tests/console_menu_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_console_menu_test PRIVATE pp_ui pp_editor_core)
+-  add_executable(pp_gameplay_render_test tests/gameplay_render_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_gameplay_render_test tests/gameplay_render_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_gameplay_render_test PRIVATE pp_ui pp_editor_core)
+-  add_executable(pp_online_ui_review_test tests/online_ui_review_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_online_ui_review_test tests/online_ui_review_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_online_ui_review_test PRIVATE pp_ui pp_editor_core)
+   set(PP_CONSOLE_TEST_DELUXE "" CACHE PATH "Peggle Deluxe game files for the console menu test")
+@@ -253,7 +253,7 @@ if(PP_HD_TOOLS)
+         "${PP_CONSOLE_TEST_ART}" "${CMAKE_CURRENT_BINARY_DIR}/${_test}-fixtures")
+     endforeach()
+     if(NOT PP_STEAM)
+-      add_executable(pp_online_navigation_test tests/online_navigation_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++      add_executable(pp_online_navigation_test tests/online_navigation_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+         src/mods/overlay.cpp src/editor/screen.cpp)
+       target_link_libraries(pp_online_navigation_test PRIVATE pp_ui pp_editor_core)
+       add_test(NAME online_navigation COMMAND pp_online_navigation_test "${PP_CONSOLE_TEST_DELUXE}" "${PP_CONSOLE_TEST_NIGHTS}"
+@@ -349,7 +349,7 @@ if(PP_BUILD_TESTS)
+   target_link_libraries(pp_collision_regression_test PRIVATE pp_core)
+   add_executable(pp_claude_flippers_test tests/claude_flippers_test.cpp)
+   target_link_libraries(pp_claude_flippers_test PRIVATE pp_core)
+-  add_executable(pp_miss_coin_toss_test tests/miss_coin_toss_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_miss_coin_toss_test tests/miss_coin_toss_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_miss_coin_toss_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_sweep_regression_test tests/sweep_regression_test.cpp)
+@@ -381,34 +381,34 @@ if(PP_BUILD_TESTS)
+   add_test(NAME editor_stage COMMAND pp_editor_stage_test "${CMAKE_CURRENT_BINARY_DIR}")
+   add_executable(pp_ui_controls_test
+     tests/ui_controls_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_ui_controls_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_mod_scan_test
+     tests/mod_scan_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_mod_scan_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_mcp_control_test
+     tests/mcp_control_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_mcp_control_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_authored_render_test
+     tests/authored_render_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_authored_render_test PRIVATE pp_ui)
+   add_executable(pp_wide_background_test
+     tests/wide_background_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_wide_background_test PRIVATE pp_ui)
+   add_executable(pp_guide_regression_test
+     tests/guide_regression_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_guide_regression_test PRIVATE pp_ui)
+   add_executable(pp_authored_session_test
+     tests/authored_session_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_authored_session_test PRIVATE pp_ui pp_editor_core)
+   set(PP_TEST_DELUXE_DIR "" CACHE PATH "Peggle Deluxe game files for regression tests")
 diff --git a/src/audio.cpp b/src/audio.cpp
 index 9284be7..135dbf4 100644
 --- a/src/audio.cpp
@@ -113,7 +223,7 @@ index 9284be7..135dbf4 100644
      pp::log::error("game", std::string("cannot open the audio device: ") + SDL_GetError());
      return false;
 diff --git a/src/editor/screen.cpp b/src/editor/screen.cpp
-index 6b6d346..a2783ec 100644
+index 6b6d346..b279810 100644
 --- a/src/editor/screen.cpp
 +++ b/src/editor/screen.cpp
 @@ -24,6 +24,9 @@
@@ -137,10 +247,70 @@ index 6b6d346..a2783ec 100644
    std::string artCurrent() const;
    std::string openFilter_;
    std::vector<std::pair<std::string, std::string>> levelList_;
-@@ -287,6 +294,17 @@ void EditorScreen::centerOn(V2 p) {
+@@ -189,6 +196,10 @@ class EditorScreen : public Screen {
+   fs::path thumbDir_;
+   bool writeThumbnail(const fs::path& modDir);
+   void quickSave();
++  void autosave();
++  void openAutosave();
++  int autoTicks_ = 0, autoNext_ = -1;
++  size_t autoLast_ = 0;
+   void startPlay();
+   void stopPlay();
+   void stepPlay();
+@@ -285,8 +296,66 @@ void EditorScreen::centerOn(V2 p) {
+   panY_ += cv_.y + cv_.h * 0.5f - c.y;
+ }
  
++void EditorScreen::autosave() {
++  if (!ed.dirty() || ed.objects().empty()) return;
++  const size_t now = std::hash<std::string>{}(levelToJson(*ed.level, ed.meta).dump(0));
++  if (now == autoLast_) return;
++  const fs::path dir = app.userDir / "LevelEditor";
++  std::error_code ec;
++  fs::create_directories(dir, ec);
++  int best = 1;
++  fs::file_time_type oldest = fs::file_time_type::max();
++  for (int i = 1; i <= 25; i++) {
++    const fs::path p = dir / ("autosave" + std::to_string(i) + ".json");
++    if (!fs::exists(p, ec)) { best = i; break; }
++    const auto at = fs::last_write_time(p, ec);
++    if (at < oldest) { oldest = at; best = i; }
++  }
++  const fs::path p = dir / ("autosave" + std::to_string(best) + ".json");
++  std::string err;
++  const std::string kept = ed.status;
++  const bool ok = ed.saveJson(p, &err);
++  ed.status = kept;
++  if (ok) { say("autosaved (" + std::to_string(best) + " of 25)"); autoNext_ = -1; autoLast_ = now; }
++  else say("autosave failed: " + err);
++}
++
++void EditorScreen::openAutosave() {
++  if (autoNext_ < 0 && ed.dirty() && !ed.objects().empty()) {
++    autosave();
++    if (ed.dirty()) autoNext_ = 0;
++  }
++  std::vector<std::pair<fs::file_time_type, fs::path>> all;
++  std::error_code ec;
++  for (int i = 1; i <= 25; i++) {
++    const fs::path p = app.userDir / "LevelEditor" / ("autosave" + std::to_string(i) + ".json");
++    if (fs::exists(p, ec)) all.push_back({fs::last_write_time(p, ec), p});
++  }
++  if (all.empty()) { say("no autosaves yet"); return; }
++  std::sort(all.begin(), all.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
++  autoNext_ = (autoNext_ + 1) % (int)all.size();
++  std::string err;
++  if (ed.loadJson(all[(size_t)autoNext_].second, &err)) {
++    say("opened autosave " + std::to_string(autoNext_ + 1) + " of " + std::to_string(all.size()) + ", newest first. Press again for an older one");
++    restoreBackground();
++    fitView();
++  } else say(err);
++}
++
  void EditorScreen::update() {
    Panel::update();
++  if (++autoTicks_ >= 6000) { autoTicks_ = 0; autosave(); }
 +#ifdef __EMSCRIPTEN__
 +  if (chosenLevel_.valid() && chosenLevel_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
 +    auto path = chosenLevel_.get();
@@ -155,9 +325,11 @@ index 6b6d346..a2783ec 100644
    if (chosenBackground_.valid() && chosenBackground_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
      auto path = chosenBackground_.get();
      if (!path) say("Cannot open the image chooser.");
-@@ -773,8 +791,17 @@ void EditorScreen::drawToolbar() {
+@@ -772,9 +841,19 @@ void EditorScreen::drawToolbar() {
+   add("New", 48, [&] { newLevel(); });
    add("Open", 48, [&] { collectLevels(); openDlg_ = true; openFilter_.clear(); openScroll_ = 0; dirtyLayout(); });
    add("Save", 48, [&] { quickSave(); });
++  add("Autosaves", 74, [&] { openAutosave(); });
    add("To mod", 58, [&] { saveMod(); });
 -  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) say(ed.status); else say(e); });
 +  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) {
@@ -174,7 +346,7 @@ index 6b6d346..a2783ec 100644
    button({CW - 202, y, 118, h}, "Test play", [&] { startPlay(); }, false, true, 0, true);
    button({CW - 76, y, 64, h}, exitArmed_ ? "Sure?" : "Exit", [&] { exitEditor(); }, exitArmed_);
    x = 12;
-@@ -1353,11 +1380,30 @@ void EditorScreen::openArtDialog(Editor::ArtSlot s) {
+@@ -1353,11 +1432,30 @@ void EditorScreen::openArtDialog(Editor::ArtSlot s) {
    artDlg_ = true;
    dirtyLayout();
  }
@@ -205,6 +377,518 @@ index 6b6d346..a2783ec 100644
    static const SDL_DialogFileFilter filters[] = {{"Background images", "png;jpg;jpeg;gif;tga;jp2;j2k"}};
    SDL_ShowOpenFileDialog([](void* data, const char* const* files, int) {
      std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
+diff --git a/src/effects.cpp b/src/effects.cpp
+index bc29483..334c4fb 100644
+--- a/src/effects.cpp
++++ b/src/effects.cpp
+@@ -533,6 +533,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+   FxState& S = fx_;
+   switch (e.type) {
+     case Event::ChainStrike: {
++      S.shakeWeak = 40;
+       float ry;
+       std::memcpy(&ry, &e.c, sizeof ry);
+       strikeRod_ = {(float)e.b, ry};
+@@ -590,6 +591,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+       break;
+     }
+     case Event::FreeBall: {
++      in_.bottomAdds++;
+       int bi = bucketIndex(b);
+       if (bi < 0) break;
+       const Obj& h = b.objs[bi];
+@@ -902,6 +904,7 @@ void Renderer::advance(const Board& b, bool seek) {
+   uint32_t base = b.fxTotal - (uint32_t)b.fxlog.size();
+   for (uint32_t i = std::max(fx_.seen, base); i < b.fxTotal; i++) fxSpawn(b, b.fxlog[i - base]);
+   fx_.seen = b.fxTotal;
++  if (fresh) inLevelReset(b, seek);
+   {
+     std::map<int, HatSnap> now;
+     for (const Ball& bl : b.balls)
+@@ -928,6 +931,7 @@ void Renderer::advance(const Board& b, bool seek) {
+     if (chPowerBlink_) chPowerBlink_--;
+     chTick_++;
+     shotMeterTick(b);
++    inLevelTick(b);
+   }
+   if (fresh) {
+     shotMeter_ = shotMeterTarget_ = 0;
+@@ -981,6 +985,7 @@ void Renderer::advance(const Board& b, bool seek) {
+   }
+   for (int f = 0; f < frames; f++) {
+     if (fx_.shake > 0) fx_.shake--;
++    if (fx_.shakeWeak > 0) fx_.shakeWeak--;
+     for (auto& t : fx_.texts) {
+       t.age++;
+       if (t.age < 0) continue;
+@@ -1015,6 +1020,7 @@ void Renderer::advance(const Board& b, bool seek) {
+         t.rot += t.rotSpeed;
+         if (t.rotSpeed > 0 && t.rot > 6.2831853f) t.rot = t.age < t.rotUntil ? t.rot - 6.2831853f : 0.0f;
+       }
++      if (t.moveTo > t.moveFrom && t.age >= t.moveFrom && t.age <= t.moveTo) t.y += (t.moveY - t.y) / (float)(t.moveTo - t.age + 1);
+       t.x += t.vx;
+       t.y += t.vy;
+     }
+diff --git a/src/effects.h b/src/effects.h
+index f9dc303..b4bf9b5 100644
+--- a/src/effects.h
++++ b/src/effects.h
+@@ -23,6 +23,8 @@ struct FxText {
+   int arrow = 0;
+   int rotUntil = 0;
+   int refObj = -1;
++  int moveFrom = 0, moveTo = 0;
++  float moveY = 0;
+   float refX = 0, refY = 0;
+   std::vector<std::pair<float, int>> scales;
+   bool colorCodes = false;
+@@ -64,6 +66,7 @@ struct FxState {
+   bool rainbowWait = false;
+   bool badge = false;
+   int rainbowAge = -1;
++  int shakeWeak = 0;
+   int hintText = 0;
+   int countText = 0, countCur = 0;
+   uint32_t rng = 0x2545f491u;
+diff --git a/src/hud.cpp b/src/hud.cpp
+index 776dbd9..b37f936 100644
+--- a/src/hud.cpp
++++ b/src/hud.cpp
+@@ -108,15 +108,10 @@ void Renderer::drawBallColumn(const Board& b, bool console) {
+     SDL_SetRenderClipRect(r_, &tube);
+   }
+   if (back) put(back, {0, 0, back->lw(), back->lh()}, 24, 180);
+-  int n = b.ballsLeft[b.cur];
+-  if (b.fever && b.feverBallsPaid > 0) n = std::max(0, n - b.feverBallsPaid);
+-  if (b.phase == Phase::Aim) n = std::max(0, n - 1);
+-  int shown = std::min(n, 15);
+-  int spacing = ball ? (int)ball->lh() : 20;
+-  int bottom = 410 + drop + 3 * shown;
+-  if (Tex* plunger = img("IMAGE_INT_PLUNGER")) put(plunger, {0, 0, plunger->lw(), plunger->lh()}, 28, (float)(17 + bottom));
+-  int vis = std::min(n, 25);
+-  for (int i = 0; i < vis; i++) put(ball, {0, 0, ball->lw(), ball->lh()}, 30, (float)(bottom - i * spacing));
++  const float bottom = (float)(tubeRest() + drop);
++  if (Tex* plunger = img("IMAGE_INT_PLUNGER")) put(plunger, {0, 0, plunger->lw(), plunger->lh()}, 28, 17 + bottom);
++  if (ball)
++    for (size_t i = 0; i < in_.tube.size() && i < 25; i++) put(ball, {0, 0, ball->lw(), ball->lh()}, 30, (float)((int)in_.tube[i].y + drop));
+   if (glass) put(glass, {0, 0, glass->lw(), glass->lh()}, 3, 92);
+   if (drop && trimClip_) SDL_SetRenderClipRect(r_, &*trimClip_);
+ }
+@@ -481,12 +476,17 @@ void Renderer::drawHud(const Board& b, const Hud& hud) {
+     if (Tex* t = img("IMAGE_TINYBLUERIBBON")) put(t, {0, 0, t->lw(), t->lh()}, 740.0f + dw, 4.0f);
+ 
+   int p = b.cur;
++  const bool fixedDuel = hud.mode == Hud::ModeDuel && p < 2 && !hud.turnName[0].empty();
++  if (fixedDuel && !trimClip_) {
++    const bool blinkOff = b.phase == Phase::Aim && aimTicks_ <= 79 && ((aimTicks_ / 15) & 1);
++    if (Tex* lit = img("IMAGE_INT_SCOREHILIGHT"); lit && !blinkOff) put(lit, {0, 0, lit->lw(), lit->lh()}, p == 0 ? 113.0f : 492.0f + dw / 2.0f, 2);
++  }
+   Font* score = font("FONT_SCORE_DISP");
+   Font* small = trimClip_ ? font("FONT_OVERLOAD12") : nullptr;
+   if (!small) small = font("FONT_SMALL_DISP");
+   Font* left = font("FONT_BALLSLEFT");
+-  const std::string ownScore = commaSep(b.dispScore[p < 2 ? p : 0]);
+-  const int otherValue = hud.mode == Hud::ModeStage ? hud.totalScore : hud.topScore;
++  const std::string ownScore = commaSep(b.dispScore[fixedDuel ? 0 : p < 2 ? p : 0]);
++  const int otherValue = hud.mode == Hud::ModeStage ? hud.totalScore : fixedDuel ? b.dispScore[1] : hud.topScore;
+   const std::string otherScore = (otherValue > 0 || hud.mode == Hud::ModeDuel) && hud.mode != Hud::ModeChallenge ? commaSep(otherValue) : "";
+   const auto scoreEnd = [&](bool own, int width) { return (own ? 295.0f + dw / 2.0f : 670.0f + dw) + (width > 100 ? 5 : 0); };
+   if (small) {
+@@ -509,10 +509,14 @@ void Renderer::drawHud(const Board& b, const Hud& hud) {
+       detail(buf, true, trimClip_ ? 0 : 12);
+       if (hud.totalScore > 0) detail("Total", false, 0);
+     } else if (hud.mode == Hud::ModeDuel) {
+-      mode(hud.challengeText, true);
+-      detail("Score", true, 0);
+-      mode(hud.topName, false);
+-      detail("Score", false, 0);
++      auto balls = [&](int i) {
++        if (!fixedDuel) return std::string("Score");
++        return i == p && b.phase == Phase::Aim && b.ballsLeft[i] == 1 ? std::string("Last Ball") : "Balls " + std::to_string(b.ballsLeft[i]);
++      };
++      mode(fixedDuel ? hud.turnName[0] : hud.challengeText, true);
++      detail(balls(0), true, 0);
++      mode(fixedDuel ? hud.turnName[1] : hud.topName, false);
++      detail(balls(1), false, 0);
+     } else if (hud.mode == Hud::ModeQuick || hud.mode == Hud::ModeDemo) {
+       mode(hud.mode == Hud::ModeQuick ? "Quick" : "Demo", true);
+       detail("Score", true, 0);
+diff --git a/src/inlevel.cpp b/src/inlevel.cpp
+new file mode 100644
+index 0000000..1adfaa6
+--- /dev/null
++++ b/src/inlevel.cpp
+@@ -0,0 +1,370 @@
++// In-level display only: ball tube, level title, pegs popping in, turn messages, shot totals, tips.
++// Nothing here changes the Board, so saves, replays and online games are unaffected.
++#include "render.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdlib>
++
++#include "ui/sparkle.h"
++
++namespace pp {
++
++namespace {
++
++std::string commaSep(long long v) {
++  std::string s = std::to_string(v);
++  for (int i = (int)s.size() - 3; i > (v < 0 ? 1 : 0); i -= 3) s.insert((size_t)i, ",");
++  return s;
++}
++
++constexpr int kSpacing = 20;
++constexpr int kFontTotal = 46, kFontPegs = 14, kFontTurn = 48, kFontDefault = 45;
++
++struct TitleCurves {
++  ui::SparkCurve scaleIn, yIn, alphaIn, scaleOut, xOut, yOut, alphaOut;
++  TitleCurves() {
++    scaleIn.parse("b+0,1,0.01,0.7,#*(Z#~###         ~~P##");
++    yIn.parse("b+-0.1,0.1,0.01,0.7,P###         ~PP[Q");
++    alphaIn.parse("b+0,1,0.01,0.7,####         ~~###");
++    scaleOut.parse("b+0,1,0.01,0.9,~###         ~~P##");
++    xOut.parse("b+0,1,0.01,0.9,####         ~#P##");
++    yOut.parse("b+0,1,0.01,0.9,####         ~#P##");
++    alphaOut.parse("b+0,1,0.01,0.9,~###         ~####");
++  }
++};
++
++const TitleCurves& curves() {
++  static const TitleCurves c;
++  return c;
++}
++
++int tubeTarget(const Board& b) {
++  int n = b.ballsLeft[b.cur];
++  if (b.fever && b.feverBallsPaid > 0) n -= b.feverBallsPaid;
++  if (b.phase == Phase::Aim) n--;
++  return std::max(0, n);
++}
++
++}
++
++FxText* Renderer::textById(int id) {
++  if (id)
++    for (auto& t : fx_.texts)
++      if (t.id == id) return &t;
++  return nullptr;
++}
++
++int Renderer::tubeRest() const {
++  int y = in_.landed * 3 + 410 + in_.plunge;
++  if (in_.spring != 0) {
++    if (in_.spring < 21) return y + in_.spring * 2;
++    if (in_.spring < 30) y += (30 - in_.spring) * 2;
++  }
++  return y;
++}
++
++void Renderer::inLevelReset(const Board& b, bool seek) {
++  in_ = InLevel();
++  tubeTick(b);
++  in_.lstate = b.lstate;
++  if (seek || b.shotIndex != 0 || b.tick > 100 || b.phase != Phase::Aim) return;
++  in_.intro = 0;
++  in_.hidden.assign(b.objs.size(), false);
++  for (int i = 0; i < (int)b.objs.size(); i++)
++    if (b.objs[(size_t)i].pegType && b.objs[(size_t)i].visible) {
++      in_.pegOrder.push_back(i);
++      in_.hidden[(size_t)i] = true;
++    }
++}
++
++void Renderer::finishIntro() {
++  if (in_.intro < 0) return;
++  in_.hidden.clear();
++  in_.intro = -1;
++  if (in_.titleOut < 0) in_.titleOut = 0;
++}
++
++void Renderer::inLevelTick(const Board& b) {
++  if (in_.titleIn < 70) in_.titleIn++;
++  else if (in_.titleOut >= 0 && in_.titleOut <= 90) in_.titleOut++;
++  if (in_.intro >= 0) {
++    if (b.phase != Phase::Aim) finishIntro();
++    else if (++in_.intro > 29) {
++      if (in_.introPegs < (int)in_.pegOrder.size()) {
++        const int i = in_.pegOrder[(size_t)in_.introPegs++];
++        in_.hidden[(size_t)i] = false;
++        if (i < (int)viz_.size() && b.objs[(size_t)i].pegType != 1) {
++          viz_[(size_t)i].pulseStart = b.tick;
++          viz_[(size_t)i].pulseKind = 1;
++        }
++      } else {
++        finishIntro();
++      }
++    }
++  }
++  tubeTick(b);
++  if (b.phase == Phase::Aim && in_.intro < 0 && in_.turnShot != b.shotIndex && b.lstate == 1) {
++    in_.turnShot = b.shotIndex;
++    turnMessage(b);
++  }
++  if (b.phase == Phase::Aim && aimTicks_ > 199 && b.lstate == 1)
++    if (FxText* t = textById(in_.turnText)) {
++      t->life = std::min(t->life, t->age + 30);
++      in_.turnText = 0;
++    }
++  shotTotals(b);
++  in_.lstate = b.lstate;
++}
++
++void Renderer::tubeTick(const Board& b) {
++  InLevel& S = in_;
++  auto& v = S.tube;
++  const int want = tubeTarget(b);
++  if (S.cur != b.cur || S.lstate == 0) {
++    const bool loading = b.phase == Phase::Aim && b.ballsLeft[b.cur] > 0;
++    S.cur = b.cur;
++    S.plunge = 0;
++    S.spring = 0;
++    S.landed = std::min(want + (loading ? 1 : 0), 15);
++    v.clear();
++    for (int i = 0, y = tubeRest(); i < want + (loading ? 1 : 0); i++, y -= kSpacing) v.push_back({(float)y, 0});
++    if (loading) S.spring = 1;
++    S.bottomAdds = 0;
++  } else if (b.phase == Phase::Aim && S.lstate != 1 && S.lstate != 10 && S.lstate != 0 && b.lstate == 1 && b.ballsLeft[b.cur] > 0) {
++    S.spring = 1;
++  } else if (b.phase != Phase::Aim && S.spring) {
++    S.spring = 0;
++  }
++  const int need = want + (S.spring > 0 ? 1 : 0);
++  while ((int)v.size() > need) v.pop_back();
++  int added = 0;
++  while ((int)v.size() < need) {
++    if (S.bottomAdds > 0) {
++      S.bottomAdds--;
++      S.plunge += kSpacing;
++      v.insert(v.begin(), {(float)tubeRest(), 0});
++      for (auto& q : v) q.vy = -1.0f;
++    } else {
++      v.push_back({(float)(100 - kSpacing * added++), 0});
++    }
++  }
++  if (S.lstate != 2 && b.lstate == 1) S.bottomAdds = 0;
++  if (v.empty()) {
++    S.spring = 0;
++    S.landed = 0;
++    return;
++  }
++  if (S.plunge) S.plunge = std::max(0, S.plunge - 3);
++  if (S.spring && ++S.spring == 20) {
++    float up = -15.0f;
++    for (int i = (int)v.size() - 1; i >= 0; i--) {
++      v[(size_t)i].vy = up;
++      up = -1.5f;
++    }
++  }
++  const float floorY = (float)tubeRest();
++  v[0].y += v[0].vy;
++  if (v[0].y < floorY) v[0].vy += 0.15f;
++  else if (v[0].y > floorY) {
++    v[0].y = floorY;
++    v[0].vy = std::fabs(v[0].vy) >= 1.0f ? v[0].vy * -0.35f : 0.0f;
++  }
++  int resting = v[0].y >= floorY - 1 ? 1 : 0;
++  for (size_t i = 1; i < v.size(); i++) {
++    auto& lo = v[i - 1];
++    auto& q = v[i];
++    const float gap = lo.y - (q.vy + q.y) - (float)kSpacing;
++    if (gap >= 0) {
++      q.vy += 0.15f;
++      q.y += q.vy;
++      continue;
++    }
++    q.y = lo.y - (float)kSpacing;
++    float k = (std::fabs(q.vy) + std::fabs(lo.vy)) * 0.375f;
++    if (k < 1.0f) k = 0;
++    if (q.vy > 0) q.vy = 0;
++    if (lo.vy < 0) lo.vy = 0;
++    q.vy -= k;
++    lo.vy += k;
++    if (resting == (int)i) resting = (int)i + 1;
++  }
++  const int landed = std::min({resting, 15, (int)v.size() - (S.spring > 19 ? 1 : 0)});
++  if (S.landed < landed) S.landed++;
++  else if (S.landed > landed && S.spring == 0 && resting == (int)std::min<size_t>(v.size(), 15)) S.landed--;
++  else if (S.landed > landed && S.spring > 19) S.landed--;
++  if ((S.spring > 20 && v.back().y < 130.0f) || S.spring > 60) {
++    S.spring = 0;
++    v.pop_back();
++  }
++}
++
++void Renderer::turnMessage(const Board& b) {
++  const int left = b.ballsLeft[b.cur];
++  const bool duel = b.cfg.duel && b.players > 1;
++  std::string s;
++  if (duel) {
++    if (b.cur > 1 || turnNames_[b.cur].empty()) return;
++    s = turnNames_[b.cur];
++    if (s.ends_with(" (you)")) s.resize(s.size() - 6);
++    s += (left == 1 ? "'s Last Ball!" : "'s Turn");
++  } else {
++    if (left < 1 || left > 3 || b.players > 1) return;
++    s = left == 1 ? "Last Ball!" : std::to_string(left) + " Balls Left";
++  }
++  FxText& t = fxText(s, (float)b.W / 2.0f, 120.0f, kFontTurn);
++  t.alignY = -1;
++  t.life = 360;
++  t.fadeOut = 30;
++  t.scale = 5.0f;
++  if (duel) {
++    t.x += b.cur == 0 ? -190.0f : 190.0f;
++    t.vy = 0;
++    t.scales = {{5.0f, 0}, {4.0f, 5}, {3.0f, 12}, {2.0f, 21}, {1.0f, 35}};
++    t.moveFrom = 15;
++    t.moveTo = 35;
++    t.moveY = 10.0f;
++  } else {
++    t.scales = {{5.0f, 0}, {1.0f, 50}};
++    if (b.shotIndex > 0) t.age = -80;
++  }
++  in_.turnText = t.id;
++}
++
++void Renderer::shotTotals(const Board& b) {
++  const bool duel = b.cfg.duel && b.players > 1;
++  auto line = [&](const std::string& s, float y, int font, int wait) {
++    FxText& t = fxText(s, (float)b.W / 2.0f + 5.0f, y, font);
++    t.vy = 0;
++    t.alignY = -1;
++    t.life = 100000;
++    t.fadeIn = 20;
++    t.age = -wait;
++    return t.id;
++  };
++  if (b.lstate == 3 && in_.lstate != 3 && !b.fever) {
++    if (duel) {
++      if (!b.orangeHit) {
++        const int wait = b.pegsHitShot > 0 ? 30 + b.pegsHitShot * 3 : 0;
++        in_.shotSum = line("No Orange", 150, kFontPegs, wait);
++        in_.shotTotal = line("-25%", 170, kFontTotal, wait);
++      }
++    } else if (b.pegSum != 0) {
++      in_.shotSum = line(commaSep(b.pegSum) + " x Pegs", 150, kFontPegs, 0);
++      in_.shotTotal = line("", 170, kFontTotal, 0);
++    }
++  }
++  if (!in_.shotSum) return;
++  if (b.lstate == 1 || b.lstate == 5) {
++    for (int id : {in_.shotSum, in_.shotTotal})
++      if (FxText* t = textById(id)) {
++        t->fadeIn = 0;
++        t->fadeOut = 20;
++        t->life = std::max(1, t->age + (t->age < 0 ? 0 : 20));
++        if (t->age < 0) t->id = -1;
++      }
++    in_.shotSum = in_.shotTotal = 0;
++    return;
++  }
++  if (duel) return;
++  const int pegs = b.pegsHitShot, n = std::clamp(b.popCount, 0, pegs);
++  if (n < 1 && b.lstate == 3) return;
++  const int shown = b.lstate == 3 ? n : pegs;
++  if (FxText* t = textById(in_.shotSum))
++    t->lines = {commaSep(b.pegSum) + " x " + std::to_string(shown) + (shown == 1 ? " Peg" : " Pegs")};
++  if (FxText* t = textById(in_.shotTotal)) t->lines = {commaSep(shown >= pegs ? (long long)b.shotScore : (long long)b.pegSum * shown)};
++}
++
++void Renderer::showTip(const Board& b, int id) {
++  std::string s;
++  bool corner = false;
++  int life = 800;
++  switch (id) {
++    case 0: s = "You got the ^00FF00^ball in the bucket!^oldclr^\nThis ^00FF00^returns the ball^oldclr^ to the Ball-O-Tron!"; corner = true; break;
++    case 1: s = "You got over ^FF00FF^25,000 points^oldclr^ on your last shot!\nThat earns you a ^00FF00^free ball!^oldclr^"; break;
++    case 2: s = "If you ^00FF00^don't hit any pegs on a shot^oldclr^ then you can\nget your ball back by ^00FF00^winning a coin flip!^oldclr^"; break;
++    case 3: s = "You have ^00FF00^4 balls left!^oldclr^"; corner = true; break;
++    case 4:
++      s = "You have ^FF8800^" + std::to_string(b.orangeLeft) + " ORANGE " + (b.orangeLeft == 1 ? "PEG" : "PEGS") +
++          "^oldclr^ to go!\nClear all of the ^FF8800^orange pegs^oldclr^ to win!";
++      break;
++    case 5: s = "Super Guide Tip: ^00FF00^Fine-tune^oldclr^ your shot with the ^00FF00^mouse wheel.^oldclr^"; break;
++    case 8: s = "Use the ^00ff00^mouse cursor^oldclr^ to help aim!\nThe ball heads to ^00FF00^exactly^oldclr^ where you click."; life = 1500; break;
++    default: return;
++  }
++  if (FxText* old = textById(in_.tipText)) old->id = -1;
++  const V2 p = b.pivot();
++  FxText& t = fxText(s, p.x, p.y + 110.0f, kFontDefault);
++  if (corner) {
++    Font* f = font("FONT_OVERLOAD12OUTLINE");
++    float w = 0;
++    if (f) {
++      for (const auto& l : t.lines) w = std::max(w, (float)f->widthColored(l));
++      t.y = 110.0f + (float)(f->height() + ((int)t.lines.size() - 1) * f->lineSpacing()) / 2.0f;
++    }
++    t.x = 20.0f + w / 2.0f;
++  }
++  t.vy = 0;
++  t.life = life;
++  t.color = 0xffffff;
++  t.fadeIn = 10;
++  t.fadeOut = 30;
++  t.age = -70;
++  in_.tipText = t.id;
++}
++
++void Renderer::drawFlipHint(const Board& b, const Hud& hud) {
++  if (!hud.flipHint || b.lstate != 2 || b.fever || b.pturn[b.cur][Board::P_FLIPPERS] <= 0) return;
++  Font* f = font("FONT_OVERLOAD12OUTLINE");
++  if (!f) return;
++  drawText(f, BX - 75.0f + 80.0f, 510, "Click to Flip", 0xffff00ff);
++  drawText(f, BX - 75.0f + 630.0f + (float)(b.W - 650), 510, "Click to Flip", 0xffff00ff);
++}
++
++void Renderer::drawLevelTitle(const Board& b, const Hud& hud) {
++  if (hud.introName.empty() || in_.lstate == 0 || in_.titleOut > 90 || b.fever) return;
++  if (in_.intro < 0 && in_.titleOut < 0) return;
++  Font* f = font("FONT_LEVEL_TITLE");
++  if (!f) return;
++  const TitleCurves& c = curves();
++  const bool out = in_.titleOut > 0 && in_.titleIn >= 70;
++  const float t = (out ? in_.titleOut : in_.titleIn) * 0.01f;
++  const float k = out ? c.scaleOut.eval(t) : c.scaleIn.eval(t);
++  const float a = out ? c.alphaOut.eval(t) : c.alphaIn.eval(t);
++  const float dx = out ? c.xOut.eval(t) * 1000.0f : 0.0f;
++  const float dy = (out ? c.yOut.eval(t) : c.yIn.eval(t)) * 120.0f;
++  if (k <= 0.01f || a <= 0.004f) return;
++  const int lines = hud.introTop.empty() ? 1 : 2;
++  const int lineH = f->lineSpacing();
++  const float cx = BX + (float)b.W / 2.0f + dx, cy = 300.0f - 140.0f + (float)(lineH * lines) / 2.0f + dy;
++  const std::string words = hud.introTop + "\n" + hud.introName + "\n" + std::to_string(s_);
++  int width = f->width(hud.introName);
++  if (lines == 2) width = std::max(width, f->width(hud.introTop));
++  const float w = (float)width + 40.0f, h = (float)(lineH * lines) + 40.0f;
++  if (words != titleWords_ || !titleTex_) {
++    if (titleTex_) SDL_DestroyTexture(titleTex_);
++    titleWords_ = words;
++    titleTex_ = SDL_CreateTexture(r_, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_TARGET, std::max(1, (int)std::ceil(w * s_)), std::max(1, (int)std::ceil(h * s_)));
++    if (!titleTex_) return;
++    SDL_SetTextureBlendMode(titleTex_, SDL_BLENDMODE_BLEND_PREMULTIPLIED);
++    SDL_Texture* before = SDL_GetRenderTarget(r_);
++    const float keepX = ox_, keepY = oy_;
++    ox_ = oy_ = 0;
++    SDL_SetRenderTarget(r_, titleTex_);
++    SDL_SetRenderDrawColor(r_, 0, 0, 0, 0);
++    SDL_RenderClear(r_);
++    for (int i = 0; i < lines; i++) {
++      const std::string& line = lines == 2 && i == 0 ? hud.introTop : hud.introName;
++      drawText(f, w / 2.0f - (float)f->width(line) / 2.0f, 20.0f + (float)(i * lineH + f->ascent()), line, 0xffffffff, TextAlign::Left, 1, false);
++    }
++    SDL_SetRenderTarget(r_, before);
++    ox_ = keepX;
++    oy_ = keepY;
++  }
++  const SDL_FRect to{px(cx - w / 2.0f * k), py(cy - h / 2.0f * k), w * k * s_, h * k * s_};
++  SDL_SetTextureColorModFloat(titleTex_, a, a, a);
++  SDL_SetTextureAlphaModFloat(titleTex_, a);
++  SDL_RenderTexture(r_, titleTex_, nullptr, &to);
++}
++
++}
 diff --git a/src/jobs.h b/src/jobs.h
 new file mode 100644
 index 0000000..98612df
@@ -711,7 +1395,7 @@ index 32d25c4..63fbc5e 100644
  bool registerUrlHandler(const std::string&, std::string* report, const std::atomic<bool>*) {
    if (report) *report = macInfoPlistSnippet();
 diff --git a/src/online/online_match.cpp b/src/online/online_match.cpp
-index 54212ca..031782e 100644
+index 54212ca..fd0f21d 100644
 --- a/src/online/online_match.cpp
 +++ b/src/online/online_match.cpp
 @@ -189,7 +189,7 @@ class OnlineGameScreen : public Screen {
@@ -723,6 +1407,23 @@ index 54212ca..031782e 100644
            if (wantFire_) {
              ShotCmd c{0, local_, match_.boardOf(local_), aim, vb.tick};
              match_.submit(c);
+@@ -265,13 +265,15 @@ class OnlineGameScreen : public Screen {
+     if (app.boardRenderer) {
+       const Board& vb = match_.boards[match_.boardOf(local_)];
+       Hud hud;
+-      hud.title = lb_.title;
++      hud.title = hud.introName = lb_.title;
+       hud.showGuide = true;
+       if (!info_.party && info_.players == 2) {
+         hud.mode = Hud::ModeDuel;
+         hud.challengeText = nameOf(vb.cur);
+         hud.topName = nameOf(1 - vb.cur);
+         hud.topScore = vb.score[1 - vb.cur];
++        hud.turnName[0] = nameOf(0);
++        hud.turnName[1] = nameOf(1);
+       } else {
+         hud.mode = Hud::ModeParty;
+         hud.party.push_back({rawName(local_), scoreOf(local_)});
 diff --git a/src/online/online_ui.cpp b/src/online/online_ui.cpp
 index 5a02221..587ce83 100644
 --- a/src/online/online_ui.cpp
@@ -1022,6 +1723,131 @@ index 75c8455..e524f05 100644
  };
  
  }
+diff --git a/src/render.cpp b/src/render.cpp
+index 0e84907..f10d299 100644
+--- a/src/render.cpp
++++ b/src/render.cpp
+@@ -784,7 +784,7 @@ void Renderer::drawBrickPeg(const Board& b, const Obj& o, int idx, Pass pass) {
+ }
+ 
+ void Renderer::drawObj(const Board& b, const Obj& o, int idx, Pass pass) {
+-  if (idx >= (int)viz_.size()) return;
++  if (idx >= (int)viz_.size() || pegHidden(idx)) return;
+   if (o.shape == Shape::Circle && o.pegType) {
+     drawPeg(b, o, idx, pass);
+     return;
+@@ -795,6 +795,9 @@ void Renderer::drawObj(const Board& b, const Obj& o, int idx, Pass pass) {
+   }
+   if (pass != Pass::Main || !o.visible || o.gone) return;
+   float popA = o.popTimer > 0 ? o.popTimer / 4.0f : 1.0f;
++  if (o.shape == Shape::Poly && o.fadeT > 0) popA *= std::clamp((o.fadeOut ? o.fadeT : 20 - o.fadeT) / 20.0f, 0.0f, 1.0f);
++  if (b.fever && o.shape == Shape::Poly && o.id.find("flipper") != std::string::npos)
++    if (Tex* ft = objImage(o.image); ft && o.pos.y + ft->lh() >= 530.0f) popA *= 100.0f / 255.0f;
+   Uint8 a = (Uint8)(255 * popA);
+   const bool feverSlot = o.shape == Shape::Hole && o.id == "fever" && o.subId != 0;
+   Tex* lightImg = nullptr;
+@@ -1153,6 +1156,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   int ow = 0, oh = 0;
+   SDL_GetCurrentRenderOutputSize(r_, &ow, &oh);
+   observe(b);
++  turnNames_[0] = hud.turnName[0];
++  turnNames_[1] = hud.turnName[1];
+   advance(b);
+   const bool interp = vis_.interpolate && !b.slowOn && hud.alpha < 1.0f && hud.alpha >= 0.0f;
+   SlowMoInterp slowMo(b, interp ? hud.alpha : -1.0f);
+@@ -1213,6 +1218,10 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+     ox_ += (float)(fx_.rand(5) - 2) * s_;
+     oy_ += (float)(fx_.rand(5) - 2) * s_;
+   }
++  if (fx_.shakeWeak > 0) {
++    ox_ += (float)(fx_.rand(3) - 1) * s_;
++    oy_ += (float)(fx_.rand(3) - 1) * s_;
++  }
+   const float baseS = s_, baseOx = ox_, baseOy = oy_;
+   const bool zoomed = b.zoom > 0;
+   V2 zp = b.zoomPivot;
+@@ -1343,7 +1352,7 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   fxDrawTexts(b, -1);
+   SDL_SetRenderClipRect(r_, &objClip);
+   for (auto& bl : b.balls) drawBall(b, bl, false);
+-  if (b.phase == Phase::Aim) {
++  if (b.phase == Phase::Aim && !tubeLoading() && !introRunning()) {
+     Ball g;
+     g.r = b.physics.ballRadius;
+     g.pos = b.muzzleArmed(b.gunAngle);
+@@ -1370,6 +1379,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   SDL_SetRenderClipRect(r_, &canvasClip);
+   fxDrawTexts(b, 0);
+   fxDrawTexts(b, 1);
++  drawFlipHint(b, hud);
++  drawLevelTitle(b, hud);
+   if (b.phase == Phase::Aim) zenOn_ = b.turns[b.cur] > 0 && b.master[b.cur] == Board::P_ZEN;
+   if (zenOn_ && !b.balls.empty()) {
+     SDL_SetRenderClipRect(r_, &canvasClip);
+diff --git a/src/render.h b/src/render.h
+index 404c382..ef385c6 100644
+--- a/src/render.h
++++ b/src/render.h
+@@ -47,11 +47,27 @@ struct Hud {
+     int score = 0;
+   };
+   std::vector<Seat> party;
++  std::string introTop, introName;
++  std::string turnName[2];
++  bool flipHint = false;
+ };
+ 
+ struct EmitFx;
+ 
++struct InLevel {
++  struct TubeBall { float y = 0, vy = 0; };
++  std::vector<TubeBall> tube;
++  int plunge = 0, spring = 0, rest = 0, landed = 0, cur = -1, bottomAdds = 0;
++  bool ready = false;
++  int lstate = 0;
++  int intro = -1, introPegs = 0, titleIn = 0, titleOut = -1;
++  std::vector<int> pegOrder;
++  std::vector<bool> hidden;
++  int turnText = 0, turnShot = -1, shotSum = 0, shotTotal = 0, tipText = 0;
++};
++
+ struct BoardEffects {
++  InLevel in_;
+   FxState fx_;
+   std::shared_ptr<EmitFx> emit_;
+   V2 strikeRod_{};
+@@ -99,6 +115,11 @@ class Renderer : private BoardEffects {
+   V2 toBoard(float px, float py) const;
+   void advance(const Board& b, bool seek = false);
+   BoardEffects exchangeEffects(BoardEffects next = {}) { return std::exchange(static_cast<BoardEffects&>(*this), std::move(next)); }
++  bool introRunning() const { return in_.intro >= 0; }
++  void finishIntro();
++  bool tubeLoading() const { return in_.spring > 0; }
++  void showTip(const Board& b, int id);
++  void dropTip() { if (FxText* t = textById(in_.tipText)) { t->life = std::max(1, t->age); in_.tipText = 0; } }
+   std::vector<FxSound> takeSounds() { return std::exchange(fx_.sounds, {}); }
+ 
+   Font* font(const std::string& id) { return fonts_.get(id); }
+@@ -213,6 +234,19 @@ class Renderer : private BoardEffects {
+   void drawBallColumn(const Board& b, bool console);
+   void drawShotMeter();
+   void shotMeterTick(const Board& b);
++  void inLevelReset(const Board& b, bool seek);
++  void inLevelTick(const Board& b);
++  void tubeTick(const Board& b);
++  int tubeRest() const;
++  void turnMessage(const Board& b);
++  void shotTotals(const Board& b);
++  void drawLevelTitle(const Board& b, const Hud& hud);
++  void drawFlipHint(const Board& b, const Hud& hud);
++  bool pegHidden(int idx) const { return idx >= 0 && idx < (int)in_.hidden.size() && in_.hidden[(size_t)idx]; }
++  FxText* textById(int id);
++  std::string turnNames_[2];
++  std::string titleWords_;
++  SDL_Texture* titleTex_ = nullptr;
+   void drawOrbBack(const Board& b, const Hud& hud, int dw);
+   void drawOrangeMeter(const Board& b, int dw);
+   float BX = 75;
 diff --git a/src/ui/dialogs.cpp b/src/ui/dialogs.cpp
 index 4f9af4c..9305c65 100644
 --- a/src/ui/dialogs.cpp
@@ -1054,6 +1880,319 @@ index 4f9af4c..9305c65 100644
    app.applySettings();
  }
  
+diff --git a/src/ui/game_screen.cpp b/src/ui/game_screen.cpp
+index bc4ad81..6874c66 100644
+--- a/src/ui/game_screen.cpp
++++ b/src/ui/game_screen.cpp
+@@ -246,6 +246,18 @@ bool GameScreen::startLevel(const std::string& name, SimRules rules) {
+   pushMouse();
+   app.playMusic("level");
+   stageDialogDelay_ = 15;
++  introTop_.clear();
++  if (app.gameMode == GameMode::Adventure) introTop_ = "Stage " + std::to_string(app.curStage + 1) + "-" + std::to_string(app.curLevel + 1);
++  else {
++    int k = 0, last = -1;
++    for (const auto& s : listStageLevels(app.vfs)) {
++      if (s.stage != last) { last = s.stage; k = 0; }
++      if (s.name == levelFile_) { introTop_ = "Stage " + std::to_string(s.stage + 1) + "-" + std::to_string(k + 1); break; }
++      k++;
++    }
++  }
++  tipFlags_ = 0;
++  tipShot_ = board_.shotIndex;
+   if (!charChosen_ && ((duel_ && app.gameMode == GameMode::Duel) || ownChoice)) showCharacterDialog();
+   return true;
+ }
+@@ -373,6 +385,7 @@ void GameScreen::startReplay(bool all) {
+   watchedReplay_ = true;
+   keyUp_ = keyDown_ = false;
+   replayAll_ = false;
++  stepShot_ = -1;
+   if (all && canSaveReplay()) {
+     std::string err;
+     Board b;
+@@ -398,6 +411,44 @@ void GameScreen::startReplay(bool all) {
+   replayRan_ = false;
+   replayTicks_ = 0;
+ }
++int GameScreen::replayShots() const { return canSaveReplay() ? board_.shotIndex : 0; }
++
++void GameScreen::replayShot(int shot) {
++  const int count = replayShots();
++  if (count < 1) return;
++  shot = (shot % count + count) % count;
++  std::string err;
++  Board b;
++  if (!b.load(lb_.base, lb_.level, cfg_, &err)) return;
++  if (pausedEffects_) stopReplay();
++  view_.log = log_;
++  auto runTo = [&](auto done) {
++    replay_ = b;
++    viewIdx_ = 0;
++    replayAll_ = true;
++    for (int guard = 0; guard < 4000000 && replay_.phase != Phase::Over && !done(); guard++) {
++      applyViewEvents();
++      replay_.step();
++      replay_.events.clear();
++    }
++  };
++  runTo([&] { return replay_.shotIndex == shot && replay_.phase == Phase::Shot; });
++  const int from = replay_.frames - 40;
++  runTo([&] { return replay_.shotIndex == shot && replay_.phase == Phase::Aim && replay_.frames >= from; });
++  watchedReplay_ = true;
++  keyUp_ = keyDown_ = false;
++  replayPanel_ = false;
++  layoutReplayPanel();
++  stepShot_ = shot;
++  if (app.boardRenderer) {
++    pausedEffects_ = app.boardRenderer->exchangeEffects();
++    app.boardRenderer->advance(replay_, true);
++  }
++  replaying_ = true;
++  replayRan_ = false;
++  replayTicks_ = 0;
++}
++
+ void GameScreen::stopReplay() {
+   replaying_ = false;
+   if (pausedEffects_ && app.boardRenderer) app.boardRenderer->exchangeEffects(std::move(*pausedEffects_));
+@@ -427,6 +478,7 @@ void GameScreen::stepReplay() {
+     replayTicks_++;
+     if (replay_.phase != Phase::Aim) replayRan_ = true;
+     bool logDone = !(viewer_ || replayAll_) || viewIdx_ >= view_.log.size();
++    if (stepShot_ >= 0) logDone = true;
+     if ((logDone && replayRan_ && replay_.phase == Phase::Aim) || replay_.phase == Phase::Over || replayTicks_ > (viewer_ || replayAll_ ? 4000000 : 8000)) {
+       stopReplay();
+       replayFinished();
+@@ -446,7 +498,7 @@ void GameScreen::replayFinished() {
+ }
+ 
+ namespace {
+-constexpr int kReplayIR = 9101, kReplaySave = 9102, kReplayDone = 9103;
++constexpr int kReplayIR = 9101, kReplaySave = 9102, kReplayDone = 9103, kReplayPrev = 9104, kReplayNext = 9105;
+ }
+ 
+ void GameScreen::showReplayPanel() {
+@@ -455,8 +507,11 @@ void GameScreen::showReplayPanel() {
+     rbReplay_ = embeddedButton(kReplayIR, "IMAGE_DLG_INSTANTREPLAY", 0, 0);
+     rbSave_ = patchButton(kReplaySave, "Save", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
+     rbDone_ = patchButton(kReplayDone, "Done", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
++    rbPrev_ = patchButton(kReplayPrev, "<", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
++    rbNext_ = patchButton(kReplayNext, ">", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
+   }
+   replayPanel_ = true;
++  if (app.boardRenderer) app.boardRenderer->dropTip();
+   layoutReplayPanel();
+ }
+ 
+@@ -484,6 +539,18 @@ void GameScreen::layoutReplayPanel() {
+     b[i]->visible = replayPanel_;
+     b[i]->enabled = i != 1 || canSaveReplay();
+   }
++  Button* const step[2] = {rbPrev_, rbNext_};
++  for (int i = 0; i < 2; i++) {
++    if (!step[i]) continue;
++    const float cx = canvasWidth() * 0.5f;
++    step[i]->w = 76;
++    step[i]->h = 34;
++    step[i]->x = i == 0 ? cx - 170 : cx + 94;
++    step[i]->y = 264;
++    step[i]->alpha = 0;
++    step[i]->visible = replayPanel_ && replayShots() > 1;
++    step[i]->enabled = true;
++  }
+ }
+ 
+ void GameScreen::drawReplayHousing(Gfx& g) {
+@@ -541,6 +608,13 @@ static void replayPrompt(Gfx& g, const PadGlyphs& pad, float cx, float baseline,
+ 
+ void GameScreen::drawReplayText(Gfx& g) {
+   const float cx = canvasWidth() * 0.5f;
++  if (replayShots() > 1) {
++    const int shown = stepShot_ >= 0 ? stepShot_ : replayShots() - 1;
++    replayBackdrop(g, cx, 260, 384, 44);
++    g.drawString("OVERLOAD16OUTLINE", cx - 132, 288, "Prev", rbPrev_ && rbPrev_->over ? 0xffff88 : 0xffffff, 1, Align::Center);
++    g.drawString("OVERLOAD16OUTLINE", cx + 132, 288, "Next", rbNext_ && rbNext_->over ? 0xffff88 : 0xffffff, 1, Align::Center);
++    g.drawString("OVERLOAD16OUTLINE", cx, 288, "Shot " + std::to_string(shown + 1) + " of " + std::to_string(replayShots()), 0xffff00, 1, Align::Center);
++  }
+   if (consoleReplayPanel()) {
+     replayBackdrop(g, cx, 142, 384, 108);
+     g.drawString("OVERLOAD16OUTLINE", cx, 174, "Instant Replay Finished!", 0xffffff, 1, Align::Center);
+@@ -576,7 +650,12 @@ void GameScreen::onButton(int id) {
+   }
+   replayPanel_ = false;
+   layoutReplayPanel();
+-  if (id == kReplayIR) startReplay();
++  const int shown = stepShot_ >= 0 ? stepShot_ : replayShots() - 1;
++  if (id == kReplayPrev) replayShot(shown - 1);
++  else if (id == kReplayNext) replayShot(shown + 1);
++  else if (id == kReplayIR && stepShot_ >= 0) replayShot(stepShot_);
++  else if (id == kReplayIR) startReplay();
++  else stepShot_ = -1;
+ }
+ 
+ bool GameScreen::saveReplay(bool all, std::filesystem::path* pathOut, const std::string& stem) {
+@@ -727,6 +806,47 @@ void GameScreen::aiTurn() {
+   }
+ }
+ 
++void GameScreen::aiFlippers() {
++  Board& b = board_;
++  const bool cpu = ((duel_ && b.cur == 1 && !human2_) || demo_) && b.phase == Phase::Shot && !b.fever && b.pturn[b.cur][Board::P_FLIPPERS] > 0;
++  if (!cpu) {
++    flipShotAi_ = -1;
++    return;
++  }
++  if (flipShotAi_ != b.shotIndex) {
++    flipShotAi_ = b.shotIndex;
++    flipLast_ = -1;
++    flipUntil_ = b.flipHeld ? b.stateTick : -1;
++  }
++  if (flipUntil_ >= 0) {
++    if (b.stateTick < flipUntil_) return;
++    recRelease();
++    flipUntil_ = -1;
++    flipLast_ = b.stateTick;
++    return;
++  }
++  if (b.stateTick - flipLast_ < 50) return;
++  const float edge = (float)(b.W - 650);
++  auto roll = [&] { return (int)(app.rand() % 100u); };
++  for (const Ball& q : b.balls) {
++    const float x = q.pos.x > (float)b.W / 2.0f ? q.pos.x - edge : q.pos.x;
++    if (!q.alive || q.pos.y <= 360.0f || q.pos.y >= 510.0f || (x <= 565.0f && x >= 95.0f)) continue;
++    const int speed = (int)(q.vel.x * q.vel.x + q.vel.y * q.vel.y);
++    const bool first = flipLast_ < 0;
++    const int chance = speed > 10 ? (first ? 40 : 10) : speed > 5 ? (first ? 20 : 5) : (first ? 10 : 2);
++    if (roll() > chance) continue;
++    const bool inward = (x < 95.0f && x >= 55.0f && q.vel.x > 0.2f) || (x > 565.0f && x <= 605.0f && q.vel.x < -0.2f);
++    recClick();
++    flipLast_ = b.stateTick;
++    flipUntil_ = b.stateTick + 5;
++    if (!inward) {
++      const int r = roll();
++      flipUntil_ += r < 10 ? 100 : r < 40 ? 50 : 0;
++    }
++    return;
++  }
++}
++
+ void GameScreen::pushMouse() {
+   if (ready_ && haveMouse_ && humanTurn() && !viewer_) recMouse(mouseBx_, mouseBy_);
+ }
+@@ -843,6 +963,7 @@ void GameScreen::update() {
+   else { aiWait_ = 0; aiState_ = 0; }
+   int spinOutcome = -1, spinPower = 0, spinCode = 0;
+   for (int k = 0; k < n; k++) {
++    aiFlippers();
+     if (keyUp_) recWheel(-5);
+     if (keyDown_) recWheel(5);
+     b.step();
+@@ -880,12 +1001,42 @@ void GameScreen::update() {
+     app.audio->onEvents(b.events, b);
+   }
+   if (app.audio && app.boardRenderer) app.audio->playFx(app.boardRenderer->takeSounds());
+-  for (const auto& e : b.events)
+-    if (e.type == Event::CoinFlip && app.curProfile && !app.curProfile->tipSet(2)) app.curProfile->setTip(2);
++  bool firstCoin = false;
++  for (const auto& e : b.events) {
++    if (e.type == Event::CoinFlip && app.curProfile && !app.curProfile->tipSet(2)) { app.curProfile->setTip(2); firstCoin = true; }
++    if (e.type == Event::FreeBall) tipFlags_ |= 1;
++    if (e.type == Event::ExtraBall) tipFlags_ |= 2;
++    if (e.type == Event::CoinFlip) tipFlags_ |= 8;
++  }
++  if (firstCoin) tipFlags_ |= 4;
++  if (b.phase == Phase::Shot && b.pturn[b.cur][Board::P_FLIPPERS] > 0 && flipShot_ != b.shotIndex) { flipShot_ = b.shotIndex; flipTurns_++; }
++  helpTips();
+   b.events.clear();
+   if (spinOutcome >= 0) app.addDialog(D_Slot, std::make_unique<SlotMachineDialog>(app, spinOutcome, spinPower, spinCode));
+ }
+ 
++void GameScreen::helpTips() {
++  Board& b = board_;
++  if (b.phase != Phase::Aim || b.lstate != 1 || tipShot_ == b.shotIndex) return;
++  tipShot_ = b.shotIndex;
++  const int seen = std::exchange(tipFlags_, 0);
++  if (!app.boardRenderer || !app.curProfile || duel_ || demo_ || viewer_) return;
++  auto& p = *app.curProfile;
++  auto fresh = [&](int id) { return !p.tipSet(id); };
++  const int lvl = app.gameMode == GameMode::Adventure ? app.curStage * 5 + app.curLevel : 99;
++  int id = -1;
++  if ((seen & 1) && fresh(0)) id = 0;
++  else if ((seen & 2) && fresh(1)) id = 1;
++  else if (seen & 4) id = 2;
++  else if (b.ballsLeft[0] == 4 && fresh(3)) id = 3;
++  else if (lvl == 0 && b.orangeLeft < 11 && fresh(4)) id = 4;
++  else if (b.pturn[0][Board::P_GUIDE] > 1 && fresh(5)) id = 5;
++  else if (lvl < 10 && (seen & 8) && fresh(8)) id = 8;
++  if (id < 0) return;
++  p.setTip(id);
++  app.boardRenderer->showTip(b, id);
++}
++
+ void GameScreen::finishLevel() {
+   done_ = true;
+   LevelOutcome o = collectOutcome();
+@@ -1118,6 +1269,16 @@ void GameScreen::drawLayer(Gfx& g) {
+   if (app.boardRenderer) {
+     hud_ = Hud();
+     hud_.title = lb_.title;
++    if (!viewer_ && !replaying_) {
++      const TrophyInfo* ct = app.gameMode == GameMode::Challenge ? app.trophies.byId(app.curChallenge) : nullptr;
++      hud_.introTop = ct ? "Master Challenge" : introTop_;
++      hud_.introName = ct ? ct->name : lb_.title;
++    }
++    if (duel_) {
++      hud_.turnName[0] = app.curProfile ? app.curProfile->name : "Player 1";
++      hud_.turnName[1] = oppName();
++    }
++    hud_.flipHint = humanTurn() && !replaying_ && flipTurns_ < 2;
+     hud_.showGuide = guide;
+     switch (app.gameMode) {
+       case GameMode::Adventure:
+@@ -1312,6 +1473,7 @@ bool GameScreen::input(const Input& raw) {
+       if (pauseCount_ > 0) { if (!app.anyDialog()) pause(false); break; }
+       pushMouse();
+       if (board_.phase == Phase::Over) { if (board_.result.cleared && overTicks < 100) overTicks = 100; }
++      else if (app.boardRenderer && app.boardRenderer->introRunning() && !charPaused_) app.boardRenderer->finishIntro();
+       else if (humanTurn()) clickBoard();
+       break;
+     case Input::MouseUp:
+@@ -1357,6 +1519,7 @@ void GameScreen::keyDown(int key, int) {
+     return;
+   }
+   if (replayPanel_) {
++    if (replayShots() > 1 && (key == SDLK_LEFT || key == SDLK_RIGHT)) { onButton(key == SDLK_LEFT ? kReplayPrev : kReplayNext); return; }
+     if (consoleReplayPanel()) {
+       if (key == SDLK_ESCAPE) onButton(kReplayDone);
+       else if (key == SDLK_R) onButton(kReplayIR);
+diff --git a/src/ui/game_screen.h b/src/ui/game_screen.h
+index 2b7d09f..dcb3263 100644
+--- a/src/ui/game_screen.h
++++ b/src/ui/game_screen.h
+@@ -168,6 +168,10 @@ class GameScreen : public Screen {
+   void startReplay(bool all = false);
+   void stopReplay();
+   void stepReplay();
++  int replayShots() const;
++  void replayShot(int shot);
++  int stepShot_ = -1;
++  Button *rbPrev_ = nullptr, *rbNext_ = nullptr;
+   bool charPaused_ = false, charChosen_ = false, keepRoll_ = false;
+   int rolled_ = -1;
+   void showCharacterDialog();
+@@ -182,6 +186,11 @@ class GameScreen : public Screen {
+   bool barePaused_ = false;
+   void showStageDialog();
+   void aiTurn();
++  void helpTips();
++  void aiFlippers();
++  int flipShotAi_ = -1, flipLast_ = -1, flipUntil_ = -1;
++  std::string introTop_;
++  int tipFlags_ = 0, tipShot_ = -1, flipTurns_ = 0, flipShot_ = -1;
+   std::string cornerText() const;
+   Board board_;
+   LevelBundle lb_;
 diff --git a/src/ui/import_dialog.cpp b/src/ui/import_dialog.cpp
 index 91da386..067fbac 100644
 --- a/src/ui/import_dialog.cpp
@@ -1154,6 +2293,156 @@ index 500c54d..b8c9d05 100644
      const auto lines = wrapPlain(g, kText, 680, text);
      float y = 280 - (float)lines.size() * g.fontLineSpacing(kText) / 2 + g.fontAscent(kText);
      for (const auto& l : lines) {
+diff --git a/src/ui/nights.cpp b/src/ui/nights.cpp
+index e578ca2..52722a4 100644
+--- a/src/ui/nights.cpp
++++ b/src/ui/nights.cpp
+@@ -303,6 +303,7 @@ int ProgressScreen::canvasWidth() const { return app.consoleCanvasWidth(); }
+ void ProgressScreen::update() {
+   Panel::update();
+   t++;
++  updateGlints();
+   if (mode == 4) {
+     if (t == drumEnd + 2) app.playSample("TROPHY_WIN_INTRO");
+     else if (t == drumEnd + 270) app.playSample("AWARD");
+@@ -335,6 +336,42 @@ void ProgressScreen::update() {
+   prevHovered = hovered;
+ }
+ 
++struct RoomTrophy { const char* image; int x, y; int glint[13][2]; };
++static const RoomTrophy kRoomTrophy[4] = {
++    {"IMAGE_TROPHY_ADV", 330, 224, {{4, 28}, {13, 2}, {140, 29}, {134, 10}, {107, 23}, {90, 66}, {59, 68}, {93, 100}, {99, 41}, {57, 60}, {45, 41}, {86, 24}, {45, 103}}},
++    {"IMAGE_TROPHY_MASTER3", 458, 23, {{21, 2}, {63, 22}, {2, 28}, {51, 58}, {8, 105}, {10, 60}, {28, 34}, {51, 27}, {21, 14}, {22, 82}, {40, 54}, {21, 2}, {63, 22}}},
++    {"IMAGE_TROPHY_MASTER2", 343, 8, {{1, 6}, {42, 13}, {71, 57}, {30, 85}, {111, 23}, {76, 28}, {66, 87}, {33, 52}, {70, 57}, {1, 6}, {42, 13}, {71, 57}, {30, 85}}},
++    {"IMAGE_TROPHY_MASTER1", 288, 46, {{4, 17}, {54, 27}, {31, 7}, {21, 0}, {52, 42}, {18, 87}, {33, 37}, {35, 61}, {15, 14}, {48, 27}, {4, 17}, {54, 27}, {31, 7}}}};
++
++void ProgressScreen::updateGlints() {
++  for (Glint& q : glints) q.age++;
++  std::erase_if(glints, [](const Glint& q) { return q.age > 60; });
++  int have = 0;
++  for (int i = 0; i < 4; i++) have += MainMenu::mantelEarned(app, i) ? 1 : 0;
++  if (!have || glints.size() > 9 || std::rand() % 150 >= have) return;
++  int id = std::rand() % 4;
++  while (!MainMenu::mantelEarned(app, id)) id = (id + 1) % 4;
++  const int first = std::rand() % 13;
++  for (int i = 0; i < 13; i++) {
++    const int* at = kRoomTrophy[id].glint[(first + i) % 13];
++    const float gx = (float)(kRoomTrophy[id].x + at[0]), gy = (float)(kRoomTrophy[id].y + at[1]);
++    if (std::any_of(glints.begin(), glints.end(), [&](const Glint& q) { return q.x == gx && q.y == gy; })) continue;
++    glints.push_back({gx, gy, 0});
++    return;
++  }
++}
++
++void ProgressScreen::drawGlints(Gfx& g, float inset) {
++  static const SparkCurve fade = [] { SparkCurve c; c.parse("b+0,1,0.01,1,####    iz###     8####"); return c; }();
++  static const SparkCurve size = [] { SparkCurve c; c.parse("b+0,1,0.01,1,####y~###        %~### &####"); return c; }();
++  Tex* s = g.img("IMAGE_TROPHY_SPARKLE");
++  if (!s) return;
++  for (const Glint& q : glints) {
++    const float at = (float)q.age / 60.0f, k = size.eval(at);
++    if (k > 0.01f) g.drawRot(s, inset + q.x, q.y, 0, k, k, Mode(std::clamp(fade.eval(at), 0.0f, 1.0f), 0xffffff, true));
++  }
++}
++
+ void drawTrophyRoom(Gfx& g, App& app, int newest, int t) {
+   const TrophyRoomLayout room(g);
+   const bool wide = room.inset > 0;
+@@ -402,9 +439,14 @@ void drawTrophyRoom(Gfx& g, App& app, int newest, int t) {
+   }
+   if (p && p->advCompletions > 0) {
+     const float center = room.width / 2, table = room.image ? 408.0f : 380.0f;
+-    if (Tex* hole = g.img("IMAGE_TROPHY_HOLE")) g.draw(hole, center - hole->lw() / 2, table, Mode(0.6f, 0xffffff, true));
++    if (room.image)
++      if (Tex* hole = g.img("IMAGE_TROPHY_HOLE")) g.draw(hole, center - hole->lw() / 2, table, Mode(0.6f, 0xffffff, true));
+     if (Tex* adv = g.img("IMAGE_TROPHY_ADV")) g.draw(adv, center - adv->lw() / 2, table + 22 - adv->lh());
+   }
++  if (!room.image)
++    for (int id = 1; id < 4; id++)
++      if (MainMenu::mantelEarned(app, id))
++        if (Tex* tr = g.img(kRoomTrophy[id].image)) g.draw(tr, room.inset + (float)kRoomTrophy[id].x, (float)kRoomTrophy[id].y);
+ }
+ 
+ void ProgressScreen::drawLayer(Gfx& g) {
+@@ -423,6 +465,7 @@ void ProgressScreen::drawLayer(Gfx& g) {
+   }
+   if (newest < 0 || t > 185) bContinue->x = !wide && newest < 0 ? 400.0f - static_cast<int>(bContinue->w) / 2 : (room.width - bContinue->w) / 2;
+   drawTrophyRoom(g, app, newest, t);
++  if (!room.image) drawGlints(g, room.inset);
+   const PlayerInfo* p = app.curProfile;
+   int cleared = p ? std::min(p->maxStage, 11) : 0;
+   if (p && p->advCompletions > 0) cleared = 11;
+@@ -523,11 +566,49 @@ CreditsScreen::CreditsScreen(App& a) : Screen(a) {
+     else if (p.start != 500) shown = -1;
+     p.shown = shown;
+   }
++  sway.parse("b+-0.05,0.5,0.01,10,+###84eNIL6524?<kHo81}&&L:+<j7C7UX;R3y6<P###4R###>I###FL@:JPT###?P###NX###MH###YO###kA###]S###WM###DT###]D###7H###9;###?J###S+###");
+   a.playMusic("credits");
+ }
+ 
++void CreditsScreen::updatePapers() {
++  const int before = (int)paperDue;
++  paperDue += 0.08;
++  auto unit = [] { return (float)(std::rand() & 0x7fff) / 32767.0f; };
++  for (int i = before; i < (int)paperDue; i++) {
++    Paper q;
++    q.x = (float)(std::rand() % 900 - 100);
++    q.life = std::rand() % 300 + 500;
++    const float r = unit();
++    q.scale = r * 0.3f + 0.4f;
++    q.behind = r < 0.5f;
++    q.rot = unit() * 6.2831853f;
++    const uint32_t v = (uint32_t)(std::rand() % 55 + 200);
++    static const int mix[6][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 1, 1}, {1, 1, 0}, {1, 0, 1}};
++    const int* m = mix[std::rand() % 6];
++    q.tint = (m[0] ? v << 16 : 0) | (m[1] ? v << 8 : 0) | (m[2] ? v : 0);
++    papers.push_back(q);
++  }
++  for (Paper& q : papers) {
++    q.x += sway.eval(std::fmod((float)(total * 0.01) + 3.0f * (float)q.age / (float)q.life, 10.0f));
++    q.age++;
++  }
++  std::erase_if(papers, [](const Paper& q) { return q.age >= q.life; });
++}
++
++void CreditsScreen::drawPapers(Gfx& g, bool behind) {
++  Tex* a = g.img("IMAGE_CREDITS_TICKER1");
++  Tex* b = g.img("IMAGE_CREDITS_TICKER2");
++  for (const Paper& q : papers) {
++    if (q.behind != behind) continue;
++    Tex* t = behind ? (b ? b : a) : (a ? a : b);
++    if (!t) return;
++    g.drawRotCel(t, q.x, (float)((int)(670.0f * (float)q.age / (float)q.life) - 50), (q.age / 10) % std::max(1, t->cols), 0, q.rot, q.scale, q.scale, Mode(1.0f, q.tint));
++  }
++}
++
+ void CreditsScreen::update() {
+   Panel::update();
++  if (total >= 570) updatePapers();
+   if (total == 80) app.playSample("TROPHY_CURTAINS");
+   else if (total == 332) app.playSample("CREDITS_SPOTLIGHT_ON");
+   else if (total == 410) app.playSample("FANFARE");
+@@ -544,17 +625,19 @@ void CreditsScreen::drawLayer(Gfx& g) {
+   g.fill(0, 0, 800, 600, 0x000000);
+   if (Tex* room = g.img("IMAGE_CREDITS_ROOM")) g.draw(room, 0, 0);
+   if (Tex* ped = g.img("IMAGE_CREDITS_PEDISTAL")) g.draw(ped, 84, 528);
++  drawPapers(g, true);
+   const int sh = page < pages.size() ? pages[page].shown : -1;
+   static const char* kTrophy[4] = {"IMAGE_CREDITS_TROPHY_ADV", "IMAGE_CREDITS_TROPHY_ALLCLEAR", "IMAGE_CREDITS_TROPHY_CHAL", "IMAGE_CREDITS_TROPHY_ACE"};
+   static const int kTx[4] = {100, 99, 91, 133}, kTy[4] = {405, 378, 388, 423};
+   if (sh >= 0 && sh < 4) {
+     if (Tex* tr = g.img(kTrophy[sh])) g.draw(tr, (float)kTx[sh], (float)kTy[sh]);
+   } else if (Tex* bust = g.img("IMAGE_CREDITS_BUST")) g.draw(bust, 106, 333);
+-  if (page >= pages.size()) return;
++  if (page >= pages.size()) { drawPapers(g, false); return; }
+   const Page& pg = pages[page];
+   float a = std::min({1.0f, t / 30.0f, (pg.hold - t) / 30.0f});
+   a = std::clamp(a, 0.0f, 1.0f);
+   for (const Line& l : pg.lines) g.drawString(l.font, l.x, l.y, l.text, l.color, a, Align::Center);
++  drawPapers(g, false);
+ }
+ 
+ void CreditsScreen::finish() { app.showMainMenu(); }
 diff --git a/src/ui/replay_ui.cpp b/src/ui/replay_ui.cpp
 index c4e4d6a..53ccb14 100644
 --- a/src/ui/replay_ui.cpp
@@ -1323,6 +2612,43 @@ index a948135..f725ab9 100644
      if (o.setGame) {
        o.setGame(&app, [&](const std::function<bool()>& done) {
          P.last = 0;
+diff --git a/src/ui/screens.h b/src/ui/screens.h
+index 40be9b5..60522ff 100644
+--- a/src/ui/screens.h
++++ b/src/ui/screens.h
+@@ -15,7 +15,7 @@ class LoadingScreen : public Screen {
+  public:
+   explicit LoadingScreen(App& a);
+   const char* name() const override { return "loading"; }
+-  int canvasWidth() const override { return app.consoleCanvasWidth(); }
++  int canvasWidth() const override { return nights && !app.vfs.exists("console/menu/home.png") ? 800 : app.consoleCanvasWidth(); }
+   void update() override;
+   void drawLayer(Gfx& g) override;
+   void drawOverlay(Gfx& g) override;
+@@ -240,6 +240,10 @@ class ProgressScreen : public Screen {
+   void finish();
+   int mode, t = 0, newest = -1, hovered = -1, prevHovered = -1, drumEnd = 0, closing = 0;
+   Button* bContinue;
++  struct Glint { float x = 0, y = 0; int age = 0; };
++  std::vector<Glint> glints;
++  void updateGlints();
++  void drawGlints(Gfx& g, float inset);
+  private:
+   bool fromNightsHub_;
+ };
+@@ -256,6 +260,12 @@ class CreditsScreen : public Screen {
+   struct Line { std::string text, font; uint32_t color = 0xffffff; float x = 0, y = 0; bool centred = true; };
+   struct Page { std::vector<Line> lines; int hold = 200, start = 0, trophy = 0, shown = -1; };
+   std::vector<Page> pages;
++  struct Paper { float x = 0, rot = 0, scale = 1; int age = 0, life = 600; uint32_t tint = 0xffffff; bool behind = false; };
++  std::vector<Paper> papers;
++  double paperDue = 0;
++  SparkCurve sway;
++  void updatePapers();
++  void drawPapers(Gfx& g, bool behind);
+   size_t page = 0;
+   int t = 0, total = 0;
+ };
 diff --git a/src/ui/start.cpp b/src/ui/start.cpp
 index df6340b..7fb38e2 100644
 --- a/src/ui/start.cpp

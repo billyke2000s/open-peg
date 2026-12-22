@@ -119,7 +119,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0040b720	1856	Board::MakeThumbnail	part	editor/screen.cpp:writeThumbnail	Rules, powers and computer player	
 0040be60	368	Board::DrawSaverCountdown	no		Rules, powers and computer player	
 0040bfd0	208	Board::ApplyZoom	yes	render.cpp:draw	Rules, powers and computer player	
-0040c0a0	1168	Board::MakeTitle	no		Rules, powers and computer player	
+0040c0a0	1168	Board::MakeTitle	yes	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	
 0040c530	3360	Board::Draw	part	render.cpp:draw	Rules, powers and computer player	no debug text, end-of-level fade not found
 0040d250	1040	Board::DrawTop	yes	render.cpp:drawZoomFrame	Rules, powers and computer player	
 0040d660	528	Board::UpdateZoom	yes	sim.cpp:updateZoom	Rules, powers and computer player	
@@ -143,7 +143,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0040f150	48	Board::CheatKey	no		Rules, powers and computer player	
 0040f180	16		plumbing		Menus, story and windows	
 0040f190	2352	Board::ShowChallengeProgress	part	ui/screens2.cpp:drawTrophyInfo	Rules, powers and computer player	
-0040fac0	1056	Board::DrawTitle	no		Rules, powers and computer player	
+0040fac0	1056	Board::DrawTitle	part	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	title shows and fades; no trailing copies
 0040fee0	272	Board::CollectEmitters	yes	sim.cpp:addLevel	Rules, powers and computer player	
 0040fff0	32	Board::CheatSound	no		Rules, powers and computer player	
 00410060	112	EditVal::FromText	yes	editor/model.cpp:setPropText	Level editor	
@@ -173,8 +173,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00411580	1968	LevelEditor::Save	yes	editor/screen.cpp:quickSave	Level editor	
 00411d30	80	LevelEditor::Load	yes	editor/screen.cpp:openLevel	Level editor	
 00411d80	320	LevelEditor::NextFile	no		Level editor	
-00411ec0	464	LevelEditor::AutoSave	no		Level editor	
-00412090	1184	LevelEditor::ShowAutoSaves	no		Level editor	
+00411ec0	464	LevelEditor::AutoSave	yes	editor/screen.cpp:autosave	Level editor	
+00412090	1184	LevelEditor::ShowAutoSaves	part	editor/screen.cpp:openAutosave	Level editor	one button steps through them; no list
 00412540	512	LevelEditor::SyncSettings	no		Level editor	
 00412740	352	LevelEditor::Removed	no		Level editor	
 004128a0	48	LevelEditor::RefreshPanels	unsure		Level editor	
@@ -280,7 +280,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0041b210	48	PlayerInfo::CountDuel	unsure		Menus, story and windows	
 0041b240	48	PlayerInfo::LastLevel	yes	ui/app.cpp:incLevel	Menus, story and windows	
 0041b270	480	Profile::CheckTrophies	yes	ui/nights.cpp:mantelEarned	Menus, story and windows	
-0041b450	128	TrophyPicture	part	ui/nights.cpp:drawNights	Menus, story and windows	
+0041b450	128	TrophyPicture	yes	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	
 0041b4d0	128	PlayerInfo::NewStage	part	ui/nights.cpp:ProgressScreen	Menus, story and windows	
 0041b550	112	PlayerInfo::AddDone	unsure		Menus, story and windows	
 0041b5c0	32	PlayerInfo::FirstTime	part	profile.h:setTip	Menus, story and windows	
@@ -956,8 +956,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00460160	800	FloatingText::Sync	unsure		Effects and score display	
 00460480	912	FloatingText::SetText	yes	font.cpp:layoutColored	Effects and score display	
 00460810	64	FloatingText::Wait	yes	effects.cpp:fxText	Effects and score display	
-00460850	224	FloatingText::AddPoint	no		Effects and score display	
-00460930	192	FloatingText::MoveBy	no		Effects and score display	
+00460850	224	FloatingText::AddPoint	part	effects.cpp:advance	Effects and score display	only the move the turn text needs
+00460930	192	FloatingText::MoveBy	part	effects.cpp:advance	Effects and score display	only the move the turn text needs
 004609f0	112	FloatingText::Follow	yes	effects.cpp:advance	Effects and score display	
 00460a60	416	FloatingText::Cache	yes	effects.cpp:fxDrawTexts	Effects and score display	
 00460c00	176	FloatingText::UpdateSize	yes	effects.cpp:advance	Effects and score display	
@@ -984,7 +984,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004627b0	272	ImageMgr::Get	yes	ui/gfx.cpp:img	Effects and score display	
 004628f0	48	ImageMgr::Put	unsure		Effects and score display	
 00462920	48	ImageMgr::Keep	unsure		Effects and score display	
-00462950	64	InterfaceMgr::ShooterX	no		Effects and score display	
+00462950	64	InterfaceMgr::ShooterX	yes	inlevel.cpp:tubeRest	Effects and score display	rest height of the balls in the tube
 00462990	16		plumbing		Menus, story and windows	
 004629a0	16	ImageMgr::Get	yes	render.cpp:img	Effects and score display	
 004629b0	16		plumbing		Menus, story and windows	
@@ -998,20 +998,20 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004634a0	1440		yes	hud.cpp:drawFrame	Effects and score display	
 00463a40	384	InterfaceMgr::Reset	yes	effects.cpp:advance	Effects and score display	
 00463bc0	80	InterfaceMgr::CheckBonus	yes	rules.cpp:feverTally	Effects and score display	
-00463c10	176	InterfaceMgr::FillBalls	no		Effects and score display	
-00463cc0	224	InterfaceMgr::AddBalls	no		Effects and score display	
-00463da0	224	InterfaceMgr::UseBall	no		Effects and score display	
+00463c10	176	InterfaceMgr::FillBalls	yes	inlevel.cpp:tubeTick	Effects and score display	
+00463cc0	224	InterfaceMgr::AddBalls	part	inlevel.cpp:tubeTick	Effects and score display	built; not yet watched on screen
+00463da0	224	InterfaceMgr::UseBall	part	inlevel.cpp:tubeTick	Effects and score display	built; not yet watched on screen
 00463e80	16		plumbing		Menus, story and windows	
 00463e90	112		no		Effects and score display	
 00463f00	16		plumbing		Menus, story and windows	
 00463f10	112		yes	hud.cpp:drawHud	Effects and score display	
 00463f80	112	InterfaceMgr::DrawPower	no		Effects and score display	
-00463ff0	320	InterfaceMgr::ShowBallsLeft	no		Effects and score display	
-00464130	336	InterfaceMgr::DrawScoreLight	no		Effects and score display	
+00463ff0	320	InterfaceMgr::ShowBallsLeft	yes	hud.cpp:drawHud	Effects and score display	
+00464130	336	InterfaceMgr::DrawScoreLight	part	hud.cpp:drawHud	Effects and score display	light changes sides; the start-of-turn blink not yet watched
 00464280	912	InterfaceMgr::DrawScores	part	ui/game_screen.cpp:drawLayer	Effects and score display	no Ace Score title
 00464610	512	InterfaceMgr::DrawAdventureScores	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
 00464810	848	InterfaceMgr::DrawChallengeScores	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
-00464b60	752	InterfaceMgr::DrawDuelScores	part	ui/game_screen.cpp:drawLayer	Effects and score display	both players shown; no light, no blink
+00464b60	752	InterfaceMgr::DrawDuelScores	part	hud.cpp:drawHud	Effects and score display	both players on fixed sides with a light; the blink not yet watched
 00464e50	1104		yes	hud.cpp:drawOrangeMeter	Effects and score display	
 004652a0	688	InterfaceMgr::DrawFreeBallMeter	yes	hud.cpp:drawShotMeter	Effects and score display	
 00465550	16		plumbing		Menus, story and windows	
@@ -1026,7 +1026,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00465d90	320	InterfaceMgr::LoadTopScore	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
 00465ed0	64	InterfaceMgr::SetLevel	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
 00465f10	384	InterfaceMgr::UpdateFreeBallMeter	yes	hud.cpp:shotMeterTick	Effects and score display	
-00466090	1264	InterfaceMgr::UpdateTube	no		Effects and score display	
+00466090	1264	InterfaceMgr::UpdateTube	yes	inlevel.cpp:tubeTick	Effects and score display	
 00466580	80	InterfaceMgr::FinishCount	unsure		Effects and score display	
 004665d0	256	InterfaceMgr::CountScores	yes	rules.cpp:updateScoreDisplay	Effects and score display	
 004666d0	64	InterfaceMgr::ScoreShown	unsure		Effects and score display	
@@ -1065,8 +1065,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0046ace0	192	LogicMgr::EndPowers	yes	rules.cpp:activatePowers	Rules, powers and computer player	
 0046ada0	64	LogicMgr::BallsReady	yes	rules.cpp:beginTurn	Rules, powers and computer player	
 0046ade0	64	LogicMgr::SetDuelMasters	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
-0046ae20	736	LogicMgr::ShowTurnText	no		Rules, powers and computer player	
-0046b100	1216	LogicMgr::ShowTip	no		Rules, powers and computer player	
+0046ae20	736	LogicMgr::ShowTurnText	yes	inlevel.cpp:turnMessage	Rules, powers and computer player	
+0046b100	1216	LogicMgr::ShowTip	part	inlevel.cpp:showTip	Rules, powers and computer player	tips show; the little arrow pictures are not drawn
 0046b5c0	304	LogicMgr::DebugText	no		Rules, powers and computer player	
 0046b6f0	608		yes	rules.cpp:beginTurn	Menus, story and windows	
 0046b950	320	LogicMgr::StartTurn	part	rules.cpp:beginTurn	Rules, powers and computer player	no turn text
@@ -1109,7 +1109,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00471620	1296		yes	sim.cpp:stepBalls	Ball, pegs and physics	
 00471b30	80	LogicMgr::FeverSound	unsure		Rules, powers and computer player	
 00471b80	288		yes	rules.cpp:lookahead	Rules, powers and computer player	
-00471ca0	960		part	rules.cpp:endShot	Rules, powers and computer player	the points x pegs text is not drawn
+00471ca0	960		yes	inlevel.cpp:shotTotals	Rules, powers and computer player	
 00472060	304		yes	rules_powers.cpp:flipFlippers	Rules, powers and computer player	
 00472190	64	LogicMgr::MouseLeave	unsure		Rules, powers and computer player	
 004721d0	112	LogicMgr::MouseMove	part	gunctl.cpp:gunMouse	Rules, powers and computer player	
@@ -1125,10 +1125,10 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004732a0	176	LogicMgr::HideTexts	unsure		Rules, powers and computer player	
 00473350	32	LogicMgr::ClearTexts	unsure		Rules, powers and computer player	
 00473370	288	LogicMgr::LevelShown	part	ui/game_screen.cpp:showStageDialog	Rules, powers and computer player	
-00473490	688	LogicMgr::UpdateLevelStart	no		Rules, powers and computer player	
+00473490	688	LogicMgr::UpdateLevelStart	part	inlevel.cpp:inLevelTick	Rules, powers and computer player	pegs appear one by one; no Duel Rules window
 00473740	80	LogicMgr::UpdateStart	no		Rules, powers and computer player	
 00473790	624	LogicMgr::UpdateAim	yes	effects.cpp:advance	Rules, powers and computer player	
-00473a00	688	LogicMgr::UpdateCpuFlippers	no		Rules, powers and computer player	
+00473a00	688	LogicMgr::UpdateCpuFlippers	yes	ui/game_screen.cpp:aiFlippers	Rules, powers and computer player	
 00473cb0	1552	LogicMgr::TrailSparks	yes	effects.cpp:fxBallTrails	Rules, powers and computer player	
 004742c0	1952	LogicMgr::UpdateBalls	yes	rules.cpp:shotLogic	Rules, powers and computer player	
 00474a60	1472		yes	rules.cpp:endShot	Rules, powers and computer player	
@@ -1152,7 +1152,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00476d60	1088	LogicMgr::UpdateCannon	part	effects.cpp:fxCannonBlast	Rules, powers and computer player	no sparks round a loaded Electrobolt
 004771a0	448	LogicMgr::Update	yes	sim.cpp:stepCore	Rules, powers and computer player	
 00477360	448	LogicMgr::DrawReplay	yes	ui/game_screen.cpp:drawOverlay	Rules, powers and computer player	
-00477520	656	LogicMgr::DrawFlipHelp	no		Rules, powers and computer player	
+00477520	656	LogicMgr::DrawFlipHelp	part	inlevel.cpp:drawFlipHint	Rules, powers and computer player	built; not yet watched on screen
 004777b0	32	LogicMgr::DrawFront	yes	render.cpp:draw	Rules, powers and computer player	
 00477890	48	ProfileMgr::First	yes	profile.cpp:any	Menus, story and windows	
 00477900	464	ProfileMgr::Sync	yes	profile.cpp:serializeUsers	Menus, story and windows	
@@ -1695,7 +1695,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004a2f30	96	Poly::Refresh	yes	physobj.cpp:ensureLines	Ball, pegs and physics	
 004a2f90	528	Poly::DrawFilled	no		Ball, pegs and physics	
 004a31a0	192	Poly::DrawShadow	no		Ball, pegs and physics	
-004a3260	880	Poly::Draw	part	render.cpp:drawObj	Ball, pegs and physics	picture only; no colour fill, no fade
+004a3260	880	Poly::Draw	part	render.cpp:drawObj	Ball, pegs and physics	picture and fade; no colour fill
 004a35d0	400	Poly::Update	yes	sim.cpp:updateObj	Ball, pegs and physics	
 004a3760	112	Poly::StepBack	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
 004a37d0	176	DrawEdge	yes	editor/screen.cpp:poly	Menus, story and windows	
@@ -1961,7 +1961,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004c4db0	80	PopupListWidget::Wheel	unsure		Level editor	
 004c4e00	32	PopupListWidget::KeyChar	unsure		Level editor	
 004c4e80	48	PopupListWidget::Add	unsure		Level editor	
-004c5110	288	ReplayDialog::SetShot	no		Menus, story and windows	
+004c5110	288	ReplayDialog::SetShot	yes	ui/game_screen.cpp:replayShot	Menus, story and windows	
 004c52a0	48	ReplayDialog::Enable	unsure		Menus, story and windows	
 004c52d0	128	ReplayDialog::Resize	yes	ui/game_screen.cpp:layoutReplayPanel	Menus, story and windows	
 004c5350	112	ReplayDialog::Height	unsure		Menus, story and windows	
@@ -1969,7 +1969,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004c53f0	16	ReplayDialog	plumbing		Menus, story and windows	
 004c5400	32	ReplayDialog	plumbing		Menus, story and windows	
 004c5420	48	ReplayDialog::RightDown	no		Menus, story and windows	
-004c5450	368	ReplayDialog::ButtonPressed	part	ui/game_screen.cpp:onButton	Menus, story and windows	no next or previous shot
+004c5450	368	ReplayDialog::ButtonPressed	yes	ui/game_screen.cpp:onButton	Menus, story and windows	
 004c55c0	144	ReplayDialog::Draw	yes	ui/game_screen.cpp:drawReplayHousing	Menus, story and windows	
 004c5650	272	ReplayDialog::DrawNumber	no		Menus, story and windows	
 004c5760	112	ReplayDialog::Update	no		Menus, story and windows	
@@ -2111,8 +2111,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004d0e40	112	StoryScreen::DrawPicture	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
 004d0eb0	192	StoryScreen::DrawFace	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
 004d0f70	192	StoryScreen::DrawText	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
-004d1030	800	StoryScreen::DrawEnding	no		Menus, story and windows	
-004d1350	784	StoryScreen::DrawFlowers	no		Menus, story and windows	
+004d1030	800	StoryScreen::DrawEnding	no		Menus, story and windows	the trial version advert (uses IMAGE_UPSELL_ZEN), not an Adventure ending
+004d1350	784	StoryScreen::DrawFlowers	no		Menus, story and windows	part of the trial version advert
 004d1660	128	StoryScreen::MasterColour	yes	ui/screens2.cpp:charColor	Menus, story and windows	
 004d16e0	304	StoryScreen::CopyScreen	no		Menus, story and windows	
 004d1810	2000	StoryScreen::Draw	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
@@ -2141,11 +2141,11 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004d8700	960	ProgressScreen::Draw	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	no shaking
 004d8ac0	256	ProgressScreen::DrawTop	part	ui/nights.cpp:drawLayer	Menus, story and windows	
 004d8bc0	304	ProgressScreen::UpdateZs	no		Menus, story and windows	
-004d8cf0	720	ProgressScreen::DrawZs	no		Menus, story and windows	
-004d8fc0	704	ProgressScreen::AddZ	no		Menus, story and windows	
+004d8cf0	720	ProgressScreen::DrawZs	yes	ui/nights.cpp:drawGlints	Menus, story and windows	glints on the trophies, not Zs
+004d8fc0	704	ProgressScreen::AddZ	yes	ui/nights.cpp:updateGlints	Menus, story and windows	glints on the trophies, not Zs
 004d9280	112	ProgressScreen::DrawOneMaster	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	no shaking
 004d92f0	352	ProgressScreen::DrawMaster	yes	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	
-004d9450	1120	ProgressScreen::DrawTrophy	no		Menus, story and windows	
+004d9450	1120	ProgressScreen::DrawTrophy	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	trophies stand in place; the award drop is not built
 004d98b0	416	ProgressScreen::MouseDown	part	ui/nights.cpp:input	Menus, story and windows	
 004d9a50	528	ProgressScreen::ButtonPressed	yes	ui/nights.cpp:onButton	Menus, story and windows	
 004d9c60	224	ProgressScreen::DebugNext	no		Menus, story and windows	
@@ -2168,11 +2168,11 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004dce40	1440	CreditsScreen::Draw	part	ui/nights.cpp:drawLayer	Menus, story and windows	
 004dd3e0	32	CreditsScreen	plumbing		Menus, story and windows	
 004dd400	432	CreditsScreen::Update	part	ui/nights.cpp:update	Menus, story and windows	sounds yes; music starts at once, not at tick 700
-004dd5b0	1056	CreditsScreen::UpdateShow	no		Menus, story and windows	
+004dd5b0	1056	CreditsScreen::UpdateShow	yes	ui/nights.cpp:updatePapers	Menus, story and windows	
 004dd9d0	144	CreditsScreen::KeyChar	no		Menus, story and windows	
 004dda60	464	CreditsScreen::MouseDown	part	ui/nights.cpp:input	Menus, story and windows	
 004ddc30	32	CreditsScreen::ButtonPressed	yes	ui/nights.cpp:finish	Menus, story and windows	
-004ddc50	464	CreditsScreen::DrawShow	no		Menus, story and windows	
+004ddc50	464	CreditsScreen::DrawShow	yes	ui/nights.cpp:drawPapers	Menus, story and windows	
 004ddee0	16	PixelText::Restart	no		Effects and score display	
 004de0b0	48	PixelText::SetEdges	no		Effects and score display	
 004de0e0	224	PixelText::AddIn	no		Effects and score display	

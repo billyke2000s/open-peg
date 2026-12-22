@@ -16,7 +16,8 @@ In the game: **Online → Create Room → Open Room**. The page shows a link mad
 
 ## Differences from desktop PegglePort
 
-- Game rules, layout and artwork are PegglePort's own. Two faults in its online matches (`c4a343f`) are fixed here: the launcher was pulled back to the middle while aiming (`src/online/online_match.cpp`), and Zen Shot never started (`src/match.cpp`).
+- Added from the original game's code: the moving ball tube, the level title and pegs popping in, points x pegs totals, turn and last-ball messages, "No Orange" text, the Duel turn light, help tips, the computer using its flippers, trophy room trophies and glints, credits confetti, stepping through a level's shots in Instant Replay, and editor autosaves.
+- Game rules and artwork are PegglePort's own. Two faults in its online matches (`c4a343f`) are fixed here: the launcher was pulled back to the middle while aiming (`src/online/online_match.cpp`), and Zen Shot never started (`src/match.cpp`).
 - Sound is played through the browser's audio clock, and tunes are unpacked once when the game starts.
 - Not possible in a browser: native (non-Lua) mods, mods that use the network, converting PS3 artwork, Discord and Steam features, and finding games on the local network without a room code.
 - The level in progress is saved every two seconds, because a closed tab gives no warning. Full screen switches as soon as it is ticked. Vertical Sync and the PS3 pack are not shown.
