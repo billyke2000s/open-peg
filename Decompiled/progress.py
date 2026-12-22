@@ -290,7 +290,8 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>',
         f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{installed_count} installed files · {archive_count:,} packed entries · {total_bytes:,} bytes · tile area follows file size</text>',
         f'<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">{map_pct:.1f}%</text>',
-        '<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of the map is green, teal or blue</text>',
+        f'<text x="980" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">Game code read or sorted: {100 * (seen["game"] - todo) // max(1, seen["game"])}%</text>',
+        '<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of all game files (art and sound included) read or used so far</text>',
         '<text x="980" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by file size, not whole-game completion</text>',
     ]
     rectangles = layout_install_tree(files, 32, 100, 1176, 610)

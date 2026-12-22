@@ -5,8 +5,9 @@
 <rect width="1240" height="1120" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">82 installed files · 1,261 packed entries · 31,385,190 bytes · tile area follows file size</text>
-<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">40.4%</text>
-<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of the map is green, teal or blue</text>
+<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">41.3%</text>
+<text x="980" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">Game code read or sorted: 100%</text>
+<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of all game files (art and sound included) read or used so far</text>
 <text x="980" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by file size, not whole-game completion</text>
 <rect x="32.00" y="100.00" width="33.56" height="44.28" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/12-3dragon.jp2 · 68,464 bytes · game data, not used by the engine</title></rect>
 <rect x="66.56" y="100.00" width="20.94" height="44.28" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/splork3mask_.gif · 43,467 bytes · used by the browser engine</title></rect>
@@ -134,24 +135,24 @@
 <rect x="32.00" y="221.86" width="26.92" height="42.97" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Masterbadge.jp2 · 53,708 bytes · game data, not used by the engine</title></rect>
 <rect x="59.92" y="221.86" width="23.31" height="42.97" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/acedribbon.jp2 · 46,763 bytes · game data, not used by the engine</title></rect>
 <rect x="32.00" y="265.83" width="51.23" height="18.76" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/blueribbon.jp2 · 45,155 bytes · game data, not used by the engine</title></rect>
-<rect x="84.23" y="221.86" width="39.56" height="21.25" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse2_powerup.jpg · 39,478 bytes · game data, not used by the engine</title></rect>
-<rect x="84.23" y="244.11" width="39.56" height="19.89" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_powerup.jp2 · 37,070 bytes · game data, not used by the engine</title></rect>
+<rect x="84.23" y="221.86" width="39.56" height="21.25" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse2_powerup.jpg · 39,478 bytes · used by the browser engine</title></rect>
+<rect x="84.23" y="244.11" width="39.56" height="19.89" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_powerup.jp2 · 37,070 bytes · used by the browser engine</title></rect>
 <rect x="84.23" y="265.00" width="39.56" height="19.59" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/BOLTSTRIKE3.png · 36,535 bytes · used by the browser engine</title></rect>
-<rect x="32.00" y="285.60" width="24.00" height="30.72" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_score.jp2 · 34,698 bytes · game data, not used by the engine</title></rect>
+<rect x="32.00" y="285.60" width="24.00" height="30.72" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_score.jp2 · 34,698 bytes · used by the browser engine</title></rect>
 <rect x="57.00" y="285.60" width="23.10" height="30.72" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/UEF.jp2 · 33,447 bytes · used by the browser engine</title></rect>
-<rect x="32.00" y="317.31" width="23.70" height="23.32" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse2_score.jpg · 26,281 bytes · game data, not used by the engine</title></rect>
+<rect x="32.00" y="317.31" width="23.70" height="23.32" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse2_score.jpg · 26,281 bytes · used by the browser engine</title></rect>
 <rect x="56.70" y="317.31" width="23.40" height="23.32" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/coinheads.jp2 · 25,965 bytes · game data, not used by the engine</title></rect>
 <rect x="81.11" y="285.60" width="28.85" height="16.75" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/cointails.jp2 · 23,177 bytes · game data, not used by the engine</title></rect>
 <rect x="81.11" y="303.34" width="28.85" height="16.48" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/smoke_.gif · 22,831 bytes · game data, not used by the engine</title></rect>
-<rect x="110.95" y="285.60" width="12.83" height="34.23" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_goal.jpg · 21,317 bytes · game data, not used by the engine</title></rect>
+<rect x="110.95" y="285.60" width="12.83" height="34.23" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_goal.jpg · 21,317 bytes · used by the browser engine</title></rect>
 <rect x="81.11" y="320.83" width="21.65" height="19.81" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/BOLTSTRIKE4.png · 20,615 bytes · game data, not used by the engine</title></rect>
 <rect x="103.75" y="320.83" width="20.03" height="19.81" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/flametrail.gif · 19,142 bytes · game data, not used by the engine</title></rect>
 <rect x="124.78" y="221.86" width="21.71" height="17.88" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/SpookBall_.jpg · 18,761 bytes · used by the browser engine</title></rect>
 <rect x="124.78" y="240.74" width="21.71" height="17.70" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RBucket.jp2 · 18,580 bytes · game data, not used by the engine</title></rect>
-<rect x="147.50" y="221.86" width="20.65" height="17.95" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscore.gif · 17,952 bytes · game data, not used by the engine</title></rect>
-<rect x="147.50" y="240.82" width="20.65" height="17.62" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/FireballFire.gif · 17,640 bytes · game data, not used by the engine</title></rect>
+<rect x="147.50" y="221.86" width="20.65" height="17.95" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscore.gif · 17,952 bytes · used by the browser engine</title></rect>
+<rect x="147.50" y="240.82" width="20.65" height="17.62" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/FireballFire.gif · 17,640 bytes · used by the browser engine</title></rect>
 <rect x="124.78" y="259.44" width="15.70" height="22.61" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/flametrail_.gif · 17,249 bytes · game data, not used by the engine</title></rect>
-<rect x="141.48" y="259.44" width="13.48" height="22.61" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/FireballFire_.gif · 14,952 bytes · game data, not used by the engine</title></rect>
+<rect x="141.48" y="259.44" width="13.48" height="22.61" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/FireballFire_.gif · 14,952 bytes · used by the browser engine</title></rect>
 <rect x="155.96" y="259.44" width="12.18" height="22.61" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/GBucket.jp2 · 13,616 bytes · game data, not used by the engine</title></rect>
 <rect x="169.15" y="221.86" width="22.23" height="12.01" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonus100000.jp2 · 13,221 bytes · used by the browser engine</title></rect>
 <rect x="169.15" y="234.87" width="22.23" height="10.63" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/BBucket.jp2 · 11,823 bytes · game data, not used by the engine</title></rect>
@@ -167,15 +168,15 @@
 <rect x="192.03" y="274.64" width="18.93" height="7.41" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/sparkle_large_red.jpg · 7,333 bytes · game data, not used by the engine</title></rect>
 <rect x="124.78" y="283.05" width="15.97" height="8.71" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/brick.png · 7,206 bytes · used by the browser engine</title></rect>
 <rect x="124.78" y="292.75" width="15.97" height="8.26" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/blueribbon_.jp2 · 6,873 bytes · game data, not used by the engine</title></rect>
-<rect x="141.75" y="283.05" width="7.14" height="17.96" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_blue.jpg · 6,751 bytes · game data, not used by the engine</title></rect>
+<rect x="141.75" y="283.05" width="7.14" height="17.96" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_blue.jpg · 6,751 bytes · used by the browser engine</title></rect>
 <rect x="124.78" y="302.01" width="11.62" height="10.80" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/cornerjimmy.jp2 · 6,517 bytes · game data, not used by the engine</title></rect>
 <rect x="137.41" y="302.01" width="11.48" height="10.80" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/lightningRodOn.png · 6,446 bytes · game data, not used by the engine</title></rect>
 <rect x="149.89" y="283.05" width="8.36" height="14.72" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/lightningRod.png · 6,438 bytes · used by the browser engine</title></rect>
-<rect x="159.25" y="283.05" width="8.36" height="14.72" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_normal.jpg · 6,434 bytes · game data, not used by the engine</title></rect>
+<rect x="159.25" y="283.05" width="8.36" height="14.72" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pulse_normal.jpg · 6,434 bytes · used by the browser engine</title></rect>
 <rect x="149.89" y="298.76" width="8.55" height="14.05" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/PAUSED.gif · 6,287 bytes · game data, not used by the engine</title></rect>
 <rect x="159.44" y="298.76" width="8.17" height="14.05" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/UEFglow.jp2 · 6,034 bytes · game data, not used by the engine</title></rect>
-<rect x="124.78" y="313.81" width="13.99" height="7.71" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscoretop_.gif · 5,711 bytes · game data, not used by the engine</title></rect>
-<rect x="124.78" y="322.52" width="13.99" height="7.46" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_green.jpg · 5,546 bytes · game data, not used by the engine</title></rect>
+<rect x="124.78" y="313.81" width="13.99" height="7.71" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscoretop_.gif · 5,711 bytes · used by the browser engine</title></rect>
+<rect x="124.78" y="322.52" width="13.99" height="7.46" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_green.jpg · 5,546 bytes · used by the browser engine</title></rect>
 <rect x="139.77" y="313.81" width="6.38" height="16.17" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/jimmybubble.gif · 5,543 bytes · game data, not used by the engine</title></rect>
 <rect x="124.78" y="330.98" width="10.28" height="9.65" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ballpeg.jpg · 5,259 bytes · used by the browser engine</title></rect>
 <rect x="136.06" y="330.98" width="10.09" height="9.65" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Masterbadge_.jp2 · 5,168 bytes · game data, not used by the engine</title></rect>
@@ -192,7 +193,7 @@
 <rect x="182.96" y="291.96" width="7.91" height="7.54" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/sparkle_medium.jpg · 3,328 bytes · game data, not used by the engine</title></rect>
 <rect x="168.61" y="300.49" width="11.05" height="5.19" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/MagicHat_.png · 3,265 bytes · used by the browser engine</title></rect>
 <rect x="168.61" y="306.69" width="11.05" height="5.02" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/coinhilight.gif · 3,171 bytes · game data, not used by the engine</title></rect>
-<rect x="180.66" y="300.49" width="10.21" height="5.34" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar.jpg · 3,112 bytes · game data, not used by the engine</title></rect>
+<rect x="180.66" y="300.49" width="10.21" height="5.34" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar.jpg · 3,112 bytes · used by the browser engine</title></rect>
 <rect x="180.66" y="306.84" width="10.21" height="4.86" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/coin_.gif · 2,877 bytes · game data, not used by the engine</title></rect>
 <rect x="191.87" y="283.05" width="9.56" height="4.89" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/PAUSED_.jpg · 2,721 bytes · game data, not used by the engine</title></rect>
 <rect x="191.87" y="288.94" width="9.56" height="4.62" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/DefOuterPeg.gif · 2,595 bytes · game data, not used by the engine</title></rect>
@@ -201,18 +202,18 @@
 <rect x="202.43" y="288.70" width="8.53" height="4.54" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ember.gif · 2,311 bytes · game data, not used by the engine</title></rect>
 <rect x="202.43" y="294.24" width="8.53" height="4.43" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spacebubble.jpg · 2,264 bytes · game data, not used by the engine</title></rect>
 <rect x="191.87" y="299.67" width="4.75" height="8.00" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/coinhilight_.jpg · 2,262 bytes · game data, not used by the engine</title></rect>
-<rect x="197.62" y="299.67" width="4.10" height="8.00" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spaceburst_.jpg · 2,008 bytes · game data, not used by the engine</title></rect>
+<rect x="197.62" y="299.67" width="4.10" height="8.00" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spaceburst_.jpg · 2,008 bytes · used by the browser engine</title></rect>
 <rect x="191.87" y="308.67" width="9.85" height="3.03" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonus5000light.gif · 1,913 bytes · game data, not used by the engine</title></rect>
 <rect x="202.72" y="299.67" width="3.73" height="7.88" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bigball.jpg · 1,837 bytes · game data, not used by the engine</title></rect>
 <rect x="207.44" y="299.67" width="3.51" height="7.88" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/MagicHat.jp2 · 1,754 bytes · used by the browser engine</title></rect>
-<rect x="202.72" y="308.55" width="8.24" height="3.15" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_.jpg · 1,677 bytes · game data, not used by the engine</title></rect>
+<rect x="202.72" y="308.55" width="8.24" height="3.15" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverstar_.jpg · 1,677 bytes · used by the browser engine</title></rect>
 <rect x="168.61" y="312.70" width="7.15" height="3.69" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Pegglow.gif · 1,674 bytes · game data, not used by the engine</title></rect>
 <rect x="168.61" y="317.40" width="7.15" height="3.62" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/DefInnerPeg.gif · 1,646 bytes · game data, not used by the engine</title></rect>
-<rect x="176.76" y="312.70" width="3.01" height="8.31" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pyramidray.jp2 · 1,635 bytes · game data, not used by the engine</title></rect>
-<rect x="168.61" y="322.01" width="5.20" height="4.81" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscoretop.gif · 1,576 bytes · game data, not used by the engine</title></rect>
+<rect x="176.76" y="312.70" width="3.01" height="8.31" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/pyramidray.jp2 · 1,635 bytes · used by the browser engine</title></rect>
+<rect x="168.61" y="322.01" width="5.20" height="4.81" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverscoretop.gif · 1,576 bytes · used by the browser engine</title></rect>
 <rect x="174.81" y="322.01" width="4.96" height="4.81" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverray.jpg · 1,514 bytes · used by the browser engine</title></rect>
-<rect x="180.77" y="312.70" width="5.66" height="3.68" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RainbowChaser.gif · 1,364 bytes · game data, not used by the engine</title></rect>
-<rect x="180.77" y="317.38" width="5.66" height="3.66" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverglowstar.jpg · 1,360 bytes · game data, not used by the engine</title></rect>
+<rect x="180.77" y="312.70" width="5.66" height="3.68" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RainbowChaser.gif · 1,364 bytes · used by the browser engine</title></rect>
+<rect x="180.77" y="317.38" width="5.66" height="3.66" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverglowstar.jpg · 1,360 bytes · used by the browser engine</title></rect>
 <rect x="187.44" y="312.70" width="2.10" height="8.34" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guidehit_.png · 1,266 bytes · used by the browser engine</title></rect>
 <rect x="180.77" y="322.04" width="3.92" height="4.77" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/CatcherGlow_.jpg · 1,244 bytes · game data, not used by the engine</title></rect>
 <rect x="185.70" y="322.04" width="3.84" height="4.77" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/starstreak.gif · 1,222 bytes · game data, not used by the engine</title></rect>
@@ -223,7 +224,7 @@
 <rect x="172.50" y="334.75" width="2.89" height="5.88" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spacehalo.jpg · 1,172 bytes · game data, not used by the engine</title></rect>
 <rect x="176.39" y="334.75" width="2.85" height="5.88" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/tiparrow_.gif · 1,159 bytes · game data, not used by the engine</title></rect>
 <rect x="180.24" y="327.82" width="5.87" height="2.64" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/lightningRodRingBack.png · 1,093 bytes · game data, not used by the engine</title></rect>
-<rect x="180.24" y="331.46" width="5.87" height="2.62" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RainbowChaser_.gif · 1,089 bytes · game data, not used by the engine</title></rect>
+<rect x="180.24" y="331.46" width="5.87" height="2.62" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RainbowChaser_.gif · 1,089 bytes · used by the browser engine</title></rect>
 <rect x="187.11" y="327.82" width="2.42" height="6.26" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonus100000_.gif · 1,087 bytes · used by the browser engine</title></rect>
 <rect x="180.24" y="335.08" width="2.45" height="5.55" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ball.gif · 989 bytes · used by the browser engine</title></rect>
 <rect x="183.69" y="335.08" width="2.44" height="5.55" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/RBucket_.gif · 987 bytes · game data, not used by the engine</title></rect>
@@ -232,13 +233,13 @@
 <rect x="190.53" y="316.49" width="4.86" height="2.75" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/SpookyPoof2_.gif · 962 bytes · game data, not used by the engine</title></rect>
 <rect x="196.39" y="312.70" width="4.62" height="2.78" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonusglow.jpg · 930 bytes · game data, not used by the engine</title></rect>
 <rect x="196.39" y="316.48" width="4.62" height="2.76" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/GBucket_.gif · 924 bytes · game data, not used by the engine</title></rect>
-<rect x="190.53" y="320.24" width="4.88" height="2.51" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Streak.gif · 904 bytes · game data, not used by the engine</title></rect>
+<rect x="190.53" y="320.24" width="4.88" height="2.51" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Streak.gif · 904 bytes · used by the browser engine</title></rect>
 <rect x="190.53" y="323.75" width="4.88" height="2.49" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/fevertrail.gif · 898 bytes · game data, not used by the engine</title></rect>
 <rect x="196.42" y="320.24" width="4.60" height="2.55" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonus25000_.gif · 869 bytes · used by the browser engine</title></rect>
 <rect x="196.42" y="323.79" width="4.60" height="2.45" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/bonus50000_.gif · 845 bytes · used by the browser engine</title></rect>
 <rect x="202.01" y="312.70" width="4.04" height="2.81" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/BLUR_.jpg · 839 bytes · game data, not used by the engine</title></rect>
 <rect x="202.01" y="316.51" width="4.04" height="2.74" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/SpookyPoof1_.gif · 824 bytes · game data, not used by the engine</title></rect>
-<rect x="207.05" y="312.70" width="3.91" height="2.80" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guidepoint.gif · 816 bytes · game data, not used by the engine</title></rect>
+<rect x="207.05" y="312.70" width="3.91" height="2.80" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guidepoint.gif · 816 bytes · used by the browser engine</title></rect>
 <rect x="207.05" y="316.50" width="3.91" height="2.75" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/feverspark.gif · 805 bytes · game data, not used by the engine</title></rect>
 <rect x="202.01" y="320.25" width="4.08" height="2.56" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Flower.gif · 791 bytes · used by the browser engine</title></rect>
 <rect x="202.01" y="323.81" width="4.08" height="2.43" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/tinyblueribbon.gif · 763 bytes · game data, not used by the engine</title></rect>
@@ -256,19 +257,19 @@
 <rect x="199.28" y="334.57" width="1.61" height="3.79" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/YangBall_.jpg · 547 bytes · game data, not used by the engine</title></rect>
 <rect x="196.61" y="339.37" width="4.28" height="1.27" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ballpeg_.gif · 524 bytes · used by the browser engine</title></rect>
 <rect x="201.89" y="327.24" width="3.14" height="1.57" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/FEVERCAM_.gif · 465 bytes · game data, not used by the engine</title></rect>
-<rect x="201.89" y="329.81" width="3.14" height="1.27" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spacestar.jpg · 411 bytes · game data, not used by the engine</title></rect>
+<rect x="201.89" y="329.81" width="3.14" height="1.27" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/spacestar.jpg · 411 bytes · used by the browser engine</title></rect>
 <rect x="206.03" y="327.24" width="0.82" height="3.84" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Bonus-Halo_.gif · 385 bytes · game data, not used by the engine</title></rect>
-<rect x="201.89" y="332.08" width="2.07" height="1.82" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guidearrow.gif · 380 bytes · game data, not used by the engine</title></rect>
+<rect x="201.89" y="332.08" width="2.07" height="1.82" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guidearrow.gif · 380 bytes · used by the browser engine</title></rect>
 <rect x="204.97" y="332.08" width="1.88" height="1.82" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/DefInnerPeg_.gif · 356 bytes · game data, not used by the engine</title></rect>
 <rect x="207.85" y="327.24" width="1.06" height="2.89" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/scoreicon.gif · 351 bytes · game data, not used by the engine</title></rect>
 <rect x="209.91" y="327.24" width="1.05" height="2.89" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Hat.gif · 348 bytes · used by the browser engine</title></rect>
 <rect x="207.85" y="331.13" width="1.09" height="2.78" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/SpookyGhost_.gif · 346 bytes · game data, not used by the engine</title></rect>
 <rect x="209.94" y="331.13" width="1.02" height="2.78" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/powerupicon.gif · 334 bytes · game data, not used by the engine</title></rect>
 <rect x="201.89" y="334.91" width="0.89" height="2.73" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/tinyblueribbon_.gif · 308 bytes · game data, not used by the engine</title></rect>
-<rect x="203.78" y="334.91" width="0.85" height="2.73" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ballshadow_.gif · 302 bytes · game data, not used by the engine</title></rect>
+<rect x="203.78" y="334.91" width="0.85" height="2.73" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ballshadow_.gif · 302 bytes · used by the browser engine</title></rect>
 <rect x="205.63" y="334.91" width="0.85" height="2.73" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/ball_.gif · 302 bytes · used by the browser engine</title></rect>
-<rect x="201.89" y="338.64" width="1.04" height="1.99" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guiderect2.gif · 267 bytes · game data, not used by the engine</title></rect>
-<rect x="203.93" y="338.64" width="0.89" height="1.99" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guiderect.gif · 248 bytes · game data, not used by the engine</title></rect>
+<rect x="201.89" y="338.64" width="1.04" height="1.99" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guiderect2.gif · 267 bytes · used by the browser engine</title></rect>
+<rect x="203.93" y="338.64" width="0.89" height="1.99" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/guiderect.gif · 248 bytes · used by the browser engine</title></rect>
 <rect x="205.82" y="338.64" width="0.65" height="1.99" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/powerupicon_.gif · 216 bytes · game data, not used by the engine</title></rect>
 <rect x="207.47" y="334.91" width="1.34" height="1.04" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/images/game/scoreicon_.gif · 209 bytes · game data, not used by the engine</title></rect>
 <rect x="207.47" y="336.95" width="1.34" height="0.82" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/game/Fireball_.gif · 186 bytes · used by the browser engine</title></rect>
@@ -1024,7 +1025,7 @@
 <rect x="611.13" y="506.48" width="18.70" height="9.20" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/BoardLevelTitleWoosh.ogg · 8,792 bytes · game data, not used by the engine</title></rect>
 <rect x="630.82" y="496.09" width="8.76" height="19.59" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/BoardLevelTitleWooshOut.ogg · 8,792 bytes · game data, not used by the engine</title></rect>
 <rect x="640.58" y="496.09" width="17.85" height="9.66" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/sounds/penalty.ogg · 8,792 bytes · used by the browser engine</title></rect>
-<rect x="640.58" y="506.75" width="17.85" height="8.93" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/guncock.ogg · 8,191 bytes · game data, not used by the engine</title></rect>
+<rect x="640.58" y="506.75" width="17.85" height="8.93" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/sounds/guncock.ogg · 8,191 bytes · used by the browser engine</title></rect>
 <rect x="659.43" y="467.28" width="12.85" height="12.43" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/explode.ogg · 8,139 bytes · game data, not used by the engine</title></rect>
 <rect x="659.43" y="480.71" width="12.85" height="12.21" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/pegspark.ogg · 8,006 bytes · game data, not used by the engine</title></rect>
 <rect x="673.28" y="467.28" width="11.79" height="12.36" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/sounds/aah.ogg · 7,472 bytes · game data, not used by the engine</title></rect>
@@ -1198,8 +1199,8 @@
 <rect x="681.63" y="671.83" width="5.00" height="3.24" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/OverloadMono12.txt · 1,112 bytes · game data, not used by the engine</title></rect>
 <rect x="681.63" y="676.07" width="5.00" height="3.11" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/arcade10_layer0_.gif · 1,078 bytes · game data, not used by the engine</title></rect>
 <rect x="687.63" y="671.83" width="4.67" height="3.25" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/OCRAExtended9fat.txt · 1,055 bytes · game data, not used by the engine</title></rect>
-<rect x="687.63" y="676.08" width="4.67" height="3.09" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/_Overload18.gif · 1,015 bytes · game data, not used by the engine</title></rect>
-<rect x="693.30" y="661.75" width="3.79" height="3.72" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/Overload18.txt · 990 bytes · game data, not used by the engine</title></rect>
+<rect x="687.63" y="676.08" width="4.67" height="3.09" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/fonts/_Overload18.gif · 1,015 bytes · used by the browser engine</title></rect>
+<rect x="693.30" y="661.75" width="3.79" height="3.72" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/fonts/Overload18.txt · 990 bytes · used by the browser engine</title></rect>
 <rect x="693.30" y="666.47" width="3.79" height="3.70" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/Bonk60.txt · 985 bytes · game data, not used by the engine</title></rect>
 <rect x="698.10" y="661.75" width="3.64" height="3.72" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/OCRAExtended9fat.gif · 959 bytes · game data, not used by the engine</title></rect>
 <rect x="698.10" y="666.47" width="3.64" height="3.69" fill="#4a4666" stroke="#171124" stroke-width="1"><title>main.pak/fonts/Overload32.txt · 953 bytes · game data, not used by the engine</title></rect>
@@ -1393,7 +1394,7 @@
 <rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>
 <text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · 73 level files, every byte read</text>
 <rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>
-<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · 313 other files used by the browser engine</text>
+<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · 343 other files used by the browser engine</text>
 <rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>
 <text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game data the engine does not use</text>
 <path d="M660 738V1024" stroke="#514469"/>
