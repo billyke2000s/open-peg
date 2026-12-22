@@ -13,6 +13,16 @@
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
+## The game you can play
+
+![Share of the original Peggle Nights code whose job is done in the browser game, by area](docs/assets/browser-game-status.svg)
+
+[`browser/`](browser/README.md) holds Peggle Deluxe, Nights and Extreme running in a web page, with online rooms. The engine is [PegglePort](https://github.com/mattsumi/peggleport) by mattsumi (MIT), built for the browser here. You need your own copy of the games.
+
+The chart compares it with the original Nights program. Each original function was judged from its description, and it counts only when the place that does its job was found. It is a judgement, not a line by line comparison or a test. [Every verdict is listed](Decompiled/Nights/browser-game.tsv); `tools/nights/browser_game.py` makes the chart.
+
+This is separate from the hand rebuild below, which has its own number.
+
 ## Reverse-engineering status
 
 ![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, showing how much game code has been read](docs/assets/reverse-engineering-status.svg)

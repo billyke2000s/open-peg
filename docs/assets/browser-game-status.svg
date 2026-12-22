@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" role="img" aria-labelledby="t d">
+<title id="t">Peggle Nights: how much of the original is in the browser game</title>
+<desc id="d">77% confirmed present, 6% partly, 10% not confirmed, 8% missing, by code size.</desc>
+<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
+<rect width="1240" height="560" rx="26" fill="url(#g)"/>
+<text x="44" y="50" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">THE GAME YOU CAN PLAY · HOW MUCH OF PEGGLE NIGHTS IS IN IT</text>
+<text x="44" y="78" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13" >PegglePort by mattsumi, running in the browser. Not the hand rebuild: that has its own chart and its own number.</text>
+<text x="1196" y="92" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="64" text-anchor="end" font-weight="700">77%</text>
+<rect x="44.0" y="116" width="882.5" height="34" fill="#43bd84"/>
+<rect x="926.5" y="116" width="69.3" height="34" fill="#a6d98f"/>
+<rect x="995.8" y="116" width="113.0" height="34" fill="#6f7f8f"/>
+<rect x="1108.8" y="116" width="87.2" height="34" fill="#ed6675"/>
+<rect x="44" y="168" width="14" height="14" rx="2" fill="#43bd84"/>
+<text x="66" y="180" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13" >77% confirmed in the game · 1,169 functions</text>
+<rect x="334" y="168" width="14" height="14" rx="2" fill="#a6d98f"/>
+<text x="356" y="180" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13" >6% partly there · 65 functions</text>
+<rect x="624" y="168" width="14" height="14" rx="2" fill="#6f7f8f"/>
+<text x="646" y="180" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13" >10% not confirmed yet · 221 functions</text>
+<rect x="914" y="168" width="14" height="14" rx="2" fill="#ed6675"/>
+<text x="936" y="180" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="13" >8% missing · 162 functions</text>
+<text x="44" y="242" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Ball, pegs and physics</text>
+<rect x="330.0" y="226" width="704.1" height="22" fill="#43bd84"/>
+<rect x="1034.1" y="226" width="0.0" height="22" fill="#a6d98f"/>
+<rect x="1034.1" y="226" width="53.7" height="22" fill="#6f7f8f"/>
+<rect x="1087.8" y="226" width="2.2" height="22" fill="#ed6675"/>
+<text x="1196" y="242" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">93%</text>
+<text x="44" y="280" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Rules, powers and computer player</text>
+<rect x="330.0" y="264" width="613.2" height="22" fill="#43bd84"/>
+<rect x="943.2" y="264" width="57.5" height="22" fill="#a6d98f"/>
+<rect x="1000.7" y="264" width="38.0" height="22" fill="#6f7f8f"/>
+<rect x="1038.7" y="264" width="51.3" height="22" fill="#ed6675"/>
+<text x="1196" y="280" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">81%</text>
+<text x="44" y="318" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Effects and score display</text>
+<rect x="330.0" y="302" width="540.0" height="22" fill="#43bd84"/>
+<rect x="870.0" y="302" width="0.0" height="22" fill="#a6d98f"/>
+<rect x="870.0" y="302" width="192.9" height="22" fill="#6f7f8f"/>
+<rect x="1062.9" y="302" width="27.1" height="22" fill="#ed6675"/>
+<text x="1196" y="318" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">71%</text>
+<text x="44" y="356" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Menus, story and windows</text>
+<rect x="330.0" y="340" width="613.6" height="22" fill="#43bd84"/>
+<rect x="943.6" y="340" width="33.1" height="22" fill="#a6d98f"/>
+<rect x="976.6" y="340" width="59.3" height="22" fill="#6f7f8f"/>
+<rect x="1035.9" y="340" width="54.1" height="22" fill="#ed6675"/>
+<text x="1196" y="356" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">81%</text>
+<text x="44" y="394" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Level editor</text>
+<rect x="330.0" y="378" width="295.5" height="22" fill="#43bd84"/>
+<rect x="625.5" y="378" width="243.3" height="22" fill="#a6d98f"/>
+<rect x="868.7" y="378" width="48.9" height="22" fill="#6f7f8f"/>
+<rect x="917.7" y="378" width="172.3" height="22" fill="#ed6675"/>
+<text x="1196" y="394" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">39%</text>
+<text x="44" y="432" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" >Developer, trial and statistics code</text>
+<rect x="330.0" y="416" width="0.0" height="22" fill="#43bd84"/>
+<rect x="330.0" y="416" width="0.0" height="22" fill="#a6d98f"/>
+<rect x="330.0" y="416" width="33.4" height="22" fill="#6f7f8f"/>
+<rect x="363.4" y="416" width="726.6" height="22" fill="#ed6675"/>
+<text x="1196" y="432" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="15" text-anchor="end" font-weight="700">0%</text>
+<text x="44" y="482" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12" >1,617 original functions, 642,633 bytes, judged one by one from their descriptions. By code size. Only green counts.</text>
+<text x="44" y="502" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="12" >Left out: 569 list, text and memory helpers (63,351 bytes). They are listed in browser-game.tsv.</text>
+<text x="44" y="522" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" >This is a judgement from reading. It is not a line by line comparison and it does not mean 1:1.</text>
+</svg>
