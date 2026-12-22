@@ -65,3 +65,4 @@ Browser checks use Playwright Core and a local Chrome installation; `CHROME_PATH
 | `npm run source-viewer` | Search and navigation in the static pseudocode explorer |
 
 Passing these checks does not prove native gameplay parity. The aiming guide shares browser flight, wall, portal, and peg-contact routines with live shots; power effects, bucket contact, and flipper actions are outside the prediction.
+
