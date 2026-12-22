@@ -258,6 +258,65 @@ index 2a65184..7add0d7 100644
 +#endif
    return exitCode;
  }
+diff --git a/src/match.cpp b/src/match.cpp
+index f40c008..9381b1f 100644
+--- a/src/match.cpp
++++ b/src/match.cpp
+@@ -1,4 +1,5 @@
+ #include "match.h"
++#include "gun.h"
+ #include <algorithm>
+ #include <utility>
+ #include <memory>
+@@ -26,12 +27,21 @@ bool Match::init(std::shared_ptr<const Level> base, std::shared_ptr<const Level>
+   return true;
+ }
+ 
++// The same as a click in a game for one: the launcher points where the shot goes, and Zen Shot looks for its own angle.
++static void shoot(Board& b, float angle) {
++  b.lmAim = Board::clampAngle(angle);
++  gun::setAngle(b.gunState, b.gunAngle, b.gunTarget, b.lmAim, true);
++  if (b.phase == Phase::Aim && b.ballsLeft[b.cur] > 0 && b.pturn[b.cur][Board::P_ZEN] > 0) b.beginZen();
++  else b.fire(angle);
++}
++static bool ready(const Board& b) { return b.phase == Phase::Aim && b.lstate != 10; }
++
+ bool Match::canFire(int player) const {
+   int bi = boardOf(player);
+   if (bi < 0 || bi >= (int)boards.size()) return false;
+   const Board& b = boards[bi];
+   int slot = playerSlot(player);
+-  return b.phase == Phase::Aim && b.cur == slot && b.ballsLeft[slot] > 0 && bs_[bi].pending.empty();
++  return ready(b) && b.cur == slot && b.ballsLeft[slot] > 0 && bs_[bi].pending.empty();
+ }
+ 
+ void Match::submit(const ShotCmd& c) {
+@@ -44,7 +54,7 @@ void Match::tryApply(int bi) {
+   Board& B = boards[bi];
+   BS& S = bs_[bi];
+   while (!S.pending.empty()) {
+-    if (B.phase != Phase::Aim) return;
++    if (!ready(B)) return;
+     ShotCmd c = S.pending.front();
+     int slot = playerSlot(c.player);
+     if (B.cur != slot || B.ballsLeft[slot] <= 0) {
+@@ -61,14 +71,14 @@ void Match::tryApply(int bi) {
+       B.emit = false;
+       rollbacks++;
+       while (B.tick < c.tick) B.step();
+-      B.fire(c.angle);
++      shoot(B, c.angle);
+       S.pending.pop_front();
+       while (B.tick < now) stepBoard(bi);
+       B.emit = true;
+       (void)ga;
+       continue;
+     }
+-    B.fire(c.angle);
++    shoot(B, c.angle);
+     S.pending.pop_front();
+   }
+ }
 diff --git a/src/mods/netapi.cpp b/src/mods/netapi.cpp
 index af3dc17..a47932b 100644
 --- a/src/mods/netapi.cpp
@@ -651,6 +710,19 @@ index 32d25c4..63fbc5e 100644
  bool urlHandlerRegistered(const std::string&, const std::atomic<bool>*) { return false; }
  bool registerUrlHandler(const std::string&, std::string* report, const std::atomic<bool>*) {
    if (report) *report = macInfoPlistSnippet();
+diff --git a/src/online/online_match.cpp b/src/online/online_match.cpp
+index 54212ca..031782e 100644
+--- a/src/online/online_match.cpp
++++ b/src/online/online_match.cpp
+@@ -189,7 +189,7 @@ class OnlineGameScreen : public Screen {
+       if (state_ == Playing) {
+         float aim = Board::clampAngle(vb.aimAt(V2{mx_, my_}) + wheelNudge_);
+         if (match_.canFire(local_)) {
+-          vb.gunTarget = aim;
++          vb.lmAim = aim;  // the launcher turns towards this on every step; gunTarget alone is overwritten
+           if (wantFire_) {
+             ShotCmd c{0, local_, match_.boardOf(local_), aim, vb.tick};
+             match_.submit(c);
 diff --git a/src/online/online_ui.cpp b/src/online/online_ui.cpp
 index 5a02221..587ce83 100644
 --- a/src/online/online_ui.cpp
