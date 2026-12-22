@@ -950,6 +950,38 @@ index 75c8455..e524f05 100644
  };
  
  }
+diff --git a/src/ui/dialogs.cpp b/src/ui/dialogs.cpp
+index 4f9af4c..9305c65 100644
+--- a/src/ui/dialogs.cpp
++++ b/src/ui/dialogs.cpp
+@@ -316,6 +316,9 @@ OptionsDialog::OptionsDialog(App& a, bool fg)
+   fullscreen = mkCheck(3, "Fullscreen", a.settings.fullscreen);
+   cursors = mkCheck(4, "Custom Cursors", a.settings.customCursors);
+   vsync = mkCheck(5, "Vertical Sync", a.settings.vsync);
++#ifdef __EMSCRIPTEN__
++  vsync->visible = false;  // a browser is always in step with the screen
++#endif
+   colorblind = mkCheck(6, "Colorblind Mode", a.curProfile ? a.curProfile->colorblind : false);
+   help = patchButton(7, "Help", "IMAGE_DLG_BUTTON3", 0, 0);
+   if (!fg) {
+@@ -411,6 +414,7 @@ void OptionsDialog::layoutConsole() {
+   }
+   rowY = 230;
+   for (Checkbox* box : {fullscreen, vsync, cursors, colorblind}) {
++    if (!box->visible) continue;
+     box->x = insL;
+     box->y = rowY;
+     box->w = 237;
+@@ -545,6 +549,9 @@ void OptionsDialog::sliderChanged(int id, double v) {
+ void OptionsDialog::checkboxChanged(int id, bool on) {
+   if (id == 4) app.settings.customCursors = on;
+   if (id == 5) app.settings.vsync = on;
++#ifdef __EMSCRIPTEN__
++  if (id == 3 && app.setFullscreenHook) app.setFullscreenHook(on);  // straight away, not only when the menu closes
++#endif
+   app.applySettings();
+ }
+ 
 diff --git a/src/ui/import_dialog.cpp b/src/ui/import_dialog.cpp
 index 91da386..067fbac 100644
 --- a/src/ui/import_dialog.cpp
@@ -983,7 +1015,7 @@ index 91da386..067fbac 100644
  
  void ImportDialog::refreshList() {
 diff --git a/src/ui/mods_screen.cpp b/src/ui/mods_screen.cpp
-index 500c54d..ce8ed67 100644
+index 500c54d..b8c9d05 100644
 --- a/src/ui/mods_screen.cpp
 +++ b/src/ui/mods_screen.cpp
 @@ -1,4 +1,7 @@
@@ -1015,7 +1047,19 @@ index 500c54d..ce8ed67 100644
    wasFocused_ = focused;
    std::string why;
    if (app.modApplyPending() && app.modApplyBlocked(&why)) {
-@@ -374,6 +384,10 @@ void ModsScreen::openFolder() {
+@@ -297,7 +307,11 @@ void ModsScreen::rebuild() {
+   auto labelled = [&](const std::string& label) { return g.textWidth("BUTTON", label) + kButtonPad; };
+   patchButton(0, "Done", "IMAGE_DLG_BUTTON3", 296, 545)->w = 208;
+   const Button* open = sized(patchButton(6000, "Open Folder", "IMAGE_DLG_BUTTON3", 24, 10), labelled("Open Folder"));
++#ifndef __EMSCRIPTEN__
+   sized(patchButton(6002, "PS3 Resource Pack", "IMAGE_DLG_BUTTON3", open->x + open->w + 8, 10), labelled("PS3 Resource Pack"));
++#else
++  (void)open;
++#endif
+   Button* logBtn = sized(patchButton(6001, "Log", "IMAGE_DLG_BUTTON3", 0, 10), labelled("Log"));
+   logBtn->x = 776 - logBtn->w;
+ 
+@@ -374,6 +388,10 @@ void ModsScreen::openFolder() {
    fs::path dir = mods::g_mods ? mods::g_mods->modsDir() : app.userDir / "mods";
    std::error_code ec;
    fs::create_directories(dir, ec);
@@ -1026,7 +1070,7 @@ index 500c54d..ce8ed67 100644
    if (SDL_OpenURL(fileUrl(dir).c_str())) {
      status_ = "Opened " + mods::gameText(pathToUtf8(dir));
      log::info("ui", "opened the mods folder " + pathToUtf8(dir));
-@@ -477,7 +491,11 @@ void ModsScreen::drawLayer(Gfx& g) {
+@@ -477,7 +495,11 @@ void ModsScreen::drawLayer(Gfx& g) {
    g.drawString(kText, 400, 74, "F10 shows the log anywhere", 0xa0b8d8, 1, Align::Center);
    auto* mm = mods::g_mods;
    if (!mm || mm->mods().empty()) {
@@ -1079,20 +1123,22 @@ index c4e4d6a..53ccb14 100644
        doScrollOff();
      } else if (id == 105) {
 diff --git a/src/ui/run.cpp b/src/ui/run.cpp
-index a948135..5a84143 100644
+index a948135..f725ab9 100644
 --- a/src/ui/run.cpp
 +++ b/src/ui/run.cpp
-@@ -23,6 +23,9 @@
+@@ -23,6 +23,11 @@
  #include "render.h"
  #include "ui/screens.h"
  #include "ui/game_screen.h"
 +#ifdef __EMSCRIPTEN__
++#include "ui/dialogs.h"
++#include "ui/session.h"
 +#include "web/web.h"
 +#endif
  
  namespace pp::ui {
  
-@@ -250,6 +253,9 @@ static void advance(Live& L, Pacer& P, uint64_t now) {
+@@ -250,6 +255,9 @@ static void advance(Live& L, Pacer& P, uint64_t now) {
    while (P.acc >= 10.0 && !L.app->wantsQuit()) {
      P.acc -= 10.0;
      L.app->tick();
@@ -1102,12 +1148,55 @@ index a948135..5a84143 100644
      if (L.leftTicks > 0) {
        if (Audio* left = L.window->leftSound()) left->tickMusic();
        if (--L.leftTicks == 0) L.window->dropLeftGame();
-@@ -264,18 +270,25 @@ static void showFrame(Live& L, const Pacer& P) {
+@@ -263,19 +271,68 @@ static void showFrame(Live& L, const Pacer& P) {
+   SDL_RenderPresent(L.ren);
  }
  
++#ifdef __EMSCRIPTEN__
++// A browser tab can be closed at any moment without telling the game, so what the desktop game writes when a level is
++// left is written every two seconds here.
++static void keepProgress(App& app) {
++  static uint64_t next = 0;
++  static Screen* seen = nullptr;
++  static int keptMode = -1;
++  const bool moved = app.screen() != seen;
++  if (!moved && SDL_GetTicks() < next) return;
++  next = SDL_GetTicks() + 2000;
++  seen = app.screen();
++  if (moved) {
++    keptMode = -1;
++    app.saveAll();
++  }
++  if (auto* gs = dynamic_cast<GameScreen*>(seen)) {
++    const GameMode mode = app.gameMode;
++    if (sessionsOf(app).keep(*gs)) keptMode = (int)mode;
++    else if (keptMode == (int)mode) {
++      sessionsOf(app).drop(mode);  // the level is over or was started again
++      keptMode = -1;
++    }
++    app.saveProfile();
++  }
++  web::saveSoon();
++}
++
++// Escape and F11 leave full screen without the game's doing.
++static void followFullscreen(App& app) {
++  const bool on = web::isFullscreen();
++  static bool was = false;
++  if (on == was) return;
++  was = on;
++  app.settings.fullscreen = on;
++  if (auto* d = dynamic_cast<OptionsDialog*>(app.getDialog(D_Options))) d->fullscreen->checked = on;
++}
++#endif
++
  static void paceOnce(Live& L, Pacer& P) {
 +#ifdef __EMSCRIPTEN__
 +  web::nextFrame();
++  if (!L.app->wantsQuit()) {
++    keepProgress(*L.app);
++    followFullscreen(*L.app);
++  }
 +#endif
    pumpEvents(L);
    Busy busy(L);
@@ -1128,7 +1217,31 @@ index a948135..5a84143 100644
  }
  
  static bool redrawWhileResizing(void* userdata, SDL_Event* e) {
-@@ -398,7 +411,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+@@ -364,7 +421,12 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+     app.homeHook = [&](Game g) {
+       if (o.setHome) o.setHome(g);
+     };
++#ifdef __EMSCRIPTEN__
++    app.setFullscreenHook = [](bool on) { web::setFullscreen(on); };
++    app.settings.fullscreen = web::isFullscreen();
++#else
+     app.setFullscreenHook = [&](bool on) { SDL_SetWindowFullscreen(win, on); };
++#endif
+     customCursor = makeCursor(vfs, "images/cursor_pointer", 0, 0);
+     app.showCursorHook = [&](bool custom) { SDL_SetCursor(custom && customCursor ? customCursor : SDL_GetDefaultCursor()); };
+     app.showCursorHook(app.settings.customCursors);
+@@ -375,8 +437,10 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+       app.showCursorHook(app.settings.customCursors);
+       if (old) SDL_DestroyCursor(old);
+     };
++#ifndef __EMSCRIPTEN__
+     if (!freshWindow) app.settings.fullscreen = (SDL_GetWindowFlags(win) & SDL_WINDOW_FULLSCREEN) != 0;
+     else if (app.settings.fullscreen) SDL_SetWindowFullscreen(win, true);
++#endif
+     bool pictureFillsWindow = false;
+     SDL_Surface* picture = window.takePicture(pictureFillsWindow);
+     if (o.start.handOver) {
+@@ -398,7 +462,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
      Pacer P;
      L.pacer = &P;
      L.thread = SDL_GetCurrentThreadID();
@@ -1258,10 +1371,10 @@ index 0000000..09b9fb0
 +}
 diff --git a/src/web/web.cpp b/src/web/web.cpp
 new file mode 100644
-index 0000000..932a7df
+index 0000000..41b3a96
 --- /dev/null
 +++ b/src/web/web.cpp
-@@ -0,0 +1,224 @@
+@@ -0,0 +1,227 @@
 +#include "web/web.h"
 +
 +#include <emscripten.h>
@@ -1454,6 +1567,9 @@ index 0000000..932a7df
 +  ppFrame();
 +}
 +
++void saveSoon() { EM_ASM({ Module.ppSave(); }); }
++void setFullscreen(bool on) { EM_ASM({ Module.ppFullscreen(!!$0); }, on); }
++bool isFullscreen() { return EM_ASM_INT({ return document.fullscreenElement ? 1 : 0; }) != 0; }
 +void leave() { EM_ASM({ Module.ppLeave(); }); }
 +
 +const char* lobbyAddress() {
@@ -1488,10 +1604,10 @@ index 0000000..932a7df
 +}
 diff --git a/src/web/web.h b/src/web/web.h
 new file mode 100644
-index 0000000..1dcb404
+index 0000000..28449d9
 --- /dev/null
 +++ b/src/web/web.h
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,68 @@
 +#pragma once
 +// Browser support. The browser build has one thread, so background jobs run as fibers: each one runs until it
 +// waits, and gets its next turn between frames.
@@ -1541,6 +1657,9 @@ index 0000000..1dcb404
 +// Sound. The page's own clock plays what was rendered ahead, so a slow moment is a short silence and never a buzz.
 +void openSound(void (*render)(void*, float*, int), void* user);
 +void closeSound(void* user);
++void saveSoon();             // the page copies the save files into the browser's storage now
++void setFullscreen(bool on);
++bool isFullscreen();
 +void leave();                // the player quit: the page saves and goes back to the game list
 +void nextFrame();            // wait for the browser to be ready for another picture
 +const char* lobbyAddress();  // the rooms server of the site the game was opened from

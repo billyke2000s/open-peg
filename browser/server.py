@@ -22,6 +22,7 @@ import string
 import struct
 import sys
 import time
+import urllib.request
 from urllib.parse import parse_qs, unquote, urlsplit
 import webbrowser
 
@@ -404,6 +405,14 @@ async def serve(reader, writer):
         writer.close()
 
 
+def already_running(port):
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/gamefiles", timeout=3) as answer:
+            return "games" in json.load(answer)
+    except (OSError, ValueError):
+        return False
+
+
 async def main():
     parser = argparse.ArgumentParser(description="Peggle in the browser")
     parser.add_argument("--port", type=int, default=8000)
@@ -416,7 +425,12 @@ async def main():
             server = await asyncio.start_server(serve, None, port, limit=65536)
             break
         except OSError:
-            print(f"Port {port} is already in use, trying the next one.")
+            if already_running(port):  # always the same address, because browsers keep saves for each address
+                print(f"Peggle is already running at http://localhost:{port}")
+                if not options.no_open:
+                    webbrowser.open(f"http://localhost:{port}")
+                return
+            print(f"Port {port} is in use by something else, trying the next one. Saves made at another port will not show up here.")
     else:
         sys.exit("No free port. Choose one with --port.")
     options.port = port

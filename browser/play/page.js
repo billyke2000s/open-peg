@@ -154,6 +154,12 @@ async function run(sets) {
     print: t => console.log(t), printErr: t => console.warn(t),
     ppGame: game, ppLobby: 'wss://' + location.host + '/lobby',
     ppRoomLink: c => location.origin + '/' + c,
+    ppFullscreen(on) {
+      if (on === !!document.fullscreenElement) return
+      if (!on) return document.exitFullscreen()
+      // The whole page, so that the invite bar and file windows still show. Escape stays the game's own pause key where the browser allows it.
+      document.documentElement.requestFullscreen({navigationUI: 'hide'}).then(() => navigator.keyboard?.lock?.(['Escape'])).catch(e => console.warn('full screen refused', e))
+    },
     ppSoundWants: sound.wants, ppSound: sound.play,
     ppLeave: () => M.FS.syncfs(false, () => { location.href = '/' }),
     ppShowRoom: showRoom, ppCopy: copy, ppChoose: choose, ppDownload: path => give(path), ppFolder: openFolder,
@@ -169,8 +175,13 @@ async function run(sets) {
       FS.mkdirTree(path.slice(0, path.lastIndexOf('/')))
       FS.writeFile(path, bytes, {canOwn: true})
     }
-  let saving = false
-  const save = () => { if (!saving) { saving = true; FS.syncfs(false, e => { saving = false; if (e) console.warn('not saved', e) }) } }
+  let saving = false, again = false
+  const save = () => {
+    if (saving) { again = true; return }
+    saving = true
+    FS.syncfs(false, e => { saving = false; if (e) console.warn('not saved', e); if (again) { again = false; save() } })
+  }
+  M.ppSave = save
   setInterval(save, 4000)
   addEventListener('visibilitychange', () => { if (document.hidden) save() }); addEventListener('pagehide', save)
   const args = ['--game', game.toLowerCase()]
