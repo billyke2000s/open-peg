@@ -146,7 +146,7 @@ function info(s){
 let last=0,acc=0
 function render(){
  const s=playback===null?view.capture(board,Math.min(1,acc)):recording[Math.floor(playback)],o=info(s)
- o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
+ o.live=playback===null;o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
  if(playback!==null)view.write('text','Instant Replay',400,130,{align:'center'})
 }
 function draw(){render()}

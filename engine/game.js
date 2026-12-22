@@ -136,7 +136,7 @@ class Board{
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')})
   this.dress(b);if(this.hat)this.addHat(b)
   this.balllist=[b];this.state='shot';this.ticks=0;this.shotStart=this.left
-  this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire')
+  this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire',{x:b.x,y:b.y})
   return true
  }
  dress(b){Object.assign(b,{age:0,still:0,trail:[],lastBrick:-99,slide:0,slides:0,rimAt:0,rims:0,rimTop:10000,wallAt:0,flip:false,ramp:false,coverHit:false})}
@@ -404,7 +404,7 @@ class Board{
  }
  feverHole(b,h){
   const v=this.cleared&&!this.duel?100000:h.data.score/(this.duel?2:1)
-  this.shotTotal+=v;this.text(num(v),h.x,h.y-50,'ball',{font:'big'});this.emit('fever',{subid:h.data.subid,value:v});this.sound('feverhit')
+  this.shotTotal+=v;this.text(num(v),h.x,h.y-50,'ball',{font:'big'});this.emit('fever',{subid:h.data.subid,value:v,x:h.x,y:h.y});this.sound('feverhit')
   if(b.spooky)this.haunt(b);else this.drop(b)
  }
  lose(b){if(b.spooky)this.haunt(b);else this.drop(b)}

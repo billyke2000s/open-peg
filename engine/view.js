@@ -5,10 +5,11 @@
 const BX=75,BY=40,ROW={1:0,2:1,3:2,4:3}
 // picture, frames and ticks for each frame of the ring that a hit peg gives off (0049e0b0 and resources.xml)
 const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3],4:['pulse_powerup',19,3]}
+const COLOURS=['#ff3030','#ff9a20','#ffe83a','#4dff4d','#40c8ff','#5a6bff','#c050ff','#ff60d0']
 class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.texts=[];this.effects=[];this.confetti=[]
-  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue spinner arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
+  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire spinner arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
  }
  image(path){return this.images[path]??=Object.assign(new Image(),{src:this.folder+'/'+path})}
@@ -21,7 +22,7 @@ class View{
   this.k=this.canvas.width/800
  }
  load(board,name){
-  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.confetti=[];this.letters=[];this.finale=null;this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
+  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.confetti=[];this.letters=[];this.finale=null;this.sparks=[];this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
   for(const b of this.bodies)if(b.data.image)this.art('level-'+b.data.image)
   // drawing order: background, everything else, then the two foreground layers over the ball
   const layer=b=>b.data.background?0:b.data.foreground2?3:b.data.foreground?2:1
@@ -46,7 +47,11 @@ class View{
   else if(e.type==='count')this.finale=0
   if(e.type==='flash')this.flash={colour:e.colour,left:e.times*50-1}
   else if(e.type==='zoom')this.zoom.grow=true
-  if(e.type==='bolt')this.shake=40;else if(e.type==='extreme')this.shake=20
+  if(e.type==='bolt')this.shake=40
+  else if(e.type==='extreme'){this.shake=20;const b=this.lastPeg||{x:325,y:300};this.burst(b.x,b.y,80,150,2)}
+  else if(e.type==='peg'){this.lastPeg=e;if(e.fever)this.burst(e.x,e.y,20,20,1)}
+  else if(e.type==='fever')this.firework(e.x,e.y,e.value>50000?2:e.value>10000?1:0)
+  else if(e.type==='fire')this.dirt(e.x,e.y)
   if(e.type==='text'){
    const old=e.key&&this.texts.find(t=>t.key===e.key);if(old&&!old.fly){old.text=e.text;return}
    this.texts.push({font:'small',colour:'#ffff00',wait:0,life:100,rise:-.1,fade:0,...e,age:-(e.wait||0)})
@@ -67,15 +72,55 @@ class View{
   }
   this.texts=this.texts.filter(t=>t.age<t.life)
   for(const e of this.effects)e.age++
+  for(const p of this.sparks)if(++p.age>0){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g}
+  if(this.sparks.length)this.sparks=this.sparks.filter(p=>p.age<p.life&&p.y<620)
   this.effects=this.effects.filter(e=>e.age<e.life)
   for(const l of this.letters)if(++l.age===15&&l.land)this.shake=Math.max(this.shake,10)
   this.letters=this.letters.filter(l=>l.age<l.life);if(this.finale!==null)this.finale++
   for(const p of this.confetti){p.x+=p.vx+Math.sin(p.s+=.05)*.6;p.y+=p.vy;if(p.y>570)p.y=-10}
  }
+ // ---- sparks, from 0045db10, 0045dda0, 0045e030 and 0045e900. They are drawn live but left out of replays. ----
+ spark(o){if(this.sparks.length<1500)this.sparks.push({age:0,g:.05,...o})}
+ burst(x,y,streaks,dots,power){
+  const R=Math.random
+  for(let i=0;i<streaks;i++){const a=R()*7,v=.75*power+R()*1.25*power,d=R()*10;this.spark({kind:'streak',x:x+d*Math.cos(a),y:y+d*Math.sin(a),vx:v*Math.cos(a),vy:v*Math.sin(a)-1,life:45,colour:COLOURS[Math.floor(R()*COLOURS.length)]})}
+  for(let i=0;i<dots;i++){const a=R()*7,v=.1+R()*2*power,d=R()*20;this.spark({kind:'dot',x:x+d*Math.cos(a),y:y+d*Math.sin(a),vx:v*Math.cos(a),vy:v*Math.sin(a)-1,life:33+R()*45,colour:COLOURS[Math.floor(R()*COLOURS.length)]})}
+ }
+ firework(x,y,size){
+  const R=Math.random,f=[.7,.8,1][size],colours=[['#0066ff','#4444ff','#8888ff'],['#00ff00','#bbff00','#0044ff'],['#ff2200','#cc5515','#88aa30']][size]
+  for(let i=0;i<[160,240,300][size];i++){const a=R()*Math.PI,v=f*7+R()*2-1;this.spark({kind:i%2?'dot':'streak',x:x+60*Math.cos(a),y,vx:v*Math.cos(a)*(.3+R()*.7),vy:-v*Math.sin(a),g:i%2?.075:.05,age:-Math.floor(R()*30),life:70+R()*60,colour:R()<.25?'#ffffff':colours[i%3]})}
+ }
+ dirt(x,y){
+  const R=Math.random
+  for(let i=0;i<40;i++){const a=-R()*Math.PI,v=2+R()*1.5;this.spark({kind:'streak',x:x+R()*10-5,y:y+R()*10-5,vx:v*Math.cos(a),vy:v*Math.sin(a)*.6,g:.1,life:5+R()*30,colour:'#994411'})}
+ }
+ trails(g){ // behind a ball in Fever, a Spooky Ball and a Fireball
+  if(g.state!=='shot')return
+  const R=Math.random
+  for(const b of g.balllist){
+   if(b.wait)continue
+   if(b.spooky)for(let i=0;i<2;i++)this.spark({kind:'star',x:b.x+R()*12-6,y:b.y+R()*12-6,vx:R()*.4-.2,vy:R()*.4-.2,g:0,life:50,colour:'#ffffff'})
+   if(b.fire&&g.time%3===0)this.spark({kind:'flame',x:b.x,y:b.y,vx:0,vy:-.3,g:0,life:60,turn:R()*7,colour:'#ffffff'})
+   if(g.fever){const v=Math.hypot(b.vx,b.vy);b.run=(b.run||0)+v*(g.slow?.rate||1);if(b.run>4){b.run%=4;const c=COLOURS[Math.floor(g.time/8)%COLOURS.length];this.spark({kind:'star',x:b.x,y:b.y,vx:0,vy:0,g:0,life:75,colour:c});this.spark({kind:'dot',x:b.x,y:b.y,vx:R()-.5,vy:R()-.5,life:50,colour:c})}}
+  }
+ }
+ dust(){
+  const c=this.c;if(!this.sparks.length)return
+  c.save();c.globalCompositeOperation='lighter'
+  for(const p of this.sparks){
+   if(p.age<0)continue
+   const left=Math.min(1,(p.life-p.age)/20);c.globalAlpha=Math.max(0,left)
+   if(p.kind==='flame'){const im=this.art('fireballfire'),h=im.naturalHeight/30;c.globalAlpha=.8;c.save();c.globalCompositeOperation='source-over';c.translate(p.x,p.y);c.rotate(p.turn+p.age*.03);if(h)c.drawImage(im,0,Math.min(29,Math.floor(p.age/2))*h,im.naturalWidth,h,-14,-11,28,22);c.restore()}
+   else if(p.kind==='streak'){const im=this.tint('streak',p.colour),v=Math.hypot(p.vx,p.vy),k=Math.min(1.5,.2+v*.2);c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);c.drawImage(im,-1.6,-13*k,3.2,26*k);c.restore()}
+   else{const im=this.tint('spacestar',p.colour),r=p.kind==='star'?12*left:6;c.drawImage(im,p.x-r,p.y-r,2*r,2*r)}
+  }
+  c.restore()
+ }
  // camera zoom (0040d660): grows while one ball is in slow motion, holds 10 ticks, then falls back
  follow(g){
   const z=this.zoom,b=g.balllist[0];if(this.shake>0)this.shake--
   if(this.flash&&--this.flash.left<1)this.flash=null
+  this.trails(g)
   if(b){z.x=b.x+BX;z.y=b.y+BY;if(z.y>400)z.y=Math.min(610,2*z.y-400)}
   if(g.slow&&z.grow){
    if(g.balllist.length<2){z.size+=.02;if(z.size>=1){z.size=1;z.hold=10;z.grow=false}}else z.grow=false
@@ -93,7 +138,7 @@ class View{
  }
  // ---- pieces -----------------------------------------------------------------
  put(im,x,y){if(im.naturalWidth)this.c.drawImage(im,x,y)}
- cell(im,cols,rows,col,row,x,y){const w=im.naturalWidth/cols,h=im.naturalHeight/rows;if(w)this.c.drawImage(im,col*w,row*h,w,h,x,y,w,h)}
+ cell(im,cols,rows,col,row,x,y){const w=im.naturalWidth/cols,h=im.naturalHeight/rows;if(w)this.c.drawImage(im,col*w,row*h,w,h-(row<rows-1?.5:0),x,y,w,h-(row<rows-1?.5:0))}   // stop short of the next picture on the sheet
  say(s,x,y,size,o={}){
   const c=this.c;c.font=(o.weight||900)+' '+size+'px "Trebuchet MS",Verdana,sans-serif';c.textAlign=o.align||'center';c.textBaseline='middle';c.lineJoin='round'
   if(o.line!==0){c.lineWidth=o.line||size/5;c.strokeStyle=o.edge||'#1a0d38';c.strokeText(s,x,y)}
@@ -217,6 +262,7 @@ class View{
   this.under(s)
   for(const i of this.order[1])this.body(s,i)
   if(info.aim)this.aim(info.aim,info.guide,s.powers)
+  if(info.live)this.dust()
   for(const b of s.balls)this.ball(b,s.time)
   for(const i of this.order[2])this.body(s,i)
   for(const i of this.order[3])this.body(s,i)
@@ -263,7 +309,10 @@ class View{
    }
    else if(e.type==='portal'){c.globalAlpha=1-q;c.strokeStyle='#b0f0ff';c.lineWidth=3;for(const [x,y] of [[e.x,e.y],[e.tx,e.ty]]){c.beginPath();c.arc(x,y,24*(1-q)+3,0,7);c.stroke()}}
    else if(e.type==='bolt'){
-    c.globalAlpha=1-q;c.strokeStyle='#cfe8ff';c.shadowColor='#3f6bff';c.shadowBlur=12*this.k;c.lineWidth=2.5;let [x,y]=e.from
+    // the beam is five lightning pictures repeated from the peg to its target below the board (00455ff0)
+    const im=this.art('boltstrike3'),[X,Y]=e.from,dx=e.target.x-X,dy=e.target.y-Y,far=Math.hypot(dx,dy)||1,n=Math.max(1,Math.ceil(far/150)),w=im.naturalWidth/5
+    c.globalAlpha=1-q;if(w){c.save();c.translate(X,Y);c.rotate(Math.atan2(dy,dx)-Math.PI/2);for(let i=0;i<n;i++)c.drawImage(im,Math.floor((e.age/3+i*2)%5)*w,0,w,im.naturalHeight,-w/2,i*far/n,w,far/n);c.restore()}
+    c.strokeStyle='#cfe8ff';c.shadowColor='#3f6bff';c.shadowBlur=12*this.k;c.lineWidth=1.5;let [x,y]=e.from
     for(const [u,v] of e.to){c.beginPath();c.moveTo(x,y);for(let i=1;i<5;i++)c.lineTo(x+(u-x)*i/5+(Math.random()-.5)*12,y+(v-y)*i/5+(Math.random()-.5)*12);c.lineTo(u,v);c.stroke();x=u;y=v}
    }
    c.restore()

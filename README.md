@@ -51,7 +51,7 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | `index.html`, `game.html`, `bootstrap.js`, `modes.js` | Launcher, page and menus for every edition |
 | `engine/` | Nights engine, written from `docs/nights-spec/` |
 | `play.js`, `motion.js`, `portals.js` | Earlier engine, still used by Deluxe and Extreme |
-| `setup.py`, `nights_data.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
+| `setup.py`, `nights_data.py`, `nights_fonts.py`, `build.py`, `catalog.py`, `geometry.py` | Build local browser data from installed game files |
 | `Decompiled/Nights/game.c` | Active Peggle Nights Ghidra pseudocode export |
 | `Decompiled/Nights/functions.tsv`, `review.tsv` | Nights function inventory and Ghidra warnings |
 | `Decompiled/{Deluxe,Extreme}/` | Separate-game reference exports; excluded from active status counts |

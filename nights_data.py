@@ -24,7 +24,8 @@ SKIP = ("at", "ref", "colors", "drawsort", "drawfloat")
 ART = {
     "game": "ballpeg brick ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
             "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
-            "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar",
+            "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar "
+            "streak spacestar fireballfire",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",

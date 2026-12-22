@@ -107,9 +107,10 @@ These were not found, so the values are ours:
 
 - y = 0 for the TLC, TL2, TR2 and TRC pieces, and y = 190 for the top of the ball stack;
 - the soft edge of the Super Guide band and of the glow around bricks;
+- the exact number, colours and paths of sparks. Counts, speeds and lifetimes follow `0045db10`, `0045dda0`, `0045e030` and `0045e900`, but their random parts are simplified;
 - how fast the rainbow grows (one step a tick), its strength, the number and movement of the falling stars, and the end-of-board message;
 - the height of the first line of the Extreme Fever letters (y = 94);
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the sparks, fireworks and rays of Fever, the original lightning, spooky and pyramid effects, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the turning rays of Fever, the ghost, halo and pyramid ray effects, and dialogue pages between stages.

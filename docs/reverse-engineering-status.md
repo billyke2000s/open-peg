@@ -47,7 +47,7 @@ Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruc
 
 ### Behaviour spec and browser engine
 
-[nights-spec](nights-spec/README.md) cites 158 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
+[nights-spec](nights-spec/README.md) cites 161 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
 
 ## Whole-game 1:1 status
 
