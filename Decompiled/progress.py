@@ -358,7 +358,7 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         '<rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>',
         f'<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · {len(engine)} other files used by the browser engine</text>',
         '<rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>',
-        '<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game data the engine does not use</text>',
+        '<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game files not in the HTML version yet</text>',
         '<path d="M660 738V1024" stroke="#514469"/>',
         '<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RAW GHIDRA EXPORT, NOT UNDERSTANDING</text>',
         f'<text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{exported:,} Ghidra outputs / {total_functions:,} functions detected · {failed} detected failures</text>',
@@ -431,7 +431,7 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         lines.append(f"| {name} | {size:,} bytes | Red/not decompiled in this project. |")
     lines.extend([
         "",
-        f"Teal tiles are the {sum(is_level(name) for name, _ in files)} level files, which `level_format.py` reads to the last byte. Blue tiles are {sum(name.lower() in USED and not is_level(name) for name, _ in files)} other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are data the engine does not use. None of these colors measures code decompilation progress.",
+        f"Teal tiles are the {sum(is_level(name) for name, _ in files)} level files, which `level_format.py` reads to the last byte. Blue tiles are {sum(name.lower() in USED and not is_level(name) for name, _ in files)} other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are files of the original game that the HTML version does not use yet, such as credits, trophy room and menu art. None of these colors measures code decompilation progress.",
         "",
         "### How much has been read",
         "",

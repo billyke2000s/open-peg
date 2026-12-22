@@ -17,7 +17,7 @@
 | bass.dll | 92,216 bytes | Red/not decompiled in this project. |
 | j2k-codec.dll | 94,208 bytes | Red/not decompiled in this project. |
 
-Teal tiles are the 73 level files, which `level_format.py` reads to the last byte. Blue tiles are 343 other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are data the engine does not use. None of these colors measures code decompilation progress.
+Teal tiles are the 73 level files, which `level_format.py` reads to the last byte. Blue tiles are 343 other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are files of the original game that the HTML version does not use yet, such as credits, trophy room and menu art. None of these colors measures code decompilation progress.
 
 ### How much has been read
 

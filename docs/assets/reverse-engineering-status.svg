@@ -1396,7 +1396,7 @@
 <rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>
 <text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · 343 other files used by the browser engine</text>
 <rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>
-<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game data the engine does not use</text>
+<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game files not in the HTML version yet</text>
 <path d="M660 738V1024" stroke="#514469"/>
 <text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RAW GHIDRA EXPORT, NOT UNDERSTANDING</text>
 <text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">12,421 Ghidra outputs / 12,421 functions detected · 0 detected failures</text>
