@@ -1,5 +1,7 @@
 # Native analysis instructions
 
+**Before changing any progress number, `progress.py` or `tools/nights/rebuilt.py`, read "STOP: progress number rules" in the root `AGENTS.md`.**
+
 - This directory is an execution-free static analysis export. Do not execute the embedded game image as part of decompilation.
 - `game.c` is Ghidra C-like pseudocode. It is not original source code and may contain incorrect types, names, and control flow.
 - Keep each edition's executable image, function addresses, indexes, and fallback output paired. Never move code between editions based only on a similar name.

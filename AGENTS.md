@@ -1,5 +1,41 @@
 # Agent instructions
 
+## STOP: progress number rules
+
+Billy set these on 22 Dec 2026. The headline went from 100% to 41% to 64% to 100% to 9% because its meaning kept changing, not because work was lost. If you are already part-way through work here, these rules apply to you from now on. Read them before your next commit, and tell Billy about anything you have in progress that breaks them.
+
+**Ask Billy first, and wait for a yes, before you:**
+
+- change what a progress number, colour or label means, or which functions it counts
+- change the big number on the chart, or replace it with a different measure
+- add names to `YES`, `PART` or `DONE` in `tools/nights/rebuilt.py`, or otherwise mark a group of functions as done together
+- edit, loosen or remove any rule in this section
+
+**What the words mean**
+
+- **Read**: the function's own body has been read and it has its own row in `Decompiled/Nights/notes.tsv`. An address mentioned in the spec, a name, a class or a pattern match is not enough. Read does not mean fully understood.
+- **Rebuilt**: the function has been read, the HTML version does its whole job, and you can name the file and function that does it. If any of it is missing, it is partly rebuilt.
+- **Tested**: rebuilt, and a named test compared it with the original game's code or recordings and passed. Record what was covered and every mismatch. A browser-only test does not count.
+- **100%**: every function in scope is both read and rebuilt. Show tested as its own number. Never write 100%, complete, finished or 1:1 for anything less.
+
+**How to count**
+
+- Judge each function separately, never a whole class at once. If you are unsure, it does not count.
+- Partly rebuilt never adds to rebuilt. Always show it separately.
+- Never type a test score by hand. Take it from a run you did, and say which commit it was run on. If the engine has changed since, call the score out of date until it is rerun.
+- Never remove functions from the total to make a percentage rise. List anything left out, with the reason.
+- Whether the level editor counts is not decided. Ask Billy; do not choose for him.
+- When a number moves, say in the commit message what it was, what it is now, and whether the cause was new work, a corrected mistake or a definition Billy approved.
+
+**Known problems with the current chart (commit 209ad79)**
+
+- The 9% is a rough judgement by class name, not a tested result. Do not present it as exact.
+- 123 of the 3,147 functions shown as read have no row in `notes.tsv`, so "100% read" does not meet the rule above.
+- 1,100 functions are marked as not rebuilt, and 669 of those have no class in their name. Many may never have been judged individually.
+- The test scores in `Decompiled/progress.py` are typed in as text.
+
+Do not redesign the chart to fix these unless Billy asks. Report them when they matter.
+
 ## Project identity
 
 Open Peg has two separate deliverables:
