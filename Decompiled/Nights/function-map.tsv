@@ -6308,7 +6308,7 @@ address	bytes_to_next	block	class	class_evidence	read
 0061eea0	112	framework and image or data libraries			
 0061ef10	112	framework and image or data libraries			
 0061ef80	48	framework and image or data libraries			
-0061efb0	80	framework and image or data libraries			
+0061efb0	80	framework and image or data libraries			read
 0061f000	64	framework and image or data libraries			
 0061f040	112	framework and image or data libraries			
 0061f0b0	32	framework and image or data libraries			

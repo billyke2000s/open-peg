@@ -18,11 +18,12 @@ from level_format import read_level
 from pak import read, root
 
 OUT = Path("Nights")
-SKIP = ("at", "ref", "colors", "drawshadow", "drawsort", "drawfloat")
+SKIP = ("at", "ref", "colors", "drawsort", "drawfloat")
 # folder under images/ -> files used by the Nights engine
 ART = {
     "game": "ballpeg brick ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
-            "pegshadow pegglow bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef",
+            "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
+            "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
@@ -45,8 +46,8 @@ def picture(d, name, grid=(1, 1)):
     image, mask = find(d, name), find(d, name, "_")
     if image is None and mask is None:
         raise SystemExit(f"main.pak has no image {name}")
-    if image is None:                      # mask only: a white shape
-        image = Image.new("RGB", mask.size, "white")
+    if image is None:                      # mask only: a white shape, or a black shadow
+        image = Image.new("RGB", mask.size, "black" if name.endswith("shadow") else "white")
     image = image.convert("RGBA")
     if mask is not None:
         mask = mask.convert("L")

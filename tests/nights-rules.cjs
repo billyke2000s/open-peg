@@ -92,3 +92,25 @@ test('whole games end for every Master, alone and in Duel',()=>{
   assert.ok(Number.isFinite(b.score[0])&&b.score[0]%5===0,m+' '+b.score)
  }
 })
+test('last orange with two balls is Multiball Madness, after the rim Kick the Bucket',()=>{
+ for(const two of [true,false]){
+  const b=make(grid(),{bonuses:{'Multiball Madness':[1,1],'Kick the Bucket':[1,1]}});b.fire(-1.5);const ball=b.balllist[0]
+  if(two)b.balllist.push({...ball});else ball.rimAt=5
+  for(const o of b.world.pegs.filter(p=>p.peg.colour===2))b.hit(ball,o,true)
+  assert.deepEqual(b.styles,[two?'Multiball Madness':'Kick the Bucket'])
+ }
+})
+test('the button fires 8 ticks later; the pegs left over vanish after a win',()=>{
+ const b=make();b.aim(-1.5);assert.ok(b.shoot());assert.equal(run(b,()=>b.state==='shot'),8);assert.equal(b.balls[0],9)
+ for(const o of b.world.pegs.filter(p=>p.peg.colour===2))b.hit(b.balllist[0],o,true)
+ assert.ok(b.won);b.balllist=[];run(b,()=>b.state==='over');assert.ok(b.world.pegs.every(p=>!p.on));assert.equal(b.cleared,false)
+})
+test('hidden help: only with few balls left, and only by tiny steps',()=>{
+ assert.deepEqual([[0,0],[0,4],[2,4],[3,4],[4,4],[3,5],[5,30]].map(a=>R.helpBalls(...a)),[6,0,1,2,3,1,3])
+ const b=make(grid(),{help:n=>n<=6,helpSteps:3,balls:6});b.aim(-1.5);const a=b.angle;b.shoot()
+ assert.ok(Math.abs(b.helped-a)<.0031);run(b,()=>b.state==='shot')
+})
+test('oranges flash 140 ticks into a turn, and rings mark the last six at 75',()=>{
+ const b=make(grid(),{orange:5});b.shotsFired=1;for(let i=0;i<140;i++)b.tick()
+ assert.equal(events(b,'ring').length,5);assert.deepEqual(events(b,'flash').map(e=>[e.colour,e.times]),[[2,2]])
+})

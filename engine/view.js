@@ -3,10 +3,12 @@
 ;(function(scope){
 'use strict'
 const BX=75,BY=40,ROW={1:0,2:1,3:2,4:3}
+// picture, frames and ticks for each frame of the ring that a hit peg gives off (0049e0b0 and resources.xml)
+const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3],4:['pulse_powerup',19,3]}
 class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.texts=[];this.effects=[];this.confetti=[]
-  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 spinner arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
+  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup spinner arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
  }
  image(path){return this.images[path]??=Object.assign(new Image(),{src:this.folder+'/'+path})}
  art(n){return this.image('art/'+n+'.png')}
@@ -18,7 +20,7 @@ class View{
   this.k=this.canvas.width/800
  }
  load(board,name){
-  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.confetti=[];this.bodies=board.world.bodies
+  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.confetti=[];this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
   for(const b of this.bodies)if(b.data.image)this.art('level-'+b.data.image)
   // drawing order: background, everything else, then the two foreground layers over the ball
   const layer=b=>b.data.background?0:b.data.foreground2?3:b.data.foreground?2:1
@@ -35,12 +37,16 @@ class View{
   return {at,show,balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),fire:b.fire,spooky:b.spooky,hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.score.slice(),count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),confetti:this.confetti.map(p=>({...p}))}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),confetti:this.confetti.map(p=>({...p})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
+  if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
+  if(e.type==='flash')this.flash={colour:e.colour,left:e.times*50-1}
+  else if(e.type==='zoom')this.zoom.grow=true
+  if(e.type==='bolt')this.shake=40;else if(e.type==='extreme')this.shake=20
   if(e.type==='text'){if(e.key){e.age=this.texts.some(t=>t.key===e.key)?9:0;this.texts=this.texts.filter(t=>t.key!==e.key)}this.texts.push({age:0,...e,life:e.big?130:90})}
   else if(e.type==='peg')this.texts.push({text:e.value.toLocaleString('en-GB'),x:e.x,y:e.y,small:true,age:0,life:50,colour:e.fever?'#ffd23c':undefined})
-  else if(['blast','bolt','portal','pop','flower'].includes(e.type))this.effects.push({...e,age:0,life:{blast:35,bolt:45,portal:25,pop:12,flower:60}[e.type]})
+  else if(['blast','bolt','portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{blast:40,bolt:45,portal:25,flower:100}[e.type]})
   else if(e.type==='extreme')this.confetti=Array.from({length:140},()=>({x:Math.random()*650,y:-Math.random()*560,vx:Math.random()-.5,vy:1+Math.random()*2,h:Math.random()*360,s:Math.random()*6}))
  }
  tick(){
@@ -49,6 +55,25 @@ class View{
   for(const e of this.effects)e.age++
   this.effects=this.effects.filter(e=>e.age<e.life)
   for(const p of this.confetti){p.x+=p.vx+Math.sin(p.s+=.05)*.6;p.y+=p.vy;if(p.y>570)p.y=-10}
+ }
+ // camera zoom (0040d660): grows while one ball is in slow motion, holds 10 ticks, then falls back
+ follow(g){
+  const z=this.zoom,b=g.balllist[0];if(this.shake>0)this.shake--
+  if(this.flash&&--this.flash.left<1)this.flash=null
+  if(b){z.x=b.x+BX;z.y=b.y+BY;if(z.y>400)z.y=Math.min(610,2*z.y-400)}
+  if(g.slow&&z.grow){
+   if(g.balllist.length<2){z.size+=.02;if(z.size>=1){z.size=1;z.hold=10;z.grow=false}}else z.grow=false
+  }else if(z.size>0){
+   if(!g.slow){z.hold=0;z.grow=false;z.size-=.01}else if(z.hold<0)z.size-=g.fever?.003:.01;else z.hold--
+   z.size=Math.max(0,z.size)
+  }
+ }
+ // a picture in another colour; black stays black, for pictures that are added as light
+ tint(name,colour){
+  const im=this.art(name),k=name+colour;if(this.tints?.[k]||!im.naturalWidth)return this.tints?.[k]||im
+  const t=document.createElement('canvas');t.width=im.naturalWidth;t.height=im.naturalHeight;const c=t.getContext('2d')
+  c.drawImage(im,0,0);c.globalCompositeOperation='multiply';c.fillStyle=colour;c.fillRect(0,0,t.width,t.height)
+  c.globalCompositeOperation='destination-in';c.drawImage(im,0,0);(this.tints??={})[k]=t;return t
  }
  // ---- pieces -----------------------------------------------------------------
  put(im,x,y){if(im.naturalWidth)this.c.drawImage(im,x,y)}
@@ -90,12 +115,36 @@ class View{
    const im=this.art('level-'+o.image);c.translate(o.imagedx||0,o.imagedy||0);if(o.imagerot)c.rotate(-o.imagerot);if(o.imagemirror)c.scale(-1,1)
    if(im.naturalWidth)c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)
    if(b.peg&&v>4){c.globalCompositeOperation='lighter';c.globalAlpha=.5;if(im.naturalWidth)c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)}
-  }else if(b.peg)b.kind==='brick'?this.brick(b,v-1):this.c.drawImage(this.art('ballpeg'),0,(v-1)*20,20,20,-10,-10,20,20)
+  }else if(b.peg){
+   this.piece(b,v-1)
+   const f=s.flash&&v<5&&v-1===ROW[s.flash.colour]?s.flash.left%50:0   // 10 ticks dark, 20 up to the lit picture, 20 back
+   if(f>10){c.globalAlpha=f<=30?(f-10)/20:(50-f)/20;this.piece(b,v+3)}
+  }
   else{c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.fillStyle='#'+(o.solidcolor>>>0&0xffffff).toString(16).padStart(6,'0');c.fill()}
   c.restore()
  }
+ piece(b,row){b.kind==='brick'?this.brick(b,row):this.c.drawImage(this.art('ballpeg'),0,row*20,20,20,-10,-10,20,20)}
+ // shadows lie 3 left and 3 down; hit pegs other than blue glow (0049e5d0)
+ under(s){
+  const c=this.c,shadow=this.art('pegshadow'),glow=this.art('pegglow')
+  for(const i of this.order[1]){
+   const v=s.show[i],b=this.bodies[i];if(!v||!b.peg||b.data.image)continue
+   const x=s.at[3*i],y=s.at[3*i+1]
+   if(b.data.drawshadow){
+    if(b.kind!=='brick'){c.globalAlpha=.565;this.put(shadow,x-14,y-8)}
+    else{c.save();c.globalAlpha=.565;c.translate(x-3,y+3);c.rotate(-s.at[3*i+2]);c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.fillStyle='#000';c.fill();c.restore()}
+   }
+   if(v>5){
+    c.save();c.globalCompositeOperation='lighter'
+    if(b.kind!=='brick'){c.globalAlpha=v===6?.5:.62;this.put(glow,x-24,y-24)}
+    else{c.translate(x,y);c.rotate(-s.at[3*i+2]);c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.strokeStyle=c.fillStyle=['','#ff8800','#ff00ff','#00ff00'][v-5];c.lineJoin='round';for(const w of [14,9,5]){c.globalAlpha=.16;c.lineWidth=w;c.stroke()}}
+    c.restore()
+   }
+   c.globalAlpha=1
+  }
+ }
  ball(b,t){
-  const c=this.c
+  const c=this.c;c.globalAlpha=.565;this.put(this.art('ballshadow'),b.x-10,b.y-4);c.globalAlpha=1
   if(b.fire){const im=this.art('fireball');c.save();c.translate(b.x,b.y);c.rotate(t*.05);c.shadowColor='#ff7a18';c.shadowBlur=14*this.k;this.put(im,-12,-12);c.restore()}
   else if(b.spooky){const im=this.art('spookball');this.put(im,b.x-12.5,b.y-12)}
   else this.put(this.art('ball'),b.x-7,b.y-7)
@@ -118,10 +167,15 @@ class View{
   this.fit();const c=this.c,A=n=>this.art(n)
   c.setTransform(this.k,0,0,this.k,0,0);c.clearRect(0,0,800,600);c.fillStyle='#0b0820';c.fillRect(0,0,800,600)
   if(this.background?.naturalWidth)c.drawImage(this.background,0,0,800,600)
-  c.save();c.beginPath();c.rect(68,34,664,566);c.clip();c.translate(BX,BY)
+  c.save();c.beginPath();c.rect(68,34,664,566);c.clip()
+  const z=s.zoom,k=1+(z?.size||0)
+  if(k>1){c.translate(z.x,z.y);c.scale(k,k);c.translate(-z.x,-z.y);if(this.background?.naturalWidth)c.drawImage(this.background,0,0,800,600)}
+  if(s.shake)c.translate(Math.floor(Math.random()*5)-2,Math.floor(Math.random()*5)-2)
+  c.translate(BX,BY)
   for(const i of this.order[0])this.body(s,i)
+  this.under(s)
   for(const i of this.order[1])this.body(s,i)
-  if(info.path)this.path(info.path,info.guide)
+  if(info.aim)this.aim(info.aim,info.guide,s.powers)
   for(const b of s.balls)this.ball(b,s.time)
   for(const i of this.order[2])this.body(s,i)
   for(const i of this.order[3])this.body(s,i)
@@ -132,19 +186,40 @@ class View{
   if(s.wheel)this.spin(s.wheel)
   if(info.banner)this.message(info.banner)
  }
- path(points,guide){
-  const c=this.c;c.save()
-  points.forEach(([x,y],i)=>{if(i%(guide?2:3))return;c.globalAlpha=guide?.95:Math.max(.15,1-i/points.length);c.fillStyle=guide?'#fff7b0':'#fff';c.beginPath();c.arc(x,y,guide?1.9:1.7,0,7);c.fill()})
+ // dots every 4 ticks, an arrow head at the end or a mark at the first touch (00499140), and with Super Guide a band
+ // of light along the rest of the flight (004996a0)
+ aim({path,at,turn,length},guide,powers){
+  const c=this.c,light=powers.Fireball>0?'#903010':powers.ChainLightning>0?'#8c389a':powers.ZenBall>0?'#aaaa60':'#109090'
+  const mark=(name,x,y,a,twice)=>{const im=this.tint(name,light);c.save();c.translate(x,y);c.rotate(a);for(let i=0;i<(twice?2:1);i++)c.drawImage(im,-im.width/2,-im.height/2);c.restore()}
+  c.save();c.globalCompositeOperation='lighter'
+  if(guide){
+   const from=at<0||at>81?81:Math.max(1,at),rest=path.slice(from-1)
+   if(rest.length>1){c.strokeStyle='#aa4020';c.lineCap='round';c.lineJoin='round';for(const w of [14,9,5,2]){c.globalAlpha=.45;c.lineWidth=w;c.beginPath();for(const [x,y] of rest)c.lineTo(x,y);c.stroke()}c.globalAlpha=1}
+  }
+  for(let i=6;;i+=4){
+   const end=i>=length,p=path[i-1]
+   if(at>=0&&(end?at+2:at)<i){const [x,y]=path[at];c.globalCompositeOperation='source-over';mark('guidehit',x,y,turn+Math.PI/2);c.globalCompositeOperation='lighter';mark('guidehit',x,y,turn+Math.PI/2);break}
+   if(!p)break
+   const q=path[i-2]||p,a=Math.atan2(p[1]-q[1],p[0]-q[0]);mark(end?'guidearrow':'guiderect',p[0],p[1],a)
+   if(end)break
+  }
   c.restore()
  }
  extras(s,info){
   const c=this.c
   for(const e of s.effects){
    const q=e.age/e.life;c.save()
-   if(e.type==='blast'){c.globalAlpha=1-q;c.strokeStyle='#ff9cff';c.lineWidth=10*(1-q)+2;c.beginPath();c.arc(e.x,e.y,100*Math.min(1,q*1.8),0,7);c.stroke();c.fillStyle='#d060ff55';c.fill()}
+   if(e.type==='blast'){ // 200 units wide after 10 ticks, then a little more (00457960)
+    const im=this.art('spaceburst'),r=200/128,k=e.age<10?1+e.age/10*(r-1):r+(e.age-10)*.01;c.globalAlpha=.8*Math.min(1,(e.life-e.age)/10)
+    c.translate(e.x,e.y);c.scale(k,k);if(im.naturalWidth)c.drawImage(im,-64,-64)
+   }
+   else if(e.type==='pulse'){
+    const [name,rows,delay]=PULSE[e.colour],im=this.art(name),w=im.naturalWidth,h=im.naturalHeight/rows;c.globalCompositeOperation='lighter';if(w)c.drawImage(im,0,Math.min(rows-1,Math.floor(e.age/delay))*h,w,h,e.x-w/2,e.y-h/2,w,h)
+   }
+   else if(e.type==='flower'){ // 0049e7f0: grows for 10 ticks, shrinks for 10, gone by 100
+    const im=this.art('flower'),a=e.age,k=a<10?.5+a*.15:a<20?1+(20-a)/10:1;c.globalAlpha=a>80?(100-a)/20:1;c.translate(e.x,e.y);c.scale(k,k);if(im.naturalWidth)c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)
+   }
    else if(e.type==='portal'){c.globalAlpha=1-q;c.strokeStyle='#b0f0ff';c.lineWidth=3;for(const [x,y] of [[e.x,e.y],[e.tx,e.ty]]){c.beginPath();c.arc(x,y,24*(1-q)+3,0,7);c.stroke()}}
-   else if(e.type==='pop'){c.globalAlpha=.7*(1-q);c.fillStyle='#fff';c.beginPath();c.arc(e.x,e.y,8+8*q,0,7);c.fill()}
-   else if(e.type==='flower'){c.globalAlpha=1-q;c.strokeStyle='#ffb0f0';c.lineWidth=4;c.beginPath();c.arc(e.x,e.y,20+60*q,0,7);c.stroke()}
    else if(e.type==='bolt'){
     c.globalAlpha=1-q;c.strokeStyle='#cfe8ff';c.shadowColor='#3f6bff';c.shadowBlur=12*this.k;c.lineWidth=2.5;let [x,y]=e.from
     for(const [u,v] of e.to){c.beginPath();c.moveTo(x,y);for(let i=1;i<5;i++)c.lineTo(x+(u-x)*i/5+(Math.random()-.5)*12,y+(v-y)*i/5+(Math.random()-.5)*12);c.lineTo(u,v);c.stroke();x=u;y=v}

@@ -1,6 +1,7 @@
 # Rules and scoring
 
 **Likely** unless marked: read directly in the code, not run. Values from data files or run functions are **Confirmed**.
+Shot score, style shots, the streak and ball awards were run on 500 made-up games ([README](README.md)) and are Confirmed.
 
 ## Peg colours
 
@@ -48,7 +49,7 @@ The travel narrows to 130 with flippers or 200 with the pyramid, and eases back 
 
 ## Style shots
 
-Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely, except where marked Unknown.
+Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confirmed (run), except Shock It to Me and Double Power's name.
 
 | Shot | Single | Duel | Condition |
 | --- | ---: | ---: | --- |
@@ -59,18 +60,18 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 | Extreme Slide | 50,000 | 5,000 | 12 brick hits in one slide. The slide timer depends on speed |
 | Flipper Maniac | 25,000 | 5,000 | 4 pegs, each the first after a flipper touch |
 | Orange Attack | 50,000 | 5,000 | Orange hit in one shot, by number left at the start: 31+ needs 15; 21-30, 10; 16-20, 9; 11-15, 8; 7-10, two fewer than all; 5-6, one fewer |
-| Cool Clear | 50,000 | 5,000 | Every peg cleared |
-| Kick the Bucket | 25,000 | 5,000 | Last orange with two balls in play, or after touching the bucket rim |
-| Lucky Bounce | 25,000 | 2,500 | Caught after an earlier rim touch, with a peg hit |
+| Cool Clear | 50,000 | 5,000 | Every peg cleared, when the first ball has hit at least two pegs itself this shot, one of them orange. Never in a Duel |
+| Kick the Bucket | 25,000 | 5,000 | Last orange by a ball that has touched the bucket rim, unless exactly two balls are in play |
+| Lucky Bounce | 25,000 | 2,500 | Caught more than 150 ticks after its first rim touch, with a peg hit. 50 if it touched the rim again, and 60 or 20 if it has since been above y = 395 |
 | Hot Stuff | 25,000 | 5,000 | Caught after touching the bucket cover with a fireball |
 | Free Ball Frenzy | 100,000 | 10,000 | Second bucket catch in a shot |
 | Free Ball Skills | 5,000 | 2,500 | Caught after hitting exactly one peg, or two hit within 20 ticks of each other and caught within 50 |
-| Mad Skillz / Crazy Mad Skillz | 25,000 / 100,000 | 5,000 / 10,000 | 5th / 10th turn in a row with a peg hit and a bucket catch |
+| Mad Skillz / Crazy Mad Skillz | 25,000 / 100,000 | 5,000 / 10,000 | 5th / every 10th turn in a row in which the **first** ball hit a peg and was caught. Another ball's catch does not count and does not keep the row going |
 | Hat Trick | 10,000 | 2,500 | Caught while wearing the magic hat, with a peg hit |
 | Pyramid Pickup | 10,000 | 5,000 | Caught after touching a pyramid ramp |
 | Eye of the Pyramid | 10,000 | 5,000 | Caught directly with the pyramid active, with a peg hit |
 | Double power | 25,000 | 2,500 | Both greens in one shot. The name depends on the Master |
-| Multiball Madness | 25,000 | 5,000 | Green hit with Multiball after Fever has started, exactly two balls |
+| Multiball Madness | 25,000 | 5,000 | Exactly two balls in play when the last orange is hit, or a green hit with Multiball after Fever has started that makes two |
 | Shock It to Me | 25,000 | 5,000 | An Electrobolt that hits 12 pegs or more (`0046e1ed`) |
 | Bucket Bonus | 0 | 2,500 | Bucket catch in Duel. The nth bucket catch of the board, both players counted together, pays 2,500 x n (`0046f789`) |
 | Mega Shot Bonus | 0 | 2,500 | Passing 25,000, 75,000 or 125,000 in Duel |
@@ -80,7 +81,7 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 - Starts when the last orange is hit, or every peg with `ClearLevel`. The bucket goes and five holes move half a mover cycle: up 60 units, from y = 622 to 562, in 10 ticks (Likely).
 - Holes are centred at x = 65, 197, 325, 452, 578, each 80 x 18, worth 10,000 / 50,000 / 100,000 / 50,000 / 10,000. Between them are round bumpers of radius 37. Confirmed from `_base.dat`.
 - Clearing every peg makes all five worth 100,000. Duel halves the values in the file.
-- Each unused ball pays 10,000, or 5,000 in Duel.
+- Each unused ball pays 10,000, or 5,000 in Duel. The shot score first counts up from 0, in steps of 10, 100, 200, 1,000 or 5,000 a tick that grow with what is left, then the balls follow, one every 10 ticks (`004758b0`).
 - Near the last orange the game looks 4 ticks ahead with a test ball. If it will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`). A green peg that would finish the board with Space Blast or Flower Power counts too.
 - That slow motion holds for 100 ticks, then speeds up by 2% a tick and is back to normal 45 ticks later (`0040e2c0`).
 - Fever then restarts at a tenth, climbs by 0.1% a tick to half speed (`0046f1d0`, `00474a60`). It returns to normal speed once every ball is below y = 400 and moving at 3 a tick or less.
@@ -89,7 +90,8 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Likely
 
 | Finding | Address | Confidence |
 | --- | --- | --- |
-| Hit pegs vanish in the order they were hit, 50 ticks after the shot ends (25 after a Duel shot with no orange). Gap between pegs: `8 - left/10` ticks, kept between 1 and 5 | `00474a60`, `00471ca0` | Likely |
+| Hit pegs vanish in the order they were hit, 50 ticks after the shot ends (25 after a Duel shot with no orange). Gap between pegs: `8 - left/10` ticks, kept between 1 and 5. Once the board is won, the pegs nobody hit vanish as well | `00474a60`, `00471ca0` | Likely |
+| Firing: the ball leaves 8 ticks after the button, with the `guncock` sound at once. Zen Ball and the CPU do not wait | `00476d60` | Likely |
 | Try Bonus: 100,000 on the first try, 50,000 on the second, 25,000 on the third, then nothing. Adventure only | `00476b70` | Confirmed (run) |
 | Efficiency Bonus for finishing Adventure: `(50 - retries) x 200,000`, never below 100,000 | `0041b190` | Likely |
 | Ace score: third column of `stages.cfg`. Reaching it exactly is enough | `0046be60` | Confirmed from the file / comparison Likely |

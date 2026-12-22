@@ -36,7 +36,7 @@ Ten tunes, `01.mo3` to `10.mo3`. Each has exactly six patterns of 64 rows, and e
 
 ## Camera zoom
 
-Read in full in `0040d660` and `0040bfd0`; the browser engine does not use it yet.
+From `0040d660` and `0040bfd0`.
 
 - The picture is drawn at (1 + zoom) times its size around a centre point. Zoom runs from 0 to 1, so 2x at most.
 - The centre is the first ball in play, on the screen. Below y = 400 the point moves down twice as fast: `y + (y - 400)`, 610 at most.
@@ -46,7 +46,7 @@ Read in full in `0040d660` and `0040bfd0`; the browser engine does not use it ye
 
 ## Screen shake
 
-`0040c530`: while a shake runs, the board is drawn up to 2 units off in each direction, picked again every frame, or up to 1 unit for a weak shake. A Fireball blast shakes for 20 ticks (`0045db10`), a landing Fever word for 10 (`0045c2c0`).
+`0040c530`: while a shake runs, the board is drawn up to 2 units off in each direction, picked again every frame, or up to 1 unit for a weak shake. The explosion at the last peg shakes for 20 ticks (`0045db10`), an Electrobolt for 40 (`0046d290`), a landing Fever word for 10 (`0045c2c0`).
 
 ## Peg flashes and help tips
 
@@ -56,16 +56,37 @@ Likely, from `00473790` and `0046b100`.
 - The colour is normally orange, but only when 10 or fewer oranges are left. While the player's furthest level is still one of the first two, the first flash is orange whatever the number.
 - On the newest level a player has reached, the first flash instead shows greens on the third level and on the first level of stages 2 to 6, and the purple peg on the fourth level.
 - 75 ticks into a turn with 6 or fewer oranges left, each remaining orange blinks.
+- A flash is 10 ticks dark, 20 ticks fading to the lit picture and 20 back (`0049e1b0`, `0061efb0`). It comes twice, or five times on a player's first two boards and when it points out greens or the purple peg.
+- The mark on the last oranges is the same ring as an orange hit gives off.
 - Help tips appear once for each player, at most one a turn, and never in a Duel or for a CPU player. They are checked in this order: first bucket catch, first free ball for points, first coin flip, 4 balls left, 10 or fewer oranges in Adventure stage 1 level 1, Super Guide, and aiming with the mouse.
+
+## Pegs
+
+Likely, from `00493f10`, `00497740` and `0049e0b0` to `0049e7f0`.
+
+- A peg marked `drawshadow` has a black shadow at 56% (0x90), 3 left and 3 down.
+- Hit pegs other than blue glow: `pegglow` at 50% for orange and 62% for purple and green, added as light. Bricks use a wider outline in FF8800, FF00FF or 00FF00.
+- A hit starts a ring once: `pulse_normal`, `pulse_goal`, `pulse_score` or `pulse_powerup` for blue, orange, purple and green, at the frame rate in `resources.xml`.
+- Flower Power puts a flower on each peg it hits. It grows for 10 ticks, shrinks for 10 and is gone by 100.
+- Space Blast's burst is 200 units wide after 10 ticks (`00457960`).
+
+## Aiming line
+
+Likely, from `004981c0`, `00499140`, `00499d00` and `004996a0`.
+
+- The game flies a test ball for up to 200 ticks through a board that stands still, up to the first touch. With Super Guide it goes on for 140 more ticks or to the second touch, or only 5 more if the first thing touched moves.
+- Dots (`guiderect`) stand every 4 ticks from tick 6, for 40 ticks, or 80 with Super Guide. The last is an arrow head. If the ball touches something earlier, a round mark (`guidehit`) ends the line there.
+- The colour is 109090, 903010 with Fireball, 8C389A with Electrobolt and AAAA60 with Zen Ball.
+- With Super Guide a band of light, 14 units wide in AA4020, follows the rest of the flight.
 
 ## Estimates in the engine
 
 These were not found, so the values are ours:
 
 - y = 0 for the TLC, TL2, TR2 and TRC pieces, and y = 190 for the top of the ball stack;
-- the length of the normal and Super Guide aiming lines;
-- all fonts, floating texts, glows, confetti, the Fever background and the end-of-board message;
+- the soft edge of the Super Guide band and of the glow around bricks;
+- all fonts, floating texts, confetti, the Fever background and the end-of-board message;
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the camera zoom and shake above, the original fonts, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the Extreme Fever word and rays, the original lightning, spooky and pyramid effects, the original fonts, and dialogue pages between stages.

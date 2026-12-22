@@ -37,6 +37,7 @@ function start(){
   covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
   masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
+  progress:mode==='Adventure'?level.selectedIndex:player.completed?99:player.stage||0,newest:mode==='Adventure'&&!player.completed&&level.selectedIndex===(player.stage||0),
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
   sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0]
@@ -106,15 +107,18 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>{if(e.code==='Space'&&board&&!lobby.open)board.release()})
 level.onchange=()=>{if(mode==='Challenge')route[0]=level.value;restartRun();level.blur()}
 reset.onclick=()=>{if(mode==='Adventure'&&!end&&board.state!=='over'&&board.score[0]+board.hits>0){player.tries=(player.tries||0)+1;player.retries=(player.retries||0)+1;save()}restartRun();reset.blur()}
-// ---- the aiming line: the real flight, run ahead in a copy of the board ---------------
+// ---- the aiming line: a test flight in a still copy of the board (004981c0) -----------------
+// `at` is the tick of the first touch. With Super Guide the flight goes on for 140 ticks, or 5 if the first touch moves.
 function preview(){
  if(!mine()||playback!==null)return null
- const guide=board.has('Guide'),w=board.world.clone(),b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),{fire:board.has('Fireball')}),path=[];let hits=0,pegs=new Set()
- for(let i=0;i<(guide?700:40)&&b.y<560;i++){
-  w.move();NightsPhysics.tick(b,w.solid,o=>{hits++;if(o.peg)pegs.add(o)},NightsPhysics.GRAVITY*board.o.gravity);path.push([b.x,b.y])
-  if(guide?pegs.size>1:hits)break
+ const guide=board.has('Guide'),bodies=board.world.solid,g=NightsPhysics.GRAVITY*board.o.gravity,path=[]
+ const b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),{fire:board.has('Fireball')})
+ let at=-1,turn=0,more=guide?140:1
+ for(let i=0;i<200&&b.y<540&&more>0;i++){
+  const was=[b.vx,b.vy];let hits=0;NightsPhysics.tick(b,bodies,o=>{hits++;if(o.mover&&o.canmove)more=Math.min(more,5)},g);path.push([b.x,b.y])
+  if(at>=0){more--;if(hits)break}else if(hits){at=i;turn=Math.atan2(was[1],was[0])}
  }
- return path
+ return {path,at,turn,length:guide?80:40}
 }
 // ---- main loop: 100 ticks a second, less during slow motion ------------------------
 function tick(){
@@ -141,7 +145,7 @@ function info(s){
 let last=0,acc=0
 function render(){
  const s=playback===null?view.capture(board,Math.min(1,acc)):recording[Math.floor(playback)],o=info(s)
- o.path=preview();o.guide=board.has('Guide');view.draw(s,o)
+ o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
  if(playback!==null)view.say('REPLAY',400,130,22,{colour:'#9fe8ff'})
 }
 function draw(){render()}
@@ -151,7 +155,7 @@ function frame(now){
  if(lobby.open)return
  if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
  else{
-  acc+=dt*100*board.speed;for(let i=dt*100;i>0;i--)view.tick()
+  acc+=dt*100*board.speed;for(let i=dt*100;i>0;i--){view.tick();view.follow(board)}
   while(acc>=1){acc--;tick()}
   sync()
  }

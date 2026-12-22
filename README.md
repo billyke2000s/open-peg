@@ -77,7 +77,7 @@ npm run smoke
 npm run source-viewer
 ```
 
-These exercise browser implementation paths. They do not establish parity with the Windows executables. For Nights, the ball, bricks, movers, three powers and the aim were compared with the native functions; the results and what was not compared are in [docs/nights-spec](docs/nights-spec/README.md). Deluxe and Extreme remain approximate throughout. See [docs/browser-port.md](docs/browser-port.md).
+These exercise browser implementation paths. They do not establish parity with the Windows executables. For Nights, the ball, bricks, movers, three powers, the aim, scoring, style shots and CPU choices were compared with the native functions; the results and what was not compared are in [docs/nights-spec](docs/nights-spec/README.md). Deluxe and Extreme remain approximate throughout. See [docs/browser-port.md](docs/browser-port.md).
 
 ## Project status
 

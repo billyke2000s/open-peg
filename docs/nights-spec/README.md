@@ -33,17 +33,24 @@ is never started and no Windows API runs.
 | Space Blast, Flower Power: 366 runs each on 61 boards (`compare_powers.mjs`) | 366 of 366 each, same pegs in the same order |
 | Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
+| Scoring, balls, streak and 21 style shots: 500 made-up games, alone and in Duel (`compare_rules.mjs`) | 22,408 of 22,408 contacts give the same shot score, sum, hits, style points, balls, streak and pegs left |
+| CPU: points for a test shot (`compare_cpu.mjs`) | 5,059 of 5,059 contacts |
+| CPU: which finished shot it picks, and its aiming error | 4,000 of 4,000 choices |
+| CPU and Zen Ball: the angles tried, on 240 boards | 10,329 of 10,329 within 0.000002 rad. For 42 Electrobolt boards only the number of tries and their delays were compared |
+| CPU flipper timing (`compare_misc.mjs`) | 119,700 of 119,700 ticks |
+| Two balls meeting | 2,000 of 2,000 |
+| Magic Hat flight | 7,200 of 7,200 ticks |
 | Aim limit, multiplier, board unlocks, flipper swing, Lucky Spin wheel, Try Bonus (`check_rules.py`) | Match the spec |
 
 The mover, brick and ball rows use the reference model in `physics-model.mjs`. `compare_engine.mjs` repeats the brick and ball
-rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The power rows use `engine/powers.js`.
+rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
-**Not compared with native code:** scoring order, style shots, turn flow, CPU and Zen choices, Fever timing, the hat, flippers, ball-to-ball hits and everything on
-[screen.md](screen.md). They follow the spec, and `npm run nights` checks that they do.
+**Not compared with native code:** the order of a whole turn, Fever timing, a ball on a moving flipper, which pegs the hat reaches, CPU test shots that set off
+Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, and everything on [screen.md](screen.md). They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no
-flippers. The power runs use peg colours drawn by the test, and peg positions at the start of the board. It has not been compared with a recording of the running game. Over a whole flight tiny rounding
+flippers. The rule and CPU runs use made-up contacts and made-up finished shots, handed to the game's own functions with sound, text and effects cut off; the running game may never produce some of them. Shock It to Me was not run, and Crazy Mad Skillz came up once. The power runs use peg colours drawn by the test, and peg positions at the start of the board. It has not been compared with a recording of the running game. Over a whole flight tiny rounding
 differences grow, so a model that matches each tick can still end elsewhere: 204 of 488 flights stayed
 within 1 unit from launch to exit.
 
@@ -57,4 +64,10 @@ node tools/nights/compare_engine.mjs C:\temp\peggle
 python tools/nights/check_rules.py
 python tools/nights/record_powers.py C:\temp\peggle
 node tools/nights/compare_powers.mjs C:\temp\peggle
+python tools/nights/record_rules.py C:\temp\peggle 500   # about 4 minutes
+node tools/nights/compare_rules.mjs C:\temp\peggle
+python tools/nights/record_cpu.py C:\temp\peggle
+node tools/nights/compare_cpu.mjs C:\temp\peggle
+python tools/nights/record_misc.py C:\temp\peggle
+node tools/nights/compare_misc.mjs C:\temp\peggle
 ```

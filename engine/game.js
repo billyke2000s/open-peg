@@ -154,13 +154,25 @@ class Board{
   case 'aim':
    if(this.launching){if(--this.launching===0)this.fire(this.helped??this.angle)}
    else if(this.o.cpu[this.player])this.think()
-   break
+   this.remind();break
   case 'zen':this.meditate();break
   case 'shot':this.shot();break
   case 'clear':this.clear();break
   case 'tally':this.tally();break
   case 'spin':this.spin();break
   }
+ }
+ // while aiming, one colour of peg flashes, and later the last few oranges are ringed
+ remind(){
+  const first=!this.shotsFired,{progress:n=99,newest=false}=this.o
+  if(first&&this.ticks===50||!first&&this.ticks===140){
+   let colour=ORANGE,times=2
+   if(newest&&first&&(n===2||n>0&&n<26&&n%5===0)){colour=GREEN;times=5}
+   else if(newest&&first&&n===3){colour=PURPLE;times=5}
+   else{if(n<2)times=5;if(this.left>10&&(n>1||!first))colour=0}
+   if(colour)this.emit('flash',{colour,times})
+  }
+  if(this.ticks===75&&this.left<7)for(const b of this.world.pegs)if(b.on&&!b.peg.hit&&b.peg.colour===ORANGE)this.emit('ring',{x:b.x,y:b.y,colour:ORANGE})
  }
  ease(){for(const id of ['rims','ramps','cover'])for(const b of [...this.parts[id],...(id==='rims'?[this.parts.bucket]:[])]){const m=b?.mover;if(m&&m.type===2&&m.radius!==this.travel)m.radius+=Math.sign(this.travel-m.radius)}}
  crumble(){for(const b of this.world.pegs){const p=b.peg;if(p.crumble&&p.touches>=3&&b.on&&++p.touches>=100)b.on=b.visible=false}}
@@ -310,7 +322,7 @@ class Board{
    this.balllist.push(n);this.sound('powerup_multiball');break
   }
   case 'SpaceBlast':this.sound('powerup_spaceblast');this.emit('blast',{x:o.x,y:o.y});this.many(W.spaceBlast(o,this.targets(o)),b);break
-  case 'FlowerPower':this.sound('powerup_flowerpower2');this.emit('flower',{x:o.x,y:o.y});this.many(W.flowerPower(o,this.targets(o)),b);break
+  case 'FlowerPower':this.sound('powerup_flowerpower2');{const list=W.flowerPower(o,this.targets(o));for(const q of list)this.emit('flower',{x:q.x,y:q.y});this.many(list,b)}break
   case 'SpookyBall':b.spooky=true;p.SpookyBall=(p.SpookyBall||0)+1;this.shape();this.sound('powerup_spooky1');break
   case 'LuckySpin':this.startSpin(b,o);break
   }
@@ -404,7 +416,7 @@ class Board{
   for(const b of this.balllist){
    if(b.wait)continue
    const q={x:b.x,y:b.y,vx:b.vx,vy:b.vy}
-   for(let i=0;i<4;i++){q.vy+=P.GRAVITY;q.x+=q.vx;q.y+=q.vy;for(const o of near)if(touches(q.x,q.y,16,o)){this.slow={rate:.1,hold:100};this.sound('timpaniroll');return}}
+   for(let i=0;i<4;i++){q.vy+=P.GRAVITY;q.x+=q.vx;q.y+=q.vy;for(const o of near)if(touches(q.x,q.y,16,o)){this.slow={rate:.1,hold:100};this.emit('zoom');this.sound('timpaniroll');return}}
   }
  }
  finishes(q){
@@ -430,7 +442,7 @@ class Board{
    if(b.mover&&b.visible){b.mover={...b.mover,type:-11,anchor:[b.x,b.y],at:[b.x,b.y],radius:100,radius2:100,time:20,phase:0,offset:0};b.ticks=0;b.canmove=true;b.run=10}
   }
   for(const b of this.parts.fever){b.on=b.visible=true;b.playTo(.5)}
-  this.sound('extremefever2');this.emit('extreme')
+  this.sound('extremefever2');this.emit('extreme');this.emit('zoom')
  }
  // ---- after the shot ----------------------------------------------------
  endShot(){

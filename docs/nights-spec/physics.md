@@ -69,7 +69,7 @@ A moving object's speed is how far its mover travelled this tick. Of two objects
 
 Confirmed by the ball test, except flippers and `maxbouncevel`, which are Likely.
 
-**Balls against balls** (`00492ab0`): equal masses, 0.95 of the closing speed exchanged. Likely.
+**Balls against balls** (`00492ab0`): equal masses, touching at 11.99 units. 0.95 of the speed between them along the line is swapped, even when they are already moving apart. Each ball then backs off half the overlap. Confirmed (run).
 
 ## Pegs during a shot
 

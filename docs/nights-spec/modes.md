@@ -28,11 +28,11 @@ A Random Powerup is an even pick from the Masters met so far, up to the 11th and
 
 ### Magic Hat (`004926d0`, `00493950`)
 
-Likely. The hat is a second ball-like object of **radius 20** that takes no part in bounces and hits every peg it touches. A follow point moves a quarter of the way to the ball each tick, and never sits lower than 2 units below it. The hat is 21 units above that point. It starts 200 units to the side nearer the middle and 200 above.
+Flight Confirmed (run), the rest Likely. The hat is a second ball-like object of **radius 20** that takes no part in bounces and hits every peg it touches. A follow point moves a quarter of the way to the ball each tick, and never sits lower than 2 units below it. The hat is 21 units above that point. It starts 200 units to the side nearer the middle and 200 above.
 
 ### Zen Ball (`004766a0`, `00476ba0`, `0044dda0`)
 
-Likely. It simulates the player's own angle and 120 steps of 0.001 rad each way, so within 0.12 rad (6.9 degrees), scores each with the CPU rules below at skill 10, and uses the best one. If nothing beats the player's angle it says "No Improvement!". Otherwise "N% More Zen!", with N rounded up to a multiple of 10 and "MAXIMUM ZEN ACHIEVED!!" from 500. The shot fires 180 ticks after the button is pressed.
+Likely. It simulates the player's own angle and 120 steps of 0.001 rad each way, so within 0.12 rad (6.9 degrees), scores each with the CPU rules below at skill 10, and uses the best one. If nothing beats the player's angle it says "No Improvement!". Otherwise "N% More Zen!", with N rounded up to a multiple of 10 and "MAXIMUM ZEN ACHIEVED!!" from 500. The search runs at tick 130 and the shot fires at tick 180. It does not allow for that wait, so on a board with moving parts the best shot can miss.
 
 ### Electrobolt (`0046d290`)
 
@@ -54,11 +54,11 @@ Two slips in the original change the result and are copied in the model: the far
 | No orange hit: lose `floor(score x 0.25 / 5) x 5`, and the shot scores nothing | `00475b90` | Likely; `floor` Confirmed (run) |
 | Bucket catches and big shots give style points instead of balls | `00470ea0`, `00468200` | Likely |
 
-`ScorePenaltyForNoOrange` replaces the 0.25 in a challenge and can be positive. The game's own notes say it does not work, and no challenge uses it.
+`ScorePenaltyForNoOrange` replaces the 0.25 in a challenge, applies outside Duels too, and can be positive. The game's own notes say it does not work, and no challenge uses it.
 
 ## CPU opponents
 
-The CPU copies the board and plays each candidate angle in the real physics (`0044dda0`, `0044f320`). Likely throughout.
+The CPU copies the board, moves its moving parts 149 ticks ahead to the moment the shot will leave, and plays each candidate angle in the real physics (`0044dda0`, `0044f320`). Candidates, points, choice, error and flippers are Confirmed (run); the rest is Likely.
 
 | Difficulty in the file | Skill used (`00407320`) |
 | --- | ---: |
@@ -67,13 +67,15 @@ The CPU copies the board and plays each candidate angle in the real physics (`00
 | 1 | 1 |
 | 2 | 10 |
 
-**Candidates.** 30 random angles, one in each equal slice of the aim range. With fewer than 10 oranges left, or at skill -1, it also aims straight at every orange, and those replace random ones when 4 or more remain. With 3, 2 or 1 left it adds extra tries 0.01 rad apart on both sides (none, 1 or 4 steps). It always adds one aimed at each green. With Electrobolt loaded it instead aims at up to 15 pegs, each at ten moments of the bucket's cycle, and may wait before firing. Each test shot runs for 500 ticks.
+**Candidates.** 30 random angles, one in each equal slice of the aim range, from the right edge round to the left. With fewer than 10 oranges left it also aims straight at every orange, and those replace random ones when 4 or more remain. With 2 or 1 left it adds extra tries 0.01 rad apart, 1 or 4 on each side; with 3 or fewer the straight one is tried twice. At skill -1 it aims at every orange whatever the number, and never at random. It always adds one aimed at each green. With Electrobolt loaded it instead aims at up to 15 round pegs, each at 11 moments of the bucket's cycle, and may wait before firing. Each test shot runs for 500 ticks.
 
-**Score of one test shot (`0044c9d0`).** Values are blue 10, orange 100, purple 500, times the multiplier, with purple capped at 10,000. For the CPU a green is worth 300 with Super Guide, Flippers, Pyramid, Spooky Ball, Fireball or Electrobolt, 10 with Zen Ball, 5,000 with no multiplier for Lucky Spin, and 100 otherwise. Each hit adds the running total again, as the real shot score does.
+**Score of one test shot (`0044c9d0`).** Values are blue 10, orange 100, purple 500, times the multiplier, with purple capped at 10,000. For the CPU a green is worth 300 with Super Guide, Flippers, Pyramid, Spooky Ball, Fireball, Electrobolt or Zen Ball, 5,000 with no multiplier for Lucky Spin, and 100 otherwise. Each hit adds the running total again, as the real shot score does.
 
-The CPU then discounts later hits. For the nth peg hit the value becomes `10 x value / (n + 2)`, or `10 x value / (n + 2 + oranges left)` when fewer than 3 remain. These discounts build on each other, because the reduced value is what later hits add again. Pegs after the 2nd, 3rd, 5th or 6th (skill -1, 0, 1, 10) are worth nothing. In a Duel an orange as the first hit counts four times. At skill 10 a bucket catch adds 2,500, but only outside a Duel. Zen Ball uses full values.
+The CPU then discounts later hits. For the nth peg hit the value becomes `10 x value / (n + 2)`, or `10 x value / (n + 2 + oranges left)` when fewer than 3 remain. These discounts build on each other, because the reduced value is what later hits add again. Pegs after the 2nd, 3rd, 5th or 6th (skill -1, 0, 1, 10) are worth nothing. In a Duel an orange as the first hit counts four times. The last orange as the first hit counts one and a half times. At skill 10 a bucket catch adds 2,500, but only outside a Duel. Zen Ball uses full values, with 50 for a green.
 
-**Choosing (`0044f940`).** A shot that clears the last orange gets 25,000, or 100,000 in a Duel when the CPU is not at least 10,000 ahead. Below skill 10 that is cut to a twentieth unless one of the next three tests holds. Below skill 10 the score is also multiplied by 20 if the first peg hit is orange, by 10 if an orange follows within 25 ticks, or by 3 within 150, and doubled if nothing else was touched first. At skill -1 other shots are divided by 5. In a Duel a shot that hits no orange scores 0. The highest score wins.
+Other contacts: a flipper ends the test. The bucket rim ends it below skill 10, unless the ball is a Fireball, which gets 5,000 each time; at skill 10 it costs 15,000 when one orange is left. A Fireball's first touch of the bucket cover gives 5,000, and a second touch ends the test. A pyramid ramp ends it at skill -1, and at skill 10 in a Duel cuts the points to a tenth when fewer than 3 oranges are left.
+
+**Choosing (`0044f940`).** A shot that clears the last orange gets 25,000, or 100,000 in a Duel when the other player is less than 10,000 ahead. Below skill 10 that is cut to a twentieth unless one of the next three tests holds. Below skill 10 the score is also multiplied by 20 if the first peg hit is orange, by 10 if an orange follows within 25 ticks, or by 3 within 150, and doubled if nothing else was touched first. At skill -1 a shot that fails one of these is divided by 5, and one with orange first gets another 10 times. With Super Guide an orange within 50 ticks counts as first. In a Duel a shot that hits no orange scores 0. The highest score wins, except at skill -1, which takes a random one of the shots that go clean to an orange. If no shot scores, it aims at the orange with the most others within 100 units (`0044da10`).
 
 **Error.** The angle is turned to a random side by 0.0001 rad, or 0.001 at skill -1:
 
@@ -81,7 +83,7 @@ The CPU then discounts later hits. For the nth peg hit the value becomes `10 x v
 - at skill 1, when none of the three tests held, and otherwise 25% of the time;
 - never at skill 10. With Super Guide it is cancelled 70% of the time.
 
-**Flippers (`00473a00`).** With the Flippers active, each tick the CPU looks at every ball that is between y = 400 and 550 and either left of x = 170 or right of x = 640. It then flips by chance:
+**Flippers (`00473a00`).** With the Flippers active, each tick the CPU looks at every ball that is between y = 360 and 510 and either left of x = 95 or right of x = 565, in board units. It then flips by chance:
 
 | Ball speed squared, whole number | First flip of the shot | Later flips |
 | --- | ---: | ---: |
@@ -89,9 +91,25 @@ The CPU then discounts later hits. For the nth peg hit the value becomes `10 x v
 | 6 to 10 | 21% | 6% |
 | 11 or more | 41% | 11% |
 
-It holds for 5 ticks. If the ball is within 40 of the inner limit and moving inward faster than 0.2, that is all. Otherwise it holds 100 ticks longer 10% of the time and 50 ticks longer 30% of the time. The next flip can come 50 ticks after the release. Likely.
+It holds for 5 ticks. If the ball is within 40 of the inner limit and moving inward faster than 0.2, that is all. Otherwise it holds 100 ticks longer 10% of the time and 50 ticks longer 30% of the time. The next flip can come 50 ticks after the release.
 
-**When it starts.** The search begins 100 ticks into the turn for the first shot of a board, and 150 ticks into later turns (`00473790`). Likely.
+**When it starts.** The search begins 100 ticks into the turn for the first shot of a board, and 150 ticks into later turns (`00473790`). It takes 50 ticks. The gun starts to turn 20 ticks later, by a tenth of the way each tick but at least 0.02 and at most 0.4 rad, and fires 100 ticks after the search. Likely.
+
+## Hidden aim help
+
+Likely, from `00476ca0`, `00476ba0` and `0044f940`. In a player's first Adventure the game quietly improves some shots. Nothing on screen says so.
+
+- It needs few balls left, counting the one about to be fired:
+
+| Board | Balls left or fewer |
+| --- | --- |
+| The very first board | 6 |
+| After 2, 3 or 4 failed tries on stage 1 | 1, 2 or 3 |
+| After 3, 4 or 5 failed tries on later stages | 1, 2 or 3 |
+
+- It also acts on every shot while a Score Tripler is active, in any mode. It never acts when Super Guide is showing.
+- When the button is pressed it plays the player's angle and 2 steps of 0.001 rad each way, or 3 on the first four boards, with the moving parts 8 ticks ahead. It scores them as skill 10 does and fires the best.
+- A shot is thrown out if the difference would show: its first touch must come within 5 ticks of the one on the 40-tick aiming line.
 
 ## Challenges
 
@@ -107,7 +125,7 @@ Completion (`004063b0`, Likely): the board must be won unless `NoForceWin`. The 
 
 ## Unknown
 
-- Whether the CPU's choices match the running game. Its search was read, not run.
+- Whether whole CPU turns match the running game. The parts were compared one by one.
 - Bounce weakening: a ball can carry a setting (`+0x1a4`) that makes pegs less springy. Nothing in Nights was seen to set it.
 
 ## Unlocks

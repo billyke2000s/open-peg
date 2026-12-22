@@ -17,8 +17,7 @@ has been replaced in the Nights engine by the finding beside it. Deluxe and Extr
 
 Unknowns, not findings:
 
-- the ball speeds at which a CPU player decides to flip;
-- how long the score count at the end of a shot takes (60 ticks);
+- how long the score stands at the end of a shot (60 ticks, and 150 in a Duel);
 - the Electrobolt target height with a charged bucket (512);
 - which sound a level's bumper number means, apart from number 4;
 - contact order when two things are hit at exactly the same time (file order);
