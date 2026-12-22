@@ -1,0 +1,33 @@
+# Refuses pull requests that break the progress rules in AGENTS.md.
+# pull_request_target runs this file and the checker from the protected branch, not from the pull request,
+# so a pull request cannot change its own check. Files from the pull request are read as data and never run.
+name: progress-guard
+on:
+  pull_request_target:
+    branches: [main, nights-spec]
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+concurrency:
+  group: progress-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  progress-guard:
+    name: progress-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the protected copy and the proposed copy
+        env:
+          REPO: https://github.com/${{ github.repository }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git clone -q --depth 1 --branch "$BASE" "$REPO" trusted
+          git clone -q --depth 1 --branch "$BASE" "$REPO" proposed
+          git -C proposed fetch -q --depth 1 origin "refs/pull/$NUMBER/head"
+          test "$(git -C proposed rev-parse FETCH_HEAD)" = "$HEAD"
+          git -C proposed -c core.symlinks=false checkout -q --force FETCH_HEAD
+      - name: Check the progress rules
+        run: python3 -I trusted/tools/guard/progress_guard.py trusted proposed

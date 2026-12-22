@@ -6,7 +6,8 @@ no      missing. Everything not named below counts as missing.
 browser memory, text and list handling, clean-up code and Windows-only code: JavaScript or the browser does this
 shop    trial, buy and copy protection code, left out on purpose
 
-Only "yes" counts as done in the chart. Update the lists here when a part of the game is built.
+Only "yes" counts as done in the chart. The lists here are locked. When a function is built, give it its own row in
+Decompiled/Nights/evidence.tsv; that row replaces "part" or "no".
 """
 import collections
 import csv
@@ -38,6 +39,8 @@ def main():
         notes = {r["address"]: r for r in csv.DictReader(stream, delimiter="\t")}
     with (HOME / "function-map.tsv").open(encoding="utf-8", newline="") as stream:
         rows = [r for r in csv.DictReader(stream, delimiter="\t") if r["block"] == "game"]
+    with (HOME / "evidence.tsv").open(encoding="utf-8", newline="") as stream:
+        evidence = {r["address"]: r["state"] for r in csv.DictReader(stream, delimiter="\t")}
     out, total = [], collections.defaultdict(lambda: [0, 0])
     for r in rows:
         note = notes.get(r["address"], {})
@@ -53,6 +56,8 @@ def main():
             state = "part"
         else:
             state = "no"
+        if state in ("part", "no"):
+            state = evidence.get(r["address"], state)
         out.append((r["address"], r["bytes_to_next"], state, name or owner))
         total[state][0] += 1
         total[state][1] += int(r["bytes_to_next"])

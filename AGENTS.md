@@ -10,6 +10,14 @@ Billy set these on 22 Dec 2026. The headline went from 100% to 41% to 64% to 100
 - change the big number on the chart, or replace it with a different measure
 - add names to `YES`, `PART` or `DONE` in `tools/nights/rebuilt.py`, or otherwise mark a group of functions as done together
 - edit, loosen or remove any rule in this section
+- change, switch off or work around the `progress-guard` check or the GitHub ruleset
+
+**GitHub enforces this**
+
+- `main` and `nights-spec` refuse direct pushes. Push your work to a new branch made from `main`, open a pull request into `main`, and merge it once `progress-guard` passes.
+- To move a function to rebuilt or partly rebuilt, add its own row to `Decompiled/Nights/evidence.tsv`: address, state (`yes` or `part`), the HTML file, the function in it, and the test file if there is one. Then run `tools/nights/rebuilt.py` and `Decompiled/progress.py`.
+- These files are locked: this file, `Decompiled/AGENTS.md`, `Decompiled/progress.py`, `tools/nights/rebuilt.py`, `tools/nights/function_map.py`, `tools/guard/` and `.github/`. Only Billy can let a change to them in. If you need one, stop and tell him why.
+- The check cannot tell whether an evidence row is true. That is still your job, and a false row breaks these rules.
 
 **What the words mean**
 
