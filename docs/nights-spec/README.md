@@ -11,6 +11,7 @@ image embedded in `PeggleNights.exe` with SHA-256
 | [rules.md](rules.md) | Peg colours, bucket, scoring, free balls, style shots, Fever |
 | [modes.md](modes.md) | Powers, Duel, CPU opponents, challenges, unlocks |
 | [replay-format.md](replay-format.md) | Saved replays and the eight recorded shots, and what they show |
+| [menus.md](menus.md) | Main menu, level picker and challenge room |
 | [screen.md](screen.md) | Where artwork is drawn, and how the music follows the board |
 | [browser-guesses.md](browser-guesses.md) | Every guess in the old browser version, the finding that replaced it, and the estimates that remain |
 

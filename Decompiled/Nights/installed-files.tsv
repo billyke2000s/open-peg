@@ -2,7 +2,7 @@ path	size_bytes	kind	decompile_status
 PeggleNights.exe	5278776	game program, see the function counts	partial; see function status chart
 music/progress.ogg	668585	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 music/credits.ogg	646164	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-music/menu.ogg	619576	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+music/menu.ogg	619576	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 music/02.mo3	398886	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 music/08.mo3	383925	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 music/10.mo3	382948	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -15,7 +15,7 @@ music/05.mo3	361884	media or text, nothing to decompile; used by the HTML versio
 music/07.mo3	357140	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 music/Menu_Amb_2.ogg	280260	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 music/odetojoy.ogg	250367	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/LevelScreen.jp2	233969	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreen.jp2	233969	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/DeLune.ogg	227110	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/creditroom.jp2	201571	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 music/opening.ogg	192342	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -94,7 +94,7 @@ main.pak/levels/Claude3.jp2	58249	media or text, nothing to decompile; used by t
 levelpacks/z_spring.pak/levels/spinners.jp2	57485	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/levels/Warren5.jp2	57262	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Warren2.jpg	56174	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/mainmenu/MMRIGHT.jp2	55988	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMRIGHT.jp2	55988	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/mainmenu/Adventure.jp2	54858	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/drumroll.ogg	54634	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/Challenge.jp2	54553	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -124,10 +124,10 @@ main.pak/images/ip/TLC.jp2	50566	media or text, nothing to decompile; used by th
 main.pak/sounds/powerup_guide.ogg	50564	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/TRC.jp2	50466	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/Feature_Maru.jp2	50094	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/randomlevels.jp2	50078	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/randomlevels.jp2	50078	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/upsell/upsell4.jp2	49789	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/Ting.ogg	49617	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/mainmenu/firelight_.gif	49599	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/firelight_.gif	49599	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Bjorn3.jpg	49531	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/TrophyCurtains.ogg	48917	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/upsell/upsell7.jp2	48790	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -161,7 +161,7 @@ main.pak/levels/Renfield3.jp2	43749	media or text, nothing to decompile; used by
 levelpacks/z_spring.pak/levels/level14web.jp2	43737	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/Certificate.jp2	43469	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/splork3mask_.gif	43467	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/mainmenu/MMBOTTOM.jp2	43347	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMBOTTOM.jp2	43347	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Warren4.jp2	42352	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/Firering1_.gif	41705	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/images/ecomm_wrapper_background_centered.jpg	41696	copy protection, not part of the game	left out
@@ -263,86 +263,86 @@ main.pak/images/levels/splork3mask.jp2	22252	media or text, nothing to decompile
 main.pak/images/ip/TR2.jp2	22230	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/FireworkPop.ogg	22060	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/tombmask_.gif	22016	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/LevelSelector.jp2	21951	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelSelector.jp2	21951	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/trophy/HuPic.png	21944	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/trophy_cup_menu_gold.png	21802	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/trophy_cup_menu_gold.png	21802	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/KatAltportrait.jpg	21692	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/CreditsSpotlightOn.ogg	21526	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/flipperbounce.ogg	21370	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/mainmenu/MMLEFT.jp2	21365	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMLEFT.jp2	21365	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/pulse_goal.jpg	21317	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/Firering2.jp2	21021	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/fonts/ItalianOldStyleMT17_.gif	20715	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/CinderAltportrait.jpg	20674	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/buckethit.ogg	20627	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/BOLTSTRIKE4.png	20615	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/trophy_zen_menu_gold.png	20451	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/trophy_zen_menu_gold.png	20451	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/loading/load2.jp2	20191	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/B.jp2	19888	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/Owl.jpg	19850	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tut4.jp2	19822	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Claude3.jp2	19820	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Hu1.jp2	19820	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Cinder3.jp2	19819	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Master2.jp2	19817	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Bjorn4.jp2	19816	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Bjorn2.jp2	19815	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Hu2.jp2	19814	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Warren1.jp2	19814	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Splork2.jp2	19813	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Warren4.jp2	19809	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Hu3.jp2	19808	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Master1.jp2	19808	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Hu4.jp2	19803	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Jimmy3.jp2	19803	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Splork5.jp2	19802	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tut3.jp2	19802	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Hu5.jp2	19801	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Renfield1.jp2	19801	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Warren5.jp2	19799	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Bjorn5.jp2	19797	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Claude4.jp2	19797	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Kalah3.jp2	19797	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Master5.jp2	19789	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Jimmy2.jp2	19786	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Warren2.jp2	19785	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Renfield5.jp2	19784	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tut1.jp2	19778	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Renfield4.jp2	19773	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Splork3.jp2	19772	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Warren3.jp2	19771	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Kalah4.jp2	19769	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Cinder2.jp2	19767	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Renfield2.jp2	19762	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Bjorn3.jp2	19758	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Splork4.jp2	19757	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tula2.jp2	19757	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/levels/cached_thumbnails/Tut4.jp2	19822	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Claude3.jp2	19820	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Hu1.jp2	19820	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Cinder3.jp2	19819	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Master2.jp2	19817	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Bjorn4.jp2	19816	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Bjorn2.jp2	19815	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Hu2.jp2	19814	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Warren1.jp2	19814	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Splork2.jp2	19813	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Warren4.jp2	19809	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Hu3.jp2	19808	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Master1.jp2	19808	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Hu4.jp2	19803	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Jimmy3.jp2	19803	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Splork5.jp2	19802	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tut3.jp2	19802	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Hu5.jp2	19801	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Renfield1.jp2	19801	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Warren5.jp2	19799	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Bjorn5.jp2	19797	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Claude4.jp2	19797	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Kalah3.jp2	19797	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Master5.jp2	19789	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Jimmy2.jp2	19786	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Warren2.jp2	19785	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Renfield5.jp2	19784	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tut1.jp2	19778	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Renfield4.jp2	19773	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Splork3.jp2	19772	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Warren3.jp2	19771	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Kalah4.jp2	19769	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Cinder2.jp2	19767	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Renfield2.jp2	19762	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Bjorn3.jp2	19758	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Splork4.jp2	19757	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tula2.jp2	19757	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/WarrenAltportrait.jpg	19754	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Jimmy1.jp2	19747	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tula4.jp2	19745	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tilt.jp2	19744	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Cinder1.jp2	19738	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tut2.jp2	19730	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Jimmy4.jp2	19723	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tut5.jp2	19722	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Master4.jp2	19721	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Cinder4.jp2	19720	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tula1.jp2	19720	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Claude1.jp2	19713	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Kalah1.jp2	19706	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tula5.jp2	19704	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Tula3.jp2	19697	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Bjorn1.jp2	19694	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Jimmy5.jp2	19694	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Kalah2.jp2	19691	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Claude5.jp2	19688	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Claude2.jp2	19678	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/window.png	19676	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Master3.jp2	19676	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Splork1.jp2	19664	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Cinder5.jp2	19660	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Renfield3.jp2	19660	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/levels/cached_thumbnails/Kalah5.jp2	19612	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/levels/cached_thumbnails/Jimmy1.jp2	19747	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tula4.jp2	19745	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tilt.jp2	19744	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Cinder1.jp2	19738	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tut2.jp2	19730	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Jimmy4.jp2	19723	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tut5.jp2	19722	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Master4.jp2	19721	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Cinder4.jp2	19720	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tula1.jp2	19720	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Claude1.jp2	19713	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Kalah1.jp2	19706	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tula5.jp2	19704	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Tula3.jp2	19697	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Bjorn1.jp2	19694	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Jimmy5.jp2	19694	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Kalah2.jp2	19691	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Claude5.jp2	19688	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Claude2.jp2	19678	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/images/mainmenu/window.png	19676	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Master3.jp2	19676	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Splork1.jp2	19664	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Cinder5.jp2	19660	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Renfield3.jp2	19660	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/levels/cached_thumbnails/Kalah5.jp2	19612	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/sunglow_.gif	19402	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/loading/load1bright_.gif	19375	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/loading/load1_.gif	19375	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -370,7 +370,7 @@ main.pak/images/dialog/PlayWidget2.jp2	17728	media or text, nothing to decompile
 main.pak/images/game/FireballFire.gif	17640	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/creditpedistal.png	17614	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/bjorn.png	17532	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/trophy_crown_menu_gold.png	17487	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/trophy_crown_menu_gold.png	17487	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/ace.png	17461	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/ClaudePic.png	17405	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/trailer/trailerFever1.dat	17295	recorded shots, every byte read by replay_format.py	read
@@ -389,7 +389,7 @@ main.pak/sounds/ball_add.ogg	16633	media or text, nothing to decompile; not in t
 main.pak/images/upsell/Blurb6.gif	16606	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/TrophyRoom_.gif	16462	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/gapbonus1.ogg	16440	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/dialog/brownbutton1.jpg	16362	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/dialog/brownbutton1.jpg	16362	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/trophy.cfg	16271	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/upsell/Blurb5.gif	16206	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/upsell/Blurb4.gif	15858	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -427,7 +427,7 @@ levelpacks/z_spring.pak/levels/cached_thumbnails/level14web.jp2	13588	media or t
 main.pak/images/loading/nightslogo_nights_.gif	13585	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/levels/cached_thumbnails/flowers18.jp2	13566	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/Hamster.jpg	13546	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/littlemaster.jp2	13532	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/littlemaster.jp2	13532	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/MnE_Dia_pos.ogg	13531	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/eyegem.png	13453	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/warren4bumpers.png	13453	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -448,7 +448,7 @@ main.pak/fonts/Overload24.txt	12557	media or text, nothing to decompile; not in 
 main.pak/images/upsell/Blurb8.gif	12555	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/m2_3.png	12534	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/loading/Loaderlights.jpg	12514	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/trophy_torch_menu_gold.png	12488	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/trophy_torch_menu_gold.png	12488	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/water3_.gif	12330	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/common/scripts/LuaWidget.luc	12308	copy protection, not part of the game	left out
 main.pak/images/levels/m2_4.png	12299	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -494,10 +494,10 @@ levelpacks/z_spring.pak/images/sun_bottombumper.png	11006	media or text, nothing
 main.pak/images/ip/Orbglow.jp2	10996	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/BallLightning.png	10988	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/Feature_Splork.jp2	10910	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/sounds/mouseoverV1.ogg	10815	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/sounds/mouseoverV1.ogg	10815	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/Feature_Jaques.jp2	10806	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/loading/load3bright_.gif	10805	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/LevelScreen_.jp2	10729	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreen_.jp2	10729	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 levelpacks/z_spring.pak/images/levels/guardian2.png	10686	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/Feature_Renfield.jp2	10666	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/redmarble.png	10632	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -565,7 +565,7 @@ main.pak/images/trophy/SplorkPicHidden.png	8923	media or text, nothing to decomp
 main.pak/images/trophy/MaruPic.png	8913	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/hu4bumpers.png	8898	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/pinkballoon.png	8861	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/LevelScreenLeft.jpg	8840	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreenLeft.jpg	8840	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Claude1.dat	8825	level file, every byte read by level_format.py	read
 main.pak/sounds/BoardLevelTitleWoosh.ogg	8792	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/BoardLevelTitleWooshOut.ogg	8792	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -601,7 +601,7 @@ main.pak/images/credits/jimmy.jp2	7848	media or text, nothing to decompile; not 
 drm/common/fonts/_Arial9.png	7847	copy protection, not part of the game	left out
 main.pak/images/credits/chachacha1.jp2	7838	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/Instructions3.jpg	7815	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/MMTOP.jp2	7802	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMTOP.jp2	7802	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/tula.jp2	7781	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/kat.jp2	7772	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/chachacha2.jp2	7760	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -627,7 +627,7 @@ main.pak/images/credits/shocker2.jp2	7378	media or text, nothing to decompile; n
 main.pak/images/credits/prehistoric.jp2	7356	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/sparkle_large_red.jpg	7333	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/UNLOCK-PEGGLE.gif	7303	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/steam.png	7245	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/steam.png	7245	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/brick.png	7206	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Master4.dat	7202	level file, every byte read by level_format.py	read
 main.pak/levels/Renfield3.dat	7184	level file, every byte read by level_format.py	read
@@ -671,7 +671,7 @@ main.pak/images/game/pulse_normal.jpg	6434	media or text, nothing to decompile; 
 main.pak/images/luckyspin/TripleON.gif	6427	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/ShooterOrb.jp2	6426	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/warren.jp2	6422	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/mastar.png	6413	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/mastar.png	6413	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/scripts/LuaApp.luc	6333	copy protection, not part of the game	left out
 main.pak/fonts/NeoSansMedium12_layer0_.gif	6320	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/common/scripts/Bullets.luc	6307	copy protection, not part of the game	left out
@@ -688,7 +688,7 @@ main.pak/images/game/UEFglow.jp2	6034	media or text, nothing to decompile; not i
 main.pak/levels/Kalah2.dat	5997	level file, every byte read by level_format.py	read
 main.pak/images/luckyspin/RandomON.gif	5959	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Kalah3.dat	5932	level file, every byte read by level_format.py	read
-main.pak/images/trophy/bottompoint.png	5931	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/bottompoint.png	5931	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/ticker2.png	5914	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/images/smokepuff.png	5880	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/levels/Splork2.dat	5875	level file, every byte read by level_format.py	read
@@ -712,7 +712,7 @@ main.pak/images/levels/cinder2left.png	5495	media or text, nothing to decompile;
 main.pak/images/levels/cinder2right.png	5426	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Hu4.dat	5424	level file, every byte read by level_format.py	read
 drm/common/fonts/Arial10Bold.txt	5420	copy protection, not part of the game	left out
-main.pak/images/levelselect/LevelScreenRight.jp2	5411	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreenRight.jp2	5411	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/fonts/NeoSansMedium12_layer1_.gif	5402	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/tonelo.ogg	5402	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/levels/Warren5.dat	5393	level file, every byte read by level_format.py	read
@@ -730,7 +730,7 @@ main.pak/images/game/ballpeg.jpg	5259	media or text, nothing to decompile; used 
 main.pak/levels/Splork3.dat	5256	level file, every byte read by level_format.py	read
 main.pak/levels/Kalah5.dat	5254	level file, every byte read by level_format.py	read
 main.pak/fonts/Overload16Outline_.png	5205	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/RandomButton.jp2	5205	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/RandomButton.jp2	5205	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/ticker1.png	5201	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/TulaPicHidden.png	5201	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/creditcloud.png	5181	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -759,8 +759,8 @@ main.pak/images/levels/flame1_.gif	4890	media or text, nothing to decompile; use
 main.pak/images/screenframeleft_.gif	4888	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/common/images/btn_finish2.gif	4882	copy protection, not part of the game	left out
 main.pak/levels/Tut3.dat	4870	level file, every byte read by level_format.py	read
-main.pak/images/trophy/bottomleft.png	4867	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/dialog/Purplebutton.jpg	4861	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/bottomleft.png	4867	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/images/dialog/Purplebutton.jpg	4861	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 levelpacks/z_spring.pak/levels/flowers18.dat	4842	level file, every byte read by level_format.py	read
 main.pak/images/levels/frogshot.png	4834	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/images/frogshot.png	4834	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -781,7 +781,7 @@ main.pak/images/levels/particleorangeMedRound.png	4684	media or text, nothing to
 main.pak/levels/Tut4.dat	4677	level file, every byte read by level_format.py	read
 main.pak/images/levels/flame2.jp2	4668	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/fonts/_overload24-gradient.gif	4663	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/trophy/bottomright.png	4650	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/bottomright.png	4650	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 levelpacks/z_spring.pak/levels/backspiral.dat	4650	level file, every byte read by level_format.py	read
 main.pak/images/screenframeright_.gif	4649	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/levels/Claude4.dat	4592	level file, every byte read by level_format.py	read
@@ -795,11 +795,11 @@ main.pak/sounds/tonehi.ogg	4566	media or text, nothing to decompile; not in the 
 main.pak/images/levels/flame3.jp2	4556	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/images/btn_buynow.gif	4467	copy protection, not part of the game	left out
 main.pak/levels/Tula1.dat	4423	level file, every byte read by level_format.py	read
-main.pak/images/trophy/topright.png	4412	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/topright.png	4412	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/grittyblurry.png	4403	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/flame1.jp2	4396	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/images/btn_continue.gif	4391	copy protection, not part of the game	left out
-main.pak/images/trophy/topleft.png	4352	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/topleft.png	4352	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/RGlass_.gif	4329	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Claude2.dat	4319	level file, every byte read by level_format.py	read
 main.pak/sounds/Typing.ogg	4317	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -828,7 +828,7 @@ drm/common/images/btn_finish.gif	4044	copy protection, not part of the game	left
 main.pak/levels/Splork4.dat	4043	level file, every byte read by level_format.py	read
 main.pak/levels/Tula5.dat	4025	level file, every byte read by level_format.py	read
 main.pak/images/trophy/trophybutton_.png	4019	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/MMRIGHT_.gif	4016	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMRIGHT_.gif	4016	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Renfield2.dat	3974	level file, every byte read by level_format.py	read
 main.pak/levels/Tula4.dat	3967	level file, every byte read by level_format.py	read
 main.pak/levels/Master3.dat	3954	level file, every byte read by level_format.py	read
@@ -837,13 +837,13 @@ main.pak/images/trophy/MaruPicHidden.png	3951	media or text, nothing to decompil
 main.pak/images/levels/blackdot.png	3935	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/darkswirl2.png	3921	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/LobsterclawR.jpg	3902	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/Nextbutton.jp2	3902	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Nextbutton.jp2	3902	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/images/btn_play.gif	3888	copy protection, not part of the game	left out
 main.pak/images/dialog/replaytop.jpg	3848	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/greenring.png	3839	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/greendot3.png	3838	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/LobsterclawL.jpg	3823	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/Backbutton.jp2	3794	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Backbutton.jp2	3794	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Warren4.dat	3789	level file, every byte read by level_format.py	read
 main.pak/images/interface/FBPOINTS.gif	3783	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/lightningRodRing.png	3762	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -878,20 +878,20 @@ main.pak/images/levels/greendot1.png	3300	media or text, nothing to decompile; n
 main.pak/images/ip/ShooterOrb_.gif	3279	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/creditstars.png	3268	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/MagicHat_.png	3265	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/trophy/left.png	3217	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/left.png	3217	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/screenframebottom_.gif	3197	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/Bicycle.png	3187	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/Bicycle.png	3187	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/Bjorn3.dat	3179	level file, every byte read by level_format.py	read
 main.pak/images/game/coinhilight.gif	3171	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/fonts/Overload32.gif	3146	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/screenframetop_.gif	3134	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/feverstar.jpg	3112	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/trophy/right.png	3109	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/right.png	3109	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/credits/creditbubble.png	3099	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/Certificate_.gif	3090	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/replaybutton.jpg	3088	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/replaysegment.jpg	3084	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/mainmenubutton.jpg	3055	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/mainmenubutton.jpg	3055	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/scripts/ClassLink.luc	3051	copy protection, not part of the game	left out
 main.pak/images/mainmenu/flame3.png	3040	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/images/flame3.png	3040	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -901,13 +901,13 @@ main.pak/images/interface/FBLightup.jp2	3011	media or text, nothing to decompile
 main.pak/images/mainmenu/flame1.png	3004	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/images/flame1.png	3004	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/levels/Cinder3.dat	2987	level file, every byte read by level_format.py	read
-main.pak/images/mainmenu/MMLEFT_.gif	2986	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMLEFT_.gif	2986	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/fonts/Overload11.txt	2976	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/CinderPicHidden.png	2943	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/catchercover.gif	2927	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/middle.png	2927	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/trophy/top.png	2927	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/trophy/bottom.png	2905	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/top.png	2927	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/images/trophy/bottom.png	2905	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/trophy/TutPicHidden.png	2888	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/topbottom.png	2880	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/bottombottom.png	2879	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -916,12 +916,12 @@ main.pak/images/levels/toptop.png	2878	media or text, nothing to decompile; used
 main.pak/images/game/coin_.gif	2877	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/JimmyPicHidden.png	2863	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/tombglow.jp2	2848	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/trophy/center.png	2839	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/trophy/center.png	2839	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/RightProgressBar.gif	2820	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/esrb.gif	2814	copy protection, not part of the game	left out
-main.pak/images/levelselect/LevelSelector_.jp2	2783	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelSelector_.jp2	2783	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/dialog/Slider.gif	2763	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/littlemaster_.jp2	2763	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/littlemaster_.jp2	2763	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/m4middle_.gif	2752	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/inhale_.gif	2737	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/levels/_base.dat	2735	level file, every byte read by level_format.py	read
@@ -936,7 +936,7 @@ main.pak/images/dialog/menubutton.jpg	2492	media or text, nothing to decompile; 
 main.pak/images/ip/LWindow.jp2	2471	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/loading/loadbar_.gif	2466	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/Randomgif.gif	2438	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/Locked.gif	2437	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Locked.gif	2437	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/RWindow.jp2	2407	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/scripts/Consts.luc	2396	copy protection, not part of the game	left out
 main.pak/images/interface/Feverbars.gif	2373	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -979,7 +979,7 @@ main.pak/images/interface/FBGlow.jpg	1846	media or text, nothing to decompile; n
 main.pak/images/levels/CatcherB.jp2	1843	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/bigball.jpg	1837	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/interface/FBfreeball_.gif	1834	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/tinyaced.gif	1806	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/tinyaced.gif	1806	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/Dragon_.gif	1798	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/interface/Plunger.gif	1769	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/common/images/btn_mask.gif	1756	copy protection, not part of the game	left out
@@ -999,7 +999,7 @@ main.pak/characters/Flower_.gif	1643	media or text, nothing to decompile; not in
 main.pak/images/game/pyramidray.jp2	1635	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/trophy/particleWhiteMedRound.png	1634	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/DialogBox_.gif	1630	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/tinyribbon.gif	1602	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/tinyribbon.gif	1602	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/bonusbumper.jpg	1587	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/Eel_.gif	1582	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/feverscoretop.gif	1576	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -1019,13 +1019,13 @@ main.pak/images/interface/RPBTop.gif	1460	media or text, nothing to decompile; n
 main.pak/images/dialog/stageprogressbar.gif	1449	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/Adventure_.gif	1448	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/dialog/masterstageprogbar.gif	1447	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/mainmenu/MMTOP_.gif	1435	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMTOP_.gif	1435	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/bunny_.gif	1434	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/spotlight_.gif	1427	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/custom/images/bullet2.jpg	1417	copy protection, not part of the game	left out
 drm/custom/images/bullet3.jpg	1412	copy protection, not part of the game	left out
 drm/custom/images/bullet4.jpg	1403	copy protection, not part of the game	left out
-main.pak/images/mainmenu/MMBOTTOM_.gif	1394	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/MMBOTTOM_.gif	1394	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/game_.gif	1380	copy protection, not part of the game	left out
 main.pak/images/game/RainbowChaser.gif	1364	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/feverglowstar.jpg	1360	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -1043,7 +1043,7 @@ main.pak/images/game/CatcherGlow_.jpg	1244	media or text, nothing to decompile; 
 main.pak/images/levels/BumperC.jp2	1238	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 drm/custom/drm.xml	1235	copy protection, not part of the game	left out
 main.pak/images/game/starstreak.gif	1222	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/Locked_.gif	1213	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Locked_.gif	1213	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/trophy/1.png	1193	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/tiparrow.gif	1184	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levelselect/Locked_small_.gif	1180	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -1082,7 +1082,7 @@ main.pak/fonts/Bonk60.txt	985	media or text, nothing to decompile; not in the HT
 main.pak/images/winbutton_close.png	977	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/guidehit.png	974	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/Pegglow.jp2	970	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/mainmenu/firelight.jp2	966	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/mainmenu/firelight.jp2	966	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/SpookyPoof2_.gif	962	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/Seams_.gif	962	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/fonts/OCRAExtended9fat.gif	959	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -1207,7 +1207,7 @@ main.pak/images/interface/feverglow1.gif	452	media or text, nothing to decompile
 main.pak/images/interface/CannonCover.jpg	449	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/loading/LogoBall_.gif	448	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/5.png	439	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/dialog/brownbutton1_.gif	438	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/dialog/brownbutton1_.gif	438	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/JackMASK2_.gif	431	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/TinyLocked.gif	425	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/JackMASK_.gif	412	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -1237,29 +1237,29 @@ main.pak/images/game/SpookyGhost_.gif	346	media or text, nothing to decompile; n
 main.pak/images/game/powerupicon.gif	334	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/rightbumper_.gif	320	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/interface/LPTop.gif	316	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/mainmenubutton_.gif	311	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/RandomButton_.gif	311	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/mainmenubutton_.gif	311	media or text, nothing to decompile; used by the HTML version	nothing to decompile
+main.pak/images/levelselect/RandomButton_.gif	311	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/tinyblueribbon_.gif	308	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/tinyaced_.gif	308	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/tinyaced_.gif	308	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/LProgressBar.gif	307	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/ballshadow_.gif	302	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/ball_.gif	302	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/Counter_.gif	300	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/tinyribbon_.gif	300	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/tinyribbon_.gif	300	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/dialog/BottomBar.gif	298	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/luckyspin/RimLight_.gif	293	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/Ok_.gif	292	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/TLC_.gif	290	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/TRC_.gif	286	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/dialog/stagebar_.gif	283	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/Nextbutton_.gif	281	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Nextbutton_.gif	281	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/feverrailing.gif	278	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/Backbutton_.gif	278	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/Backbutton_.gif	278	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/B_.gif	275	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/TR1_.gif	269	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/guiderect2.gif	267	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/levels/bonushole.gif	267	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/images/levelselect/LevelScreenRight_.gif	264	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreenRight_.gif	264	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/feverrailing_.gif	263	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/Orbglow_.gif	262	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/TL1_.gif	261	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -1301,7 +1301,7 @@ main.pak/characters/EelEye.gif	152	media or text, nothing to decompile; not in t
 main.pak/images/interface/oldBall_.gif	152	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/BallomaskBL_.gif	151	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/HorzBar.gif	150	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/dialog/Roundbutton_.gif	150	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/dialog/Roundbutton_.gif	150	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/interface/BallomaskBR_.gif	149	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/CatEye.gif	143	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/custom/images/bullet2_.gif	143	copy protection, not part of the game	left out
@@ -1310,7 +1310,7 @@ main.pak/images/interface/BallomaskTR_.gif	139	media or text, nothing to decompi
 main.pak/characters/OwlEye_.gif	138	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/interface/BallomaskTL_.gif	138	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/game/fleck_.gif	136	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/images/levelselect/LevelScreenLeft_.gif	136	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
+main.pak/images/levelselect/LevelScreenLeft_.gif	136	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/characters/yinyangeye_.gif	134	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 drm/custom/images/bullet3_.gif	133	copy protection, not part of the game	left out
 drm/custom/images/bullet1_.gif	132	copy protection, not part of the game	left out

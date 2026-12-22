@@ -16,7 +16,34 @@ function fx(n,rate=1,volume=1){
  free.volume=Math.min(1,.45*volume*(nightsVolume[n]??1));free.preservesPitch=false;free.playbackRate=Math.max(.25,Math.min(4,rate));free.currentTime=0;free.play().catch(()=>{})
 }
 const music=new NightsMusic(nightsTunes,'Nights')
-sound.onclick=()=>{muted=!muted;sound.textContent=muted?'Sound off':'Sound on';music.level(muted);if(fever)fever.muted=muted}
+// ---- the original front screens, joined to the rules in modes.js ----
+let menuMusic=null,menuState=null
+function screenState(){
+ return menuState??=(()=>{
+  const full=player.completed||!player.classic,done=full?names.length:player.stage,stages=Math.floor(done/5),wins=new Set(player.wins),can=[...modes.children].map(b=>!b.disabled)
+  const aced=names.filter(n=>player.aces?.[n]).length,cleared=names.filter(n=>player.clears?.[n]).length
+  return {player:player.name,fresh:!player.stage&&!player.completed&&!Object.keys(player.best).length,completed:player.completed,at:(Math.floor(player.stage/5)+1)+'-'+(player.stage%5+1),stages,aced,cleared,wins:tasks.filter(q=>wins.has(q.Id)).length,tasks:tasks.length,
+   can:{quick:can[1],duel:can[2],challenges:can[3]},trophies:[!!player.completed,cleared===names.length,tasks.every(q=>wins.has(q.Id)),aced===names.length],
+   levels:catalog.stages.map(([id,name])=>({id,name,ace:nightsAce[id]||0})),clear:n=>!!player.clears?.[n],ace:n=>!!player.aces?.[n],scores:n=>data.scores?.[n]||[],
+   challenge:id=>{const i=tasks.findIndex(q=>q.Id===id);return {open:!challenge.options[i]?.disabled,won:wins.has(id),best:player.marks?.[id]||0}},taskName:id=>tasks.find(q=>q.Id===id)?.name||''}
+ })()
+}
+const screens=new NightsScreens({view,sound:(n,rate)=>fx(n,rate),state:screenState,
+ music(n){if(!n){menuMusic?.pause();return}music.stop();menuMusic??=Object.assign(new Audio('Nights/menu.ogg'),{loop:true});menuMusic.volume=.3;menuMusic.muted=muted;menuMusic.play().catch(()=>{})},
+ pick(kind,id){
+  if(kind==='pick'){proposed='Challenge';challenge.selectedIndex=tasks.findIndex(q=>q.Id===screens.task)}else proposed=kind==='duel'?'Duel':'Quick Play'
+  boardChoice.value=id;configure();lobby.showModal()
+ },
+ task(id){proposed='Challenge';challenge.selectedIndex=tasks.findIndex(q=>q.Id===id);configure();lobby.showModal()},
+ back(){if(!resume.hidden)screens.close()},
+ menu(id){
+  if(id==='adventure'){proposed='Adventure';configure();lobby.showModal()}
+  else if(id==='quit')location.href='index.html'
+  else if(id==='options'){configure();lobby.showModal()}
+  else screens.saying={key:'This page is not rebuilt yet.',age:0}
+ }})
+function openMenu(){menuState=null;fever?.pause();aiming=false;screens.show('menu')}
+sound.onclick=()=>{muted=!muted;sound.textContent=muted?'Sound off':'Sound on';music.level(muted);if(fever)fever.muted=muted;if(menuMusic)menuMusic.muted=muted}
 function flag(k){return /^(true|1|yes)$/i.test(task[k])}
 function theme(i=board.player){return duel&&i?opponentId:masterId}
 function clearReplay(){recording=[];playback=null;replay.disabled=true;replay.textContent='Replay'}
@@ -29,7 +56,7 @@ function firstPlayer(){ // random, but never the same one three times running
  starters.push(p);return p
 }
 function start(){
- clearReplay();fever?.pause();fever=null;banner=null;end=null;aiming=false
+ if(screens.open)screens.close();clearReplay();fever?.pause();fever=null;banner=null;end=null;aiming=false
  const progress=mode==='Adventure'&&!player.completed?level.selectedIndex:99,powerups={}
  for(const pair of (task.Powerups||'').split(',')){const [k,v]=pair.trim().split('=');if(k)powerups[k]=+v||1}
  const power=i=>masters[i][1],reached=Math.min(11,1+Math.floor((player.completed||!player.classic?names.length:player.stage)/5))
@@ -72,7 +99,9 @@ function finishBoard(){
  if(!duel)player.tops={...player.tops,[level.value]:Math.max(score,player.tops?.[level.value]||0)}
  if(ace)player.aces={...player.aces,[level.value]:true}
  if(!duel&&board.cleared)player.clears={...player.clears,[level.value]:true}
- result();if(end==='win')fx('applause')
+ if(!duel&&score>0){const list=(data.scores??={})[level.value]??=[];list.push([player.name,score]);list.sort((a,b)=>b[1]-a[1]);list.length=Math.min(10,list.length)}
+ result();if(end==='win'&&task.Id&&!duel){player.marks={...player.marks,[task.Id]:Math.max(bank+score,player.marks?.[task.Id]||0)};save()}
+ if(end==='win')fx('applause')
  const text=cumulativeDuel()&&round+1<route.length?'Round complete':duel?(scores[0]===scores[1]?'Draw':scores[0]>scores[1]?'Player 1 wins':cpu?masters[opponentId][0]+' wins':'Player 2 wins'):end==='win'?(board.cleared?'100% Clear!':ace?'Ace Score!':'Board cleared!'):task.Id?'Challenge failed':'Out of balls'
  banner=[text,(note?note+'  •  ':'')+(end==='win'?'Click to continue':'Click to retry')]
 }
@@ -81,10 +110,10 @@ const spot=e=>{const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=can
 const mine=()=>board.state==='aim'&&!board.o.cpu[board.player]
 function aimAt([x,y]){if(mine())board.aim(NightsPowers.aim(x-75,y-40,{speed:NightsPhysics.LAUNCH*board.o.speed,gravity:NightsPhysics.GRAVITY*board.o.gravity}))}
 function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.shoot()}}
-canvas.onpointermove=e=>{if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
+canvas.onpointermove=e=>{if(screens.open)return screens.move(spot(e));if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return
- const at=spot(e)
+ const at=spot(e);if(screens.open)return screens.down(at)
  if(Math.hypot(at[0]-38,at[1]-565)<30)return menu.click()
  if(Math.hypot(at[0]-761,at[1]-565)<30&&(playback!==null||mine()||end))return replay.click()
  if(playback!==null)return replay.click()
@@ -94,11 +123,12 @@ canvas.onpointerdown=e=>{
  if(e.pointerType==='touch'){aiming=true;canvas.setPointerCapture?.(e.pointerId)} // touch: drag to aim, let go to fire
  else shoot()
 }
-canvas.onpointerup=e=>{if(!e.isPrimary)return;if(aiming){aiming=false;if(playback===null&&!end){aimAt(spot(e));shoot()}}else board.release()}
+canvas.onpointerup=e=>{if(!e.isPrimary)return;if(screens.open)return screens.up(spot(e));if(aiming){aiming=false;if(playback===null&&!end){aimAt(spot(e));shoot()}}else board.release()}
 canvas.onpointercancel=()=>{aiming=false;board.release()}
 canvas.addEventListener('wheel',e=>{if(mine()&&playback===null){e.preventDefault();board.aim(board.angle+Math.sign(e.deltaY)*.0025)}},{passive:false})
 document.addEventListener('keydown',e=>{
  if(lobby.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
+ if(screens.open)return screens.key(e.key)
  if(e.key==='Escape')return menu.click()
  if(e.target.closest?.('button,select,input,textarea,a,summary'))return
  if(playback!==null){if(e.code==='Space'){e.preventDefault();if(!e.repeat)replay.click()}return}
@@ -153,6 +183,7 @@ function draw(){render()}
 function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.min(.05,(now-last)/1000||0);last=now
+ if(screens.open){acc+=dt*100;while(acc>=1){acc--;screens.tick()}return screens.draw()}
  if(lobby.open)return
  if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
  else{

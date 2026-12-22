@@ -29,6 +29,13 @@ ART = {
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
+    "mainmenu": "mainmenu mmleft mmright mmtop mmbottom firelight flame1 flame2 flame3 flame4 steam window bicycle "
+                "adventure solo duel challenge trophy_cup_menu_gold trophy_crown_menu_gold trophy_zen_menu_gold "
+                "trophy_torch_menu_gold",
+    "levelselect": "levelscreen levelscreenleft levelscreenright levelselector littlemaster backbutton nextbutton "
+                   "mainmenubutton randombutton locked randomlevels tinyribbon tinyaced mastar",
+    "trophy": "top topleft topright left right center bottom bottomleft bottomright bottompoint",
+    "dialog": "brownbutton1",
     "ip": "ballotron fevermeter lwindow rwindow shooterorb shooter",
 }
 # (columns, rows) of sheets whose mask is stored once ("alphagrid" in properties/resources.xml)
@@ -111,6 +118,25 @@ def music():
     return tunes, missing
 
 
+def screens(d):
+    """Thumbnails for the level pictures, plus the challenge pages and Master texts that the menus show."""
+    for name in d:
+        if name.startswith("levels/cached_thumbnails/"):
+            find(d, name.rsplit(".", 1)[0]).convert("RGB").save(OUT / "art" / ("thumb-" + Path(name).stem + ".jpg"), quality=93)
+    def text(file):
+        return re.sub(r"/\*.*?\*/|^\s*//[^\n]*", "", d[file].decode("cp1252").replace("\r", ""), flags=re.S | re.M)
+    plain = lambda s: s.replace("\\n", "\n")
+    pages = []
+    for title, body in re.findall(r'^Page\s+"([^"]*)"\s*\{(.*?)(?=^Page\s|\Z)', text("levels/trophy.cfg"), re.M | re.S):
+        head = body.split("Trophy", 1)[0]
+        field = lambda key, part: plain(next(iter(re.findall(rf'^\s*{key}:\s*"([^"]*)"', part, re.M)), ""))
+        rows = [{"name": n, "id": next(iter(re.findall(r"^\s*Id:\s*(\d+)", b, re.M)), ""), "small": field("SmallDesc", b),
+                 "desc": field("Desc", b), "levels": "".join(re.findall(r"^\s*Levels:[ \t]*(.*)", b, re.M)[:1]).replace(" ", "").strip('"').lower()}
+                for n, b in re.findall(r'Trophy\s+"([^"]*)"\s*\{([^}]*)\}', body)]
+        pages.append({"title": plain(title), "desc": field("Desc", head), "small": field("SmallDesc", head), "tasks": rows})
+    return {"pages": pages}
+
+
 def main():
     d = read("Nights")
     (OUT / "art").mkdir(parents=True, exist_ok=True)
@@ -126,6 +152,11 @@ def main():
     for folder, names in ART.items():
         for name in names.split():
             picture(d, f"images/{folder}/{name}").save(OUT / "art" / (name + ".png"))
+    sheet, mask = find(d, "images/dialog/purplebutton").convert("RGBA"), Image.new("L", (51, 153))
+    for row in range(3):                                 # all three rows share the mask of one round button
+        mask.paste(find(d, "images/dialog/roundbutton", "_").convert("L"), (0, 51 * row))
+    sheet.putalpha(mask)
+    sheet.save(OUT / "art" / "purplebutton.png")
     for name in ("feverstar_green", "feverstar_blue"):   # these two borrow the mask of the red one
         star, mask = find(d, "images/game/" + name).convert("RGBA"), find(d, "images/game/feverstar_").convert("L")
         star.putalpha(mask)
@@ -148,11 +179,12 @@ def main():
             ace[a[0].lower()] = int(a[2])
     resources = d["properties/resources.xml"].decode("cp1252")
     volume = {p.lower(): float(v) for p, v in re.findall(r'<Sound [^>]*path="([^"]+)"[^>]*volume="([\d.]+)"', resources)}
+    menu = screens(d)
     tunes, missing = music()
     (OUT / "boards.js").write_text(
         "window.boards=" + json.dumps(levels, separators=(",", ":")) + ";window.nightsBase=" + json.dumps(base, separators=(",", ":"))
         + ";window.nightsAce=" + json.dumps(ace) + ";window.nightsVolume=" + json.dumps(volume)
-        + ";window.nightsTunes=" + json.dumps(tunes))
+        + ";window.nightsTunes=" + json.dumps(tunes) + ";window.nightsMenu=" + json.dumps(menu, separators=(",", ":")))
     print("Nights", len(levels), "boards,", sum("peg" in o for v in levels.values() for o in v), "pegs,", len(used), "level images,", len(ace), "Ace scores")
     if missing:
         print("  No board music:", ", ".join(missing), "are tracker files. Install a full ffmpeg build (one with libopenmpt) and run setup.py again.")

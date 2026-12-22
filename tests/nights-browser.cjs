@@ -8,7 +8,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
  const open=async(options={})=>{
   const p=await(await browser.newContext({viewport:{width:1000,height:800},...options})).newPage()
   p.on('pageerror',e=>errors.push(e.stack||String(e)));p.on('requestfailed',r=>{if(!/ABORTED/.test(r.failure().errorText))errors.push(r.url().split('/').pop()+' '+r.failure().errorText)})
-  await p.goto(page);await p.waitForSelector('dialog[open]');return p
+  await p.goto(page);await p.waitForFunction(()=>typeof screens==='object'&&screens.name==='menu');await p.evaluate(()=>screens.load());if(!options.menu)await p.evaluate(()=>lobby.showModal());return p
  }
  const step=(name,...x)=>console.log('ok',name,...x)
  // run the rules without waiting for the clock
@@ -29,7 +29,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   const state=()=>p.evaluate(()=>JSON.stringify([board.score,board.balls,board.left,board.powers,board.world.pegs.map(b=>[b.peg.colour,b.peg.hit])]))
   const before=await state();await p.mouse.click(...at(761,565));assert.notEqual(await p.evaluate(()=>playback),null)
   await p.waitForFunction(()=>playback===null,null,{timeout:60000});assert.equal(await state(),before);step('mouse shot, music and replay',await p.evaluate(()=>nightsTunes.length)+' tunes')
-  await p.mouse.click(...at(38,565));await p.waitForSelector('dialog[open]');step('menu orb')
+  await p.mouse.click(...at(38,565));assert.equal(await p.evaluate(()=>screens.name),'menu');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>screens.open),false);step('menu orb, and Escape back to the game')
   // every board draws and plays one ball
   await p.evaluate(tools)
   const boardsPlayed=await p.evaluate(async()=>{proposed='Quick Play';configure();for(const n of [...names,'tilt'].filter(n=>boards[n])){level.value=n;start();await view.ready();board.aim(-1.2);board.fire();drive(()=>board.state!=='shot'&&board.state!=='spin');render()}return names.length+1})
@@ -52,8 +52,19 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   // Adventure: win, reload, still on board 2
   await p.evaluate(()=>{proposed='Adventure';configure();go.click();for(const b of board.world.pegs)if(b.peg.colour===2)b.on=false;board.count();const o=board.world.pegs.find(b=>b.peg.colour===2);o.on=true;board.count();board.fire(-1.5);board.hit(board.balllist[0],o,true);drive(()=>!!end)})
   assert.equal(await p.evaluate(()=>end),'win');assert.match(await p.evaluate(()=>banner[1]),/Try Bonus 100,000/)
-  await p.reload();await p.waitForSelector('dialog[open]');assert.equal(await p.evaluate(()=>player.stage),1);step('Adventure progress is kept')
-  await p.evaluate(()=>localStorage.setItem(key,'{'));await p.reload();await p.waitForSelector('dialog[open]');assert.equal(await p.evaluate(()=>player.name),'Guest');step('broken save is replaced')
+  await p.reload();await p.waitForFunction(()=>typeof screens==='object'&&screens.name==='menu');assert.equal(await p.evaluate(()=>player.stage),1);step('Adventure progress is kept')
+  await p.evaluate(()=>localStorage.setItem(key,'{'));await p.reload();await p.waitForFunction(()=>typeof screens==='object'&&screens.name==='menu');assert.equal(await p.evaluate(()=>player.name),'Guest');step('broken save is replaced')
+  // the original menu, level picker and challenge room, with the mouse
+  {
+   const q=await open({menu:true}),box=await q.locator('canvas').boundingBox(),click=async(x,y)=>{await q.mouse.click(box.x+x*box.width/800,box.y+y*box.height/600)},name=()=>q.evaluate(()=>[screens.name,screens.mode,screens.page[screens.name]])
+   await click(680,230);assert.deepEqual(await name(),['levels','quick',0]);await click(455,565);assert.deepEqual(await name(),['levels','quick',1])
+   await click(140,170);await q.waitForSelector('dialog[open]');assert.equal(await q.evaluate(()=>[proposed,boardChoice.value].join()),'Quick Play,jimmy1');await q.click('#go');assert.equal(await q.evaluate(()=>[screens.open,level.value].join()),'false,jimmy1')
+   await click(38,565);await click(680,370);assert.equal((await name())[1],'duel');await click(30,565);await click(680,510);assert.equal((await name())[0],'challenges')
+   await click(140,170);await q.waitForSelector('dialog[open]');assert.equal(await q.evaluate(()=>tasks[challenge.selectedIndex].Id),'1');await q.click('#go');assert.equal(await q.evaluate(()=>board.balls[0]),5)
+   const ids=await q.evaluate(()=>[nightsMenu.pages.flatMap(p=>p.tasks.map(t=>t.id)).sort().join(),tasks.map(t=>t.Id).sort().join()]);assert.equal(ids[0],ids[1])
+   await q.evaluate(()=>{player.classic=true;player.stage=5;save();configure();openMenu();screens.show('levels','quick')})
+   assert.deepEqual(await q.evaluate(()=>{screens.page.levels=0;const out=[screens.locked(0)];screens.page.levels=1;out.push(screens.locked(0));return out}),[false,true]);await q.close();step('menu, level picker and challenge room')
+  }
   // phone: drag to aim, let go to fire, nothing wider than the screen
   p=await open({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await p.locator('#modes button').nth(1).tap();await p.locator('#go').scrollIntoViewIfNeeded();await p.locator('#go').tap()
   await p.waitForFunction(()=>!lobby.open&&board.state==='aim');await p.locator('canvas').scrollIntoViewIfNeeded()

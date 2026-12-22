@@ -9,6 +9,8 @@ FONTS = {
     "score": ("overload18", ""), "label": ("overload11", ""), "balls": ("overload32", ""), "turns": ("overload10", "outline"),
     "small": ("overload12", "outline"), "text": ("overload16", "outline"), "big": ("overload24", "outline"),
     "warm": ("overload24", "font2"),
+    "title": ("overload24", "font1"), "name": ("overload16", "outline2"), "plain": ("neosansmedium12", "outline"), "plainb": ("neosansmedium12", ""),
+    "mono": ("ocraextended9fat", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""),
 }
 TOKEN = re.compile(r"\s*(?:#[^\n]*\n\s*)*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|[(),;]|[^\s(),;'\"]+)")
 

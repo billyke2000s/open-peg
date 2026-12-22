@@ -8,7 +8,7 @@ function readProfiles(){
     name:typeof p?.name==='string'?p.name:'Guest',
     stage:Number.isInteger(p?.stage)&&stages[p.stage]?p.stage:0,
     best:p?.best&&typeof p.best==='object'?p.best:{},
-    classic:!!p?.classic,tries:p?.tries|0,retries:p?.retries|0,total:+p?.total||0,missed:!!p?.missed,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
+    classic:!!p?.classic,tries:p?.tries|0,retries:p?.retries|0,marks:p?.marks||{},tops:p?.tops||{},total:+p?.total||0,missed:!!p?.missed,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
    }))
    if(!Number.isInteger(saved.active)||!saved.players[saved.active])saved.active=0
    return saved
@@ -35,6 +35,7 @@ function restartRun(){
  chooseOpponent();start()
 }
 function save(){
+ if(game==='Nights')menuState=null
  try{localStorage.setItem(key,JSON.stringify(data))}
  catch{saveWarning.hidden=false}
 }
@@ -70,6 +71,7 @@ randomBoard.onclick=()=>{
 }
 rival.onchange=()=>{configure();chooseOpponent()}
 function configure(){
+ if(game==='Nights')menuState=null
  classic.checked=!!player.classic
  const unlocked=player.completed||!player.classic?names.length:player.stage
  const full=unlocked===names.length
@@ -104,9 +106,9 @@ function configure(){
 }
 function rules(q){return [q.NumOrange&&'Clear '+q.NumOrange+' oranges',q.ClearLevel&&'Clear every peg',q.ScoreReq&&'Score '+q.ScoreReq,q.Opponents&&'Beat '+q.Opponents,q.Balls&&q.Balls+' balls'].filter(Boolean).join(' · ')||'Clear all orange pegs'}
 challenge.onchange=master.onchange=configure
-menu.onclick=()=>{if(level.selectedIndex<names.length)boardChoice.selectedIndex=level.selectedIndex;proposed=mode;configure();lobby.showModal()}
-resume.onclick=()=>lobby.close()
-lobby.oncancel=e=>{if(resume.hidden)e.preventDefault()}
+menu.onclick=()=>{if(game==='Nights')return openMenu();if(level.selectedIndex<names.length)boardChoice.selectedIndex=level.selectedIndex;proposed=mode;configure();lobby.showModal()}
+resume.onclick=()=>{if(game==='Nights')screens.close();lobby.close()}
+lobby.oncancel=e=>{if(resume.hidden&&game!=='Nights')e.preventDefault()}
 go.onclick=()=>{
  mode=proposed;task=mode==='Challenge'?tasks[challenge.selectedIndex]:{}
  if(level.value==='tilt')level.selectedIndex=0
@@ -143,4 +145,4 @@ function advance(){
  }
  start()
 }
-profile();resume.hidden=true;start();lobby.showModal();requestAnimationFrame(frame)
+profile();resume.hidden=true;start();if(game==='Nights')openMenu();else lobby.showModal();requestAnimationFrame(frame)

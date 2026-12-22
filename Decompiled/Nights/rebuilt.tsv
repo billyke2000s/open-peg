@@ -1,0 +1,3148 @@
+address	bytes_to_next	rebuilt	name
+00401000	176	no	SameId
+004010b0	48	browser	std::bad_alloc::`deleting destructor'
+004010e0	112	browser	LogicError::ctor
+00401150	16	browser	LogicError::What
+00401160	32	browser	DropTargetImpl::AddRef
+00401180	48	browser	DropTargetImpl::dtor1
+004011b0	96	browser	DropTargetImpl::QueryInterface
+00401210	128	browser	DropTargetImpl::FindFormat
+00401290	16	part	ThunderballApp
+004012a0	16	part	ThunderballApp
+004012b0	16	part	ThunderballApp
+004012c0	32	part	ThunderballApp
+004012e0	32	part	ThunderballApp
+00401300	32	part	ThunderballApp
+00401320	16	browser	DragDropListener
+00401330	16	browser	DragDropListener
+00401340	16	browser	DragDropListener
+00401350	80	browser	DropTargetImpl::ctor
+004013a0	48	browser	DropTargetImpl::`deleting destructor'
+004013d0	112	browser	DropTargetImpl::Make
+00401440	128	browser	DropTargetImpl::dtor
+004014c0	688	browser	DropTargetImpl::DragEnter
+00401770	96	browser	DropTargetImpl::DragOver
+004017d0	64	browser	DropTargetImpl::DragLeave
+00401810	560	browser	DropTargetImpl::Drop
+00401a40	176	browser	DropTargetImpl::AddFormat
+00401af0	128	browser	DropTargetImpl::RemoveFormat
+00401b70	16	no	
+00401b80	32	browser	DragDropListener::ctor
+00401ba0	48	browser	DragDropListener::`deleting destructor'
+00401bd0	32	browser	DragDropListener::dtor
+00401bf0	48	browser	String::ctorCopy
+00401c20	48	browser	std::string::~string
+00401c50	16	browser	String::Chars
+00401c60	32	browser	ListValue
+00401c80	240	browser	std::string::assign (substring)
+00401d70	80	browser	String::Tidy
+00401dc0	144	browser	String::Erase
+00401e50	48	browser	String::SetEnd
+00401e80	208	browser	String::Grow
+00401f50	32	browser	LengthError::ctorCopy
+00401f70	112	browser	LogicError::ctorCopy
+00401fe0	64	browser	std::string::string (C string)
+00402020	125	browser	String::GrowCopy
+0040209d	40	browser	
+004020c5	105	browser	String::GrowCopyEnd
+0040212e	50	browser	
+00402160	48	browser	String::ctorChars
+00402190	32	no	
+004021b0	208	browser	std::string::assign (characters)
+00402280	96	browser	NewBytes
+004022e0	32	browser	BadAlloc::ctorCopy
+00402300	48	browser	CopyWide
+00402330	48	no	MoveWide
+00402360	64	no	FillWide
+004023a0	144	no	CompareBytes
+00402430	64	browser	LogicError::dtor
+00402470	80	browser	LogicError::dtorDelete
+004024c0	32	browser	OutOfRange::ctorCopy
+004024e0	80	browser	String::TrimLeft
+00402530	64	browser	String::TrimBoth
+00402570	80	no	LessNoCase
+004025c0	496	no	FadeEdgeAcross
+004027b0	560	no	FadeEdgeDown
+004029e0	480	no	SmoothTop
+00402bc0	448	no	SmoothBottom
+00402d80	496	no	SmoothLeft
+00402f70	496	no	SmoothRight
+00403160	32	no	SmoothEdges
+00403180	32	no	Widget::UpdateF
+004031a0	32	no	
+004031c0	32	yes	FloorF
+004031e0	32	yes	SinF
+00403200	32	yes	CosF
+00403220	80	browser	BlendedImage::ctor
+00403270	48	browser	BlendedImage::`deleting destructor'
+004032a0	48	no	
+004032d0	48	no	BlendedImage::Set
+00403300	256	no	BlendedImage::Make
+00403400	16	browser	BlendedImage::dtor
+00403410	64	browser	BlendedImage::Clear
+00403450	160	no	BlendedImage::Draw
+004034f0	16	browser	RefCount::~RefCount
+00403500	48	browser	RefCount::`deleting destructor'
+00403530	96	yes	FloatMod
+00403590	416	part	Curve::At
+00403730	432	part	Curve::Segment
+004038e0	272	part	Curve::Build
+004039f0	32	no	BlendedImage::Get
+00403a10	48	browser	SharedPtr::dtor
+00403a40	832	yes	StyleShotName
+00403d80	112	browser	DataReaderException::ctor
+00403df0	80	browser	DataReaderException::dtorDelete
+00403e40	48	browser	DataReaderException::dtor
+00403e70	16	no	SexyFileDialog
+00403e80	272	browser	LevelFileBox::dtor
+00403f90	32	no	HasReplay
+00403fb0	2208	no	
+00404850	48	browser	Board::`deleting destructor'
+00404880	1552	browser	Board::dtor
+00404e90	192	browser	LevelData::dtor
+00404f50	16	part	Board
+00404f60	128	part	Board::ClearReplays
+00404fe0	2288	part	Board::Sync
+004058d0	112	browser	DataReaderException::copy
+00405940	256	part	Board::SaveGame
+00405a40	302	part	Board::LoadGame
+00405b6e	50	browser	Board
+00405ba0	208	part	Board::CanSave
+00405c70	96	part	Board::CountUsed
+00405cd0	16	part	Board::KeepsLevelLog
+00405ce0	32	part	Board::HasShot
+00405d00	176	part	Board::MakeSnapshot
+00405db0	302	part	Board::LoadSnapshot
+00405ede	50	browser	Board
+00405f10	128	part	Board::AddSnapshot
+00405f90	128	part	Board::PlaceReplayPanel
+00406010	112	part	Board::StartReplayPanel
+00406080	224	part	Board::StopReplay
+00406160	368	part	Board::PlayReplay
+004062d0	128	part	Board::ShowAllPegs
+00406350	96	part	Board::CountChallenge
+004063b0	272	part	Board
+004064c0	336	part	Board::PickEndDialog
+00406610	208	part	Board::ShowEndLevel
+004066e0	112	part	Board::PlaceEndDialog
+00406750	112	part	Board::ReturnToEndDialog
+004067c0	224	part	Board::ShowCharacterDialog
+004068a0	400	part	Board::ShowStageDialogs
+00406a30	112	part	Board::ShowSpin
+00406aa0	80	part	Board::CloseZen
+00406af0	176	part	Board::ShowPause
+00406ba0	208	part	Board::ShowReplayDialog
+00406c70	160	part	Board::LoadReplayFile
+00406d10	459	part	Board::ReadReplay
+00406edb	53	browser	Board
+00406f10	16	part	Board::EditorOpen
+00406f20	16	no	LevelEditor
+00406f30	32	part	Board::Removed
+00406f50	160	part	Board::RemoveChildren
+00406ff0	16	part	Board
+00407000	16	part	Board
+00407010	304	part	Board::Pause
+00407140	64	part	Board::CountDuel
+00407180	416	browser	Board::Clear
+00407320	1680	part	Board
+004079b0	1072	part	Board::StartLevel
+00407de0	400	part	Board::NewGame
+00407f70	832	part	Board::SetupBonusTexts
+004082b0	432	part	Board
+00408460	688	part	Board
+00408710	96	part	Board::PauseReplay
+00408770	315	part	Board
+004088ab	245	part	Board::LoadLevelFailed
+004089a0	256	part	Board::BakeBackground
+00408aa0	128	part	Board::BakeCannonHole
+00408b20	304	part	Board::DrawCannonSurround
+00408c50	3360	part	Board::LoadLevel
+00409970	16	browser	ReplayFile::dtorFields
+00409980	32	part	Board::LoadLevelQuiet
+004099a0	128	part	Board::InitObjects
+00409a20	320	part	Board::AskName
+00409b60	880	part	Board::CheckHighScore
+00409ed0	240	part	Board::BeatsChallenge
+00409fc0	112	part	Board::SaveChallengeWin
+0040a030	608	part	Board::SaveLevelRecords
+0040a290	432	part	Board::CheckAce
+0040a440	400	part	Board::EndLevel
+0040a5d0	288	part	Board::CountDuel
+0040a6f0	48	browser	Board
+0040a720	464	part	Board::AddObject
+0040a8f0	656	part	Board::RemoveObject
+0040ab80	352	part	Board::MoveObjectInList
+0040ace0	208	part	Board::FindObject
+0040adb0	128	part	Board
+0040ae30	48	part	Board::KeyF
+0040ae60	48	part	Board::MouseLeave
+0040ae90	48	part	Board::MouseMove
+0040aec0	432	part	Board::MouseDown
+0040b070	352	part	Board::MouseUp
+0040b1d0	16	part	Board
+0040b1e0	16	part	Board
+0040b1f0	48	part	Board::KeyDown
+0040b220	32	browser	Board
+0040b240	208	part	Board::KeyChar
+0040b310	128	part	Board::KeyDown
+0040b390	64	part	Board::KeyChar
+0040b3d0	848	part	Board::SortObjects
+0040b720	1856	part	Board::MakeThumbnail
+0040be60	368	part	Board::DrawSaverCountdown
+0040bfd0	208	part	Board::ApplyZoom
+0040c0a0	1168	part	Board::MakeTitle
+0040c530	3360	part	Board::Draw
+0040d250	1040	part	Board::DrawTop
+0040d660	528	part	Board::UpdateZoom
+0040d870	32	part	Board::ReplayDone
+0040d890	496	part	Board::AllWithin100
+0040da80	64	part	Board::FewBalls
+0040dac0	864	part	Board
+0040de20	768	part	Board
+0040e120	192	part	Board::NewBall
+0040e1e0	224	part	Board::Update
+0040e2c0	288	part	Board
+0040e3e0	128	part	Board::ResetTexts
+0040e460	1744	part	Board
+0040eb30	32	browser	Board::dtor2
+0040eb50	880	part	Board::ShowHint
+0040eec0	208	part	Board::HideHint
+0040ef90	32	part	Board::ReplayBefore
+0040efb0	32	part	Board::CanPause
+0040efd0	144	part	Board::ButtonPressed
+0040f060	128	part	Board::AnyBallHatted
+0040f0e0	112	part	Board::FindBucket
+0040f150	48	part	Board::CheatKey
+0040f180	16	no	
+0040f190	2352	part	Board::ShowChallengeProgress
+0040fac0	1056	part	Board::DrawTitle
+0040fee0	272	part	Board::CollectEmitters
+0040fff0	32	part	Board::CheatSound
+00410010	32	browser	EditVal::ctorEmpty
+00410030	48	browser	EditVal::ctor
+00410060	112	no	EditVal::FromText
+004100d0	64	no	EditVal::GetFloat
+00410110	128	no	EditVal::ToText
+00410190	32	browser	EditValObj::ctor
+004101b0	48	browser	EditValObj::`deleting destructor'
+004101e0	176	no	EditVal::Int
+00410290	224	no	EditVal::IntRange
+00410370	224	no	EditVal::Rounded
+00410450	176	no	EditVal::Float
+00410500	272	no	EditVal::FloatRange
+00410610	224	no	EditVal::Bool
+004106f0	176	no	EditVal::Text
+004107a0	32	no	EditValObj::ReadFloat
+004107c0	176	no	EditVal::SetInt
+00410870	80	no	StartsWith
+004108c0	16	browser	EditValObj
+004108d0	16	browser	EditValObj
+004108e0	48	no	EditValObj::List
+00410910	32	no	EditValObj::ReadText
+00410930	16	no	EditValObj
+00410940	16	no	
+00410950	96	browser	Stats::Clear
+004109b0	176	no	DuelStats::Sync
+00410a60	16	no	
+00410a70	128	no	DuelStats::Add
+00410af0	16	part	Stats::PegCount
+00410b00	48	part	Stats::StylePoints
+00410b30	48	part	Stats::StyleCount
+00410b60	32	browser	GlobalEditVal::ctor
+00410b80	48	browser	GlobalEditVal::`deleting destructor'
+00410bb0	16	browser	GlobalEditVal::dtor
+00410bc0	1328	no	GlobalEditVal::Get
+004110f0	752	browser	LevelEditor::ctor
+004113e0	48	browser	LevelEditor::`deleting destructor'
+00411410	16	browser	LevelEditor
+00411420	352	browser	LevelEditor::dtor
+00411580	1968	no	LevelEditor::Save
+00411d30	80	no	LevelEditor::Load
+00411d80	320	no	LevelEditor::NextFile
+00411ec0	464	no	LevelEditor::AutoSave
+00412090	1184	no	LevelEditor::ShowAutoSaves
+00412530	16	browser	LevelEditor
+00412540	512	no	LevelEditor::SyncSettings
+00412740	352	no	LevelEditor::Removed
+004128a0	48	no	LevelEditor::RefreshPanels
+004128d0	160	no	LevelEditor::SetPanels
+00412970	416	no	LevelEditor::TestPlay
+00412b10	224	no	LevelEditor::SelectNone
+00412bf0	32	no	LevelEditor::DropGhost
+00412c10	32	no	LevelEditor::BeforeChange
+00412c30	224	no	LevelEditor::Select
+00412d10	192	no	LevelEditor::Unselect
+00412dd0	272	no	LevelEditor::FindAt
+00412ee0	192	no	LevelEditor::SnapToGrid
+00412fa0	1152	no	LevelEditor::Copy
+00413420	16	browser	LevelEditor
+00413430	112	no	LevelEditor::MouseX
+004134a0	112	no	LevelEditor::MouseY
+00413510	80	no	LevelEditor::AddToLevel
+00413560	1308	no	LevelEditor::Paste
+00413a7c	68	browser	LevelEditor
+00413ac0	176	no	LevelEditor::Cut
+00413b70	336	no	LevelEditor::AskClear
+00413cc0	352	no	LevelEditor::AskCopyValues
+00413e20	160	no	LevelEditor::PlaceMovers
+00413ec0	192	no	LevelEditor::DeletePart
+00413f80	160	no	LevelEditor::SetPreview
+00414020	736	no	LevelEditor::ChangeOrder
+00414300	336	no	LevelEditor::MoveSelection
+00414450	176	no	LevelEditor::MoveMover
+00414500	176	no	LevelEditor::ShowOrHide
+004145b0	48	no	LevelEditor::KeepReplay
+004145e0	400	no	LevelEditor::SaveUndo
+00414770	704	no	LevelEditor::StartDrag
+00414a30	64	no	LevelEditor::FinishAll
+00414a70	192	no	LevelEditor::SetTool
+00414b30	560	no	LevelEditor::AddLine
+00414d60	288	no	LevelEditor::AddTeleport
+00414e80	512	no	LevelEditor::AddPolyPoint
+00415080	432	no	LevelEditor::AddBrick
+00415230	64	no	LevelEditor::ShowGrips
+00415270	352	no	LevelEditor::SnapBrick
+004153d0	864	no	LevelEditor::AddBrickRing
+00415730	128	no	LevelEditor::FlipPolys
+004157b0	448	no	LevelEditor::AskPhases
+00415970	64	no	LevelEditor::WidestPanel
+004159b0	416	no	LevelEditor::AutoScroll
+00415b50	336	no	LevelEditor::NextObject
+00415ca0	384	no	LevelEditor::Cycle
+00415e20	112	no	LevelEditor::StepPlace
+00415e90	848	no	LevelEditor::AddObject
+004161e0	96	no	LevelEditor::MouseDrag
+00416240	1696	no	LevelEditor::MouseDown
+004168e0	416	no	LevelEditor::MouseUp
+00416a80	208	no	LevelEditor::ShowKeys
+00416b50	32	no	LevelEditor::SetCycling
+00416b70	48	no	LevelEditor::Step
+00416ba0	144	no	LevelEditor::PasteBuffer
+00416c30	240	no	LevelEditor::BrickWheel
+00416d20	16	no	LevelEditor
+00416d30	2304	no	LevelEditor::KeyChar
+00417630	1056	no	LevelEditor::KeyDown
+00417a50	1328	no	LevelEditor::Update
+00417f80	352	no	LevelEditor::MakeGrid
+004180e0	208	no	LevelEditor::NewBrick
+004181b0	112	no	LevelEditor::NewEmitter
+00418220	112	no	LevelEditor::TakeBrick
+00418290	1632	no	LevelEditor::PickImage
+004188f0	336	no	LevelEditor::SetFilter
+00418a40	80	no	LevelEditor::SetFilter2
+00418a90	176	no	LevelEditor::PlayMovers
+00418b40	304	no	LevelEditor::ShowFeverParts
+00418c70	112	no	LevelEditor::SetPreviewMode
+00418ce0	272	no	LevelEditor::Turn
+00418df0	288	no	LevelEditor::DrawGrid
+00418f10	256	no	LevelEditor::DrawObject
+00419010	2624	no	LevelEditor::Draw
+00419a50	32	browser	LoadTimer::ctor
+00419a70	32	part	LoadTimer::Start
+00419a90	64	part	LoadTimer::Mark
+00419ad0	320	part	LoadTimer::Write
+00419c10	624	browser	PlayerInfo::ctor
+00419e80	48	browser	PlayerInfo::`deleting destructor'
+00419eb0	16	browser	
+00419ec0	16	browser	
+00419ed0	16	browser	
+00419ee0	512	browser	PlayerInfo::dtor
+0041a0e0	656	part	PlayerInfo::Reset
+0041a370	64	part	PlayerInfo::ResetAdventure
+0041a3b0	48	no	SyncScoreLine
+0041a3e0	1248	part	PlayerInfo::SyncOld
+0041a8c0	378	part	Profile::Load
+0041aa3a	22	part	PlayerInfo::LoadFailed
+0041aa50	432	part	Profile::Save
+0041ac00	32	part	PlayerInfo::SaveIfChanged
+0041ac20	432	part	Profile::SaveName
+0041add0	96	part	PlayerInfo::TrophyCount
+0041ae30	240	part	Profile::Delete
+0041af20	96	part	PlayerInfo::DeleteSave
+0041af80	48	part	PlayerInfo::DeleteSaves
+0041afb0	48	no	
+0041afe0	16	part	PlayerInfo::SetDuelLevel
+0041aff0	32	part	PlayerInfo::SetMaster
+0041b010	32	part	PlayerInfo::SetDuelMaster
+0041b030	16	part	PlayerInfo::SetHardware
+0041b040	16	part	PlayerInfo::SetNumber
+0041b050	16	part	PlayerInfo::SetOption
+0041b060	144	part	Profile::BestStyle
+0041b0f0	96	part	PlayerInfo::ChallengeWins
+0041b150	48	part	PlayerInfo::CountRetry
+0041b180	16	no	
+0041b190	32	no	
+0041b1b0	96	part	PlayerInfo::SetHint
+0041b210	48	part	PlayerInfo::CountDuel
+0041b240	48	part	PlayerInfo::LastLevel
+0041b270	480	part	Profile::CheckTrophies
+0041b450	128	yes	TrophyPicture
+0041b4d0	128	part	PlayerInfo::NewStage
+0041b550	112	part	PlayerInfo::AddDone
+0041b5c0	32	part	PlayerInfo::FirstTime
+0041b5e0	16	part	PlayerInfo::SeenHint2
+0041b5f0	48	part	PlayerInfo::FinishAdventure
+0041b620	496	no	LoadResourceGroup
+0041b810	16	browser	
+0041b820	254	browser	ExtractAdvResources
+0041b91e	34	browser	
+0041b940	3269	browser	ExtractChrResources
+0041c605	27	browser	
+0041c620	1424	browser	ExtractCreditsResources
+0041cbb0	32	browser	
+0041cbd0	4154	browser	ExtractDlgResources
+0041dc0a	38	browser	
+0041dc30	8194	browser	ExtractAcedribbonResources
+0041fc32	30	browser	
+0041fc50	434	browser	ExtractHelpResources
+0041fe02	30	browser	
+0041fe20	2144	browser	ExtractIpResources
+00420680	32	browser	
+004206a0	1443	browser	ExtractOverload16Resources
+00420c43	29	browser	
+00420c60	2759	browser	ExtractIntResources
+00421727	41	browser	
+00421750	1424	browser	ExtractLsResources
+00421ce0	32	browser	
+00421d00	2144	browser	ExtractLoadResources
+00422560	32	browser	
+00422580	7045	part	Resources::Fonts
+00424105	27	browser	
+00424120	974	browser	ExtractSpinResources
+004244ee	34	browser	
+00424510	2384	browser	ExtractMmResources
+00424e60	32	browser	
+00424e80	164	browser	ExtractStoryResources
+00424f24	28	browser	
+00424f40	4529	browser	ExtractTrophyResources
+004260f1	31	browser	
+00426110	1964	browser	ExtractUpsellResources
+004268bc	36	browser	
+004268e0	192	part	Resources::GetPicture
+004269a0	192	part	Resources::SetPicture
+00426a60	16	part	Resources::Picture
+00426a70	5664	part	Resources::Name
+00428090	48	no	RandomShare
+004280c0	32	browser	MasterOrder
+004280e0	32	browser	MasterOrderBack
+00428100	272	yes	StyleShotPointsTable
+00428210	16	no	
+00428220	32	no	ShakeX
+00428240	32	no	ShakeY
+00428260	16	no	
+00428270	32	no	
+00428290	32	no	
+004282b0	192	no	SetWindowTitle
+00428370	16	no	
+00428380	640	no	
+00428600	256	part	Image::SolidRect
+00428700	336	part	Image::Multiply
+00428850	144	browser	CopyPart
+004288e0	224	no	DrawThickEllipse
+004289c0	256	no	DrawEllipse5
+00428ac0	272	no	DrawCircleCrop
+00428bd0	160	no	DrawCircle
+00428c70	112	no	DrawFrame
+00428ce0	304	no	MakeEditBox
+00428e10	80	no	MixColours
+00428e60	2448	no	SetupFeverColours
+004297f0	224	yes	SetupTripleButton
+004298d0	208	yes	MakeDialogButton
+004299a0	64	yes	MakePlayButton
+004299e0	352	yes	MakeArrowButton
+00429b40	112	no	MakePictureButton
+00429bb0	176	yes	MakePlayButton
+00429c60	480	no	MakeDialogFrameButton
+00429e40	80	no	MakeTextButton
+00429e90	16	no	MakeSmallButton
+00429ea0	352	no	CentreDialog
+0042a000	32	no	MakeScrollBar
+0042a020	208	browser	SetupListBox
+0042a0f0	112	browser	MakeListBox
+0042a160	96	no	DrawEditBox
+0042a1c0	336	part	Image::Grey
+0042a310	96	no	Main
+0042a370	208	browser	Settings::ctor
+0042a440	1472	no	
+0042aa00	48	browser	ThunderballApp::`deleting destructor'
+0042aa30	736	browser	ThunderballApp::dtor
+0042ad10	144	browser	FileParts::dtor
+0042ada0	16	browser	ThunderballApp
+0042adb0	16	browser	ThunderballApp
+0042adc0	128	part	ThunderballApp::MakeButton
+0042ae40	528	part	WriteRegistryText
+0042b050	2160	part	ThunderballApp::Init
+0042b8c0	32	part	ThunderballApp::MusicLoadStarts
+0042b8e0	544	part	ThunderballApp::InitTrial
+0042bb00	272	part	ThunderballApp::Shutdown
+0042bc10	96	part	ThunderballApp::StopSounds
+0042bc70	128	part	ThunderballApp::HandleParam
+0042bcf0	784	part	ThunderballApp::WindowMessage
+0042c000	208	part	ThunderballApp::GotReplay
+0042c0d0	304	part	ThunderballApp::PassReplayOn
+0042c200	32	part	ThunderballApp::LoadSong
+0042c220	176	part	LoadMusic
+0042c2d0	176	part	NoteMusicSpeed
+0042c380	96	part	ThunderballApp::MakeWindow
+0042c3e0	32	part	ThunderballApp::IsBought
+0042c400	80	part	ThunderballApp::TrialOver
+0042c450	48	part	ThunderballApp::IsTrialKind
+0042c480	32	part	ThunderballApp::KeyHeld
+0042c4a0	64	part	ThunderballApp::SetSongVolume
+0042c4e0	32	part	ThunderballApp::SetVolume
+0042c500	32	part	ThunderballApp
+0042c520	32	part	ThunderballApp::SetMusicVolume
+0042c540	16	part	ThunderballApp::MusicVolume
+0042c550	128	part	ThunderballApp::StopSongs
+0042c5d0	144	part	ThunderballApp
+0042c660	96	part	ThunderballApp::MusicPlace
+0042c6c0	80	part	ThunderballApp
+0042c710	160	part	ThunderballApp::StopOtherSongs
+0042c7b0	192	browser	StopOtherMusic
+0042c870	1008	part	PlaySong
+0042cc60	192	part	LoadMusicFromMemory
+0042cd20	192	part	SetMusicSpeed
+0042cde0	48	part	ThunderballApp::IsReady
+0042ce10	96	part	ThunderballApp::CheckTrial
+0042ce70	80	part	ThunderballApp::TrialEnded
+0042cec0	80	part	ThunderballApp::Update
+0042cf10	496	part	ThunderballApp::ReadSettings
+0042d100	496	part	ThunderballApp::WriteSettings
+0042d2f0	64	part	ThunderballApp::UnlockLevel
+0042d330	16	part	ThunderballApp
+0042d340	496	browser	MakePegPictures
+0042d530	160	part	ThunderballApp::MakeGlow
+0042d5d0	400	part	MakeStarPictures
+0042d760	48	part	ThunderballApp::SetColourblind
+0042d790	944	part	LoadingThread
+0042db40	64	part	ThunderballApp::DebugKey
+0042db80	96	part	ThunderballApp::LeaveTrialScreen
+0042dbe0	48	part	ThunderballApp::HideBoard
+0042dc10	80	part	ThunderballApp::ClearGameStats
+0042dc60	48	part	ThunderballApp::CurrentLevel
+0042dc90	32	part	ThunderballApp::Progress
+0042dcb0	16	part	ThunderballApp::LevelNumber
+0042dcc0	48	part	ThunderballApp::OnNewest
+0042dcf0	496	yes	NextAdventureLevel
+0042dee0	160	part	ThunderballApp::ShowDialog
+0042df80	48	part	ThunderballApp::PauseBoard
+0042dfb0	48	part	ThunderballApp::SlideOut
+0042dfe0	32	part	ThunderballApp::ShowNext
+0042e000	48	part	ThunderballApp::SlideInNext
+0042e030	64	part	ThunderballApp::RemoveScreen
+0042e070	352	part	CloseScreens
+0042e1d0	496	part	StartBoard
+0042e3c0	96	part	ThunderballApp::CloseBoard
+0042e420	272	part	StartArcade
+0042e530	304	part	StartReplaySaver
+0042e660	976	part	OpenReplayFile
+0042ea30	240	part	ShowEditor
+0042eb20	128	part	ThunderballApp::ReturnToBoard
+0042eba0	80	part	ThunderballApp::TrialStage
+0042ebf0	64	part	ThunderballApp::TrialLevel
+0042ec30	80	part	ThunderballApp::TrialBlocked
+0042ec80	128	part	ThunderballApp::LevelBlocked
+0042ed00	48	part	ThunderballApp::MastersInTrial
+0042ed30	48	part	ThunderballApp::BlockTrial
+0042ed60	464	part	ShowDemo
+0042ef30	48	part	ThunderballApp::CloseUpsell
+0042ef60	64	part	ThunderballApp::UpsellToIntro
+0042efa0	288	yes	ShowLevelScreen
+0042f0c0	192	part	ShowLoading
+0042f180	592	yes	ShowMainMenu
+0042f3d0	288	part	ShowTrophyRoom
+0042f4f0	336	part	ShowProgress
+0042f640	272	part	ShowStory
+0042f750	64	part	ThunderballApp::CloseIntro
+0042f790	304	part	ShowIntro
+0042f8c0	256	part	ShowCredits
+0042f9c0	192	part	PlayAdventure
+0042fa80	288	part	ShowAdventureMap
+0042fba0	192	part	FindOptions
+0042fc60	192	part	ShowOptions
+0042fd20	176	browser	ShowUsers
+0042fdd0	256	part	CloseOptions
+0042fed0	176	part	SwitchFullScreen
+0042ff80	304	part	AskQuit
+004300b0	64	part	ThunderballApp::OptionsDone
+004300f0	208	part	OpenDownloadPage
+004301c0	112	part	ThunderballApp::PlayQuick
+00430230	304	part	OpenBuyPage
+00430360	32	part	ThunderballApp::OptionsToMenu
+00430380	2535	part	AskContinueGame
+00430d67	25	browser	ThunderballApp
+00430d80	48	part	ThunderballApp::Message
+00430db0	432	part	ContinueGame
+00430f60	448	part	AskLeaveGame
+00431120	80	part	ThunderballApp::RestartDone
+00431170	608	part	AskRestart
+004313d0	208	part	RestartAnswer
+004314a0	336	part	AskNewChallenge
+004315f0	64	part	ThunderballApp::ChallengeQuitDone
+00431630	352	part	AskRestartAdventure
+00431790	80	part	ThunderballApp::NewAdventureDone
+004317e0	192	browser	ShowUserDialog
+004318a0	256	browser	UserDialogDone
+004319a0	224	part	AnyReplays
+00431a80	816	part	ShowModeTip
+00431db0	32	part	ThunderballApp::CloseTrialMessage
+00431dd0	272	part	ShowNewUser
+00431ee0	880	part	NewUserDone
+00432250	368	part	AskDeleteUser
+004323c0	608	part	DeleteUserDone
+00432620	192	part	ShowRename
+004326e0	528	part	RenameDone
+004328f0	64	part	ThunderballApp::UserEditDone
+00432930	208	part	NameLevelDone
+00432a00	32	part	ThunderballApp::CloseDialog
+00432a20	592	part	ThunderballApp::DialogButton
+00432c70	96	part	ThunderballApp::BuyMessage
+00432cd0	32	part	ThunderballApp::DropFormat
+00432cf0	112	part	ThunderballApp::DragPlace
+00432d60	448	browser	DropTarget::Drop
+00432f20	16	part	ThunderballApp
+00432f30	464	browser	ReadDropList
+00433100	96	browser	CheatCode::ctor
+00433160	32	no	CheatCode::Set
+00433180	112	no	CheatCode::Type
+004331f0	48	browser	MoverJob::ctor
+00433220	304	no	WidgetMover::Step
+00433350	32	browser	WidgetMover::ctor
+00433370	48	browser	WidgetMover::`deleting destructor'
+004333a0	48	browser	WidgetMover::dtor
+004333d0	176	no	WidgetMover::Find
+00433480	352	no	SlideIn
+004335e0	336	no	SlideOut
+00433730	224	no	WidgetMover::Update
+00433810	160	no	WidgetMover::FreeOld
+004338b0	16	no	WidgetMover::IsBusy
+004338c0	96	no	WidgetMover::HasOld
+00433920	48	no	WidgetMover::IsLeaving
+00433950	128	no	WidgetMover::DropJobs
+004339d0	80	no	WidgetMover::Mark
+00433a20	160	browser	SparkCache::ctor
+00433ac0	176	no	ResetSparks
+00433b70	64	browser	SparkStore::ctor
+00433bb0	32	browser	LightningPath::ctor
+00433bd0	352	part	Sparks::Update
+00433d30	480	part	Sparks::Draw
+00433f10	48	yes	CurveChar
+00433f40	16	yes	CurveLetter
+00433f50	144	yes	CurveNumber
+00433fe0	112	browser	Curve::ctor
+00434050	1360	part	Curve::Bake
+004345a0	144	browser	SmoothCurve::dtor
+00434630	1488	part	CurvedVal::Parse
+00434c00	112	browser	CurveData::ctor
+00434c70	80	browser	CurveData::Clear
+00434cc0	48	browser	CurveEntry::dtor
+00434cf0	80	part	Curve::Reset
+00434d40	48	part	Curve::SetConstant
+00434d70	16	part	Curve::Repeats
+00434d80	144	part	Curve::Reload
+00434e10	160	part	Curve::Limit
+00434eb0	16	no	
+00434ec0	32	no	
+00434ee0	880	part	CurvedVal::At
+00435250	48	part	Curve::Value
+00435280	176	part	CurvedVal::Time
+00435330	80	part	Curve::SetTime
+00435380	80	part	Curve::Step
+004353d0	64	part	Curve::IsSet
+00435410	96	part	Curve::Share
+00435470	32	part	Curve::IsDone
+00435490	48	part	Curve::JustDone
+004354c0	112	browser	SmoothCurve::ctor
+00435530	32	browser	SmoothCurve::Clear
+00435550	416	no	SmoothCurve::Prepare
+004356f0	144	browser	BandMatrix::ctor
+00435780	64	no	BandMatrix::Set
+004357c0	64	no	BandMatrix::SetEnd
+00435800	1104	no	BandMatrix::Solve
+00435c50	672	no	SmoothCurve::Solve
+00435ef0	64	browser	BandMatrix::dtor
+00435f30	48	no	SmoothCurve::PrepareBoth
+00435f60	320	no	SmoothCurve::At
+004360a0	32	no	
+004360c0	32	no	
+004360e0	608	no	DrawStretched
+00436340	1264	browser	SpeechBubble::ctor
+00436830	416	browser	SpeechBubble::dtor
+004369d0	32	part	SpeechBubble::SetTail
+004369f0	112	part	SpeechBubble::MinSize
+00436a60	1088	part	SpeechBubble::Measure
+00436ea0	256	part	SpeechBubble::Box
+00436fa0	64	part	SpeechBubble::MoveTo
+00436fe0	496	part	SpeechBubble::Draw
+004371d0	2160	part	SpeechBubble::Build
+00437a40	80	part	SpeechBubble::SetText
+00437a90	16	part	SpeechBubble::SetWidth
+00437aa0	32	part	SpeechBubble::SetGap
+00437ac0	192	part	SpeechBubble::Wrap
+00437b80	32	part	SpeechBubble::Open
+00437ba0	32	part	SpeechBubble::Close
+00437bc0	224	part	SpeechBubble::SetState
+00437ca0	32	no	
+00437cc0	256	part	SpeechBubble::Update
+00437dc0	160	browser	SmokeMaker::ctor
+00437e60	240	browser	SmokeMaker::dtor
+00437f50	80	browser	SmokeMaker::Clear
+00437fa0	448	no	SmokeMaker::Reset
+00438160	1392	no	SmokeMaker::Update
+004386d0	32	no	SmokeMaker::Share
+004386f0	336	no	SmokeMaker::Draw
+00438840	112	browser	LightningRod::ctor
+004388b0	48	browser	LightningRod::dtor
+004388e0	48	part	LightningRod::Reset
+00438910	1808	no	
+00439020	352	part	LightningRod::Draw
+00439180	432	part	LightningRod::DrawRings
+00439330	416	no	
+004394d0	64	yes	BucketTop
+00439510	32	part	LightningRod::Follow
+00439530	704	browser	InstituteLounge::ctor
+004397f0	48	browser	InstituteLounge::`deleting destructor'
+00439820	432	browser	InstituteLounge::dtor
+004399d0	32	part	InstituteLounge
+004399f0	2352	part	InstituteLounge::Draw
+0043a320	320	part	InstituteLounge::DrawTop
+0043a460	16	part	InstituteLounge
+0043a470	2368	part	InstituteLounge::Update
+0043adb0	3888	part	InstituteLounge::MakeDecals
+0043bce0	32	part	InstituteLounge::DrawOrder
+0043bd00	80	part	InstituteLounge::HideBubbles
+0043bd50	3776	part	InstituteLounge::Say
+0043cc10	320	part	InstituteLounge::MouseDown
+0043cd50	304	part	InstituteLounge::MouseMove
+0043ce80	48	part	InstituteLounge::ButtonPressed
+0043ceb0	32	browser	String::dtor
+0043ced0	32	browser	
+0043cef0	32	no	
+0043cf10	48	browser	String::Append
+0043cf40	96	browser	String::Range
+0043cfa0	64	browser	String::Begin
+0043cfe0	48	browser	String::End
+0043d010	48	no	
+0043d040	80	browser	std::string::push_back
+0043d090	64	browser	std::string::substr
+0043d0d0	48	no	
+0043d100	32	no	
+0043d120	48	browser	
+0043d150	160	browser	std::wstring::erase
+0043d1f0	96	no	
+0043d250	64	no	
+0043d290	48	no	
+0043d2c0	336	browser	
+0043d410	224	no	
+0043d4f0	48	no	
+0043d520	32	no	
+0043d540	96	no	
+0043d5a0	48	no	
+0043d5d0	80	no	
+0043d620	32	no	
+0043d640	115	browser	
+0043d6b3	29	browser	
+0043d6d0	80	browser	
+0043d720	144	browser	
+0043d7b0	96	browser	
+0043d810	32	no	
+0043d830	64	browser	
+0043d870	256	no	
+0043d970	32	browser	
+0043d990	352	no	
+0043daf0	128	no	
+0043db70	96	no	
+0043dbd0	64	browser	
+0043dc10	16	browser	
+0043dc20	112	no	
+0043dc90	80	no	
+0043dce0	128	no	
+0043dd60	96	no	
+0043ddc0	64	browser	
+0043de00	64	browser	
+0043de40	64	no	
+0043de80	32	no	
+0043dea0	176	no	
+0043df50	64	browser	
+0043df90	16	browser	
+0043dfa0	224	no	
+0043e080	752	browser	
+0043e370	720	browser	
+0043e640	192	no	
+0043e700	112	no	
+0043e770	224	no	
+0043e850	112	no	
+0043e8c0	256	no	
+0043e9c0	96	no	
+0043ea20	32	no	
+0043ea40	176	no	
+0043eaf0	32	no	
+0043eb10	320	browser	
+0043ec50	96	no	
+0043ecb0	64	browser	
+0043ecf0	128	no	
+0043ed70	112	no	
+0043ede0	32	no	
+0043ee00	48	no	
+0043ee30	32	browser	
+0043ee50	64	browser	
+0043ee90	48	browser	
+0043eec0	32	browser	
+0043eee0	64	no	
+0043ef20	224	no	
+0043f000	112	no	
+0043f070	64	no	
+0043f0b0	128	no	
+0043f130	224	no	
+0043f210	64	browser	
+0043f250	32	browser	
+0043f270	224	no	
+0043f350	720	browser	
+0043f620	208	no	
+0043f6f0	160	no	
+0043f790	144	no	
+0043f820	80	browser	
+0043f870	96	no	
+0043f8d0	176	browser	
+0043f980	144	no	
+0043fa10	176	no	
+0043fac0	48	no	
+0043faf0	192	browser	std::string::find
+0043fbb0	176	browser	std::string::rfind
+0043fc60	144	browser	std::string::find_first_of
+0043fcf0	176	browser	std::string::find_last_not_of
+0043fda0	112	browser	std::string::compare
+0043fe10	160	no	
+0043feb0	160	no	
+0043ff50	48	no	
+0043ff80	96	no	
+0043ffe0	64	browser	
+00440020	48	no	
+00440050	64	browser	
+00440090	32	browser	
+004400b0	218	no	
+0044018a	22	browser	
+004401a0	192	no	
+00440260	80	no	
+004402b0	528	browser	
+004404c0	80	browser	
+00440510	64	no	
+00440550	144	no	
+004405e0	96	no	
+00440640	368	no	
+004407b0	112	browser	
+00440820	96	no	
+00440880	144	no	
+00440910	48	browser	
+00440940	176	no	
+004409f0	112	no	
+00440a60	64	browser	
+00440aa0	48	browser	
+00440ad0	64	browser	
+00440b10	64	browser	
+00440b50	96	browser	
+00440bb0	432	browser	
+00440d60	96	no	
+00440dc0	64	browser	
+00440e00	64	browser	
+00440e40	64	browser	
+00440e80	112	no	
+00440ef0	96	no	
+00440f50	32	no	
+00440f70	64	browser	
+00440fb0	464	browser	
+00441180	64	browser	
+004411c0	432	no	
+00441370	64	browser	
+004413b0	96	browser	
+00441410	432	browser	
+004415c0	64	browser	
+00441600	32	browser	
+00441620	144	no	
+004416b0	208	no	
+00441780	144	no	
+00441810	96	browser	
+00441870	32	browser	
+00441890	32	browser	
+004418b0	32	browser	
+004418d0	112	no	SetInsert
+00441940	432	browser	
+00441af0	144	no	
+00441b80	144	no	
+00441c10	432	browser	
+00441dc0	96	no	
+00441e20	32	no	
+00441e40	96	no	
+00441ea0	64	browser	
+00441ee0	32	browser	
+00441f00	128	no	
+00441f80	176	no	
+00442030	272	browser	std::string::append (substring)
+00442140	272	browser	std::string::append (characters)
+00442250	256	browser	std::string::insert
+00442350	96	no	
+004423b0	288	browser	std::wstring::insert
+004424d0	64	no	
+00442510	96	no	
+00442570	64	no	
+004425b0	96	no	
+00442610	352	no	
+00442770	208	no	
+00442840	432	browser	
+004429f0	96	browser	
+00442a50	192	no	
+00442b10	160	no	
+00442bb0	80	no	
+00442c00	80	no	
+00442c50	140	no	
+00442cdc	36	browser	
+00442d00	544	browser	
+00442f20	112	no	
+00442f90	544	browser	
+004431b0	32	browser	
+004431d0	531	browser	
+004433e3	143	browser	
+00443472	142	browser	
+00443500	208	no	
+004435d0	32	browser	
+004435f0	208	no	
+004436c0	112	no	
+00443730	208	no	
+00443800	208	no	
+004438d0	208	no	
+004439a0	432	browser	
+00443b50	224	no	
+00443c30	96	no	
+00443c90	96	no	
+00443cf0	64	no	
+00443d30	208	no	
+00443e00	96	no	
+00443e60	208	no	
+00443f30	112	no	
+00443fa0	96	no	
+00444000	96	no	
+00444060	153	no	
+004440f9	23	browser	
+00444110	64	browser	
+00444150	160	browser	
+004441f0	512	browser	
+004443f0	560	browser	
+00444620	224	no	
+00444700	416	browser	
+004448a0	128	browser	
+00444920	96	browser	
+00444980	124	browser	
+004449fc	36	browser	
+00444a20	176	browser	
+00444ad0	144	no	
+00444b60	112	no	
+00444bd0	64	no	
+00444c10	413	browser	
+00444dad	227	browser	
+00444e90	528	browser	
+004450a0	64	no	
+004450e0	112	no	
+00445150	208	no	
+00445220	467	browser	
+004453f3	205	browser	
+004454c0	112	no	
+00445530	208	browser	std::wstring::reserve
+00445600	752	browser	
+004458f0	96	no	
+00445950	164	no	
+004459f4	28	browser	
+00445a10	48	browser	
+00445a40	960	browser	
+00445e00	64	no	
+00445e40	64	no	
+00445e80	720	browser	
+00446150	752	browser	
+00446440	720	browser	
+00446710	64	no	
+00446750	736	browser	
+00446a30	32	no	
+00446a50	32	no	
+00446a70	64	no	
+00446ab0	720	browser	
+00446d80	752	browser	
+00447070	96	no	
+004470d0	64	no	
+00447110	128	no	
+00447190	64	no	
+004471d0	128	no	
+00447250	128	no	
+004472d0	800	browser	
+004475f0	96	no	
+00447650	96	no	
+004476b0	64	no	
+004476f0	144	no	
+00447780	144	browser	
+00447810	128	browser	
+00447890	40	browser	
+004478b8	113	browser	
+00447929	55	browser	
+00447960	96	no	
+004479c0	112	no	
+00447a30	96	browser	
+00447a90	32	no	
+00447ab0	192	browser	
+00447b70	32	no	
+00447b90	32	no	
+00447bb0	96	no	
+00447c10	96	browser	
+00447c70	96	no	
+00447cd0	32	no	
+00447cf0	96	no	
+00447d50	64	browser	
+00447d90	96	no	
+00447df0	32	no	
+00447e10	32	no	
+00447e30	32	no	
+00447e50	112	no	
+00447ec0	128	browser	
+00447f40	32	no	
+00447f60	112	no	
+00447fd0	128	browser	
+00448050	32	browser	
+00448070	112	no	
+004480e0	112	no	
+00448150	112	no	
+004481c0	112	no	
+00448230	112	no	
+004482a0	176	no	
+00448350	176	no	
+00448400	32	browser	
+00448420	160	no	
+004484c0	64	no	
+00448500	64	no	
+00448540	64	no	
+00448580	48	no	
+004485b0	48	no	
+004485e0	64	no	
+00448620	48	no	
+00448650	48	no	
+00448680	32	no	
+004486a0	48	no	
+004486d0	32	no	
+004486f0	48	no	
+00448720	32	no	
+00448740	48	no	
+00448770	48	browser	
+004487a0	64	browser	
+004487e0	48	no	
+00448810	64	browser	
+00448850	48	no	
+00448880	64	browser	
+004488c0	48	no	
+004488f0	32	no	
+00448910	80	browser	
+00448960	80	browser	
+004489b0	96	browser	
+00448a10	32	no	
+00448a30	96	browser	
+00448a90	80	browser	
+00448ae0	80	browser	
+00448b30	80	browser	
+00448b80	96	browser	
+00448be0	80	browser	
+00448c30	288	browser	
+00448d50	128	browser	ShuffleList
+00448dd0	176	no	
+00448e80	272	no	
+00448f90	288	no	
+004490b0	288	no	
+004491d0	352	no	
+00449330	368	no	
+004494a0	336	no	
+004495f0	448	no	
+004497b0	64	no	
+004497f0	224	no	
+004498d0	161	browser	
+00449971	111	no	
+004499e0	96	browser	
+00449a40	115	browser	
+00449ab3	61	browser	
+00449af0	64	browser	
+00449b30	96	browser	
+00449b90	48	browser	
+00449bc0	192	no	
+00449c80	384	no	
+00449e00	512	no	
+0044a000	16	browser	String::ctorEmpty
+0044a010	432	no	SetInsertNear
+0044a1c0	432	browser	SortSplit
+0044a370	160	no	SortSmall
+0044a410	80	no	MoveBack12
+0044a460	149	browser	CopyTexts
+0044a4f5	91	browser	
+0044a550	144	browser	FreePair
+0044a5e0	448	no	SortMedian
+0044a7a0	80	no	HeapMake
+0044a7f0	80	no	HeapSort
+0044a840	128	browser	String::Swap
+0044a8c0	128	no	HeapDown
+0044a940	48	browser	Copy12
+0044a970	32	browser	Copy8
+0044a990	112	no	HeapUp
+0044aa00	160	browser	RotateList
+0044aaa0	16	browser	ThunderballApp
+0044aab0	160	shop	Trial::ctor
+0044ab50	96	shop	BuyLink::dtor
+0044abb0	80	shop	BuyLink::StartThread
+0044ac00	112	shop	BuyLink::OpenShared
+0044ac70	48	shop	BuyLink::TimeAllowed
+0044aca0	48	shop	BuyLink::TimeUsed
+0044acd0	48	shop	BuyLink::Send
+0044ad00	48	shop	BuyLink::IsBought
+0044ad30	176	shop	Trial::Lock
+0044ade0	144	shop	Trial::Buy
+0044ae70	96	shop	BuyLink::Find
+0044aed0	256	shop	Trial::Thread
+0044afd0	96	shop	BuyLink::WindowProc
+0044b030	48	browser	String::ctorPart
+0044b060	32	yes	SqrtF
+0044b080	48	no	SamePoint
+0044b0b0	112	yes	Normalise
+0044b120	16	no	Emitter
+0044b130	80	yes	BoxesTouch
+0044b180	16	part	Ball::Kind
+0044b190	16	part	Ball::X
+0044b1a0	16	part	Ball::Y
+0044b1b0	384	browser	AIBall::ctor
+0044b330	48	browser	AIBall::`deleting destructor'
+0044b360	176	browser	AIBall::Clear
+0044b410	208	yes	AIBall::CopyFrom
+0044b4e0	287	yes	AIBall::Sync
+0044b5ff	33	yes	CPU::ErrorEnd
+0044b620	256	yes	AIBall::CanHit
+0044b720	576	yes	AIBall::Multiball
+0044b960	208	yes	AIBall::SpaceBlast
+0044ba30	720	yes	AIBall::FlowerPower
+0044bd00	2800	yes	AIBall::Electrobolt
+0044c7f0	480	yes	AIBall::RateMoment
+0044c9d0	1808	yes	AIBall
+0044d0e0	960	yes	AIBall::Step
+0044d4a0	272	browser	AIMgr::ctor
+0044d5b0	48	browser	AIMgr::`deleting destructor'
+0044d5e0	448	browser	AIMgr::dtor
+0044d7a0	224	yes	AIMgr::Reset
+0044d880	256	yes	AIMgr::AimAt
+0044d980	144	yes	AIMgr::LimitAngle
+0044da10	400	yes	AIMgr::AimAtCrowd
+0044dba0	48	yes	CPU::GetBest
+0044dbd0	336	yes	AIMgr::TurnGun
+0044dd20	128	yes	CPU::StartSearch
+0044dda0	5392	no	
+0044f2b0	32	yes	CPU::ErrorEnd2
+0044f2d0	64	no	HigherFirst
+0044f310	16	part	PhysObj::DrawPlain
+0044f320	1456	no	
+0044f8d0	112	yes	StepAngle
+0044f940	3056	no	
+00450530	16	browser	
+00450540	48	no	SameName
+00450570	96	browser	CharacterData::ctor
+004505d0	288	browser	CharacterInfo::ctor
+004506f0	400	browser	CharacterInfo::dtor
+00450880	112	part	CharacterMgr::Current
+004508f0	224	browser	CharacterMgr::ctor
+004509d0	48	browser	CharacterMgr::`deleting destructor'
+00450a00	128	browser	CharacterMgr::dtor
+00450a80	144	part	CharacterMgr::Sync
+00450b10	336	part	CharacterMgr::MakePanel
+00450c60	112	browser	CharacterMgr::Clear
+00450cd0	144	part	CharacterMgr::Reset
+00450d60	16	part	CharacterMgr::SetRandom
+00450d70	96	part	CharacterMgr::FromEnd
+00450dd0	208	yes	PowerFromName
+00450ea0	4080	part	CharacterMgr::ReadLine
+00451e90	662	part	CharacterMgr::ReadFile
+00452126	98	browser	CharacterMgr
+00452188	136	part	CharacterMgr
+00452210	192	part	CharacterMgr::Select
+004522d0	160	part	CharacterMgr::Get
+00452370	128	no	DialogMgr::Get
+004523f0	80	no	DialogMgr::Title
+00452440	80	no	DialogMgr::Text
+00452490	176	part	CharacterMgr::Text
+00452540	176	part	CharacterMgr::Find
+004525f0	16	browser	Brick
+00452600	288	part	CharacterMgr::Load
+00452720	560	part	EyeTarget
+00452950	224	part	MoveEye
+00452a30	16	part	CharacterMgr
+00452a40	384	part	CharacterMgr::LooksAtFace
+00452bc0	336	part	CharacterMgr::UpdateEyes
+00452d10	816	part	CharacterMgr::UpdateFrame
+00453040	304	part	CharacterMgr::UpdateTurns
+00453170	832	part	CharacterMgr
+004534b0	64	no	TutorialDialog::OpenClip
+004534f0	1248	part	CharacterMgr::DrawFace
+004539d0	496	part	CharacterMgr
+00453bc0	16	part	CharacterMgr
+00453bd0	16	part	CharacterMgr
+00453be0	416	part	CharacterMgr::Update
+00453d80	208	part	CharacterMgr::EndFace
+00453e50	32	no	FeverDragon::Wait
+00453e70	176	browser	CollisionMgr::ctor
+00453f20	160	browser	CollisionMgr::Clear
+00453fc0	176	yes	CollisionMgr::AddEnds
+00454070	192	yes	CollisionMgr::RemoveEnds
+00454130	400	yes	CollisionMgr::Add
+004542c0	208	yes	CollisionMgr::Remove
+00454390	832	yes	CollisionMgr::Sort
+004546d0	240	yes	CollisionMgr::NotePair
+004547c0	384	no	
+00454940	432	yes	CollisionMgr::FindNear
+00454af0	1072	yes	CollisionMgr::MoveBall
+00454f20	112	browser	DebugMgr::ctor
+00454f90	48	browser	DebugMgr::`deleting destructor'
+00454fc0	48	browser	DebugMgr::dtor
+00454ff0	64	no	DebugMgr::Reset
+00455030	240	no	DebugMgr::BallAt
+00455120	96	no	DebugMgr::Pick
+00455180	256	no	DebugMgr::DragBall
+00455280	432	no	DebugMgr::RemoveExtraBalls
+00455430	400	no	DebugMgr::CyclePower
+004555c0	240	no	DebugMgr::ShowHidden
+004556b0	128	no	DebugMgr::ToggleMultiball
+00455730	16	no	
+00455740	48	no	DebugMgr::CyclePower
+00455770	176	no	DebugMgr::MouseDown
+00455820	32	no	DebugMgr::MouseDown
+00455840	32	no	DebugMgr::MouseDrag
+00455860	32	no	DebugMgr::MouseUp
+00455880	80	no	DebugMgr::Update
+004558d0	32	no	
+004558f0	48	no	
+00455920	96	browser	Effect::ctor
+00455980	48	browser	Effect::`deleting destructor'
+004559b0	224	browser	Effect::dtor
+00455a90	96	browser	Effect::ctorCopy
+00455af0	96	browser	Effect::Clear
+00455b50	352	part	Effect::Copy
+00455cb0	16	no	
+00455cc0	128	part	Effect::DrawRing
+00455d40	368	part	Effect::DrawSparkle
+00455eb0	176	part	Effect::DrawSpaceStar
+00455f60	144	part	Effect::DrawGrow
+00455ff0	944	part	Effect::DrawLightning
+004563a0	192	part	Effect::DrawSmallAnim
+00456460	208	part	Effect::DrawFire
+00456530	336	part	Effect::DrawStreak
+00456680	720	part	Effect::DrawRibbon
+00456950	240	part	Effect::DrawStamp
+00456a40	1008	part	Effect::DrawCoin
+00456e30	160	part	Effect::DrawBubbles
+00456ed0	256	yes	RandomInCircle
+00456fd0	1008	part	EffectMgr::Burst
+004573c0	1136	part	Effect::DrawWobble
+00457830	304	part	Effect::DrawGrowGlow
+00457960	368	part	Effect::DrawSpaceBurst
+00457ad0	288	part	Effect::DrawFlowerGlow
+00457bf0	288	part	Effect::DrawBlastStar
+00457d10	624	part	Effect::DrawFeverRays
+00457f80	448	part	Effect::DrawFeverStar
+00458140	784	part	Effect::DrawSpark
+00458450	224	part	Effect::DrawPulse
+00458530	432	part	Effect::DrawPegHalo
+004586e0	528	part	Effect::DrawFeverScore
+004588f0	208	part	Effect::DrawFadeText
+004589c0	160	part	Effect::DrawDot
+00458a60	192	part	Effect::DrawFlyingObject
+00458b20	544	part	Effect::DrawPyramidRay
+00458d40	2768	part	Effect::DrawExtremeFever
+00459810	832	part	Effect::DrawFlameWord
+00459b50	448	part	Effect::DrawZenSwirl
+00459d10	496	part	Effect::DrawOrbiter
+00459f00	192	part	Effect::DrawHat
+00459fc0	928	part	Effect::DrawJimmy
+0045a360	560	part	Effect::DrawBloom
+0045a590	592	part	Effect::DrawSpookyBall
+0045a7e0	256	part	Effect::DrawPuff
+0045a8e0	512	part	Effect::DrawArcMark
+0045aae0	320	part	Effect::DrawSpookyTrail
+0045ac20	256	part	Effect::DrawFireballs
+0045ad20	208	part	Effect::DrawEmber
+0045adf0	224	part	Effect::DrawEmber2
+0045aed0	240	part	Effect::DrawSmoke
+0045afc0	272	part	Effect::DrawBat
+0045b0d0	224	part	Effect::DrawOver
+0045b1b0	768	part	Effect::Draw
+0045b4b0	128	part	Effect::UpdateFlip
+0045b530	32	part	Effect::EndTop
+0045b550	64	part	Effect::Bounce
+0045b590	80	part	Effect::Jitter
+0045b5e0	384	part	Effect::UpdateRainbow
+0045b760	32	part	Effect::Slow1
+0045b780	240	part	Effect::UpdateBubbles
+0045b870	576	part	Effect::UpdateFirework
+0045bab0	480	part	Effect::UpdateHoming
+0045bc90	32	part	Effect::Slow2
+0045bcb0	608	part	Effect::UpdateSparkTrail
+0045bf10	16	part	Effect::Slow3
+0045bf20	32	part	Effect::MarkBall
+0045bf40	128	part	Effect::UpdateNext
+0045bfc0	544	part	Effect::BurnLetters
+0045c1e0	224	part	Effect::BannerPlace
+0045c2c0	928	part	Effect::UpdateBanner
+0045c660	32	part	Effect::EndBottom
+0045c680	176	part	Effect::FollowSpring
+0045c730	304	part	Effect::UpdateJimmy
+0045c860	272	part	Effect::Spiral
+0045c970	240	part	Effect::UpdateRibbonTrail
+0045ca60	400	part	Effect::UpdateSpookyTrail
+0045cbf0	560	part	Effect::Update
+0045ce20	144	part	Effect::Move
+0045ceb0	672	part	Effect::Sync
+0045d150	32	browser	EffectMgr::ctor
+0045d170	48	browser	EffectMgr::`deleting destructor'
+0045d1a0	32	browser	EffectMgr::dtor
+0045d1c0	96	part	EffectMgr::SyncOld
+0045d220	96	browser	EffectMgr::Clear
+0045d280	16	no	
+0045d290	32	no	EffectLayer
+0045d2b0	256	part	EffectMgr::AddCopy
+0045d3b0	288	part	EffectMgr::Add
+0045d4d0	64	part	EffectMgr::AddFlash
+0045d510	48	part	EffectMgr::AddDelayed
+0045d540	80	part	EffectMgr::AddCard
+0045d590	304	part	EffectMgr::Fountain
+0045d6c0	880	part	EffectMgr::ExtremeFever
+0045da30	176	part	EffectMgr::AddBubble
+0045dae0	48	part	EffectMgr::AddCentre
+0045db10	656	part	EffectMgr::BigExplosion
+0045dda0	656	part	EffectMgr::SmallExplosion
+0045e030	1312	part	EffectMgr::Dirt
+0045e550	352	part	EffectMgr::GatherIn
+0045e6b0	464	part	EffectMgr::SpaceBlast
+0045e880	128	part	EffectMgr::AddSpin
+0045e900	1728	part	EffectMgr::Firework
+0045efc0	176	part	EffectMgr::StartExtremeFever
+0045f070	112	part	EffectMgr::EndLong
+0045f0e0	224	part	EffectMgr::PyramidRay
+0045f1c0	544	part	EffectMgr::ZenGlow
+0045f3e0	256	part	EffectMgr::ShowJimmy
+0045f4e0	288	part	EffectMgr::FlowerPetals
+0045f600	304	part	EffectMgr::ZenShot
+0045f730	96	part	EffectMgr::AddWing
+0045f790	576	part	EffectMgr::ShowBounce
+0045f9d0	128	part	EffectMgr::Find
+0045fa50	224	part	EffectMgr::GetRibbons
+0045fb30	240	part	EffectMgr::RemoveType
+0045fc20	128	part	EffectMgr::DrawLayer
+0045fca0	176	part	EffectMgr::Update
+0045fd50	176	part	EffectMgr::UpdateSlow
+0045fe00	128	browser	FloatingText::ctor
+0045fe80	48	browser	FloatingText::`deleting destructor'
+0045feb0	256	browser	FloatingText::dtor
+0045ffb0	352	part	FloatingText::Reset
+00460110	32	no	SyncGrade
+00460130	48	no	SyncPlace
+00460160	800	part	FloatingText::Sync
+00460480	912	part	FloatingText::SetText
+00460810	64	part	FloatingText::Wait
+00460850	224	part	FloatingText::AddPoint
+00460930	192	part	FloatingText::MoveBy
+004609f0	112	part	FloatingText::Follow
+00460a60	416	part	FloatingText::Cache
+00460c00	176	part	FloatingText::UpdateSize
+00460cb0	400	part	FloatingText::UpdatePlace
+00460e40	304	part	FloatingText::Update
+00460f70	160	part	FloatingText::Swing
+00461010	1984	part	FloatingText::Draw
+004617d0	32	browser	FloatingTextMgr::ctor
+004617f0	48	browser	FloatingTextMgr::`deleting destructor'
+00461820	48	browser	FloatingTextMgr::dtor
+00461850	48	part	FloatingTextMgr::Sync
+00461880	16	no	
+00461890	192	part	FloatingTextMgr::Add
+00461950	96	part	FloatingTextMgr::Remove
+004619b0	96	part	FloatingTextMgr::Find
+00461a10	160	part	FloatingTextMgr::Update
+00461ab0	96	part	FloatingTextMgr::Draw
+00461b10	32	browser	HighScore::ctor
+00461b30	32	no	HighScore::Sync
+00461b50	48	browser	HighScoreMgr::ctor
+00461b80	48	browser	HighScoreMgr::`deleting destructor'
+00461bb0	16	browser	HighScoreMgr::dtor
+00461bc0	80	part	HighScoreMgr::Sync
+00461c10	300	part	HighScoreMgr::Load
+00461d3c	52	browser	
+00461d70	432	part	HighScoreMgr::Save
+00461f20	768	part	HighScoreMgr::FillNames
+00462220	544	part	HighScoreMgr::Add
+00462440	208	part	HighScoreMgr::Find
+00462510	144	browser	ImageMgr::ctor
+004625a0	48	browser	ImageMgr::`deleting destructor'
+004625d0	16	part	ImageMgr::ClearPictures
+004625e0	16	part	ImageMgr::ClearUsed
+004625f0	112	browser	ImageMgr::dtor
+00462660	336	browser	ImageMgr::Clear
+004627b0	272	part	ImageMgr::Get
+004628c0	48	browser	ImageName::dtor
+004628f0	48	part	ImageMgr::Put
+00462920	48	part	ImageMgr::Keep
+00462950	64	part	InterfaceMgr::ShooterX
+00462990	16	no	
+004629a0	16	part	ImageMgr::Get
+004629b0	16	no	
+004629c0	96	part	InterfaceMgr::PickAhead
+00462a20	64	part	InterfaceMgr::ItemsLeft
+00462a60	560	browser	InterfaceMgr::ctor
+00462c90	48	browser	InterfaceMgr::`deleting destructor'
+00462cc0	496	browser	InterfaceMgr::dtor
+00462eb0	960	part	InterfaceMgr::Sync
+00463270	32	no	SyncPair
+00463290	464	part	InterfaceMgr::SplitFrame
+00463460	32	no	
+00463480	32	part	InterfaceMgr::PreparePicture
+004634a0	1440	no	
+00463a40	384	part	InterfaceMgr::Reset
+00463bc0	80	part	InterfaceMgr::CheckBonus
+00463c10	176	part	InterfaceMgr::FillBalls
+00463cc0	224	part	InterfaceMgr::AddBalls
+00463da0	224	part	InterfaceMgr::UseBall
+00463e80	16	no	
+00463e90	112	no	
+00463f00	16	no	
+00463f10	112	no	
+00463f80	112	part	InterfaceMgr::DrawPower
+00463ff0	320	part	InterfaceMgr::ShowBallsLeft
+00464130	336	part	InterfaceMgr::DrawScoreLight
+00464280	912	part	InterfaceMgr::DrawScores
+00464610	512	part	InterfaceMgr::DrawAdventureScores
+00464810	848	part	InterfaceMgr::DrawChallengeScores
+00464b60	752	part	InterfaceMgr::DrawDuelScores
+00464e50	1104	no	
+004652a0	688	part	InterfaceMgr::DrawFreeBallMeter
+00465550	16	no	
+00465560	176	no	
+00465610	64	part	InterfaceMgr::DrawBase
+00465650	736	no	
+00465930	992	part	InterfaceMgr::DrawBallCount
+00465d10	48	part	InterfaceMgr::BallCount
+00465d40	32	part	InterfaceMgr::ResetTube
+00465d60	16	no	
+00465d70	32	part	InterfaceMgr::KeepTube
+00465d90	320	part	InterfaceMgr::LoadTopScore
+00465ed0	64	part	InterfaceMgr::SetLevel
+00465f10	384	part	InterfaceMgr::UpdateFreeBallMeter
+00466090	1264	part	InterfaceMgr::UpdateTube
+00466580	80	part	InterfaceMgr::FinishCount
+004665d0	256	part	InterfaceMgr::CountScores
+004666d0	64	part	InterfaceMgr::ScoreShown
+00466710	48	part	InterfaceMgr::SetScore
+00466740	16	no	
+00466750	160	browser	LevelStats::Clear
+004667f0	800	part	InterfaceMgr::Update
+00466b10	160	no	
+00466bb0	16	no	
+00466bc0	112	browser	SparkCache::dtor
+00466c30	544	browser	LogicMgr::ctor
+00466e50	48	browser	LogicMgr::`deleting destructor'
+00466e80	496	browser	LogicMgr::dtor
+00467070	80	browser	MagicHatInfo::dtor
+004670c0	2800	part	LogicMgr::Sync
+00467bb0	1200	part	LogicMgr::NoteRestore
+00468060	64	browser	ClearHitList
+004680a0	48	no	SyncCounters
+004680d0	48	no	SyncPoint
+00468100	144	part	LogicMgr::Rewind
+00468190	32	part	LogicMgr::SetState
+004681b0	80	part	LogicMgr::AddScore
+00468200	352	no	
+00468360	112	part	LogicMgr::AddPowerTurns
+004683d0	1392	part	LogicMgr::Reset
+00468940	144	part	LogicMgr::AutoAim
+004689d0	816	no	
+00468d00	208	no	
+00468dd0	128	part	LogicMgr::AddText
+00468e50	1136	no	
+004692c0	832	no	
+00469600	640	no	
+00469880	16	no	
+00469890	1856	no	
+00469fd0	144	part	LogicMgr::ResetPegs
+0046a060	80	no	
+0046a0b0	64	no	
+0046a0f0	160	part	LogicMgr::InSideGap
+0046a190	1728	part	LogicMgr::MakePegBasket
+0046a850	336	part	LogicMgr::ShowPyramid
+0046a9a0	160	part	LogicMgr::CoverBucket
+0046aa40	672	no	
+0046ace0	192	part	LogicMgr::EndPowers
+0046ada0	64	part	LogicMgr::BallsReady
+0046ade0	64	part	LogicMgr::SetDuelMasters
+0046ae20	736	part	LogicMgr::ShowTurnText
+0046b100	1216	part	LogicMgr::ShowTip
+0046b5c0	304	part	LogicMgr::DebugText
+0046b6f0	608	no	
+0046b950	320	part	LogicMgr::StartTurn
+0046ba90	80	part	LogicMgr::IsAhead
+0046bae0	128	part	LogicMgr::HasWon
+0046bb60	32	part	LogicMgr::OrangeLeft
+0046bb80	80	part	LogicMgr::LastOrange
+0046bbd0	656	part	LogicMgr::LogLevel
+0046be60	240	no	
+0046bf50	80	part	LogicMgr::StyleKinds
+0046bfa0	656	part	LogicMgr::ShowLevelDone
+0046c230	464	part	LogicMgr::StartShot
+0046c400	528	no	
+0046c610	480	no	
+0046c7f0	464	part	LogicMgr::BlastAroundBall
+0046c9c0	848	no	
+0046cd10	1408	part	LogicMgr::OldLightning
+0046d290	4144	no	
+0046e2c0	32	yes	PowerOrder
+0046e2e0	336	no	
+0046e430	256	part	LogicMgr::GiveSpinPrize
+0046e530	128	no	FormatScore
+0046e5b0	672	no	
+0046e850	32	part	LogicMgr::GetMultiplierKind
+0046e870	32	part	LogicMgr::SetMultiplierKind
+0046e890	304	no	
+0046e9c0	1808	no	
+0046f0d0	176	part	LogicMgr::ShowExtremeFever
+0046f180	32	part	LogicMgr::StopTotalSound
+0046f1a0	48	part	LogicMgr::StopSlide
+0046f1d0	624	no	
+0046f440	352	part	LogicMgr::ShowSuperDuper
+0046f5a0	80	part	LogicMgr::ShotStyle
+0046f5f0	1968	part	LogicMgr::StyleShot
+0046fda0	64	part	LogicMgr::GunStyle
+0046fde0	976	part	LogicMgr::CheckLongShots
+004701b0	3312	no	
+00470ea0	1312	no	
+004713c0	608	no	
+00471620	1296	no	
+00471b30	80	part	LogicMgr::FeverSound
+00471b80	288	no	
+00471ca0	960	no	
+00472060	304	no	
+00472190	64	part	LogicMgr::MouseLeave
+004721d0	112	part	LogicMgr::MouseMove
+00472240	1488	part	LogicMgr::Click
+00472810	224	part	LogicMgr::Release
+004728f0	240	part	LogicMgr::AimKey
+004729e0	16	no	MyEdit
+004729f0	288	no	
+00472b10	416	no	
+00472cb0	1104	no	
+00473100	224	part	LogicMgr::NoteBumper
+004731e0	192	part	LogicMgr::ReturnSpooky
+004732a0	176	part	LogicMgr::HideTexts
+00473350	32	part	LogicMgr::ClearTexts
+00473370	288	part	LogicMgr::LevelShown
+00473490	688	part	LogicMgr::UpdateLevelStart
+00473740	80	part	LogicMgr::UpdateStart
+00473790	624	part	LogicMgr::UpdateAim
+00473a00	688	part	LogicMgr::UpdateCpuFlippers
+00473cb0	1552	part	LogicMgr::TrailSparks
+004742c0	1952	part	LogicMgr::UpdateBalls
+00474a60	1472	no	
+00475020	64	part	LogicMgr::NeedsOrange
+00475060	320	no	
+004751a0	400	part	LogicMgr::SkipLevelStart
+00475330	32	part	LogicMgr::UpdateTurnStart
+00475350	640	no	
+004755d0	336	part	LogicMgr::ShowStylePoints
+00475720	400	part	LogicMgr::ShowShotScore
+004758b0	736	part	LogicMgr::UpdateShotScore
+00475b90	1728	no	
+00476250	112	no	
+004762c0	272	no	
+004763d0	80	part	LogicMgr::UpdateCount
+00476420	640	part	LogicMgr::UpdateLevelDone
+004766a0	1232	no	
+00476b70	48	no	
+00476ba0	256	no	
+00476ca0	192	part	LogicMgr::HelpLevel
+00476d60	1088	part	LogicMgr::UpdateCannon
+004771a0	448	part	LogicMgr::Update
+00477360	448	part	LogicMgr::DrawReplay
+00477520	656	part	LogicMgr::DrawFlipHelp
+004777b0	32	part	LogicMgr::DrawFront
+004777d0	112	browser	ProfileMgr::ctor
+00477840	48	browser	ProfileMgr::`deleting destructor'
+00477870	16	browser	
+00477880	16	browser	ProfileMgr::dtor
+00477890	48	part	ProfileMgr::First
+004778c0	64	browser	ProfileMgr::Clear
+00477900	464	part	ProfileMgr::Sync
+00477ad0	1008	part	Profile::Copy
+00477ec0	305	part	ProfileMgr::Load
+00477ff1	15	part	ProfileMgr::LoadFailed
+00478000	368	part	ProfileMgr::Save
+00478170	80	part	ProfileMgr::Remove
+004781c0	80	part	ProfileMgr::RemoveByName
+00478210	368	part	ProfileMgr::Rename
+00478380	112	part	PlayerInfo::Free
+004783f0	208	part	ProfileMgr::DropOldest
+004784c0	48	part	ProfileMgr::Limit
+004784f0	128	part	ProfileMgr::Get
+00478570	304	part	ProfileMgr::Add
+004786a0	64	no	ScoreOrder
+004786e0	64	no	SyncShot
+00478720	176	browser	SoundMgr::ctor
+004787d0	48	browser	SoundMgr::`deleting destructor'
+00478800	16	browser	
+00478810	128	browser	SoundMgr::dtor
+00478890	112	part	SoundMgr::Sync
+00478900	64	part	SoundMgr::Pause
+00478940	64	part	SoundMgr::Duck
+00478980	32	part	SoundMgr::ResetDuck
+004789a0	176	part	SoundMgr::PlayNow
+00478a50	160	part	SoundMgr::Play
+00478af0	32	browser	
+00478b10	160	part	SoundMgr::Update
+00478bb0	416	part	SoundMgr::Update
+00478d50	112	browser	SoundMgr::Clear
+00478dc0	176	browser	SoundMgr::Clear
+00478e70	96	browser	LevelInfo::ctor
+00478ed0	48	browser	LevelInfo::`deleting destructor'
+00478f00	144	browser	LevelInfo::dtor
+00478f90	80	part	StageInfo::Level
+00478fe0	48	browser	StageMgr::`deleting destructor'
+00479010	16	browser	
+00479020	160	browser	StageMgr::ctor
+004790c0	304	browser	StageMgr::dtor
+004791f0	176	browser	StageMgr::Clear
+004792a0	64	part	StageMgr::Stage
+004792e0	96	part	StageMgr::StageCount
+00479340	144	part	StageMgr::LevelCount
+004793d0	224	part	StageMgr::Text
+004794b0	160	part	StageMgr::SetNumbers
+00479550	640	part	StageMgr::RandomLevel
+004797d0	16	part	StageInfo::Number
+004797e0	48	part	StageMgr::Random
+00479810	80	part	StageMgr::RandomLevel
+00479860	96	part	StageMgr::FindLevel
+004798c0	2224	part	StageInfo::ReadLine
+0047a170	48	browser	SharedPtr::dtor2
+0047a1a0	880	part	StageMgr::ReadLine
+0047a510	463	part	StageMgr::ReadFile
+0047a6df	114	browser	
+0047a751	31	no	
+0047a770	176	browser	StageInfo::ctor
+0047a820	48	browser	StageInfo::`deleting destructor'
+0047a850	240	browser	StageInfo::dtor
+0047a940	1360	part	StageMgr::LoadPacks
+0047ae90	240	part	StageMgr::Load
+0047af80	16	browser	Totals::ctor
+0047af90	48	browser	ShotStats::Clear
+0047afc0	112	no	LevelStat::Sync
+0047b030	80	no	ShotStats::Add
+0047b080	16	no	
+0047b090	32	no	SyncTotals
+0047b0b0	208	browser	StatMgr::ctor
+0047b180	176	browser	StatMgr::Clear
+0047b230	336	no	StatMgr::Sync
+0047b380	786	no	StatMgr::Load
+0047b692	64	browser	
+0047b6d2	62	no	
+0047b710	816	no	StatMgr::Save
+0047ba40	16	no	
+0047ba50	16	no	
+0047ba60	32	no	
+0047ba80	16	no	GameStats::CountMaster
+0047ba90	16	no	GameStats::CountMasterWin
+0047baa0	16	no	GameStats::CountPower
+0047bab0	16	no	GameStats::CountPowerWin
+0047bac0	16	no	GameStats::CountPower2
+0047bad0	16	no	GameStats::CountPowerWin2
+0047bae0	576	browser	TrophyInfo::ctor
+0047bd20	48	browser	TrophyInfo::`deleting destructor'
+0047bd50	368	browser	TrophyInfo::dtor
+0047bec0	112	part	TrophyInfo::Powerup
+0047bf30	48	no	GameStats::StyleCount
+0047bf60	128	browser	TrophyMgr::ctor
+0047bfe0	48	browser	TrophyMgr::`deleting destructor'
+0047c010	16	browser	
+0047c020	96	browser	TrophyMgr::dtor
+0047c080	112	browser	TrophyMgr::Clear
+0047c0f0	3920	no	
+0047d040	1296	part	TrophyMgr::ReadTrophy
+0047d550	112	browser	TrophyPage::ctor
+0047d5c0	208	browser	TrophyPage::dtor
+0047d690	48	browser	SharedPtr::dtor3
+0047d6c0	279	part	TrophyMgr::ReadFile
+0047d7d7	153	browser	
+0047d870	64	no	StyleShotByName
+0047d8b0	64	no	PowerByName
+0047d8f0	128	part	TrophyMgr::Load
+0047d970	96	part	TrophyMgr::Page
+0047d9d0	112	part	TrophyMgr::Find
+0047da40	160	part	TrophyMgr::Count
+0047dae0	224	no	SetAdd
+0047dbc0	112	no	
+0047dc30	176	browser	std::vector<bool>::resize
+0047dce0	112	no	
+0047dd50	128	no	
+0047ddd0	80	no	
+0047de20	64	browser	
+0047de60	64	browser	
+0047dea0	112	no	
+0047df10	192	no	
+0047dfd0	32	no	
+0047dff0	48	no	
+0047e020	64	no	
+0047e060	80	no	
+0047e0b0	160	no	
+0047e150	64	no	
+0047e190	416	browser	
+0047e330	16	browser	
+0047e340	48	no	
+0047e370	64	no	
+0047e3b0	80	no	
+0047e400	176	no	
+0047e4b0	288	no	
+0047e5d0	112	no	
+0047e640	128	no	
+0047e6c0	32	no	
+0047e6e0	80	no	
+0047e730	128	no	
+0047e7b0	256	no	
+0047e8b0	144	no	
+0047e940	128	no	
+0047e9c0	48	browser	
+0047e9f0	291	no	
+0047eb13	29	browser	
+0047eb30	80	no	
+0047eb80	160	no	
+0047ec20	96	no	
+0047ec80	277	no	
+0047ed95	27	browser	
+0047edb0	96	no	
+0047ee10	224	no	
+0047eef0	240	no	
+0047efe0	128	no	
+0047f060	144	no	
+0047f0f0	64	browser	
+0047f130	64	no	
+0047f170	80	no	
+0047f1c0	64	no	
+0047f200	64	browser	
+0047f240	112	browser	
+0047f2b0	64	browser	
+0047f2f0	288	browser	
+0047f410	80	browser	
+0047f460	32	no	
+0047f480	128	no	
+0047f500	16	browser	
+0047f510	128	no	
+0047f590	80	no	
+0047f5e0	208	no	
+0047f6b0	96	no	
+0047f710	32	no	
+0047f730	80	no	
+0047f780	80	no	
+0047f7d0	128	no	
+0047f850	16	browser	
+0047f860	32	no	
+0047f880	160	no	
+0047f920	224	no	
+0047fa00	720	browser	
+0047fcd0	144	no	
+0047fd60	48	browser	
+0047fd90	64	browser	
+0047fdd0	112	browser	
+0047fe40	64	browser	
+0047fe80	96	browser	
+0047fee0	304	no	
+00480010	206	no	
+004800de	34	browser	
+00480100	128	no	
+00480180	224	no	
+00480260	256	no	
+00480360	880	browser	
+004806d0	48	no	
+00480700	96	no	
+00480760	32	browser	
+00480780	112	no	
+004807f0	64	browser	
+00480830	176	browser	
+004808e0	144	browser	
+00480970	816	browser	PlayerInfo::PlayerInfo (copy)
+00480ca0	176	no	
+00480d50	64	no	
+00480d90	96	browser	
+00480df0	416	browser	
+00480f90	48	no	
+00480fc0	64	no	
+00481000	288	browser	std::vector<bool>::erase
+00481120	192	browser	std::vector<bool>::insert
+004811e0	176	no	
+00481290	80	browser	
+004812e0	48	browser	
+00481310	232	no	
+004813f8	24	browser	
+00481410	176	no	
+004814c0	128	no	
+00481540	64	browser	
+00481580	48	browser	
+004815b0	416	browser	
+00481750	160	browser	
+004817f0	144	no	
+00481880	128	no	
+00481900	48	browser	
+00481930	144	no	
+004819c0	48	browser	
+004819f0	512	no	
+00481bf0	432	no	
+00481da0	96	browser	
+00481e00	144	no	
+00481e90	96	browser	
+00481ef0	32	browser	
+00481f10	112	browser	
+00481f80	176	no	
+00482030	48	browser	
+00482060	96	no	
+004820c0	119	browser	
+00482137	25	browser	
+00482150	112	browser	
+004821c0	122	browser	
+0048223a	22	browser	
+00482250	144	browser	
+004822e0	119	browser	
+00482357	25	browser	
+00482370	112	browser	
+004823e0	119	browser	
+00482457	25	browser	
+00482470	112	browser	
+004824e0	144	no	
+00482570	224	no	
+00482650	512	no	
+00482850	432	browser	
+00482a00	96	no	
+00482a60	64	browser	
+00482aa0	64	browser	
+00482ae0	112	no	
+00482b50	32	browser	
+00482b70	512	browser	
+00482d70	128	browser	
+00482df0	64	browser	
+00482e30	144	no	
+00482ec0	48	browser	
+00482ef0	288	no	
+00483010	64	browser	
+00483050	48	browser	
+00483080	512	no	
+00483280	80	browser	
+004832d0	64	browser	
+00483310	272	no	
+00483420	112	no	
+00483490	144	no	
+00483520	176	no	
+004835d0	112	no	
+00483640	64	browser	
+00483680	48	browser	
+004836b0	96	browser	
+00483710	432	browser	
+004838c0	64	browser	
+00483900	112	no	
+00483970	64	browser	
+004839b0	96	no	
+00483a10	64	browser	
+00483a50	512	browser	
+00483c50	144	no	
+00483ce0	32	browser	
+00483d00	144	browser	
+00483d90	112	browser	
+00483e00	48	browser	
+00483e30	432	browser	
+00483fe0	32	browser	
+00484000	208	no	
+004840d0	144	no	
+00484160	48	browser	
+00484190	528	no	
+004843a0	80	browser	
+004843f0	448	browser	
+004845b0	96	browser	
+00484610	32	browser	
+00484630	32	browser	
+00484650	96	browser	
+004846b0	64	browser	
+004846f0	96	no	
+00484750	32	no	
+00484770	64	no	
+004847b0	224	browser	
+00484890	192	no	
+00484950	481	browser	
+00484b31	287	browser	
+00484c50	32	browser	
+00484c70	556	browser	
+00484e9c	162	browser	
+00484f3e	178	browser	
+00484ff0	64	no	
+00485030	478	browser	
+0048520e	152	browser	
+004852a6	170	browser	
+00485350	425	browser	
+004854f9	247	browser	
+004855f0	240	no	
+004856e0	432	browser	
+00485890	112	no	
+00485900	421	browser	
+00485aa5	171	browser	
+00485b50	96	no	
+00485bb0	522	browser	
+00485dba	310	browser	
+00485ef0	155	browser	
+00485f8b	37	browser	
+00485fb0	157	browser	
+0048604d	35	browser	
+00486070	154	browser	
+0048610a	22	browser	
+00486120	155	browser	
+004861bb	37	browser	
+004861e0	528	browser	
+004863f0	96	no	
+00486450	497	browser	
+00486641	239	browser	
+00486730	112	no	
+004867a0	208	no	
+00486870	123	browser	
+004868eb	37	browser	
+00486910	160	browser	
+004869b0	240	browser	
+00486aa0	208	browser	
+00486b70	432	browser	
+00486d20	112	browser	
+00486d90	32	browser	
+00486db0	447	browser	
+00486f6f	109	browser	
+00486fdc	148	browser	
+00487070	128	no	
+004870f0	32	browser	
+00487110	551	browser	
+00487337	199	browser	
+004873fe	194	browser	
+004874c0	32	no	
+004874e0	240	no	
+004875d0	208	no	
+004876a0	432	browser	
+00487850	32	browser	
+00487870	417	browser	
+00487a11	145	browser	
+00487aa2	158	browser	
+00487b40	112	browser	
+00487bb0	443	browser	
+00487d6b	111	browser	
+00487dda	134	browser	
+00487e60	32	browser	
+00487e80	550	browser	
+004880a6	145	browser	
+00488137	137	browser	
+004881c0	208	no	
+00488290	48	no	
+004882c0	208	browser	
+00488390	224	browser	
+00488470	416	browser	
+00488610	48	no	
+00488640	64	browser	
+00488680	160	browser	
+00488720	512	browser	
+00488920	123	browser	
+0048899b	37	browser	
+004889c0	160	browser	
+00488a60	115	browser	
+00488ad3	29	browser	
+00488af0	32	browser	
+00488b10	119	browser	
+00488b87	25	browser	
+00488ba0	32	browser	
+00488bc0	160	browser	
+00488c60	112	no	
+00488cd0	208	no	
+00488da0	64	no	
+00488de0	160	browser	
+00488e80	425	browser	
+00489029	247	browser	
+00489120	407	browser	
+004892b7	217	browser	
+00489390	208	no	
+00489460	112	no	
+004894d0	140	no	
+0048955c	36	browser	
+00489580	112	browser	
+004895f0	112	no	
+00489660	64	no	
+004896a0	64	no	
+004896e0	176	browser	
+00489790	448	browser	CharacterInfo::CharacterInfo (copy)
+00489950	272	no	
+00489a60	176	browser	TrophyPage::TrophyPage (copy)
+00489b10	112	browser	
+00489b80	208	no	
+00489c50	238	no	
+00489d3e	18	browser	
+00489d50	112	no	
+00489dc0	112	no	
+00489e30	64	no	
+00489e70	120	no	
+00489ee8	24	browser	
+00489f00	64	no	
+00489f40	64	no	
+00489f80	720	browser	
+0048a250	64	no	
+0048a290	832	browser	
+0048a5d0	96	browser	
+0048a630	96	browser	
+0048a690	64	browser	
+0048a6d0	134	browser	
+0048a756	26	browser	
+0048a770	48	browser	
+0048a7a0	736	browser	
+0048aa80	119	no	
+0048aaf7	25	browser	
+0048ab10	48	browser	
+0048ab40	215	no	
+0048ac17	25	browser	
+0048ac30	752	browser	
+0048af20	64	no	
+0048af60	96	browser	
+0048afc0	96	no	
+0048b020	128	no	
+0048b0a0	720	browser	
+0048b370	64	no	
+0048b3b0	48	browser	
+0048b3e0	64	browser	
+0048b420	144	browser	
+0048b4b0	208	no	
+0048b580	64	no	
+0048b5c0	80	no	
+0048b610	128	browser	
+0048b690	544	browser	
+0048b8b0	32	no	
+0048b8d0	32	browser	
+0048b8f0	32	no	
+0048b910	32	no	
+0048b930	64	browser	
+0048b970	32	no	
+0048b990	128	no	
+0048ba10	128	no	
+0048ba90	128	no	
+0048bb10	128	no	
+0048bb90	128	browser	
+0048bc10	112	browser	
+0048bc80	96	no	
+0048bce0	112	no	
+0048bd50	112	browser	
+0048bdc0	96	no	
+0048be20	48	no	
+0048be50	32	no	
+0048be70	48	no	
+0048bea0	48	no	
+0048bed0	48	no	
+0048bf00	32	no	
+0048bf20	48	no	
+0048bf50	48	no	
+0048bf80	64	no	
+0048bfc0	48	no	
+0048bff0	48	no	
+0048c020	32	no	
+0048c040	32	no	
+0048c060	48	no	
+0048c090	48	no	
+0048c0c0	48	no	
+0048c0f0	256	browser	
+0048c1f0	176	browser	
+0048c2a0	48	no	
+0048c2d0	48	no	
+0048c300	80	browser	
+0048c350	64	no	
+0048c390	64	no	
+0048c3d0	160	browser	
+0048c470	96	no	
+0048c4d0	48	no	
+0048c500	80	browser	
+0048c550	160	browser	
+0048c5f0	80	browser	
+0048c640	48	no	
+0048c670	48	no	
+0048c6a0	80	browser	
+0048c6f0	48	no	
+0048c720	48	no	
+0048c750	48	no	
+0048c780	80	browser	
+0048c7d0	48	no	
+0048c800	48	no	
+0048c830	48	no	
+0048c860	80	browser	
+0048c8b0	48	no	
+0048c8e0	64	no	
+0048c920	48	no	
+0048c950	64	browser	
+0048c990	48	no	
+0048c9c0	80	browser	
+0048ca10	80	browser	
+0048ca60	48	browser	
+0048ca90	80	browser	
+0048cae0	48	no	
+0048cb10	48	no	
+0048cb40	80	browser	
+0048cb90	80	browser	
+0048cbe0	80	browser	
+0048cc30	112	browser	
+0048cca0	80	browser	
+0048ccf0	80	browser	
+0048cd40	80	browser	
+0048cd90	96	browser	
+0048cdf0	96	browser	
+0048ce50	464	browser	FloatingText::FloatingText (copy)
+0048d020	236	no	
+0048d10c	20	browser	
+0048d120	224	no	
+0048d200	96	no	
+0048d260	272	no	
+0048d370	256	browser	
+0048d470	416	no	
+0048d610	336	no	
+0048d760	400	no	
+0048d8f0	256	browser	
+0048d9f0	288	browser	
+0048db10	592	no	
+0048dd60	352	no	
+0048dec0	400	no	
+0048e050	384	no	
+0048e1d0	176	browser	
+0048e280	208	no	
+0048e350	384	no	
+0048e4d0	576	no	
+0048e710	384	no	
+0048e890	96	browser	
+0048e8f0	96	browser	
+0048e950	192	browser	
+0048ea10	256	no	
+0048eb10	48	browser	
+0048eb40	96	browser	
+0048eba0	106	browser	
+0048ec0a	54	browser	
+0048ec40	80	browser	
+0048ec90	96	browser	
+0048ecf0	124	browser	
+0048ed6c	52	browser	
+0048eda0	64	browser	
+0048ede0	64	browser	
+0048ee20	32	browser	
+0048ee40	97	browser	
+0048eea1	63	browser	
+0048eee0	192	browser	
+0048efa0	48	browser	
+0048efd0	64	browser	
+0048f010	96	browser	
+0048f070	64	browser	
+0048f0b0	80	browser	
+0048f100	96	no	
+0048f160	96	no	
+0048f1c0	161	browser	
+0048f261	111	no	
+0048f2d0	106	browser	
+0048f33a	54	browser	
+0048f370	97	browser	
+0048f3d1	63	browser	
+0048f410	272	browser	CharacterInfo::operator=
+0048f520	160	no	
+0048f5c0	144	no	
+0048f650	400	browser	
+0048f7e0	312	no	
+0048f918	24	browser	
+0048f930	432	no	
+0048fae0	368	browser	
+0048fc50	252	no	
+0048fd4c	36	browser	
+0048fd70	275	no	
+0048fe83	29	browser	
+0048fea0	96	no	
+0048ff00	32	no	
+0048ff20	32	no	
+0048ff40	16	no	
+0048ff50	32	browser	
+0048ff70	64	browser	
+0048ffb0	64	browser	
+0048fff0	432	no	
+004901a0	96	no	
+00490200	128	no	
+00490280	448	no	
+00490440	192	no	
+00490500	528	no	
+00490710	448	browser	
+004908d0	113	browser	
+00490941	63	browser	
+00490980	96	browser	
+004909e0	432	browser	
+00490b90	96	browser	
+00490bf0	96	browser	
+00490c50	80	browser	
+00490ca0	96	browser	
+00490d00	80	browser	
+00490d50	96	browser	
+00490db0	150	browser	
+00490e46	90	browser	
+00490ea0	64	no	
+00490ee0	48	browser	
+00490f10	48	no	
+00490f40	64	browser	
+00490f80	160	no	
+00491020	64	no	
+00491060	80	no	
+004910b0	128	no	
+00491130	80	no	
+00491180	80	no	
+004911d0	176	no	
+00491280	112	browser	
+004912f0	96	browser	
+00491350	80	no	
+004913a0	128	no	
+00491420	112	no	
+00491490	112	no	
+00491500	64	browser	
+00491540	101	browser	
+004915a5	59	browser	
+004915e0	96	browser	
+00491640	48	browser	
+00491670	119	browser	
+004916e7	57	browser	
+00491720	101	browser	
+00491785	59	browser	
+004917c0	97	browser	
+00491821	63	browser	
+00491860	112	browser	
+004918d0	112	no	
+00491940	96	no	
+004919a0	16	part	PhysObj
+004919b0	32	part	PhysObj::MidX
+004919d0	32	part	PhysObj::MidY
+004919f0	16	yes	Gun
+00491a00	32	no	
+00491a20	16	no	Emitter
+00491a30	16	no	Emitter::X
+00491a40	16	no	Emitter::Y
+00491a50	16	yes	Line
+00491a60	16	yes	Hole::X
+00491a70	16	yes	Poly
+00491a80	16	yes	Poly::X
+00491a90	16	yes	Poly::Y
+00491aa0	32	yes	Poly::Place
+00491ac0	416	browser	Ball::ctor
+00491c60	48	browser	Ball::`deleting destructor'
+00491c90	240	browser	Ball::dtor
+00491d80	64	part	Ball::FreeSparks
+00491dc0	1424	part	Ball
+00492350	112	part	Ball::PlaceFresh
+004923c0	80	part	Ball
+00492410	64	part	Ball::KeepPlace
+00492450	32	part	Ball::Place
+00492470	80	part	Ball::MoveTo
+004924c0	32	part	Ball::SetSpeed
+004924e0	80	part	Ball::MoveBy
+00492530	32	part	Ball::SetRadius
+00492550	96	part	Ball::StartFireSound
+004925b0	48	part	Ball::StopFireSound
+004925e0	96	part	Ball::StartSpookySound
+00492640	48	part	Ball::StopSpookySound
+00492670	32	part	Ball::SetFire
+00492690	48	part	Ball::SetSpooky
+004926c0	16	part	Ball::SetFireRadius
+004926d0	272	part	Ball
+004927e0	16	part	Ball
+004927f0	64	part	Ball::SetBox
+00492830	144	part	Ball::Touches
+004928c0	496	part	Ball
+00492ab0	544	part	Ball
+00492cd0	624	part	Ball
+00492f40	80	part	HitPair
+00492f90	1024	part	Ball
+00493390	880	part	Ball
+00493700	208	part	Ball::WillHit
+004937d0	32	part	Ball::StepBack
+004937f0	96	part	Ball
+00493850	32	part	Ball::UpdateSpooky
+00493870	224	part	Ball::UpdateSparks
+00493950	1136	part	Ball
+00493dc0	96	part	Ball::SetDrawPlace
+00493e20	240	part	Ball
+00493f10	512	part	Ball::DrawShadow
+00494110	240	part	Ball::DrawHat
+00494200	1472	part	Ball::Draw
+004947c0	16	part	Brick
+004947d0	304	browser	Brick::ctor
+00494900	48	browser	Brick::`deleting destructor'
+00494930	160	browser	Brick::dtor
+004949d0	16	part	Brick
+004949e0	32	part	Brick::Texture
+00494a00	2880	part	Brick::Cache
+00495540	64	part	Brick::GetPicture
+00495580	656	part	Brick
+00495810	3760	part	Brick
+004966c0	16	part	Brick
+004966d0	80	part	Brick::Changed
+00496720	176	part	Brick::Corners
+004967d0	608	part	Brick::BendTo
+00496a30	160	part	Brick::DropCorner
+00496ad0	720	part	Brick::DrawGrips
+00496da0	144	part	SameEnds
+00496e30	224	part	Brick::Joined
+00496f10	64	part	Brick::Join
+00496f50	304	part	Brick::SnapTo
+00497080	336	part	Brick::PickEnd
+004971d0	176	part	Brick::DragMid
+00497280	176	part	Brick::MouseDown
+00497330	128	part	Brick::Flip
+004973b0	672	part	Brick
+00497650	240	part	Brick::DrawColour
+00497740	208	part	Brick::DrawShadow
+00497810	64	part	Brick::DrawTop
+00497850	16	yes	Gun
+00497860	368	yes	Gun
+004979d0	48	browser	Gun::`deleting destructor'
+00497a00	192	yes	Gun::ClearTurns
+00497ac0	128	yes	Gun::Reset
+00497b40	304	yes	Gun
+00497c70	80	yes	Gun::ClearGuide
+00497cc0	928	yes	Gun
+00498060	256	yes	Gun::TurnSpeed
+00498160	96	yes	Gun::UpdateEye
+004981c0	1248	yes	Gun::TraceShot
+004986a0	48	yes	Gun::GuideHit
+004986d0	544	yes	Gun::FirstPegHit
+004988f0	656	yes	Gun::Update
+00498b80	32	yes	Gun::StepBack
+00498ba0	128	yes	AngleGap
+00498c20	48	yes	Sign
+00498c50	336	yes	Gun::SetAngle
+00498da0	112	yes	Gun::LoadBall
+00498e10	64	yes	Gun::LoadSpooky
+00498e50	32	yes	Gun::LoadFireball
+00498e70	480	yes	Gun
+00499050	16	yes	Gun::HasBall
+00499060	112	yes	Gun::DrawTurned
+004990d0	112	yes	Gun::DrawTurnedPlain
+00499140	1344	yes	Gun::DrawPath
+00499680	32	yes	Gun::TurnTime
+004996a0	1584	yes	Gun::UpdateTrail
+00499cd0	48	yes	Gun::IsReady
+00499d00	336	yes	Gun::DrawGuide
+00499e50	16	yes	Gun
+00499e60	16	yes	Hole
+00499e70	16	yes	Hole::Y
+00499e80	112	browser	Hole::ctor
+00499ef0	48	browser	Hole::`deleting destructor'
+00499f20	128	browser	Hole::dtor
+00499fa0	560	yes	Hole
+0049a1d0	320	yes	Hole
+0049a310	176	yes	Hole::DrawEditor
+0049a3c0	80	yes	Hole::MoveBy
+0049a410	64	yes	Hole::MoveTo
+0049a450	112	yes	Hole::SetSize
+0049a4c0	288	yes	Hole
+0049a5e0	16	yes	Hole
+0049a5f0	48	yes	Hole::Update
+0049a620	880	yes	Hole::DrawPlain
+0049a990	976	yes	Hole::Draw
+0049ad60	16	yes	Gun
+0049ad70	64	browser	Line::ctor
+0049adb0	48	browser	Line::`deleting destructor'
+0049ade0	112	browser	Line::ctor
+0049ae50	16	browser	Line::dtor
+0049ae60	384	yes	Line
+0049afe0	368	yes	Line::SetPoints
+0049b150	64	yes	Line::MoveBy
+0049b190	192	yes	Line::MoveTo
+0049b250	80	yes	Line::Project
+0049b2a0	448	yes	Line
+0049b460	864	yes	Line
+0049b7c0	1184	yes	Line
+0049bc60	400	yes	Line::HitBall
+0049bdf0	512	yes	LineCircle
+0049bff0	336	yes	Line::Distance
+0049c140	128	yes	BoxSides
+0049c1c0	384	yes	Project
+0049c340	432	yes	Line::HitsBox
+0049c4f0	448	yes	Line::Draw
+0049c6b0	112	yes	Line::DrawEnds
+0049c720	192	yes	Line::PickEnd
+0049c7e0	112	yes	Line::DragEnd
+0049c850	160	yes	Line::Flip
+0049c8f0	64	yes	Line::MouseOver
+0049c930	32	yes	Line
+0049c950	112	yes	Line::DrawThin
+0049c9c0	32	no	Wrap
+0049c9e0	96	browser	Mover::ctor
+0049ca40	48	browser	Mover::`deleting destructor'
+0049ca70	112	yes	Mover::Reset
+0049cae0	128	browser	Mover::dtor
+0049cb60	784	yes	Mover
+0049ce70	928	yes	Mover
+0049d210	48	no	
+0049d240	64	yes	Mover::MoveBy
+0049d280	144	yes	Mover::TimeAt
+0049d310	288	no	
+0049d430	2160	no	
+0049dca0	256	yes	Mover::DrawPath
+0049dda0	64	browser	PegInfo::ctor
+0049dde0	48	browser	PegInfo::`deleting destructor'
+0049de10	80	browser	PegInfo::dtor
+0049de60	32	yes	PegInfo::ResetHits
+0049de80	16	yes	PegInfo
+0049de90	288	yes	PegInfo
+0049dfb0	208	yes	PegInfo
+0049e080	16	no	
+0049e090	32	no	
+0049e0b0	256	yes	PegInfo::DrawValue
+0049e1b0	672	yes	PegInfo::DrawBall
+0049e450	384	yes	PegInfo::DrawBrick
+0049e5d0	544	yes	PegInfo::DrawGlow
+0049e7f0	384	yes	PegInfo::DrawPop
+0049e970	16	yes	PegInfo::NextGlow
+0049e980	464	no	
+0049eb50	256	browser	PhysObj::ctor
+0049ec50	48	browser	PhysObj::`deleting destructor'
+0049ec80	240	part	PhysObj::Reset
+0049ed70	288	browser	PhysObj::dtor
+0049ee90	1312	part	PhysObj
+0049f3b0	336	part	PhysObj::LoadPicture
+0049f500	16	no	Emitter
+0049f510	48	part	PhysObj::FreePicture
+0049f540	96	part	PhysObj::SetMover
+0049f5a0	160	part	PhysObj::AddMover
+0049f640	128	part	PhysObj::FollowMover
+0049f6c0	16	part	PhysObj
+0049f6d0	48	part	PhysObj::Centre
+0049f700	32	part	PhysObj::StartX
+0049f720	32	part	PhysObj::StartY
+0049f740	112	part	PhysObj::XAt
+0049f7b0	80	part	PhysObj::BoxHas
+0049f800	128	part	PhysObj::InBox
+0049f880	64	part	PhysObj::Drag
+0049f8c0	112	part	PhysObj::Place
+0049f930	16	no	Emitter
+0049f940	112	part	PhysObj::Flip
+0049f9b0	2624	part	PhysObj
+004a03f0	16	browser	MyEdit|MyLevelEdit|MyReplayEdit
+004a0400	48	part	PhysObj::MoveBox
+004a0430	160	part	PhysObj::MakePeg
+004a04d0	32	part	PhysObj::SetPegKind
+004a04f0	208	part	PhysObj::Flags
+004a05c0	32	part	PhysObj::IsKind
+004a05e0	64	part	PhysObj::PlaceAtStart
+004a0620	16	part	PhysObj::SetPhase
+004a0630	128	part	PhysObj::PlayMover
+004a06b0	208	part	PhysObj::Update
+004a0780	112	part	PhysObj::StepBack
+004a07f0	32	part	PhysObj::DrawPopping
+004a0810	416	part	PhysObj::DrawPicture
+004a09b0	608	part	PhysObj::DrawPart
+004a0c10	48	no	
+004a0c40	32	part	PhysObj::DrawMover
+004a0c60	80	part	PhysObj::DrawBox
+004a0cb0	192	browser	Poly::ctor
+004a0d70	48	browser	Poly::`deleting destructor'
+004a0da0	208	browser	Poly::ctorBox
+004a0e70	96	yes	Poly::Reset
+004a0ed0	768	yes	Poly
+004a11d0	32	yes	Poly
+004a11f0	240	yes	Poly::MakeBox
+004a12e0	224	browser	Poly::dtor
+004a13c0	256	yes	Poly::TurnBubbles
+004a14c0	176	yes	Poly::Hit
+004a1570	48	yes	Poly
+004a15a0	896	yes	Poly::BuildEdges
+004a1920	528	yes	Poly::FindDirection
+004a1b30	656	yes	Poly::Turn
+004a1dc0	368	yes	Poly::TurnBox
+004a1f30	224	yes	Poly::EdgeBox
+004a2010	160	yes	Poly::SetNormal
+004a20b0	944	yes	Poly
+004a2460	64	yes	Poly::MoveBy
+004a24a0	320	yes	Poly::MoveTo
+004a25e0	112	yes	Poly::MoveLater
+004a2650	128	yes	Poly::SetSpeed
+004a26d0	128	yes	Poly::SetAngle
+004a2750	160	yes	Poly::Scale
+004a27f0	240	yes	Poly::MovePivot
+004a28e0	400	yes	Poly::Centre
+004a2a70	176	yes	Poly::Close
+004a2b20	288	yes	Poly::GuessNormal
+004a2c40	80	yes	Poly::Reverse
+004a2c90	304	yes	Poly::IsBox
+004a2dc0	256	yes	Poly::BoxCorner
+004a2ec0	112	yes	Poly::Show
+004a2f30	96	yes	Poly::Refresh
+004a2f90	528	yes	Poly::DrawFilled
+004a31a0	192	yes	Poly::DrawShadow
+004a3260	880	yes	Poly::Draw
+004a35d0	400	yes	Poly::Update
+004a3760	112	yes	Poly::StepBack
+004a37d0	176	no	DrawEdge
+004a3880	240	yes	Poly::DrawOutline
+004a3970	576	yes	Poly::DrawHandles
+004a3bb0	1872	yes	Poly::PickPoint
+004a4300	720	yes	Poly::DragPoint
+004a45d0	288	yes	Poly::Contains
+004a46f0	528	yes	Poly::PointNear
+004a4900	336	yes	Poly::HitsBox
+004a4a50	320	yes	Poly::Flip
+004a4b90	1040	yes	Poly
+004a4fa0	1024	browser	Emitter::ctor
+004a53a0	48	browser	Emitter::`deleting destructor'
+004a53d0	816	browser	Emitter::dtor
+004a5700	144	no	Emitter::SyncCurve
+004a5790	2112	no	Emitter
+004a5fd0	352	no	Emitter::EditCurve
+004a6130	2048	no	Emitter
+004a6930	96	no	Emitter::DrawBox
+004a6990	80	no	Emitter::MoveBy
+004a69e0	64	no	Emitter::MoveTo
+004a6a20	112	no	Emitter::SetSize
+004a6a90	32	no	Emitter
+004a6ab0	128	no	Emitter::Update
+004a6b30	928	no	Emitter::Step
+004a6ed0	224	no	Emitter::Draw
+004a6fb0	592	no	Emitter::DrawInfo
+004a7200	272	no	Emitter::SetMax
+004a7310	304	no	Emitter::Advance
+004a7440	896	no	Emitter::LoadPicture
+004a77c0	176	no	Emitter::DrawAll
+004a7870	48	no	Emitter::Restart
+004a78a0	64	browser	Particle::ctor
+004a78e0	256	part	Particle::Move
+004a79e0	1232	part	Particle::Draw
+004a7eb0	64	yes	BoxesOverlap
+004a7ef0	64	browser	ErasePoint
+004a7f30	128	browser	PushShared
+004a7fb0	160	browser	PushEdge
+004a8050	32	browser	ListClear
+004a8070	32	browser	ListAt
+004a8090	224	browser	ResizeShared
+004a8170	208	browser	ResizePoints
+004a8240	144	browser	InsertShared
+004a82d0	176	browser	InsertEdge
+004a8380	544	browser	InsertSharedMany
+004a85a0	440	browser	InsertSharedOne
+004a8758	111	browser	
+004a87c7	137	browser	
+004a8850	484	browser	InsertEdgeOne
+004a8a34	204	browser	
+004a8b00	64	browser	MakeNode
+004a8b40	160	browser	CountNode
+004a8be0	48	no	SyncBalls
+004a8c10	32	no	SyncEnum
+004a8c30	32	no	
+004a8c50	32	no	
+004a8c70	64	browser	ReversePoints
+004a8cb0	48	no	
+004a8ce0	272	no	SyncBallRef
+004a8df0	384	browser	SyncPoints
+004a8f70	416	browser	SyncLines
+004a9110	64	browser	FillEdges
+004a9150	252	browser	ReservePoints
+004a924c	36	browser	
+004a9270	279	browser	ReserveShared
+004a9387	25	browser	
+004a93a0	16	no	
+004a93b0	96	browser	MoveBack20
+004a9410	48	no	SyncLineRef
+004a9440	272	no	SyncLineObject
+004a9550	64	browser	CopyShared
+004a9590	64	browser	CopyEdges
+004a95d0	16	no	Dialog
+004a95e0	608	browser	AdventureScreen::ctor
+004a9840	48	browser	AdventureScreen::`deleting destructor'
+004a9870	128	browser	AdventureScreen::dtor
+004a98f0	128	no	AdventureScreen::Update
+004a9970	256	no	AdventureScreen::DrawBox
+004a9a70	736	no	AdventureScreen::DrawHighScores
+004a9d50	800	no	AdventureScreen::DrawOwnScores
+004aa070	128	no	AdventureScreen::DrawLine
+004aa0f0	272	no	AdventureScreen::DrawOutOf
+004aa200	768	no	AdventureScreen::DrawStats
+004aa500	464	no	AdventureScreen::MakePage
+004aa6d0	48	no	AdventureScreen::Draw
+004aa700	48	no	AdventureScreen::ButtonPressed
+004aa730	16	no	EditorWidget
+004aa740	16	no	ContinueDialog
+004aa750	176	no	MakeGreyFace
+004aa800	3312	no	
+004ab4f0	48	browser	CharacterDialog::`deleting destructor'
+004ab520	256	browser	CharacterDialog::dtor
+004ab620	352	part	CharacterDialog::Resize
+004ab780	32	part	CharacterDialog::Height
+004ab7a0	64	part	CharacterDialog::IsLocked
+004ab7e0	240	part	CharacterDialog::Pick
+004ab8d0	128	part	CharacterDialog::PlaceNames
+004ab950	800	part	CharacterDialog::DrawInfo
+004abc70	960	part	CharacterDialog::Fade
+004ac030	2080	part	CharacterDialog::Draw
+004ac850	1040	part	CharacterDialog::Update
+004acc60	752	part	CharacterDialog::Done
+004acf50	64	part	CharacterDialog::ShowCpu
+004acf90	256	part	CharacterDialog::NameDone
+004ad090	320	part	CharacterDialog::ButtonDown
+004ad1d0	848	part	CharacterDialog::ButtonPressed
+004ad520	128	part	CharacterDialog::Ticked
+004ad5a0	640	browser	ContinueDialog::ctor
+004ad820	48	browser	ContinueDialog::`deleting destructor'
+004ad850	160	browser	ContinueDialog::dtor
+004ad8f0	336	no	ContinueDialog::Resize
+004ada40	80	no	ContinueDialog::Added
+004ada90	80	no	ContinueDialog::Removed
+004adae0	144	no	ContinueDialog::ButtonPressed
+004adb70	288	browser	EditDialog::ctor
+004adc90	48	browser	EditDialog::`deleting destructor'
+004adcc0	128	browser	EditDialog::dtor
+004add40	32	no	EditDialog::SetText
+004add60	96	no	EditDialog::Resize
+004addc0	32	no	EditDialog::Height
+004adde0	64	no	EditDialog::Added
+004ade20	48	no	EditDialog::Removed
+004ade50	48	no	EditDialog::Draw
+004ade80	64	no	EditDialog::RawText
+004adec0	272	no	EditDialog::Text
+004adfd0	48	no	EditDialog::Enter
+004ae000	144	no	EditDialog::AllowChar
+004ae090	64	no	MyEdit::GetText
+004ae0d0	128	no	MyEdit::HasCurve
+004ae150	304	no	MyEdit::OpenCurveTool
+004ae280	208	no	MyEdit::KeyChar
+004ae350	240	no	MyEdit::KeyDown
+004ae440	560	no	MyEdit::MouseDown
+004ae670	32	no	MyEdit::MouseDrag
+004ae690	32	no	MyEdit::MouseUp
+004ae6b0	64	no	MyEdit::GotFocus
+004ae6f0	48	browser	MyEdit::`deleting destructor'
+004ae720	832	browser	EditorWidget::ctor
+004aea60	48	browser	EditorWidget::`deleting destructor'
+004aea90	16	browser	EditorWidget
+004aeaa0	16	browser	EditorWidget
+004aeab0	624	browser	EditorWidget::dtor
+004aed20	16	no	EditorWidget
+004aed30	96	browser	EditorList::dtor
+004aed90	112	browser	EditorChoice::dtor
+004aee00	528	no	EditorWidget::ShowKeys
+004af010	1584	no	EditorWidget::ShowList
+004af640	304	browser	FindChoice
+004af770	112	no	EditorWidget::OpenRow
+004af7e0	592	no	EditorWidget::StepChoice
+004afa30	224	no	EditorWidget::ListClicked
+004afb10	32	no	EditorWidget::ListLeft
+004afb30	32	no	EditorWidget::ListDrag
+004afb50	64	no	EditorWidget::MouseMoved
+004afb90	48	no	EditorWidget::Touch
+004afbc0	368	no	EditorWidget::ShowValues
+004afd30	640	no	EditorWidget::EditFloat
+004affb0	304	no	EditorWidget::EditHex
+004b00e0	304	no	EditorWidget::EditYesNo
+004b0210	304	no	EditorWidget::EditText
+004b0340	800	no	EditorWidget::EditValue
+004b0660	32	no	EditorWidget
+004b0680	160	no	EditorWidget::Resize
+004b0720	64	no	EditorWidget::MouseDown
+004b0760	64	no	EditorWidget::Added
+004b07a0	80	no	EditorWidget::Removed
+004b07f0	112	no	EditorWidget::Raise
+004b0860	864	no	EditorWidget::Draw
+004b0bc0	80	no	EditorWidget::EditDone
+004b0c10	32	no	EditorWidget
+004b0c30	32	no	EditorWidget::Follow
+004b0c50	640	no	EditorWidget::Update
+004b0ed0	160	no	EditorWidget::Apply
+004b0f70	736	no	EditorWidget::SetPage
+004b1250	48	browser	EditorWidget::ctorEnd
+004b1280	32	no	EditorWidget
+004b12a0	560	browser	EndLevelDialog::ctor
+004b14d0	48	browser	EndLevelDialog::`deleting destructor'
+004b1500	208	browser	EndLevelDialog::dtor
+004b15d0	2608	part	EndLevelDialog::Setup
+004b2000	544	part	EndLevelDialog::CollectScores
+004b2220	304	part	EndLevelDialog::PickTip
+004b2350	384	part	EndLevelDialog::Resize
+004b24d0	480	part	EndLevelDialog::Height
+004b26b0	96	part	EndLevelDialog::Show
+004b2710	1264	part	EndLevelDialog::ButtonPressed
+004b2c00	144	part	EndLevelDialog::NameDone
+004b2c90	16	part	CountPart
+004b2ca0	672	part	EndLevelDialog::Update
+004b2f40	80	part	EndLevelDialog::Update2
+004b2f90	944	part	EndLevelDialog::DrawHighScores
+004b3340	256	part	EndLevelDialog::DrawSmallLine
+004b3440	272	part	EndLevelDialog::DrawBigLine
+004b3550	1392	part	EndLevelDialog::DrawResults
+004b3ac0	432	part	EndLevelDialog::DrawStage
+004b3c70	1168	part	EndLevelDialog::DrawAdventureDone
+004b4100	1552	part	EndLevelDialog::DrawDuel
+004b4710	176	part	EndLevelDialog::DrawTrophy
+004b47c0	192	part	EndLevelDialog::DrawTip
+004b4880	240	part	EndLevelDialog::Draw
+004b4970	80	part	EndLevelDialog::MouseMove
+004b49c0	128	part	EndLevelDialog::MouseDown
+004b4a40	16	part	EndLevelDialog
+004b4a50	544	browser	HelpScreen::ctor
+004b4c70	48	browser	HelpScreen::`deleting destructor'
+004b4ca0	160	browser	HelpScreen::dtor
+004b4d40	48	no	HelpScreen::SetPage
+004b4d70	80	no	HelpScreen::Update
+004b4dc0	48	no	HelpScreen::LineBox
+004b4df0	192	no	HelpScreen::DrawTitles
+004b4eb0	384	no	HelpScreen::DrawPower
+004b5030	224	no	HelpScreen::DrawMode
+004b5110	528	no	HelpScreen::DrawInstructions
+004b5320	832	no	HelpScreen::DrawControls
+004b5660	832	no	HelpScreen::DrawPegs
+004b59a0	832	no	HelpScreen::DrawScoring
+004b5ce0	832	no	HelpScreen::DrawFreeBalls
+004b6020	832	no	HelpScreen::DrawModes
+004b6360	832	no	HelpScreen::DrawDuel
+004b66a0	832	no	HelpScreen::DrawReplays
+004b69e0	832	no	HelpScreen::DrawTidbits
+004b6d20	1088	no	HelpScreen::DrawStyle1
+004b7160	1088	no	HelpScreen::DrawStyle2
+004b75a0	1088	no	HelpScreen::DrawStyle3
+004b79e0	1088	no	HelpScreen::DrawStyle4
+004b7e20	1088	no	HelpScreen::DrawStyle5
+004b8260	1392	no	HelpScreen::Draw
+004b87d0	64	no	HelpScreen::ButtonPressed
+004b8810	16	no	
+004b8820	944	browser	LevelScreen::ctor
+004b8bd0	48	browser	LevelScreen::`deleting destructor'
+004b8c00	128	browser	LevelScreen::dtor
+004b8c80	32	yes	LevelScreen::Leave
+004b8ca0	1200	yes	LevelScreen::SetStage
+004b9150	2656	yes	LevelScreen::DrawInfo
+004b9bb0	48	yes	LevelScreen::Update
+004b9be0	32	yes	LevelScreen::MouseEnter
+004b9c00	32	yes	LevelScreen::MouseLeave
+004b9c20	1872	yes	LevelScreen::Draw
+004ba370	192	yes	LevelScreen::Pick
+004ba430	176	yes	LevelScreen
+004ba4e0	80	yes	LevelScreen::MouseDown
+004ba530	176	yes	LevelScreen::ButtonPressed
+004ba5e0	32	no	LoadingScreen::InPopCap
+004ba600	32	no	LoadingScreen::InTitle
+004ba620	4112	no	LoadingScreen::PartShare
+004bb630	144	no	PakShared
+004bb6c0	96	no	PakOpen
+004bb720	64	no	PakClose
+004bb760	48	no	PakSeek
+004bb790	48	no	PakTell
+004bb7c0	48	no	PakRead
+004bb7f0	256	browser	LoadingScreen::ctor
+004bb8f0	48	browser	LoadingScreen::`deleting destructor'
+004bb920	1024	no	LoadingScreen::MakePictures
+004bbd20	384	no	LoadingScreen::SetupCurves
+004bbea0	720	no	LoadingScreen::Reset
+004bc170	560	browser	LoadingScreen::dtor
+004bc3a0	112	no	LoadingScreen::DropBall
+004bc410	304	no	LoadingScreen::UpdateBounce
+004bc540	3664	no	LoadingScreen::Update
+004bd390	304	no	LoadingScreen::Trail
+004bd4c0	272	no	LoadingScreen::Burst
+004bd5d0	2144	no	LoadingScreen::UpdateSparks
+004bde30	1104	no	LoadingScreen::DrawSparks
+004be280	736	no	LoadingScreen::LoadMusic
+004be560	96	no	LoadingScreen::StartMusic
+004be5c0	160	no	LoadingScreen::DrawLight
+004be660	1680	no	LoadingScreen::Draw
+004becf0	832	no	LoadingScreen::DrawStars
+004bf030	3632	no	LoadingScreen::DrawTop
+004bfe60	32	no	LoadingScreen::ButtonDown
+004bfe80	64	no	LoadingScreen::Leave
+004bfec0	768	no	LoadingScreen::MouseDown
+004c01c0	2000	browser	MainMenu::ctor
+004c0990	48	browser	MainMenu::`deleting destructor'
+004c09c0	288	browser	MainMenu::dtor
+004c0ae0	64	part	MainMenu::Resize
+004c0b20	144	part	MainMenu::Refresh
+004c0bb0	112	part	MainMenu::DrawBack
+004c0c20	880	part	MainMenu::DrawTop
+004c0f90	1936	part	MainMenu::Update
+004c1720	672	part	MainMenu::Hover
+004c19c0	16	part	MainMenu::NewStage
+004c19d0	240	part	MainMenu::ShowLocked
+004c1ac0	32	part	MainMenu::MouseDown
+004c1ae0	32	part	MainMenu::MouseMove
+004c1b00	784	part	MainMenu
+004c1e10	96	part	MainMenu::KeyChar
+004c1e70	48	part	MainMenu::SecretDone
+004c1ea0	480	no	
+004c2080	32	no	
+004c20a0	224	part	MainMenu::ChangeUser
+004c2180	512	part	MainMenu::AskDownload
+004c2380	784	browser	NewUserDialog::ctor
+004c2690	48	browser	NewUserDialog::`deleting destructor'
+004c26c0	192	browser	NewUserDialog::dtor
+004c2780	48	part	NewUserDialog::Height
+004c27b0	64	part	NewUserDialog::Added
+004c27f0	48	part	NewUserDialog::Removed
+004c2820	208	part	NewUserDialog::Resize
+004c28f0	144	part	NewUserDialog::Update
+004c2980	272	part	NewUserDialog::Draw
+004c2a90	128	part	NewUserDialog::DrawStamp
+004c2b10	48	part	NewUserDialog::Enter
+004c2b40	48	part	NewUserDialog::AllowChar
+004c2b70	272	part	NewUserDialog::Name
+004c2c80	64	part	NewUserDialog::SetName
+004c2cc0	80	part	NewUserDialog::Stamp
+004c2d10	16	browser	ButtonListener
+004c2d20	2480	browser	OptionsDialog::ctor
+004c36d0	48	browser	OptionsDialog::`deleting destructor'
+004c3700	352	browser	OptionsDialog::dtor
+004c3860	752	no	OptionsDialog::Resize
+004c3b50	32	no	OptionsDialog::Height
+004c3b70	240	no	OptionsDialog::Added
+004c3c60	240	no	OptionsDialog::Removed
+004c3d50	240	no	OptionsDialog::Raise
+004c3e40	80	no	OptionsDialog::Draw
+004c3e90	176	no	OptionsDialog::SliderMoved
+004c3f40	608	no	OptionsDialog::Ticked
+004c41a0	656	no	OptionsDialog::ButtonPressed
+004c4430	656	browser	PopupListWidget::ctor
+004c46c0	48	browser	PopupListWidget::`deleting destructor'
+004c46f0	256	browser	PopupListWidget::dtor
+004c47f0	48	no	PopupListWidget::Added
+004c4820	80	no	PopupListWidget::Removed
+004c4870	48	no	PopupListWidget::Report
+004c48a0	432	no	PopupListWidget::Show
+004c4a50	48	no	PopupListWidget::ShowBar
+004c4a80	32	no	PopupListWidget::Resort
+004c4aa0	48	no	PopupListWidget::Close
+004c4ad0	16	no	PopupListWidget::LostFocus
+004c4ae0	432	no	PopupListWidget::Draw
+004c4c90	32	no	PopupListWidget::Update
+004c4cb0	160	no	PopupListWidget::Resize
+004c4d50	64	no	PopupListWidget::Clicked
+004c4d90	32	no	PopupListWidget::DoubleClicked
+004c4db0	80	no	PopupListWidget::Wheel
+004c4e00	32	no	PopupListWidget::KeyChar
+004c4e20	96	browser	PopupListWidget::Clear
+004c4e80	48	no	PopupListWidget::Add
+004c4eb0	560	browser	ReplayDialog::ctor
+004c50e0	48	browser	ReplayDialog::`deleting destructor'
+004c5110	288	part	ReplayDialog::SetShot
+004c5230	112	browser	ReplayDialog::dtor
+004c52a0	48	part	ReplayDialog::Enable
+004c52d0	128	part	ReplayDialog::Resize
+004c5350	112	part	ReplayDialog::Height
+004c53c0	48	part	ReplayDialog::HoldingSlow
+004c53f0	16	part	ReplayDialog
+004c5400	32	part	ReplayDialog
+004c5420	48	part	ReplayDialog::RightDown
+004c5450	368	part	ReplayDialog::ButtonPressed
+004c55c0	144	part	ReplayDialog::Draw
+004c5650	272	part	ReplayDialog::DrawNumber
+004c5760	112	part	ReplayDialog::Update
+004c57d0	32	no	MyReplayEdit::MouseDrag
+004c57f0	48	no	MyReplayEdit::KeyChar
+004c5820	48	no	MyReplayEdit::KeyDown
+004c5850	128	no	ReplayOrder
+004c58d0	1984	browser	ReplayFileDialog::ctor
+004c6090	48	browser	ReplayFileDialog::`deleting destructor'
+004c60c0	448	browser	ReplayFileDialog::dtor
+004c6280	464	no	ReplayFileDialog::Colour
+004c6450	1424	no	ReplayFileDialog::Fill
+004c69e0	80	browser	ReplayFile::dtor
+004c6a30	32	no	ReplayFileDialog::Refresh
+004c6a50	640	no	ReplayFileDialog::Resize
+004c6cd0	48	no	ReplayFileDialog::Height
+004c6d00	208	no	ReplayFileDialog::Added
+004c6dd0	176	no	ReplayFileDialog::Removed
+004c6e80	608	no	ReplayFileDialog::Update
+004c70e0	576	no	ReplayFileDialog::ShowName
+004c7320	272	no	ReplayFileDialog::Path
+004c7430	304	no	ReplayFileDialog::FileName
+004c7560	128	no	ReplayFileDialog::ChosenPath
+004c75e0	464	no	ReplayFileDialog::Delete
+004c77b0	688	no	ReplayFileDialog::Rename
+004c7a60	256	no	FileDialog::DrawLabel
+004c7b60	96	no	ReplayFileDialog::Update
+004c7bc0	112	no	FileDialog::AllowChar
+004c7c30	96	no	ReplayFileDialog::ListClicked
+004c7c90	208	no	ReplayFileDialog::Answer
+004c7d60	16	no	ReplayFileDialog
+004c7d70	544	no	ReplayFileDialog::Save
+004c7f90	1248	no	ReplayFileDialog::Go
+004c8470	176	no	ReplayFileDialog::Ticked
+004c8520	80	no	ReplayFileDialog::PlaceQuestion
+004c8570	2144	no	ReplayFileDialog::ButtonPressed
+004c8dd0	160	no	OpenFileThread
+004c8e70	224	no	OpenFile
+004c8f50	32	no	MyLevelEdit::ArrowKey
+004c8f70	32	no	MyLevelEdit::MouseDown
+004c8f90	32	no	MyLevelEdit::MouseUp
+004c8fb0	48	no	MyLevelEdit::KeyChar
+004c8fe0	48	no	MyLevelEdit::KeyDown
+004c9010	48	no	MyLevelEdit::GotFocus
+004c9040	32	no	MyLevelEdit::Focus1
+004c9060	32	no	MyLevelEdit::Focus2
+004c9080	976	browser	LevelFileDialog::ctor
+004c9450	48	browser	LevelFileDialog::`deleting destructor'
+004c9480	336	browser	LevelFileDialog::dtor
+004c95d0	320	no	LevelFileDialog::Colour
+004c9710	832	no	LevelFileDialog::Fill
+004c9a50	48	no	LevelFileDialog::Refresh
+004c9a80	448	no	LevelFileDialog::Resize
+004c9c40	32	no	LevelFileDialog::Height
+004c9c60	128	no	LevelFileDialog::Added
+004c9ce0	112	no	LevelFileDialog::Removed
+004c9d50	544	no	LevelFileDialog::Update
+004c9f70	240	no	LevelFileDialog::ShowName
+004ca060	336	no	LevelFileDialog::Path
+004ca1b0	48	no	LevelFileDialog::ChosenPath
+004ca1e0	96	no	LevelFileDialog::Update
+004ca240	96	no	LevelFileDialog::ListClicked
+004ca2a0	32	no	LevelFileDialog
+004ca2c0	272	no	LevelFileDialog::Go
+004ca3d0	32	no	LevelFileDialog::Enter
+004ca3f0	64	no	LevelFileDialog::Leave
+004ca430	1264	no	LevelFileDialog::ButtonPressed
+004ca920	160	no	OpenFileThread2
+004ca9c0	128	browser	OpenFileJob::dtor
+004caa40	224	no	OpenFile2
+004cab20	304	browser	SlotMachineDialog::ctor
+004cac50	48	browser	SlotMachineDialog::`deleting destructor'
+004cac80	752	part	SlotMachineDialog::Start
+004caf70	192	browser	SlotMachineDialog::dtor
+004cb030	272	part	SlotMachineDialog::Sync
+004cb140	16	part	StageDialog
+004cb150	16	part	SlotMachineDialog
+004cb160	1344	part	SlotMachineDialog::Draw
+004cb6a0	624	part	SlotMachineDialog::FindPart
+004cb910	368	part	SlotMachineDialog::Skip
+004cba80	464	part	SlotMachineDialog
+004cbc50	336	part	SlotMachineDialog::Update
+004cbda0	400	browser	StageDialog::ctor
+004cbf30	48	browser	StageDialog::`deleting destructor'
+004cbf60	32	browser	StageDialog::dtor
+004cbf80	144	part	StageDialog::FitHeight
+004cc010	16	part	StageDialog
+004cc020	16	part	StageDialog
+004cc030	16	part	StageDialog
+004cc040	656	part	StageDialog::Draw
+004cc2d0	112	part	StageDialog::ButtonPressed
+004cc340	160	browser	ThunderButton::ctor
+004cc3e0	64	part	ThunderButton::StartBlink
+004cc420	16	no	
+004cc430	192	part	ThunderButton::MouseEnter
+004cc4f0	64	part	ThunderButton::MouseDown
+004cc530	48	part	ThunderButton::MouseUp
+004cc560	64	part	ThunderButton::Update
+004cc5a0	512	part	ThunderButton::Draw
+004cc7a0	80	browser	SimpleButton::ctor
+004cc7f0	48	browser	SimpleButton::`deleting destructor'
+004cc820	208	no	SimpleButton::Draw
+004cc8f0	64	no	SimpleButton::MouseDown
+004cc930	16	no	SimpleButton::MouseUp
+004cc940	32	no	SimpleButton::MouseEnter
+004cc960	32	no	SimpleButton::MouseLeave
+004cc980	192	browser	ThunderCheckbox::ctor
+004cca40	96	browser	ThunderCheckbox::dtor
+004ccaa0	624	no	ThunderCheckbox::Draw
+004ccd10	48	no	ThunderCheckbox::MouseEnter
+004ccd40	96	no	ThunderCheckbox::MouseLeave
+004ccda0	80	no	ThunderCheckbox::MouseDown
+004ccdf0	48	no	ThunderCheckbox::MouseUp
+004cce20	176	no	ThunderCheckbox::Update
+004cced0	128	browser	ThunderSlider::ctor
+004ccf50	96	browser	ThunderSlider::dtor
+004ccfb0	16	browser	ThunderSlider
+004ccfc0	240	no	ThunderSlider::Draw
+004cd0b0	32	browser	ThunderFrame::ctor
+004cd0d0	48	browser	ThunderFrame::`deleting destructor'
+004cd100	64	no	ThunderFrame
+004cd140	96	no	ThunderDialog::MakeButton
+004cd1a0	496	browser	ThunderDialog::ctor
+004cd390	48	browser	ThunderDialog::`deleting destructor'
+004cd3c0	32	browser	ThunderDialog::dtor
+004cd3e0	16	no	ThunderDialog::IsMoving
+004cd3f0	160	no	ThunderDialog::SlideIn
+004cd490	112	no	ThunderDialog::SlideOut
+004cd500	32	no	ThunderDialog::Land
+004cd520	48	no	ThunderDialog::Landed
+004cd550	16	no	ThunderDialog::ContentLeft
+004cd560	32	no	ThunderDialog::ContentMiddle
+004cd580	48	no	ThunderDialog::ContentTop
+004cd5b0	32	no	ThunderDialog::ContentWidth
+004cd5d0	336	no	ThunderDialog::Update
+004cd720	176	no	ThunderDialog::Draw
+004cd7d0	32	no	ThunderDialog::MouseDown
+004cd7f0	16	shop	DownloadOrPlayDialog
+004cd800	704	browser	TrophyScreen::ctor
+004cdac0	48	browser	TrophyScreen::`deleting destructor'
+004cdaf0	128	browser	TrophyScreen::dtor
+004cdb70	48	part	TrophyScreen::Place
+004cdba0	352	part	TrophyScreen::GreyPicture
+004cdd00	80	yes	DrawFramedPicture
+004cdd50	1984	part	TrophyScreen::SetPage
+004ce510	208	part	TrophyScreen::Update
+004ce5e0	32	part	TrophyScreen::MouseEnter
+004ce600	32	part	TrophyScreen::MouseLeave
+004ce620	1072	part	TrophyScreen::DrawInfo
+004cea50	320	part	TrophyScreen::DrawTrophy
+004ceb90	1408	part	TrophyScreen::Draw
+004cf110	128	part	TrophyScreen::DrawTop
+004cf190	240	part	TrophyScreen::Pick
+004cf280	16	part	TrophyScreen
+004cf290	48	part	TrophyScreen::MouseDown
+004cf2c0	672	part	TrophyScreen
+004cf560	1184	browser	UserDialog::ctor
+004cfa00	48	browser	UserDialog::`deleting destructor'
+004cfa30	128	browser	UserDialog::dtor
+004cfab0	432	part	UserDialog::Resize
+004cfc60	32	part	UserDialog::Height
+004cfc80	64	part	UserDialog::FitBar
+004cfcc0	48	part	UserDialog::Added
+004cfcf0	112	part	UserDialog::Chosen
+004cfd60	96	part	UserDialog::RemoveChosen
+004cfdc0	48	part	UserDialog::RenameChosen
+004cfdf0	16	part	UserDialog
+004cfe00	96	part	UserDialog::ListClicked
+004cfe60	208	part	UserDialog::ButtonPressed
+004cff30	1744	browser	StoryScreen::ctor
+004d0600	48	browser	StoryScreen::`deleting destructor'
+004d0630	464	browser	StoryScreen::dtor
+004d0800	496	no	StoryScreen::Start
+004d09f0	960	no	StoryScreen::Update
+004d0db0	144	no	StoryScreen::Update2
+004d0e40	112	no	StoryScreen::DrawPicture
+004d0eb0	192	no	StoryScreen::DrawFace
+004d0f70	192	no	StoryScreen::DrawText
+004d1030	800	no	StoryScreen::DrawEnding
+004d1350	784	no	StoryScreen::DrawFlowers
+004d1660	128	no	StoryScreen::MasterColour
+004d16e0	304	no	StoryScreen::CopyScreen
+004d1810	2000	no	StoryScreen::Draw
+004d1fe0	48	no	StoryScreen::ButtonPressed
+004d2010	160	no	StoryScreen::MouseDown
+004d20b0	16	browser	AIBall
+004d20c0	224	no	TrailerReplayName
+004d21a0	208	no	TrailerLevelName
+004d2270	1168	shop	UpsellScreen::ctor
+004d2700	48	shop	UpsellScreen::`deleting destructor'
+004d2730	1200	shop	UpsellScreen::MakeBack
+004d2be0	416	shop	UpsellScreen::dtor
+004d2d80	48	shop	UpsellScreen::Mute
+004d2db0	32	shop	UpsellScreen::Refresh
+004d2dd0	4096	shop	UpsellScreen::Update
+004d3dd0	32	shop	UpsellScreen
+004d3df0	1808	shop	UpsellScreen::Draw
+004d4500	320	shop	UpsellScreen::DrawFlash
+004d4640	1072	shop	UpsellScreen::DrawBuy
+004d4a70	288	shop	UpsellScreen::DrawWord
+004d4b90	480	shop	UpsellScreen::DrawLetters
+004d4d70	272	shop	UpsellScreen::ButtonPressed
+004d4e80	432	browser	IntroScreen::ctor
+004d5030	48	browser	IntroScreen::`deleting destructor'
+004d5060	1376	no	IntroScreen::MakeBack
+004d55c0	144	browser	IntroScreen::dtor
+004d5650	224	no	IntroScreen::Update
+004d5730	288	no	IntroScreen::SetText
+004d5850	832	no	IntroScreen::Draw
+004d5b90	128	no	IntroScreen::ShowButton
+004d5c10	64	no	IntroScreen::ButtonPressed
+004d5c50	224	no	TrophyFacePlace
+004d5d30	224	no	TrophyPlace
+004d5e10	608	no	MasterPlace
+004d6070	80	no	MasterSleepZ
+004d60c0	528	no	MasterBubblePlace
+004d62d0	832	browser	ProgressScreen::ctor
+004d6610	48	browser	ProgressScreen::`deleting destructor'
+004d6640	176	no	ProgressScreen::InitCurves
+004d66f0	1024	browser	ProgressScreen::dtor
+004d6af0	1728	no	ProgressScreen::NextWaking
+004d71b0	272	no	ProgressScreen::Click
+004d72c0	3104	no	ProgressScreen::Update
+004d7ee0	560	no	ProgressScreen::Say
+004d8110	208	no	ProgressScreen::PlaceTrophyFace
+004d81e0	1312	no	ProgressScreen::SetStep
+004d8700	960	no	ProgressScreen::Draw
+004d8ac0	256	no	ProgressScreen::DrawTop
+004d8bc0	304	no	ProgressScreen::UpdateZs
+004d8cf0	720	no	ProgressScreen::DrawZs
+004d8fc0	704	no	ProgressScreen::AddZ
+004d9280	112	no	ProgressScreen::DrawOneMaster
+004d92f0	352	no	ProgressScreen::DrawMaster
+004d9450	1120	no	ProgressScreen::DrawTrophy
+004d98b0	416	no	ProgressScreen::MouseDown
+004d9a50	528	no	ProgressScreen::ButtonPressed
+004d9c60	224	no	ProgressScreen::DebugNext
+004d9d40	416	no	ProgressScreen::DebugPrevious
+004d9ee0	384	no	ProgressScreen::CollectLines
+004da060	144	browser	TrophyLight::ctor
+004da0f0	416	no	TrophyLight::Reset
+004da290	64	no	TrophyLight::Aim
+004da2d0	48	no	TrophyLight::Turn
+004da300	96	no	TrophyLight::SetState
+004da360	736	no	TrophyLight::Update
+004da640	48	no	TrophyLight::Share
+004da670	448	no	TrophyLight::Draw
+004da830	32	browser	LightningMaker::ctor
+004da850	448	part	LightningMaker::Update
+004daa10	1088	part	LightningMaker::Draw
+004dae50	672	shop	DownloadOrPlayDialog::ctor
+004db0f0	48	shop	DownloadOrPlayDialog::`deleting destructor'
+004db120	112	shop	DownloadOrPlayDialog::dtor
+004db190	16	shop	DownloadOrPlayDialog
+004db1a0	80	shop	DownloadOrPlayDialog::ButtonPressed
+004db1f0	96	part	PixelText::IsEmpty
+004db250	384	no	ReplaceText
+004db3d0	608	browser	CreditsScreen::ctor
+004db630	48	browser	CreditsScreen::`deleting destructor'
+004db660	400	browser	CreditsScreen::dtor
+004db7f0	576	no	CreditsScreen::Start
+004dba30	4816	no	CreditsScreen::ReadPages
+004dcd00	320	no	CreditsScreen::MoveCurve
+004dce40	1440	no	CreditsScreen::Draw
+004dd3e0	32	no	CreditsScreen
+004dd400	432	no	CreditsScreen::Update
+004dd5b0	1056	no	CreditsScreen::UpdateShow
+004dd9d0	144	no	CreditsScreen::KeyChar
+004dda60	464	no	CreditsScreen::MouseDown
+004ddc30	32	no	CreditsScreen::ButtonPressed
+004ddc50	464	no	CreditsScreen::DrawShow
+004dde20	176	browser	PixelText::ctor
+004dded0	16	browser	
+004ddee0	16	part	PixelText::Restart
+004ddef0	144	browser	PixelText::dtor
+004ddf80	304	browser	PixelText::Clear
+004de0b0	48	part	PixelText::SetEdges
+004de0e0	224	part	PixelText::AddIn
+004de1c0	224	part	PixelText::Start
+004de2a0	176	part	PixelText::Copy
+004de350	240	part	PixelText::Cached
+004de440	1584	part	PixelText::Update
+004dea70	1088	part	PixelText::Draw
+004deeb0	1088	part	PixelText::DrawInfo
+004df2f0	512	part	PixelText::Enlarge
+004df4f0	48	no	TextPair
+004df520	32	yes	FlashList::Count
+004df540	160	browser	PushFlash
+004df5e0	112	browser	FlashList::ctorCopy
+004df650	64	browser	TextList::Clear
+004df690	48	browser	ListAt32
+004df6c0	128	browser	TextList::Push
+004df740	80	browser	TextList::EraseLast
+004df790	160	browser	ZList::Push
+004df830	112	browser	ZList::ctorCopy
+004df8a0	176	browser	MasterList::Trim
+004df950	48	browser	FloatList::Clear
+004df980	160	browser	ZList::PushDefault
+004dfa20	48	browser	Count92
+004dfa50	112	browser	ListAt92
+004dfac0	64	browser	EditorLists::Clear
+004dfb00	144	browser	FindText
+004dfb90	32	browser	ListEnd
+004dfbb0	48	browser	Count56
+004dfbe0	64	browser	ListAt56
+004dfc20	48	browser	SparkList::Count
+004dfc50	160	browser	SparkList::Push
+004dfcf0	32	browser	DotList::Count
+004dfd10	160	browser	DotList::Push
+004dfdb0	48	browser	DotList::Clear
+004dfde0	64	browser	ReplayList::Clear
+004dfe20	32	browser	ReplayList::Count
+004dfe40	160	browser	ReplayList::Push
+004dfee0	64	browser	LevelFileList::Clear
+004dff20	32	browser	LevelFileList::Count
+004dff40	160	browser	LevelFileList::Push
+004dffe0	128	browser	MapGet
