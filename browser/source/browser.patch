@@ -1,0 +1,1652 @@
+diff --git a/src/editor/screen.cpp b/src/editor/screen.cpp
+index 6b6d346..a2783ec 100644
+--- a/src/editor/screen.cpp
++++ b/src/editor/screen.cpp
+@@ -24,6 +24,9 @@
+ #include "render.h"
+ #include "ui/app.h"
+ #include "ui/hooks.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ using namespace pp::ed;
+@@ -106,6 +109,10 @@ class EditorScreen : public Screen {
+   void chooseBackground();
+   void restoreBackground();
+   std::future<std::optional<std::string>> chosenBackground_;
++#ifdef __EMSCRIPTEN__
++  std::future<std::optional<std::string>> chosenLevel_;
++  void chooseLevel();
++#endif
+   std::string artCurrent() const;
+   std::string openFilter_;
+   std::vector<std::pair<std::string, std::string>> levelList_;
+@@ -287,6 +294,17 @@ void EditorScreen::centerOn(V2 p) {
+ 
+ void EditorScreen::update() {
+   Panel::update();
++#ifdef __EMSCRIPTEN__
++  if (chosenLevel_.valid() && chosenLevel_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
++    auto path = chosenLevel_.get();
++    std::string err;
++    if (path && !path->empty()) {
++      if (ed.loadJson(pathFromUtf8(*path), &err)) { say(ed.status); restoreBackground(); fitView(); }
++      else say(err);
++    }
++    dirtyLayout();
++  }
++#endif
+   if (chosenBackground_.valid() && chosenBackground_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+     auto path = chosenBackground_.get();
+     if (!path) say("Cannot open the image chooser.");
+@@ -773,8 +791,17 @@ void EditorScreen::drawToolbar() {
+   add("Open", 48, [&] { collectLevels(); openDlg_ = true; openFilter_.clear(); openScroll_ = 0; dirtyLayout(); });
+   add("Save", 48, [&] { quickSave(); });
+   add("To mod", 58, [&] { saveMod(); });
+-  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) say(ed.status); else say(e); });
++  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) {
++    say(ed.status);
++#ifdef __EMSCRIPTEN__
++    web::download(pathToUtf8(exportPath(".json")));
++#endif
++  } else say(e); });
++#ifdef __EMSCRIPTEN__
++  add("Import", 56, [&] { chooseLevel(); });
++#else
+   add("Import", 56, [&] { std::string e; if (ed.loadJson(exportPath(".json"), &e)) { say(ed.status); restoreBackground(); fitView(); } else say(e); });
++#endif
+   button({CW - 202, y, 118, h}, "Test play", [&] { startPlay(); }, false, true, 0, true);
+   button({CW - 76, y, 64, h}, exitArmed_ ? "Sure?" : "Exit", [&] { exitEditor(); }, exitArmed_);
+   x = 12;
+@@ -1353,11 +1380,30 @@ void EditorScreen::openArtDialog(Editor::ArtSlot s) {
+   artDlg_ = true;
+   dirtyLayout();
+ }
++#ifdef __EMSCRIPTEN__
++void EditorScreen::chooseLevel() {
++  if (chosenLevel_.valid()) return;
++  using Choice = std::promise<std::optional<std::string>>;
++  auto pending = std::make_unique<Choice>();
++  chosenLevel_ = pending->get_future();
++  web::chooseFile([](void* data, const char* const* files, int) {
++    std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
++    choice->set_value(files[0] ? files[0] : "");
++  }, pending.release(), ".json", false);
++}
++#endif
+ void EditorScreen::chooseBackground() {
+   if (chosenBackground_.valid()) return;
+   using Choice = std::promise<std::optional<std::string>>;
+   auto pending = std::make_unique<Choice>();
+   chosenBackground_ = pending->get_future();
++#ifdef __EMSCRIPTEN__
++  web::chooseFile([](void* data, const char* const* files, int) {
++    std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
++    choice->set_value(files[0] ? files[0] : "");
++  }, pending.release(), ".png,.jpg,.jpeg,.gif,.tga,.jp2,.j2k", false);
++  return;
++#endif
+   static const SDL_DialogFileFilter filters[] = {{"Background images", "png;jpg;jpeg;gif;tga;jp2;j2k"}};
+   SDL_ShowOpenFileDialog([](void* data, const char* const* files, int) {
+     std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
+diff --git a/src/jobs.h b/src/jobs.h
+new file mode 100644
+index 0000000..98612df
+--- /dev/null
++++ b/src/jobs.h
+@@ -0,0 +1,16 @@
++#pragma once
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++namespace pp::jobs {
++using thread = web::thread;
++using web::sleepFor;
++}
++#else
++#include <chrono>
++#include <thread>
++namespace pp::jobs {
++using std::thread;
++template <class R, class P>
++void sleepFor(std::chrono::duration<R, P> d) { std::this_thread::sleep_for(d); }
++}
++#endif
+diff --git a/src/main.cpp b/src/main.cpp
+index 2a65184..7add0d7 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -18,10 +18,17 @@
+ #include "ui/run.h"
+ #include "ui/start.h"
+ #include "vfs.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace {
+ 
++#ifdef __EMSCRIPTEN__
++void showProblem(const std::string& text) { pp::web::message(text); }
++#else
+ void showProblem(const std::string& text) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "PegglePort", text.c_str(), nullptr); }
++#endif
+ 
+ pp::ui::RunResult playGame(const pp::ui::GameRequest& request, pp::Vfs& vfs, pp::ui::GameFolders& folders, pp::ui::GameWindow& window, pp::ui::GameRequest& next, std::string& error) {
+   pp::mods::ModManager mods;
+@@ -132,5 +139,8 @@ int main(int argc, char** argv) {
+     }
+   }
+   SDL_Quit();
++#ifdef __EMSCRIPTEN__
++  if (exitCode == 0) pp::web::leave();
++#endif
+   return exitCode;
+ }
+diff --git a/src/mods/netapi.cpp b/src/mods/netapi.cpp
+index af3dc17..a47932b 100644
+--- a/src/mods/netapi.cpp
++++ b/src/mods/netapi.cpp
+@@ -16,6 +16,7 @@
+ #include <cstdlib>
+ #include <filesystem>
+ 
++#include "jobs.h"
+ #include "gamepaths.h"
+ #include "lauxlib.h"
+ #include "log.h"
+@@ -428,7 +429,7 @@ int startHttp(lua_State* L, const char* method, int urlIdx, const std::string& b
+   auto hdr = headersArg(L, optIdx);
+   ns->sh->threads++;
+   try {
+-    std::thread(httpWorker, ns->sh, ref, std::string(method), url, body.substr(0, kMaxBody), hdr).detach();
++    pp::jobs::thread(httpWorker, ns->sh, ref, std::string(method), url, body.substr(0, kMaxBody), hdr).detach();
+   } catch (...) {
+     ns->sh->threads--;
+     luaL_unref(L, LUA_REGISTRYINDEX, ref);
+@@ -493,7 +494,7 @@ int n_tcp(lua_State* L) {
+   ns->conns[h.conn->id] = h;
+   ns->sh->threads++;
+   try {
+-    std::thread(tcpWorker, ns->sh, h.conn, host, port, secure).detach();
++    pp::jobs::thread(tcpWorker, ns->sh, h.conn, host, port, secure).detach();
+   } catch (...) {
+     ns->sh->threads--;
+     luaL_error(L, "cannot start a network thread");
+diff --git a/src/net.cpp b/src/net.cpp
+index 444098a..c3b734f 100644
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -1,3 +1,4 @@
++#include "jobs.h"
+ #include "net.h"
+ 
+ #include <algorithm>
+@@ -114,7 +115,7 @@ struct Session::Peer {
+ };
+ 
+ struct Session::Attach {
+-  std::thread thread;
++  pp::jobs::thread thread;
+   std::atomic<bool> stop{false}, done{false};
+   std::unique_ptr<Peer> peer;
+   std::string error;
+@@ -198,6 +199,11 @@ std::unique_ptr<Session::Peer> Session::connectLobby(const std::string& host, in
+   const std::string address = online::endpointAddress(host, port);
+   if (!online::parseEndpoint(address, &ep)) { *err = "invalid lobby address"; return nullptr; }
+   auto peer = std::make_unique<Peer>();
++#ifdef __EMSCRIPTEN__
++  peer->ws = online::WebSocket::connect(BAD_SOCK, ep, stop, err);
++  if (!peer->ws) return nullptr;
++  return peer;
++#else
+   peer->s = connectTo(ep.host, ep.port, err, stop);
+   if (peer->s == BAD_SOCK) return nullptr;
+   if (ep.secure) {
+@@ -205,6 +211,7 @@ std::unique_ptr<Session::Peer> Session::connectLobby(const std::string& host, in
+     if (!peer->ws) return nullptr;
+   }
+   return peer;
++#endif
+ }
+ 
+ template<class P>
+@@ -217,7 +224,7 @@ static bool sendAllBlocking(P& peer, const std::string& data, const std::atomic<
+     if (peer.ws && !peer.ws->poll()) return false;
+     if (n > 0) off += (size_t)n;
+     else if (n == 0 || n == -2) return false;
+-    else std::this_thread::sleep_for(std::chrono::milliseconds(2));
++    else pp::jobs::sleepFor(std::chrono::milliseconds(2));
+   }
+   return true;
+ }
+@@ -297,7 +304,7 @@ static bool readLineBlocking(P& peer, std::string& buf, std::string& line, int t
+ #ifdef _WIN32
+       Sleep(2);
+ #else
+-      usleep(2000);
++      jobs::sleepFor(std::chrono::milliseconds(2));
+ #endif
+     }
+   }
+@@ -485,7 +492,7 @@ void Session::poll() {
+       const int port = lobbyPort_;
+       const std::string request = "ATTACH " + roomCode_ + " " + l.substr(9) + " " + lobbyToken_;
+       const bool udp = udpEnabled;
+-      job->thread = std::thread([job, endpoint, port, request, udp] {
++      job->thread = pp::jobs::thread([job, endpoint, port, request, udp] {
+         job->peer = connectLobby(endpoint, port, &job->stop, &job->error);
+         if (job->peer && !sendAllBlocking(*job->peer, request + (udp && !job->peer->ws ? " U" : "") + "\n", &job->stop)) job->peer.reset();
+         job->done = true;
+@@ -775,9 +782,9 @@ void Session::leave() {
+   left_ = true;
+   for (auto& attach : attaches_) attach->stop = true;
+   pp::log::info("net", "left the session");
+-  if (lobbyCtl_ && lobbyCtl_->s != BAD_SOCK) {
++  if (lobbyCtl_ && (lobbyCtl_->s != BAD_SOCK || lobbyCtl_->ws)) {
+     if (lobbyCtl_->ws) { lobbyCtl_->ws->close(); lobbyCtl_->ws.reset(); }
+-    closeSock(lobbyCtl_->s);
++    if (lobbyCtl_->s != BAD_SOCK) closeSock(lobbyCtl_->s);
+     lobbyCtl_->s = BAD_SOCK;
+     lobbyCtl_->dead = true;
+   }
+@@ -806,7 +813,7 @@ void Session::drain(std::vector<std::unique_ptr<Peer>> peers, std::vector<std::u
+   auto attaching = std::make_shared<std::vector<std::unique_ptr<Attach>>>(std::move(attaches));
+   const uint64_t deadline = online::nowMs() + 2500;
+   try {
+-    std::thread([ending, attaching, deadline] {
++    pp::jobs::thread([ending, attaching, deadline] {
+       do {
+         for (auto it = ending->begin(); it != ending->end();) {
+           Peer& p = **it;
+@@ -842,8 +849,12 @@ void Session::drain(std::vector<std::unique_ptr<Peer>> peers, std::vector<std::u
+           else ++it;
+         }
+         if (ending->empty() || online::nowMs() >= deadline) break;
+-        std::this_thread::sleep_for(std::chrono::milliseconds(5));
++        pp::jobs::sleepFor(std::chrono::milliseconds(5));
+       } while (true);
++#ifdef __EMSCRIPTEN__
++      for (const auto& a : *attaching)
++        while (!a->done) jobs::sleepFor(std::chrono::milliseconds(5));
++#endif
+       attaching->clear();
+     }).detach();
+   } catch (const std::system_error&) {
+diff --git a/src/online/direct.cpp b/src/online/direct.cpp
+index 3d932b8..109cfc0 100644
+--- a/src/online/direct.cpp
++++ b/src/online/direct.cpp
+@@ -1,3 +1,4 @@
++#include "jobs.h"
+ #include "online/direct.h"
+ 
+ #include <algorithm>
+@@ -278,7 +279,7 @@ std::string probeLobbyUdp(const std::string& host, int port, bool* reachable, Lo
+       if (buf[2] == rdv::kCookie && n >= 29 && from == main) { readEp(buf + 11, &seenMain); gotMain = true; }
+       if (buf[2] == rdv::kObsr && from == aux) { readEp(buf + 3, &seenAux); gotAux = true; }
+     } else if (n <= 0) {
+-      std::this_thread::sleep_for(std::chrono::milliseconds(5));
++      pp::jobs::sleepFor(std::chrono::milliseconds(5));
+     }
+   }
+   out += "UDP " + std::to_string(port) + ": " + (gotMain ? "answered, the lobby sees you as " + seenMain.str() : std::string("no answer (firewall / router not open for UDP, or an old pp_lobbyd)")) + "\n";
+diff --git a/src/online/discovery.cpp b/src/online/discovery.cpp
+index 42367cb..34dfb34 100644
+--- a/src/online/discovery.cpp
++++ b/src/online/discovery.cpp
+@@ -1,3 +1,5 @@
++#include "jobs.h"
++#include "net.h"
+ #include "online/discovery.h"
+ #include "online/rendezvous.h"
+ 
+@@ -13,12 +15,17 @@
+ namespace pp::online {
+ 
+ void retireOnlineWork(std::shared_ptr<void> work) {
++#ifdef __EMSCRIPTEN__
++  if (!work) return;
++  auto held = std::make_shared<std::shared_ptr<void>>(std::move(work));
++  web::afterJobs([held] { held->reset(); });
++#else
+   struct Reaper {
+     std::mutex mutex;
+     std::condition_variable ready;
+     std::deque<std::shared_ptr<void>> pending;
+     bool stop = false;
+-    std::thread thread{[this] {
++    pp::jobs::thread thread{[this] {
+       std::unique_lock<std::mutex> lock(mutex);
+       for (;;) {
+         ready.wait(lock, [this] { return stop || !pending.empty(); });
+@@ -40,6 +47,7 @@ void retireOnlineWork(std::shared_ptr<void> work) {
+   if (!work) return;
+   { std::lock_guard<std::mutex> lock(reaper.mutex); reaper.pending.push_back(std::move(work)); }
+   reaper.ready.notify_one();
++#endif
+ }
+ 
+ bool BrowseSnapshot::busy() const {
+@@ -84,7 +92,7 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+     std::mutex mutex;
+     bool found = false;
+     LobbyEndpoint result;
+-    std::vector<std::thread> workers;
++    std::vector<pp::jobs::thread> workers;
+     ~Lookup() { cancel = true; for (auto& worker : workers) if (worker.joinable()) worker.join(); }
+   };
+   auto lookup = std::make_shared<Lookup>();
+@@ -96,7 +104,11 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+         std::vector<std::string> lines;
+         std::string ignored;
+         try {
++#ifdef __EMSCRIPTEN__
++          if (Session::listRooms(target.address(), target.port, &lines, &ignored, &work->cancel)) {
++#else
+           if (work->list(target.secure ? target.address() : target.host, target.port, &lines, &ignored, &work->cancel)) {
++#endif
+             for (const auto& line : lines) if (listedRoomCode(line) == work->code) {
+               std::lock_guard<std::mutex> lock(work->mutex);
+               if (!work->found && !work->cancel) { work->result = target; work->found = true; }
+@@ -109,7 +121,7 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+     }
+     while (lookup->finished < lookup->workers.size() && !(stop && *stop)) {
+       { std::lock_guard<std::mutex> lock(lookup->mutex); if (lookup->found) break; }
+-      std::this_thread::sleep_for(std::chrono::milliseconds(2));
++      pp::jobs::sleepFor(std::chrono::milliseconds(2));
+     }
+   } catch (const std::exception&) {}
+   lookup->cancel = true;
+@@ -129,13 +141,17 @@ struct RoomBrowser::Impl {
+   std::atomic<bool> stop{false};
+   mutable std::mutex mutex;
+   BrowseSnapshot snapshot;
+-  std::vector<std::thread> workers;
+-  std::thread discovery;
++  std::vector<pp::jobs::thread> workers;
++  pp::jobs::thread discovery;
+ 
+   explicit Impl(RoomLister lister) : list(std::move(lister)) {}
+ 
+   void discover(const BrowseOptions& options) {
++#ifdef __EMSCRIPTEN__
++    std::unique_ptr<DatagramPort> port;  // a page cannot search the local network
++#else
+     auto port = openUdpPort(0, nullptr, true);
++#endif
+     if (port) {
+       std::vector<uint8_t> request(rdv::kMinRequest, 0);
+       request[0] = rdv::kMagic0; request[1] = rdv::kMagic1; request[2] = rdv::kDiscover;
+@@ -156,7 +172,7 @@ struct RoomBrowser::Impl {
+               !std::equal(request.begin() + 3, request.begin() + 11, response + 3)) continue;
+           from.port = (uint16_t)((unsigned)response[11] * 256 + response[12]);
+           if (from.valid()) launch(from.str(), LobbySource::Local, std::string((const char*)response + 13, 8));
+-        } else std::this_thread::sleep_for(std::chrono::milliseconds(2));
++        } else pp::jobs::sleepFor(std::chrono::milliseconds(2));
+       }
+     }
+     std::lock_guard<std::mutex> lock(mutex);
+@@ -183,7 +199,11 @@ struct RoomBrowser::Impl {
+         std::string error;
+         bool ok = false;
+         try {
++#ifdef __EMSCRIPTEN__
++          ok = Session::listRooms(endpoint.address(), endpoint.port, &lines, &error, &stop);
++#else
+           ok = list(endpoint.secure ? endpoint.address() : endpoint.host, endpoint.port, &lines, &error, &stop);
++#endif
+         } catch (const std::exception& failure) { error = failure.what(); }
+         std::lock_guard<std::mutex> lock(mutex);
+         auto& entry = snapshot.listings[index];
+@@ -211,13 +231,15 @@ bool RoomBrowser::start(const BrowseOptions& options) {
+   if (snapshot().busy()) return false;
+   cancel();
+   impl_ = std::make_unique<Impl>(list_);
++#ifndef __EMSCRIPTEN__
+   impl_->launch("127.0.0.1:" + std::to_string(options.localPort), LobbySource::Local);
++#endif
+   impl_->launch(options.global, LobbySource::Global);
+   impl_->launch(options.configured, LobbySource::Custom);
+   impl_->launch(options.invited, LobbySource::Invite);
+   impl_->snapshot.discovering = true;
+   try {
+-    impl_->discovery = std::thread([impl = impl_.get(), options] {
++    impl_->discovery = pp::jobs::thread([impl = impl_.get(), options] {
+       try { impl->discover(options); }
+       catch (const std::exception&) {
+         std::lock_guard<std::mutex> lock(impl->mutex);
+diff --git a/src/online/endpoint.h b/src/online/endpoint.h
+index 58a1d96..6d69963 100644
+--- a/src/online/endpoint.h
++++ b/src/online/endpoint.h
+@@ -1,9 +1,16 @@
+ #pragma once
+ #include <string>
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::online {
+ 
++#ifdef __EMSCRIPTEN__
++inline const char* const publicLobby = web::lobbyAddress();
++#else
+ inline constexpr const char* publicLobby = "wss://peggleport-lobby.konekurosawa.org/lobby";
++#endif
+ 
+ struct LobbyEndpoint {
+   std::string host, path;
+diff --git a/src/online/invite.cpp b/src/online/invite.cpp
+index 32d25c4..63fbc5e 100644
+--- a/src/online/invite.cpp
++++ b/src/online/invite.cpp
+@@ -17,6 +17,8 @@
+ #include <shlwapi.h>
+ #elif defined(__APPLE__)
+ #include <mach-o/dyld.h>
++#elif defined(__EMSCRIPTEN__)
++#include "web/web.h"
+ #else
+ #include "online/invite_desktop.h"
+ #include <cerrno>
+@@ -68,7 +70,32 @@ static const std::string kDiscordScheme = "discord-1571022918392225882://";
+ 
+ static bool discordInvite(const std::string& url, Invite* out);
+ 
++#ifdef __EMSCRIPTEN__
++// A room's link in the browser game is the site's own address with the room code after it.
++static bool pageInvite(const std::string& text, Invite* out) {
++  const std::string value = lower(text);
++  const size_t scheme = value.rfind("https://", 0) == 0 ? 8 : value.rfind("http://", 0) == 0 ? 7 : 0;
++  if (!scheme) return false;
++  size_t end = text.find_first_of("?#", scheme);
++  std::string body = text.substr(scheme, end == std::string::npos ? std::string::npos : end - scheme);
++  while (!body.empty() && body.back() == '/') body.pop_back();
++  const size_t slash = body.rfind('/');
++  if (slash == std::string::npos) return false;
++  std::string code = body.substr(slash + 1);
++  for (auto& c : code) c = (char)std::toupper((unsigned char)c);
++  if (code.size() != 5 || code.find_first_not_of(kAlphabet) != std::string::npos) return false;
++  std::string host = body.substr(0, body.find('/'));
++  LobbyEndpoint ep;
++  if (!parseEndpoint("wss://" + host + body.substr(body.find('/'), slash - body.find('/')) + "/lobby", &ep)) return false;
++  if (out) *out = {ep.address(), ep.port, code};
++  return true;
++}
++#endif
++
+ bool isInviteLike(const std::string& s) {
++#ifdef __EMSCRIPTEN__
++  if (pageInvite(s, nullptr)) return true;
++#endif
+   const std::string value = lower(s);
+   return value.rfind("peggleport://", 0) == 0 || (value.rfind(kDiscordScheme, 0) == 0 && discordInvite(s, nullptr));
+ }
+@@ -111,6 +138,9 @@ bool parseInvite(const std::string& url0, Invite* out) {
+   if (b == std::string::npos) return false;
+   std::string url = url0.substr(b, e - b + 1);
+   if (!isInviteLike(url)) return false;
++#ifdef __EMSCRIPTEN__
++  if (pageInvite(url, out)) return true;
++#endif
+   std::string rest = url.substr(13);
+   size_t q = rest.find('?');
+   if (q == std::string::npos) return false;
+@@ -149,6 +179,9 @@ bool parseInvite(const std::string& url0, Invite* out) {
+ std::string makeInvite(const std::string& host, int port, const std::string& code) {
+   const std::string address = endpointAddress(host, port);
+   if (address.empty()) return {};
++#ifdef __EMSCRIPTEN__
++  if (address == publicLobby) return web::roomLink(code);
++#endif
+   const bool escaped = address.rfind("wss://", 0) == 0 || address.find('%') != std::string::npos;
+   return "peggleport://join?lobby=" + (escaped ? pctEncode(address) : address) + "&code=" + code;
+ }
+@@ -160,6 +193,12 @@ bool findInviteArg(const std::vector<std::string>& args, Invite* out) {
+ }
+ 
+ bool extractInvite(const std::string& text, Invite* out) {
++#ifdef __EMSCRIPTEN__
++  for (size_t at = text.find("http"); at != std::string::npos; at = text.find("http", at + 1)) {
++    const size_t end = text.find_first_of(" \t\r\n\"'<>", at);
++    if (pageInvite(text.substr(at, end == std::string::npos ? end : end - at), out)) return true;
++  }
++#endif
+   std::string low = lower(text);
+   if (low.rfind(kDiscordScheme, 0) == 0) return discordInvite(text, out);
+   size_t from = 0;
+@@ -204,8 +243,10 @@ std::string selfExePath(const char* argv0) {
+   uint32_t n = sizeof b;
+   if (_NSGetExecutablePath(b, &n) == 0) return fs::weakly_canonical(b, ec).string();
+ #else
++#ifndef __EMSCRIPTEN__
+   fs::path p = fs::read_symlink("/proc/self/exe", ec);
+   if (!ec) return p.string();
++#endif
+ #endif
+   return argv0 && *argv0 ? fs::absolute(argv0, ec).string() : std::string();
+ }
+@@ -271,7 +312,7 @@ bool unregisterUrlHandler(std::string* report) {
+   if (report) *report = r == ERROR_SUCCESS ? "removed the invite link registrations" : "nothing to remove";
+   return r == ERROR_SUCCESS;
+ }
+-#elif defined(__APPLE__)
++#elif defined(__APPLE__) || defined(__EMSCRIPTEN__)
+ bool urlHandlerRegistered(const std::string&, const std::atomic<bool>*) { return false; }
+ bool registerUrlHandler(const std::string&, std::string* report, const std::atomic<bool>*) {
+   if (report) *report = macInfoPlistSnippet();
+diff --git a/src/online/online_ui.cpp b/src/online/online_ui.cpp
+index 5a02221..587ce83 100644
+--- a/src/online/online_ui.cpp
++++ b/src/online/online_ui.cpp
+@@ -21,6 +21,7 @@
+ #include <thread>
+ #include <system_error>
+ 
++#include "jobs.h"
+ #include "log.h"
+ #include "online/content_hash.h"
+ #include "online/direct.h"
+@@ -135,7 +136,7 @@ class ArrowButton : public Button {
+ };
+ 
+ struct Job {
+-  std::thread th;
++  pp::jobs::thread th;
+   std::atomic<bool> done{false}, stop{false};
+   bool ok = false;
+   std::string err;
+@@ -146,9 +147,23 @@ struct Job {
+   ~Job() { stop = true; if (th.joinable()) th.join(); }
+ };
+ 
++#ifdef __EMSCRIPTEN__
++constexpr const char* kSearching = "Looking for rooms. You can create a room or return to the menu.";
++constexpr const char* kRoomsTitle = "Open Rooms";
++constexpr const char* kGlobalName = "Site";
++constexpr const char* kLobbyDown = " The rooms server is not answering.";
++constexpr const char* kLobbies = "this site";
++#else
++constexpr const char* kSearching = "Searching LAN/local and global rooms. You can create a room or return to the menu.";
++constexpr const char* kRoomsTitle = "LAN / Local and Global Rooms";
++constexpr const char* kGlobalName = "Global";
++constexpr const char* kLobbyDown = " Global lobby unavailable; LAN/local rooms still work.";
++constexpr const char* kLobbies = "LAN/local and global lobbies";
++#endif
++
+ enum Ids { B_Refresh = 1, B_Join, B_Paste, B_Create, B_Back, B_Copy, B_Ready, B_Start, B_Leave, B_Go, B_Cancel, B_Mode, B_LvlPrev, B_LvlNext, B_MasPrev, B_MasNext, B_Test, B_Register, C_Discord, B_Destination, E_Code = 100 };
+ 
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(__EMSCRIPTEN__)
+ constexpr bool kUrlRegistration = false;
+ #else
+ constexpr bool kUrlRegistration = true;
+@@ -164,6 +179,9 @@ class OnlineScreen : public Screen {
+     configuredLobby_ = prefs_.lobby.empty() ? pp::online::publicLobby : prefs_.lobby;
+     if (const char* overrideLobby = std::getenv("PP_LOBBY"); overrideLobby && pp::online::parseEndpoint(overrideLobby, nullptr)) configuredLobby_ = overrideLobby;
+     if (!pp::online::parseEndpoint(configuredLobby_, nullptr)) configuredLobby_ = pp::online::publicLobby;
++#ifdef __EMSCRIPTEN__
++    configuredLobby_ = pp::online::publicLobby;  // always the site the page came from
++#endif
+     levels_ = levelChoices(a);
+     for (size_t i = 0; i < levels_.size(); i++)
+       if (levels_[i].file == prefs_.level) { levelIdx_ = (int)i; break; }
+@@ -263,6 +281,9 @@ class OnlineScreen : public Screen {
+     if (!invite.empty()) {
+       if (fromDiscord) applyDiscordInvite(invite);
+       else applyInvite(invite, false);
++#ifdef __EMSCRIPTEN__
++      if (!selectedCode_.empty()) startJoin(selectedCode_);  // the link was the answer already
++#endif
+     }
+     else startList();
+     if (flow_ == Flow::Host) onButton(B_Create);
+@@ -276,6 +297,9 @@ class OnlineScreen : public Screen {
+ 
+   void onLeave() override {
+     leaving_ = true;
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom("");
++#endif
+     if (job_) {
+       job_->stop = true;
+       job_->session = std::move(sess_);
+@@ -496,7 +520,7 @@ class OnlineScreen : public Screen {
+     jobKind_ = Probe;
+     jobAddr_ = addrShown(host, port);
+     Job* j = job_.get();
+-    j->th = std::thread([j, host, port] {
++    j->th = pp::jobs::thread([j, host, port] {
+       if (host.rfind("wss://", 0) == 0) {
+         j->ok = Session::listRooms(host, port, &j->lines, &j->err, &j->stop);
+         j->text = j->ok ? "Secure lobby connection is working." : troubleText(j->err, Where::List, false, host, "");
+@@ -525,7 +549,7 @@ class OnlineScreen : public Screen {
+     ownerCheck_ = std::make_shared<Job>();
+     Job* j = ownerCheck_.get();
+     try {
+-      j->th = std::thread([j] {
++      j->th = pp::jobs::thread([j] {
+         j->ok = pp::online::urlHandlerRegistered(pp::online::selfExePath(nullptr), &j->stop);
+         j->done = true;
+       });
+@@ -538,7 +562,7 @@ class OnlineScreen : public Screen {
+     job_ = std::make_unique<Job>();
+     jobKind_ = Register;
+     Job* j = job_.get();
+-    j->th = std::thread([j] {
++    j->th = pp::jobs::thread([j] {
+       std::string report;
+       const std::string exe = pp::online::selfExePath(nullptr);
+       if (exe.empty()) report = "could not identify the running executable";
+@@ -606,12 +630,15 @@ class OnlineScreen : public Screen {
+     rowOffset_ = std::clamp(rowOffset_, 0, std::max(0, (int)rooms_.size() - visibleRows()));
+     sourceLine_ = "LAN/local: " + std::to_string(localRooms) + (browse_.discovering ? " (searching)" : "") + "   Global: " +
+                   (!globalDone ? std::string("checking...") : !globalOk ? std::string("unavailable") : std::to_string(globalRooms));
+-    listLine_ = rooms_.empty() ? (browse_.busy() ? "Searching LAN/local and global rooms. You can create a room or return to the menu." : "No open rooms. Create one and send your friends the invite.") :
++#ifdef __EMSCRIPTEN__
++    sourceLine_ = !globalDone ? "Rooms: checking..." : !globalOk ? "The rooms server is not answering" : "Rooms on this site: " + std::to_string(globalRooms);
++#endif
++    listLine_ = rooms_.empty() ? (browse_.busy() ? kSearching : "No open rooms. Create one and send your friends the invite.") :
+                 std::to_string(rooms_.size()) + " open room(s). Click to select, double-click to join.";
+     if (flow_ != Flow::Browse)
+       listLine_ = rooms_.empty() ? (browse_.busy() ? "Searching for games..." : "No games were found.")
+                                  : std::to_string(rooms_.size()) + (rooms_.size() == 1 ? " game" : " games") + " found. Pick one and press Join Game.";
+-    if (globalDone && !globalOk) listLine_ += " Global lobby unavailable; LAN/local rooms still work.";
++    if (globalDone && !globalOk) listLine_ += kLobbyDown;
+     listKind_ = 0;
+     if (show) say(listLine_, listKind_);
+   }
+@@ -684,7 +711,7 @@ class OnlineScreen : public Screen {
+     Job* j = job_.get();
+     Session* sp = sess_.get();
+     std::string roomName = playerName() + "'s " + (mi.party ? "party" : "duel");
+-    j->th = std::thread([j, sp, host, port, roomName, mi] {
++    j->th = pp::jobs::thread([j, sp, host, port, roomName, mi] {
+       j->ok = sp->hostViaLobby(host, port, roomName, mi, &j->err, &j->stop);
+       j->done = true;
+     });
+@@ -710,10 +737,10 @@ class OnlineScreen : public Screen {
+     roomCode_ = code;
+     job_ = std::make_unique<Job>();
+     jobKind_ = Join;
+-    jobAddr_ = explicitTarget ? addrShown(selected.secure ? selected.address() : selected.host, selected.port) : "LAN/local and global lobbies";
++    jobAddr_ = explicitTarget ? addrShown(selected.secure ? selected.address() : selected.host, selected.port) : kLobbies;
+     Job* j = job_.get();
+     Session* sp = sess_.get();
+-    j->th = std::thread([j, sp, targets, explicitTarget, selected, code] {
++    j->th = pp::jobs::thread([j, sp, targets, explicitTarget, selected, code] {
+       j->endpoint = selected;
+       if (!explicitTarget && !pp::online::findRoomEndpoint(Session::listRooms, targets, code, &j->endpoint, &j->err, &j->stop)) { j->done = true; return; }
+       const auto& endpoint = j->endpoint;
+@@ -732,9 +759,15 @@ class OnlineScreen : public Screen {
+     guestChecked_ = readySent_ = false;
+     if (isHost_) roomCode_ = sess_->roomCode();
+     layout();
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom(roomCode_);
++#endif
+   }
+ 
+   void leaveRoom(const std::string& msg, int kind = 0) {
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom("");
++#endif
+     app.clearDiscord();
+     discardDiscordInvite();
+     pp::online::steam::clearPresence();
+@@ -760,9 +793,15 @@ class OnlineScreen : public Screen {
+     if (codeEdit_->visible && !linksRegistered_.has_value()) startOwnerCheck();
+     bRegister_->visible = codeEdit_->visible && kUrlRegistration && !linksRegistered_.value_or(false);
+     discordCheck_->visible = !console || join;
++#ifdef __EMSCRIPTEN__
++    discordCheck_->visible = false;
++#endif
+     for (Button* b : {bMode_, bLvlPrev_, bLvlNext_, bMasPrev_, bMasNext_, bGo_, bDestination_}) b->visible = create_;
+     if (console) bMode_->visible = create_ && party_;
+     if (create_) bMode_->label = console ? (mode_ == 1 ? "3 Players" : "4 Players") : mode_ == 0 ? "Duel (2 players)" : mode_ == 1 ? "Peg Party (3 players)" : "Peg Party (4 players)";
++#ifdef __EMSCRIPTEN__
++    bDestination_->visible = bTest_->visible = false;
++#endif
+     if (create_) bDestination_->label = hostTarget_ ? "Destination: LAN " + std::to_string(hostTarget_) : configuredLobby_ == pp::online::publicLobby ? "Destination: Global" : "Destination: Custom";
+     if (codeEdit_->visible) focusW = codeEdit_, codeEdit_->focused = true;
+     else if (focusW == codeEdit_) focusW = nullptr, codeEdit_->focused = false;
+@@ -778,9 +817,15 @@ class OnlineScreen : public Screen {
+       case B_Register: startRegister(); break;
+       case B_Join: startJoin(codeEdit_->value); break;
+       case B_Paste: {
++#ifdef __EMSCRIPTEN__
++        std::string text = pp::web::askInvite();
++        if (text.empty()) break;
++        if (text.size() == 5) text = pp::web::roomLink(text);
++#else
+         char* t = SDL_GetClipboardText();
+         std::string text = t ? t : "";
+         SDL_free(t);
++#endif
+         applyInvite(text, true);
+         break;
+       }
+@@ -799,7 +844,11 @@ class OnlineScreen : public Screen {
+       case B_MasNext: master_ = (master_ + 1) % nMasters_; break;
+       case B_Copy: {
+         std::string url = makeInvite(lobbyHost_, lobbyPort_, roomCode_);
++#ifdef __EMSCRIPTEN__
++        pp::web::copyText(url);
++#else
+         SDL_SetClipboardText(url.c_str());
++#endif
+         copiedAt_ = app.updateCount();
+         break;
+       }
+@@ -1140,7 +1189,7 @@ class OnlineScreen : public Screen {
+       if (extra > 0) panel(g, 544 + extra, 72, 228, 383, "");
+       const char* listFont = extra > 0 ? "PLAINOUTLINE" : "PLAIN";
+       g.drawString(listFont, 40, 101, fitText(g, listFont, sourceLine_, 500 + extra), 0xffffff, 1);
+-      panel(g, 40, 120, 500 + extra, 340, "LAN / Local and Global Rooms");
++      panel(g, 40, 120, 500 + extra, 340, kRoomsTitle);
+       g.drawString("PLAIN", kColSource, 160, "Source", 0xaaaaff, 1);
+       g.drawString("PLAIN", kColCode, 160, "Code", 0xaaaaff, 1);
+       g.drawString("PLAIN", kColGame, 160, "Game", 0xaaaaff, 1);
+@@ -1155,7 +1204,7 @@ class OnlineScreen : public Screen {
+         uint32_t col = r.haveLevel && r.joined < r.players ? 0xffffff : 0x888888;
+         char seats[16];
+         std::snprintf(seats, sizeof seats, "%d/%d", r.joined, r.players);
+-        const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? "Global" : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
++        const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? kGlobalName : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
+         g.drawString("PLAIN", kColSource, y + 17, source, col);
+         g.drawString("PLAIN", kColCode, y + 17, r.code, col);
+         g.drawString("PLAIN", kColGame, y + 17, r.party ? "Peg Party" : "Duel", col);
+@@ -1306,7 +1355,7 @@ class OnlineScreen : public Screen {
+       const bool sel = rowOffset_ + v == selected, open = r.haveLevel && r.joined < r.players;
+       if (sel) g.fill(left + 4, y + 1, right - left - 8, kListRow - 2, 0xd0600e, 0.92f);
+       const uint32_t col = sel ? 0xffffff : open ? 0xffe48a : 0x8f8fb0;
+-      const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? "Global" : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
++      const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? kGlobalName : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
+       const float base = y + 21;
+       g.drawString("PLAINOUTLINE", cols[0], base, fitText(g, "PLAINOUTLINE", r.haveLevel ? cleanText(r.name, 40) : "level not installed", cols[1] - cols[0] - 12), col);
+       g.drawString("PLAINOUTLINE", cols[1], base, fitText(g, "PLAINOUTLINE", r.haveLevel ? levelTitle(app, r.level) : cleanText(r.level, 64), cols[2] - cols[1] - 12), col);
+@@ -1426,7 +1475,9 @@ class OnlineScreen : public Screen {
+       }
+       g.drawString("PLAIN", kPickMid, 311, fitText(g, "PLAIN", line, kPickR - kPickL), col, 1, Align::Center);
+     }
++#ifndef __EMSCRIPTEN__
+     g.drawString("PLAIN", labelX, 344, "Lobby", 0xffffff, 1);
++#endif
+     g.drawWrapped("PLAIN", {labelX, 365, kDlgW - 2 * kDlgPad, 22}, "Friends join with a room code or invite. Start when everybody is ready.", 0xcccccc);
+     g.popOrigin();
+     g.popOrigin();
+@@ -1653,6 +1704,13 @@ bool handleMenuButton(App& app, int id) {
+   return true;
+ }
+ 
++void tickInvite(App& app) {
++  // A new player who came by a link goes to the room, not into the welcome and the first level.
++  if (g_pendingInvite.empty() || !app.curProfile || app.moving() || app.anyDialog() || !app.screen()) return;
++  if (dynamic_cast<LoadingScreen*>(app.screen()) || dynamic_cast<MainMenu*>(app.screen())) return;
++  app.showMainMenu();
++}
++
+ void tickMainMenu(App& app) {
+   if (app.moving() || app.anyDialog()) return;
+   if (!g_pendingInvite.empty()) {
+diff --git a/src/online/online_ui.h b/src/online/online_ui.h
+index a18471f..1a97723 100644
+--- a/src/online/online_ui.h
++++ b/src/online/online_ui.h
+@@ -20,6 +20,7 @@ bool handleMenuButton(App& app, int id);
+ void tickMainMenu(App& app);
+ SDL_Keycode onlinePadKey(App& app, SDL_GamepadButton button);
+ void setPendingInvite(const std::string& url);
++void tickInvite(App& app);
+ void showOnline(App& app);
+ void showOnline(App& app, Flow flow, bool party);
+ const char* masterDisplayName(int i);
+diff --git a/src/online/websocket.h b/src/online/websocket.h
+index 75c8455..e524f05 100644
+--- a/src/online/websocket.h
++++ b/src/online/websocket.h
+@@ -20,10 +20,20 @@ class WebSocket {
+   int write(const char* data, size_t len);
+   bool poll();
+   bool close();
++#ifdef __EMSCRIPTEN__
++  bool drained() const;
++  ~WebSocket();
++#else
+   bool drained() const { return outgoing_.empty(); }
++#endif
+   const std::string& error() const { return error_; }
+ 
+  private:
++#ifdef __EMSCRIPTEN__
++  int id_ = -1;
++  bool closing_ = false;
++  std::string error_;
++#else
+   std::unique_ptr<mods::TlsStream> tls_;
+   std::vector<uint8_t> wire_, message_;
+   std::deque<std::vector<uint8_t>> outgoing_;
+@@ -33,6 +43,7 @@ class WebSocket {
+   bool frame(uint8_t opcode, const char* data, size_t len);
+   bool parse();
+   bool fail(const std::string& error, uint16_t code = 1002);
++#endif
+ };
+ 
+ }
+diff --git a/src/profile.h b/src/profile.h
+index f267f18..7709028 100644
+--- a/src/profile.h
++++ b/src/profile.h
+@@ -196,7 +196,11 @@ struct Settings {
+   std::string curUser;
+   int maxStage = 0, maxLevel = 0;
+   int winW = 0, winH = 0;
++#ifdef __EMSCRIPTEN__
++  int widescreen = 4;  // the browser build starts in the original 4:3 layout
++#else
+   int widescreen = 0;
++#endif
+   bool ps3ResourcePack = false;
+   bool load(const std::filesystem::path& file);
+   bool save(const std::filesystem::path& file) const;
+diff --git a/src/sim.h b/src/sim.h
+index f567f6e..80644c8 100644
+--- a/src/sim.h
++++ b/src/sim.h
+@@ -210,7 +210,11 @@ struct BoardConfig {
+   bool clearLevel = false;
+   bool coinFlipSeen = true;
+   bool nights = false;
++#ifdef __EMSCRIPTEN__
++  SimRules simRules = SimRules::Classic;  // the browser build plays by the original rules
++#else
+   SimRules simRules = SimRules::FairCoin;
++#endif
+   bool legacyMissCoin() const { return simRules != SimRules::FairCoin; }
+   bool legacyFlippers() const { return simRules == SimRules::Classic || simRules == SimRules::HD; }
+   int prevFirst = -1, prevFirstRun = 0;
+diff --git a/src/ui/game_screen.h b/src/ui/game_screen.h
+index 2b7d09f..19d9abf 100644
+--- a/src/ui/game_screen.h
++++ b/src/ui/game_screen.h
+@@ -119,7 +119,7 @@ class GameScreen : public Screen {
+   std::string controlSession_ = std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
+   bool controlArmed_ = false, controlHeld_ = false, controlFirePending_ = false;
+   std::chrono::steady_clock::time_point controlLease_;
+-  bool startLevel(const std::string& name, SimRules rules = SimRules::FairCoin);
++  bool startLevel(const std::string& name, SimRules rules = BoardConfig{}.simRules);
+   void finishLevel();
+   void applyProgress(const LevelOutcome& o, bool won);
+   void submitStats();
+diff --git a/src/ui/import_dialog.cpp b/src/ui/import_dialog.cpp
+index 91da386..067fbac 100644
+--- a/src/ui/import_dialog.cpp
++++ b/src/ui/import_dialog.cpp
+@@ -9,6 +9,9 @@
+ 
+ #include "gamepaths.h"
+ #include "mods/text.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -151,6 +154,9 @@ void ImportDialog::choose(bool folder) {
+   ticket = ++g_ticket;
+   waiting = true;
+   status = folder ? "Choose the userdata folder of the original game." : "Choose a player file such as user1.dat.";
++#ifdef __EMSCRIPTEN__
++  web::chooseFile([](void* u, const char* const* f, int n) { onChosen(u, f, n); }, (void*)(intptr_t)ticket, folder ? "" : ".dat", folder);
++#else
+   SDL_Window* win = SDL_GetKeyboardFocus();
+   const char* loc = start.empty() ? nullptr : start.c_str();
+   if (folder) {
+@@ -159,6 +165,7 @@ void ImportDialog::choose(bool folder) {
+     static const SDL_DialogFileFilter filters[] = {{"Player files", "dat"}, {"All files", "*"}};
+     SDL_ShowOpenFileDialog(onChosen, (void*)(intptr_t)ticket, win, filters, 2, loc, false);
+   }
++#endif
+ }
+ 
+ void ImportDialog::refreshList() {
+diff --git a/src/ui/mods_screen.cpp b/src/ui/mods_screen.cpp
+index 500c54d..ce8ed67 100644
+--- a/src/ui/mods_screen.cpp
++++ b/src/ui/mods_screen.cpp
+@@ -1,4 +1,7 @@
+ #include "ui/mods_screen.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ #include "gamepaths.h"
+ 
+ #include <SDL3/SDL.h>
+@@ -127,6 +130,10 @@ class Ps3PackDialog : public Dialog {
+       return;
+     }
+     if ((id != 101 && id != 102) || app.cfg.noSave) return;
++#ifdef __EMSCRIPTEN__
++    status_ = "PS3 artwork can only be converted by the desktop PegglePort.";
++    return;
++#endif
+     auto pending = std::make_unique<Choice>();
+     choosing_ = pending->get_future();
+     static const SDL_DialogFileFilter filters[] = {{"PS3 packages", "pkg"}};
+@@ -257,6 +264,9 @@ void ModsScreen::followApply() {
+   auto* mm = mods::g_mods;
+   const bool focused = app.windowFocused;
+   if (focused && !wasFocused_ && mm && mm->folderChanged()) app.requestModApply();
++#ifdef __EMSCRIPTEN__
++  if (web::folderClosed() && mm && mm->folderChanged()) app.requestModApply();
++#endif
+   wasFocused_ = focused;
+   std::string why;
+   if (app.modApplyPending() && app.modApplyBlocked(&why)) {
+@@ -374,6 +384,10 @@ void ModsScreen::openFolder() {
+   fs::path dir = mods::g_mods ? mods::g_mods->modsDir() : app.userDir / "mods";
+   std::error_code ec;
+   fs::create_directories(dir, ec);
++#ifdef __EMSCRIPTEN__
++  web::showFolder(pathToUtf8(dir), "Mods", ".zip");
++  return;
++#endif
+   if (SDL_OpenURL(fileUrl(dir).c_str())) {
+     status_ = "Opened " + mods::gameText(pathToUtf8(dir));
+     log::info("ui", "opened the mods folder " + pathToUtf8(dir));
+@@ -477,7 +491,11 @@ void ModsScreen::drawLayer(Gfx& g) {
+   g.drawString(kText, 400, 74, "F10 shows the log anywhere", 0xa0b8d8, 1, Align::Center);
+   auto* mm = mods::g_mods;
+   if (!mm || mm->mods().empty()) {
++#ifdef __EMSCRIPTEN__
++    const std::string text = "No mods yet. Click Open Folder to add a mod .zip from this device.";
++#else
+     const std::string text = mm ? "No mods found. Put a mod folder or .zip into:\n" + mods::gameText(pathToUtf8(mm->modsDir())) + "\n\nIt shows up here when you come back to the game." : "No mod manager.";
++#endif
+     const auto lines = wrapPlain(g, kText, 680, text);
+     float y = 280 - (float)lines.size() * g.fontLineSpacing(kText) / 2 + g.fontAscent(kText);
+     for (const auto& l : lines) {
+diff --git a/src/ui/replay_ui.cpp b/src/ui/replay_ui.cpp
+index c4e4d6a..53ccb14 100644
+--- a/src/ui/replay_ui.cpp
++++ b/src/ui/replay_ui.cpp
+@@ -13,6 +13,9 @@
+ #include "ui/game_screen.h"
+ #include "ui/replay.h"
+ #include "ui/screens.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -128,6 +131,12 @@ class SaveReplayDialog : public Dialog {
+       b[i]->h = buttonH;
+     }
+   }
++#ifdef __EMSCRIPTEN__
++  void update() override {
++    Dialog::update();
++    if (web::folderClosed()) refresh();
++  }
++#endif
+   void drawLayer(Gfx& g) override {
+     layout();
+     Dialog::drawLayer(g);
+@@ -158,8 +167,12 @@ class SaveReplayDialog : public Dialog {
+     } else if (id == 103) {
+       std::error_code ec;
+       std::filesystem::create_directories(dir(), ec);
++#ifdef __EMSCRIPTEN__
++      web::showFolder(pathToUtf8(dir()), "Replays", replayExt(app.game == Game::Nights ? 1 : 0));
++#else
+       std::string url = "file://" + pathToUtf8(dir());
+       SDL_OpenURL(url.c_str());
++#endif
+     } else if (id == 104) {
+       doScrollOff();
+     } else if (id == 105) {
+diff --git a/src/ui/run.cpp b/src/ui/run.cpp
+index a948135..5a84143 100644
+--- a/src/ui/run.cpp
++++ b/src/ui/run.cpp
+@@ -23,6 +23,9 @@
+ #include "render.h"
+ #include "ui/screens.h"
+ #include "ui/game_screen.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -250,6 +253,9 @@ static void advance(Live& L, Pacer& P, uint64_t now) {
+   while (P.acc >= 10.0 && !L.app->wantsQuit()) {
+     P.acc -= 10.0;
+     L.app->tick();
++#ifdef __EMSCRIPTEN__
++    online::tickInvite(*L.app);
++#endif
+     if (L.leftTicks > 0) {
+       if (Audio* left = L.window->leftSound()) left->tickMusic();
+       if (--L.leftTicks == 0) L.window->dropLeftGame();
+@@ -264,18 +270,25 @@ static void showFrame(Live& L, const Pacer& P) {
+ }
+ 
+ static void paceOnce(Live& L, Pacer& P) {
++#ifdef __EMSCRIPTEN__
++  web::nextFrame();
++#endif
+   pumpEvents(L);
+   Busy busy(L);
+   L.hidden = (SDL_GetWindowFlags(L.win) & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)) != 0;
+   uint64_t now = SDL_GetTicksNS();
+   advance(L, P, now);
+   if (L.hidden) {
++#ifndef __EMSCRIPTEN__
+     SDL_Delay(16);
++#endif
+     return;
+   }
+   showFrame(L, P);
++#ifndef __EMSCRIPTEN__
+   double ms = (double)(SDL_GetTicksNS() - now) / 1e6;
+   if (ms < 2.0) SDL_DelayNS((uint64_t)((2.0 - ms) * 1e6));
++#endif
+ }
+ 
+ static bool redrawWhileResizing(void* userdata, SDL_Event* e) {
+@@ -398,7 +411,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+     Pacer P;
+     L.pacer = &P;
+     L.thread = SDL_GetCurrentThreadID();
++#ifndef __EMSCRIPTEN__
+     SDL_AddEventWatch(redrawWhileResizing, &L);
++#endif
+     if (o.setGame) {
+       o.setGame(&app, [&](const std::function<bool()>& done) {
+         P.last = 0;
+diff --git a/src/ui/screens.cpp b/src/ui/screens.cpp
+index 1767dc7..0d62603 100644
+--- a/src/ui/screens.cpp
++++ b/src/ui/screens.cpp
+@@ -236,7 +236,10 @@ void LoadingScreen::drawLayer(Gfx& g) {
+   if (ballState > 0)
+     if (Tex* b = g.img("IMAGE_LOAD_BALL")) g.draw(b, ballX - b->lw() / 2, ballY - b->lh() / 2);
+   if (showDeluxe) {
+-    if (Tex* d = g.img("IMAGE_LOAD_DELUXE")) g.draw(d, 300, 334);
++    // Peggle Extreme has its own word for the logo in its main.pak.
++    Tex* d = g.img("IMAGE_LOAD_EXTREME");
++    if (d && d->valid()) g.draw(d, 398 - d->lw() / 2, 268);
++    else if ((d = g.img("IMAGE_LOAD_DELUXE"))) g.draw(d, 300, 334);
+     if (Tex* tm = g.img("IMAGE_LOAD_TM")) g.draw(tm, 574, 310, Mode(1, 0x000000));
+   }
+ }
+@@ -574,7 +577,10 @@ void LoadingScreen::drawConsoleTitle(Gfx& g) {
+     g.drawRot(glow, cx - 30, 164, 3.165f, 718 / glow->lw(), 718 / glow->lh());
+   menuFit(g, art("title_sun", "IMAGE_LOAD_SUNHEAD"), cx - 93, 113, 135, 135);
+   if (auto* front = menuArt(g, "home_front")) g.drawStretch(front, cx - sceneWidth / 2, -.5f, sceneWidth, 601);
+-  else menuFit(g, g.img(nights ? "IMAGE_LOAD_HILLBRIGHT" : "IMAGE_LOAD_HILL"), 0, 287, w, 313);
++  else if (Tex* trees = nights ? g.img("IMAGE_LOAD_HILLBRIGHT") : nullptr; trees && trees->valid()) {
++    const float tall = w * trees->lh() / trees->lw();  // the trees stand at both edges, so they have to span the picture
++    g.drawStretch(trees, 0, 601 - tall, w, tall);
++  } else menuFit(g, g.img("IMAGE_LOAD_HILL"), 0, 287, w, 313);
+   if (auto* shadow = art("title_shadow", "IMAGE_LOAD_SHADOW"))
+     g.drawStretch(shadow, cx - 201.5f, 291, 414, 212, Mode(120 / 255.f, 0x101010));
+   menuFit(g, art("logo", "IMAGE_LOAD_LOGO"), cx - 194, 155.7f, 383.4f, 190.8f);
+diff --git a/src/ui/start.cpp b/src/ui/start.cpp
+index df6340b..7fb38e2 100644
+--- a/src/ui/start.cpp
++++ b/src/ui/start.cpp
+@@ -15,6 +15,9 @@
+ #include "mods/text.h"
+ #include "ui/app.h"
+ #include "ui/dialog.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -51,6 +54,13 @@ bool quitWaiting() {
+   return SDL_PeepEvents(&e, 1, SDL_PEEKEVENT, SDL_EVENT_QUIT, SDL_EVENT_QUIT) > 0;
+ }
+ 
++#ifdef __EMSCRIPTEN__
++FolderAnswer systemFolder(SDL_Window*, const std::string&, const fs::path&) { return {FolderAnswer::Status::Unavailable, {}}; }
++int systemMessage(SDL_Window*, const std::string&, const std::string& text, const std::vector<std::string>& buttons, bool) {
++  web::message(text);
++  return (int)buttons.size() - 1;
++}
++#else
+ FolderAnswer systemFolder(SDL_Window* parent, const std::string& title, const fs::path& startAt) {
+   auto wait = std::make_shared<FolderWait>();
+   auto* held = new std::shared_ptr<FolderWait>(wait);
+@@ -97,6 +107,7 @@ int systemMessage(SDL_Window* parent, const std::string& title, const std::strin
+   }
+   return hit;
+ }
++#endif
+ 
+ FoundGames lookInside(const fs::path& chosen) {
+   FindSources s;
+@@ -240,6 +251,14 @@ fs::path GameFolders::programDir() {
+ fs::path GameFolders::copyFolder(Game g) const { return storeFile_.empty() ? fs::path() : gameCopyFolder(storeFile_.parent_path(), g, store_.alternate[gameIndex(g)]); }
+ 
+ void GameFolders::detect() {
++#ifdef __EMSCRIPTEN__
++  store_.load(storeFile_);
++  for (int i = 0; i < kGameCount; i++) {
++    const fs::path dir = fs::path("/games") / gameKey(gameAt(i));
++    dir_[i] = install_[i] = hasMainPak(dir) ? dir : fs::path();
++  }
++  return;
++#endif
+   GameFolderStore saved;
+   selectionUnavailable_ = !saved.load(storeFile_) && !storeFile_.empty() && pathKind(storeFile_) != PathKind::Missing;
+   if (selectionUnavailable_) {
+@@ -525,6 +544,10 @@ bool GameFolders::askForGame(Game g) {
+ }
+ 
+ std::optional<Game> GameFolders::chooseFolders(Game running) {
++#ifdef __EMSCRIPTEN__
++  web::chooseGames();
++  return {};
++#endif
+   if (!dialogs_.message) return {};
+   const int group = ask("Game Folders", "Choose a game to open or change its folder.", {"Deluxe / Nights", "Extreme", "Close"}, false);
+   if (group != 0 && group != 1) return {};
+@@ -552,6 +575,11 @@ std::optional<Game> GameFolders::chooseFolders(Game running) {
+ }
+ 
+ bool GameFolders::readyFor(Game g) {
++#ifdef __EMSCRIPTEN__
++  detect();
++  if (!has(g)) web::chooseGames();
++  return has(g);
++#endif
+   if (has(g) && !resolveGameDir(dir(g)).empty()) return true;
+   detect();
+   if (has(g)) return true;
+diff --git a/src/web/stubs.cpp b/src/web/stubs.cpp
+new file mode 100644
+index 0000000..09b9fb0
+--- /dev/null
++++ b/src/web/stubs.cpp
+@@ -0,0 +1,38 @@
++// Parts of the desktop game that a browser page has no way to do.
++#include "mods/hostproc.h"
++#include "mods/tls.h"
++#include "online/invite.h"
++#include "online/udp.h"
++
++extern "C" void pp_no_sleep(unsigned int) {}
++
++namespace pp::mods {
++
++struct HostProcess::Impl {};
++std::unique_ptr<HostProcess> HostProcess::start(const std::filesystem::path&, std::string* err) {
++  if (err) *err = "native mods cannot run in a browser";
++  return nullptr;
++}
++HostProcess::~HostProcess() = default;
++IoResult HostProcess::send(const std::vector<uint8_t>&, int) { return IoResult::Closed; }
++IoResult HostProcess::receive(std::vector<uint8_t>&, int) { return IoResult::Closed; }
++void HostProcess::stop(bool) {}
++bool HostProcess::running() const { return false; }
++std::string HostProcess::exitText() { return {}; }
++std::string HostProcess::problem() const { return "native mods cannot run in a browser"; }
++std::filesystem::path findModHost() { return {}; }
++
++struct TlsStream::Impl {};
++TlsStream::TlsStream(std::unique_ptr<Impl> p) : p_(std::move(p)) {}
++TlsStream::~TlsStream() = default;
++std::unique_ptr<TlsStream> TlsStream::connect(sock_t, const std::string&, int, const std::atomic<bool>*, std::string* err) {
++  if (err) *err = "mods cannot open network connections in a browser";
++  return nullptr;
++}
++TlsStream::Status TlsStream::writeSome(const char*, size_t, size_t*, std::string*) { return Status::Failed; }
++void TlsStream::clearCancellation() {}
++TlsStream::Status TlsStream::read(char*, size_t, size_t*, int, std::string*) { return Status::Failed; }
++bool TlsStream::writeAll(const char*, size_t, int, std::string*) { return false; }
++void TlsStream::shutdown() {}
++
++}
+diff --git a/src/web/web.cpp b/src/web/web.cpp
+new file mode 100644
+index 0000000..abb89cf
+--- /dev/null
++++ b/src/web/web.cpp
+@@ -0,0 +1,196 @@
++#include "web/web.h"
++
++#include <emscripten.h>
++#include <emscripten/fiber.h>
++
++#include <algorithm>
++#include <cstdlib>
++#include <exception>
++#include <vector>
++
++#include "log.h"
++
++namespace pp::web {
++
++struct Fiber {
++  static constexpr size_t kStack = 256 * 1024, kAsync = 64 * 1024;
++  emscripten_fiber_t ctx{};
++  void* stack = nullptr;
++  void* async = nullptr;
++  std::function<void()> fn;
++  double wake = 0;
++  bool done = false, reaper = false;
++  Fiber() : stack(std::aligned_alloc(16, kStack)), async(std::malloc(kAsync)) {}
++  ~Fiber() { std::free(stack); std::free(async); }
++};
++
++namespace {
++emscripten_fiber_t gMain{};
++alignas(16) char gMainAsync[256 * 1024];
++bool gReady = false;
++Fiber* gNow = nullptr;
++std::vector<std::shared_ptr<Fiber>> gJobs;
++
++// The build may not pause inside a catch block, so nothing that looks like it could is called there directly.
++__attribute__((noinline)) void failed() {
++  try {
++    throw;
++  } catch (const std::exception& e) {
++    pp::log::error("web", std::string("a background job failed: ") + e.what());
++  } catch (...) {
++    pp::log::error("web", "a background job failed");
++  }
++}
++__attribute__((noinline)) void clear(Fiber* f) { f->fn = nullptr; }
++
++void entry(void* arg) {
++  auto* f = static_cast<Fiber*>(arg);
++  try {
++    f->fn();
++  } catch (...) {
++    failed();
++  }
++  clear(f);
++  f->done = true;
++  emscripten_fiber_swap(&f->ctx, &gMain);
++}
++}
++
++EM_ASYNC_JS(void, ppFrame, (), {
++  await new Promise(r => {
++    let done = false;
++    const go = () => { if (!done) { done = true; clearTimeout(t); r(); } };
++    // A hidden tab gets no animation frames; the timer keeps an online match alive there.
++    const t = setTimeout(go, 250);
++    requestAnimationFrame(go);
++  });
++});
++
++void thread::start(std::function<void()> fn) {
++  if (!gReady) {
++    emscripten_fiber_init_from_current_context(&gMain, gMainAsync, sizeof gMainAsync);
++    gReady = true;
++  }
++  f_ = std::make_shared<Fiber>();
++  f_->fn = std::move(fn);
++  emscripten_fiber_init(&f_->ctx, entry, f_.get(), f_->stack, Fiber::kStack, f_->async, Fiber::kAsync);
++  gJobs.push_back(f_);
++}
++
++void thread::join() {
++  auto f = f_;
++  if (f && !f->done) pp::log::error("web", "a background job was dropped before it ended");
++  f_.reset();
++}
++
++void afterJobs(std::function<void()> fn) {
++  std::vector<std::shared_ptr<Fiber>> others;
++  for (const auto& f : gJobs)
++    if (!f->reaper && !f->done) others.push_back(f);
++  thread([others = std::move(others), fn = std::move(fn)] {
++    for (const auto& f : others)
++      while (!f->done) pause(5);
++    fn();
++  }).detach();
++  gJobs.back()->reaper = true;
++}
++
++void pause(int ms) {
++  if (!gNow) return;
++  Fiber* f = gNow;
++  f->wake = emscripten_get_now() + ms;
++  emscripten_fiber_swap(&f->ctx, &gMain);
++}
++
++void runJobs() {
++  if (gNow) return;
++  const double now = emscripten_get_now();
++  for (size_t i = 0; i < gJobs.size(); i++) {
++    auto f = gJobs[i];
++    if (f->done || f->wake > now) continue;
++    gNow = f.get();
++    emscripten_fiber_swap(&gMain, &f->ctx);
++    gNow = nullptr;
++  }
++  gJobs.erase(std::remove_if(gJobs.begin(), gJobs.end(), [](const auto& f) { return f->done; }), gJobs.end());
++}
++
++namespace {
++struct Choice {
++  void (*done)(void*, const char* const*, int) = nullptr;
++  void* data = nullptr;
++} gChoice;
++
++void takeChoice() {
++  if (!gChoice.done) return;
++  char* s = (char*)EM_ASM_PTR({
++    const p = Module.ppChosen;
++    if (p === undefined) return 0;
++    Module.ppChosen = undefined;
++    return stringToNewUTF8(p);
++  });
++  if (!s) return;
++  const Choice c = gChoice;
++  gChoice = {};
++  const char* files[2] = {*s ? s : nullptr, nullptr};
++  c.done(c.data, files, -1);
++  std::free(s);
++}
++}
++
++void chooseFile(void (*done)(void*, const char* const*, int), void* data, const char* accept, bool folder) {
++  if (const Choice old = gChoice; old.done) {
++    gChoice = {};
++    const char* none[1] = {nullptr};
++    old.done(old.data, none, -1);
++  }
++  gChoice = {done, data};
++  EM_ASM({ Module.ppChoose(UTF8ToString($0), !!$1); }, accept, folder);
++}
++
++void download(const std::string& path) { EM_ASM({ Module.ppDownload(UTF8ToString($0)); }, path.c_str()); }
++void showFolder(const std::string& path, const std::string& title, const std::string& accept) {
++  EM_ASM({ Module.ppFolder(UTF8ToString($0), UTF8ToString($1), UTF8ToString($2)); }, path.c_str(), title.c_str(), accept.c_str());
++}
++bool folderClosed() {
++  return EM_ASM_INT({ const c = Module.ppFolderClosed; Module.ppFolderClosed = false; return c ? 1 : 0; }) != 0;
++}
++
++void nextFrame() {
++  takeChoice();
++  runJobs();
++  ppFrame();
++}
++
++void leave() { EM_ASM({ Module.ppLeave(); }); }
++
++const char* lobbyAddress() {
++  static const std::string address = [] {
++    char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8(Module.ppLobby || 'wss://localhost/lobby'); });
++    std::string r = s;
++    std::free(s);
++    return r;
++  }();
++  return address.c_str();
++}
++
++std::string roomLink(const std::string& code) {
++  char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8(Module.ppRoomLink(UTF8ToString($0))); }, code.c_str());
++  std::string r = s;
++  std::free(s);
++  return r;
++}
++
++void message(const std::string& text) { EM_ASM({ alert(UTF8ToString($0)); }, text.c_str()); }
++void copyText(const std::string& text) { EM_ASM({ Module.ppCopy(UTF8ToString($0)); }, text.c_str()); }
++std::string askInvite() {
++  char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8((prompt('Paste the invite link, or type the 5-character room code') || '').trim().toUpperCase().replace(/^HTTP(S?):/, (m, x) => 'http' + x.toLowerCase() + ':')); });
++  std::string r = s;
++  std::free(s);
++  return r;
++}
++void chooseGames() { EM_ASM({ if (Module.ppChooseGames) Module.ppChooseGames(); }); }
++
++void showRoom(const std::string& code) { EM_ASM({ if (Module.ppShowRoom) Module.ppShowRoom(UTF8ToString($0)); }, code.c_str()); }
++
++}
+diff --git a/src/web/web.h b/src/web/web.h
+new file mode 100644
+index 0000000..a033c83
+--- /dev/null
++++ b/src/web/web.h
+@@ -0,0 +1,62 @@
++#pragma once
++// Browser support. The browser build has one thread, so background jobs run as fibers: each one runs until it
++// waits, and gets its next turn between frames.
++#include <chrono>
++#include <functional>
++#include <memory>
++#include <string>
++#include <system_error>
++#include <utility>
++
++namespace pp::web {
++
++struct Fiber;
++
++class thread {
++ public:
++  thread() = default;
++  template <class F, class... A>
++  explicit thread(F&& f, A&&... a) {
++    start(wrap(std::forward<F>(f), std::forward<A>(a)...));
++  }
++  thread(thread&& o) noexcept : f_(std::move(o.f_)) {}
++  thread& operator=(thread&& o) noexcept { f_ = std::move(o.f_); return *this; }
++  bool joinable() const { return f_ != nullptr; }
++  void join();
++  void detach() { f_.reset(); }
++
++ private:
++  template <class F>
++  static std::function<void()> wrap(F&& f) {
++    auto held = std::make_shared<std::decay_t<F>>(std::forward<F>(f));
++    return [held] { (*held)(); };
++  }
++  template <class F, class... A>
++  static std::function<void()> wrap(F&& f, A&&... a) {
++    return wrap(std::bind(std::forward<F>(f), std::forward<A>(a)...));
++  }
++  void start(std::function<void()> fn);
++  std::shared_ptr<Fiber> f_;
++};
++
++void pause(int ms);          // let the game go on for a while; only for background jobs
++template <class R, class P>
++void sleepFor(std::chrono::duration<R, P> d) { pause((int)std::chrono::duration_cast<std::chrono::milliseconds>(d).count()); }
++void afterJobs(std::function<void()> fn);  // run this once the jobs that exist now have ended
++void runJobs();              // one turn for each job
++void leave();                // the player quit: the page saves and goes back to the game list
++void nextFrame();            // wait for the browser to be ready for another picture
++const char* lobbyAddress();  // the rooms server of the site the game was opened from
++std::string roomLink(const std::string& code);
++void message(const std::string& text);
++void copyText(const std::string& text);
++std::string askInvite();     // a link or a room code typed or pasted by the player
++void chooseGames();          // the page asks for game folders
++// The page's file chooser. The callback has the same shape as SDL's and is called between frames.
++void chooseFile(void (*done)(void*, const char* const*, int), void* data, const char* accept, bool folder);
++void download(const std::string& path);
++void showFolder(const std::string& path, const std::string& title, const std::string& accept);  // add, download and delete files
++bool folderClosed();         // true once after the folder window was closed
++void showRoom(const std::string& code);  // tell the page which room is open; empty when none is
++
++}
+diff --git a/src/web/websocket.cpp b/src/web/websocket.cpp
+new file mode 100644
+index 0000000..b292676
+--- /dev/null
++++ b/src/web/websocket.cpp
+@@ -0,0 +1,87 @@
++// The browser's own WebSocket behind the same interface as online/websocket.cpp.
++#include "online/websocket.h"
++
++#include <emscripten.h>
++
++#include <algorithm>
++#include <chrono>
++#include <cstdlib>
++
++#include "web/web.h"
++
++EM_JS(int, ppWsOpen, (const char* url), {
++  const all = Module.ppSockets || (Module.ppSockets = []);
++  const s = {q: [], state: 0, error: ''};
++  try {
++    let u = new URL(UTF8ToString(url));
++    // The game only knows secure addresses. On a plain http page the same server is reached without encryption.
++    const mine = u.host === location.host;
++    if (mine && location.protocol === 'http:') u = new URL('ws://' + u.host + u.pathname);
++    if (mine && Module.ppGame) u.search = '?game=' + Module.ppGame;
++    s.ws = new WebSocket(u);
++    s.ws.binaryType = 'arraybuffer';
++    s.ws.onopen = () => { s.state = 1; };
++    s.ws.onmessage = e => { if (typeof e.data !== 'string') s.q.push(new Uint8Array(e.data)); };
++    s.ws.onclose = () => { s.state = 2; };
++  } catch (e) { s.state = 2; }
++  all.push(s);
++  return all.length - 1;
++});
++EM_JS(int, ppWsState, (int id), { return Module.ppSockets[id].state; });
++EM_JS(int, ppWsWaiting, (int id), { const w = Module.ppSockets[id].ws; return w ? w.bufferedAmount : 0; });
++EM_JS(int, ppWsSend, (int id, const char* data, int len), {
++  const s = Module.ppSockets[id];
++  if (s.state !== 1) return 0;
++  try { s.ws.send(HEAPU8.slice(data, data + len)); return 1; } catch (e) { return 0; }
++});
++EM_JS(int, ppWsRead, (int id, char* out, int cap), {
++  const s = Module.ppSockets[id];
++  if (!s.q.length) return s.state === 2 ? 0 : -1;
++  const m = s.q[0], n = Math.min(cap, m.length);
++  HEAPU8.set(m.subarray(0, n), out);
++  if (n === m.length) s.q.shift(); else s.q[0] = m.subarray(n);
++  return n;
++});
++EM_JS(void, ppWsClose, (int id), { const s = Module.ppSockets[id]; if (s && s.ws && s.state < 2) s.ws.close(1000); });
++EM_JS(void, ppWsDrop, (int id), { const s = Module.ppSockets[id]; if (s) { if (s.ws && s.state < 2) s.ws.close(1000); Module.ppSockets[id] = null; } });
++
++namespace pp::online {
++
++WebSocket::~WebSocket() { if (id_ >= 0) ppWsDrop(id_); }
++
++std::unique_ptr<WebSocket> WebSocket::connect(sock_t, const LobbyEndpoint& ep, const std::atomic<bool>* stop, std::string* err) {
++  if (!ep.secure) { *err = "a browser can only reach wss:// lobbies"; return nullptr; }
++  auto ws = std::unique_ptr<WebSocket>(new WebSocket);
++  ws->id_ = ppWsOpen(ep.address().c_str());
++  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(6);
++  for (;;) {
++    const int state = ppWsState(ws->id_);
++    if (state == 1) return ws;
++    if (state == 2) { *err = "cannot connect to " + ep.host; return nullptr; }
++    if (stop && stop->load()) { *err = "WebSocket: connection cancelled"; return nullptr; }
++    if (std::chrono::steady_clock::now() >= deadline) { *err = "WebSocket: upgrade timed out"; return nullptr; }
++    web::pause(5);
++  }
++}
++
++int WebSocket::read(char* data, size_t cap) {
++  if (!cap) return -1;
++  return ppWsRead(id_, data, (int)cap);
++}
++
++int WebSocket::write(const char* data, size_t len) {
++  if (closing_ || ppWsState(id_) != 1) return -2;
++  if (len == 0) return 0;
++  const size_t n = std::min<size_t>(len, 16384);
++  if (ppWsWaiting(id_) + n > 262144) return -1;
++  return ppWsSend(id_, data, (int)n) ? (int)n : -2;
++}
++
++bool WebSocket::poll() { return ppWsState(id_) != 2; }
++bool WebSocket::drained() const { return ppWsWaiting(id_) == 0; }
++bool WebSocket::close() {
++  if (!closing_) { closing_ = true; ppWsClose(id_); }
++  return true;
++}
++
++}
+diff --git a/web/CMakeLists.txt b/web/CMakeLists.txt
+new file mode 100644
+index 0000000..b3de376
+--- /dev/null
++++ b/web/CMakeLists.txt
+@@ -0,0 +1,66 @@
++# Browser build of PegglePort. Used through web/build.sh.
++cmake_minimum_required(VERSION 3.22)
++project(PegglePortWeb C CXX)
++set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
++set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
++set(ROOT ${CMAKE_CURRENT_LIST_DIR}/..)
++set(DEPS "" CACHE PATH "Folder with sdl, openjpeg, ogg, vorbis, lua and openmpt")
++
++add_compile_options(-fwasm-exceptions -ffp-contract=off -fno-fast-math -Wno-unused-command-line-argument)
++add_link_options(-fwasm-exceptions)
++
++set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
++set(SDL_SHARED OFF CACHE BOOL "" FORCE)
++set(SDL_STATIC ON CACHE BOOL "" FORCE)
++set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
++set(SDL_CAMERA OFF CACHE BOOL "" FORCE)
++set(SDL_GPU OFF CACHE BOOL "" FORCE)
++set(SDL_HAPTIC OFF CACHE BOOL "" FORCE)
++set(BUILD_CODEC OFF CACHE BOOL "" FORCE)
++set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
++set(BUILD_DOC OFF CACHE BOOL "" FORCE)
++add_subdirectory(${DEPS}/sdl sdl EXCLUDE_FROM_ALL)
++# Only web::nextFrame may pause the game, so SDL gets a sleep that returns at once.
++target_compile_definitions(SDL3-static PRIVATE emscripten_sleep=pp_no_sleep)
++add_subdirectory(${DEPS}/openjpeg openjpeg EXCLUDE_FROM_ALL)
++add_subdirectory(${DEPS}/ogg ogg EXCLUDE_FROM_ALL)
++file(GLOB VORBIS_SRC ${DEPS}/vorbis/lib/*.c)
++list(FILTER VORBIS_SRC EXCLUDE REGEX "(psytune|tone|barkmel|vorbisenc)\\.c$")
++add_library(webvorbis STATIC ${VORBIS_SRC})
++target_include_directories(webvorbis PUBLIC ${DEPS}/vorbis/include PRIVATE ${DEPS}/vorbis/lib)
++target_compile_options(webvorbis PRIVATE -w)
++target_link_libraries(webvorbis PUBLIC ogg)
++
++# openmpt.cmake lists the module files; its download is replaced by the copy in DEPS.
++file(READ ${ROOT}/cmake/openmpt.cmake MPT)
++string(REGEX REPLACE "FetchContent_Declare\\(openmpt.*FetchContent_MakeAvailable\\(openmpt\\)" "set(openmpt_SOURCE_DIR ${DEPS}/openmpt)" MPT "${MPT}")
++file(WRITE ${CMAKE_BINARY_DIR}/openmpt.cmake "${MPT}")
++include(${CMAKE_BINARY_DIR}/openmpt.cmake)
++
++set(LUA_SRC)
++foreach(n lapi lauxlib lctype ldebug ldo ldump lfunc lgc llex lmathlib lmem lopcodes lparser ltable lundump lzio)
++  list(APPEND LUA_SRC ${DEPS}/lua/${n}.c)
++endforeach()
++set_source_files_properties(${LUA_SRC} PROPERTIES LANGUAGE CXX)
++file(GLOB LUA_MOD ${ROOT}/src/mods/lua_l*.cpp)
++add_library(weblua STATIC ${LUA_SRC} ${LUA_MOD})
++target_include_directories(weblua PUBLIC ${DEPS}/lua ${ROOT}/src)
++set_target_properties(weblua PROPERTIES CXX_STANDARD 17)
++target_compile_options(weblua PRIVATE -w)
++
++file(GLOB SRC ${ROOT}/src/*.cpp ${ROOT}/src/mods/*.cpp ${ROOT}/src/online/*.cpp ${ROOT}/src/ui/*.cpp ${ROOT}/src/editor/*.cpp ${ROOT}/src/web/*.cpp)
++list(FILTER SRC EXCLUDE REGEX "/src/(lobbyd|lobby)\\.cpp$|/mods/(lua_l.*|hostproc_.*|tls)\\.cpp$|/online/websocket\\.cpp$")
++add_library(webgame STATIC ${SRC})
++target_include_directories(webgame PUBLIC ${ROOT}/src ${ROOT}/third_party ${ROOT}/include ${DEPS}/openjpeg/src/lib/openjp2 ${CMAKE_BINARY_DIR}/openjpeg/src/lib/openjp2)
++target_compile_definitions(webgame PUBLIC PP_HAVE_OPENMPT PP_UI_HAVE_FONT)
++target_link_libraries(webgame PUBLIC SDL3::SDL3-static openjp2 webvorbis pp_openmpt weblua)
++
++add_executable(peggle ${ROOT}/src/main.cpp)
++target_link_libraries(peggle PRIVATE webgame)
++set_target_properties(peggle PROPERTIES SUFFIX ".js")
++target_link_options(peggle PRIVATE
++  -O2 -sASYNCIFY=1 -sASYNCIFY_IGNORE_INDIRECT=1 "-sASYNCIFY_ADD=['*web*entry*','dynCall_vi']" -Wno-emcc -sASYNCIFY_STACK_SIZE=262144 -sSTACK_SIZE=2MB -sINITIAL_MEMORY=134217728 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2147483648
++  -sMODULARIZE=1 -sEXPORT_NAME=createPeggle -sENVIRONMENT=web -sFORCE_FILESYSTEM=1 -lidbfs.js -sEXIT_RUNTIME=0 -sINVOKE_RUN=0
++  -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain,stringToNewUTF8,UTF8ToString,HEAPU8 -sMIN_WEBGL_VERSION=1 -sMAX_WEBGL_VERSION=2)

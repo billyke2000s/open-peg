@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Peggle • Game Room</title>
+<link rel=stylesheet href=style.css>
+<style>body{background-image:radial-gradient(ellipse at top,#693cb5,#190d4d)}
+.Deluxe{background-image:linear-gradient(160deg,#3fa9f5,#1b3fa0)}.Nights{background-image:linear-gradient(160deg,#7b3fd0,#190d4d)}.Extreme{background-image:linear-gradient(160deg,#f5803f,#8c1717)}
+form{margin-top:4vh}input{font:inherit;width:9em;text-align:center;text-transform:uppercase;border:3px solid #ffcf4e;border-radius:30px;padding:8px 12px;background:#190d4d;color:#fff}</style>
+<main><h1>CHOOSE YOUR GAME</h1><section></section>
+<form id=join><label>Got a game code? <input name=code maxlength=5 autocomplete=off spellcheck=false placeholder="ABCDE"></label> <button>JOIN</button><p id=bad role=alert></p></form></main>
+<script>
+for (const g of ['Deluxe', 'Nights', 'Extreme']) {
+  const a = Object.assign(document.createElement('a'), {href: '/play.html?game=' + g, className: g})
+  a.innerHTML = '<strong>' + g + '</strong><b>PLAY  ▶</b>'
+  // The pictures are the ones the old launcher made from your own copy, when they are there.
+  const pic = new Image; pic.onload = () => a.style.backgroundImage = 'linear-gradient(transparent 25%,#100839dc 90%),url("' + pic.src + '")'
+  pic.src = '/tile/' + g + '.jpg'
+  document.querySelector('section').append(a)
+}
+document.getElementById('join').onsubmit = async e => {
+  e.preventDefault()
+  const code = e.target.code.value.trim().toUpperCase(), bad = document.getElementById('bad')
+  if (!/^[A-Z0-9]{5}$/.test(code)) return bad.textContent = 'A game code has 5 letters or numbers.'
+  const room = await (await fetch('/room/' + code)).json().catch(() => ({}))
+  if (room.open) location.href = '/' + code; else bad.textContent = 'There is no open game with the code ' + code + '.'
+}
+</script>
