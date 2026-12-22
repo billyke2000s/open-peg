@@ -15,11 +15,11 @@
 
 ## The game you can play
 
-![Rough estimate of how much of the original Peggle Nights code has its job done in the browser game, by area](docs/assets/browser-game-status.svg)
+![Share of the original Peggle Nights code whose job was found in the browser game, by area](docs/assets/browser-game-status.svg)
 
 [`browser/`](browser/README.md) holds Peggle Deluxe, Nights and Extreme running in a web page, with online rooms. The engine is [PegglePort](https://github.com/mattsumi/peggleport) by mattsumi (MIT), built for the browser here. You need your own copy of the games.
 
-The chart compares it with the original Nights program. **It is a rough estimate.** Most answers were given to a whole group of functions with the exceptions picked out, not checked one function at a time, so do not quote it as confirmed. The `basis` column says which is which. [Every answer is listed](Decompiled/Nights/browser-game.tsv); `tools/nights/browser_game.py` makes the chart.
+The chart compares it with the original Nights program. Each original function was judged on its own by reading the code, and it counts only when the function that does its job in the browser game is named. Partly there and not sure never count. It is not a line by line comparison and not a test. When 40 random greens were read again, 2 were wrong and were changed, so a few more mistakes are likely. [Every answer is listed](Decompiled/Nights/browser-game.tsv); `tools/nights/browser_game.py` checks the list and makes the chart.
 
 This is separate from the hand rebuild below, which has its own number.
 
