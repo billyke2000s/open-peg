@@ -218,9 +218,10 @@ function tick(b,world,onHit,g=GRAVITY){
 // Two balls: 0.95 of the closing speed is exchanged (physics.md, "Balls against balls").
 function collide(a,b){
  const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy),gap=a.radius+b.radius-l
- if(gap<=0||!l)return false
- const nx=dx/l,ny=dy/l,k=((a.vx-b.vx)*nx+(a.vy-b.vy)*ny)*.95
- if(k>0){a.vx=f(a.vx-k*nx);a.vy=f(a.vy-k*ny);b.vx=f(b.vx+k*nx);b.vy=f(b.vy+k*ny)}
+ if(gap<.01)return false
+ const nx=l?dx/l:0,ny=l?dy/l:0,k=((a.vx-b.vx)*nx+(a.vy-b.vy)*ny)*.95
+ // the game swaps this share even when the balls are already moving apart
+ a.vx=f(a.vx-k*nx);a.vy=f(a.vy-k*ny);b.vx=f(b.vx+k*nx);b.vy=f(b.vy+k*ny)
  a.x=f(a.x-gap/2*nx);a.y=f(a.y-gap/2*ny);b.x=f(b.x+gap/2*nx);b.y=f(b.y+gap/2*ny)
  return true
 }

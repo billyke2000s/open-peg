@@ -37,6 +37,7 @@ function start(){
   covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
   masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
+  help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
   sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0]
  view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
@@ -77,7 +78,7 @@ function finishBoard(){
 const spot=e=>{const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;return [(e.clientX-r.left-canvas.clientLeft)*800/w,(e.clientY-r.top-canvas.clientTop)*600/h]}
 const mine=()=>board.state==='aim'&&!board.o.cpu[board.player]
 function aimAt([x,y]){if(mine())board.aim(NightsPowers.aim(x-75,y-40,{speed:NightsPhysics.LAUNCH*board.o.speed,gravity:NightsPhysics.GRAVITY*board.o.gravity}))}
-function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.fire()}}
+function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.shoot()}}
 canvas.onpointermove=e=>{if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return

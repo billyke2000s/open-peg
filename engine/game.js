@@ -76,7 +76,7 @@ class Board{
  turn(first=false){
   if(!first){
    if(this.duel){const n=1-this.player;if(this.balls[n]>0)this.player=n}
-   this.streak=!this.duel&&this.caught&&this.hits?this.streak:0
+   this.streak=!this.duel&&this.streaked?this.streak:0
    if(this.hits&&this.o.purple)this.movePurple()
    if(this.greenHit&&this.spareGreens>0&&this.o.greens){this.spareGreens--;this.addGreens(1)}
    for(const k in this.power)if(TURNS[k]||k==='SpookyBall')if(this.power[k]>0)this.power[k]--
@@ -84,7 +84,7 @@ class Board{
   const p=this.power
   this.triple=p.TripleScore>0;if(this.triple)p.TripleScore--
   this.hat=p.MagicHat>0;if(this.hat)p.MagicHat--
-  Object.assign(this,{state:'aim',ticks:0,greenHit:false,hits:0,sum:0,shotTotal:0,styleTotal:0,caught:0,orangeHit:false,shotOrange:0,greensHit:0,flips:0,record:[],shotStyles:[],stuck:0,stuckNow:false,freeing:0,zen:null,search:null,flipUntil:0,cpuFlip:null})
+  Object.assign(this,{state:'aim',ticks:0,greenHit:false,hits:0,sum:0,shotTotal:0,styleTotal:0,caught:0,streaked:false,orangeHit:false,shotOrange:0,greensHit:0,flips:0,record:[],shotStyles:[],stuck:0,stuckNow:false,freeing:0,zen:null,search:null,cpuFlip:null,launching:0,helped:null})
   this.shotStart=this.left
   this.shape();this.emit('turn',{player:this.player})
  }
@@ -100,11 +100,21 @@ class Board{
   for(const b of this.parts.flippers){b.on=b.visible=fl;if(!fl){b.canmove=false}}
  }
  aim(a){if(this.state==='aim'&&!this.o.cpu[this.player])this.angle=W.clampAim(a)}
+ // the player's button: the ball leaves 8 ticks later
+ shoot(){
+  if(this.state!=='aim'||this.launching||this.balls[this.player]<1||this.o.cpu[this.player])return false
+  if(this.has('ZenBall'))return this.fire()
+  this.launching=8;this.sound('guncock')
+  if(!this.has('Guide')&&(this.triple||this.o.help?.(this.balls[this.player]))){
+   const s=new scope.NightsSearch(this,10,this.angle,8,this.o.helpSteps||2);s.step(1000);this.helped=W.clampAim(s.angle)
+  }
+  return true
+ }
  fire(a=this.angle){
   if(this.state!=='aim'||this.balls[this.player]<1||this.o.cpu[this.player]&&!this.search?.done)return false
   this.angle=W.clampAim(a)
   if(this.has('ZenBall')&&!this.zen){this.state='zen';this.ticks=0;this.zen={};this.text('Divining Best Shot...',325,140);this.sound('powerup_zen3');return true}
-  this.balls[this.player]--
+  this.balls[this.player]--;this.shotsFired=(this.shotsFired||0)+1
   const b=P.launch(this.angle,P.LAUNCH*this.o.speed)
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')})
   this.dress(b);if(this.hat)this.addHat(b)
@@ -112,7 +122,9 @@ class Board{
   this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire')
   return true
  }
- dress(b){Object.assign(b,{age:0,still:0,trail:[],lastBrick:-99,slide:0,slides:0,rimAt:0,rims:0,wallAt:0,flip:false,ramp:false,coverHit:false})}
+ dress(b){Object.assign(b,{age:0,still:0,trail:[],lastBrick:-99,slide:0,slides:0,rimAt:0,rims:0,rimTop:10000,wallAt:0,flip:false,ramp:false,coverHit:false})}
+ // the hat trails: a quarter of the way to the ball each tick, never more than 2 below it
+ followHat(b){const h=b.hat;h.y=Math.min(h.y,b.y+2);h.x+=(b.x-h.x)*.25;h.y+=(b.y-h.y)*.25;return h}
  addHat(b){b.hat={x:b.x<=325?b.x+200:b.x-200,y:b.y-200}}
  click(){
   if(this.state==='shot'){
@@ -139,7 +151,10 @@ class Board{
   if(this.time&1)this.ease()
   this.world.move();this.crumble()
   switch(this.state){
-  case 'aim':if(this.o.cpu[this.player])this.think();break
+  case 'aim':
+   if(this.launching){if(--this.launching===0)this.fire(this.helped??this.angle)}
+   else if(this.o.cpu[this.player])this.think()
+   break
   case 'zen':this.meditate();break
   case 'shot':this.shot();break
   case 'clear':this.clear();break
@@ -156,8 +171,9 @@ class Board{
    this.stuckCheck(b)
    P.tick(b,this.world.solid,o=>found.push([b,o]),P.GRAVITY*this.o.gravity)
    b.age++;if(b.slide&&!--b.slide)b.slides=0
+   if(b.rimAt&&b.y<b.rimTop)b.rimTop=Math.trunc(b.y)
    if(b.hat){
-    const h=b.hat;h.y=Math.min(h.y,b.y+2);h.x+=(b.x-h.x)*.25;h.y+=(b.y-h.y)*.25
+    const h=this.followHat(b)
     for(const o of this.world.pegs)if(o.on&&!o.peg.hit&&touches(h.x,h.y-21,20,o))found.push([b,o,true])
    }
    for(const h of this.world.holes)if(h.on&&!b.wait&&!b.gone&&P.inHole(b,h))found.push([b,h])
@@ -240,17 +256,18 @@ class Board{
   const mult=multiplier(this.left,this.o.clearLevel)
   if(p.colour===ORANGE){this.orangeHit=true;this.left--;if(++this.shotOrange===attackNeed(this.left+this.shotOrange))this.style('Orange Attack',b)}
   else this.other--
-  if(this.cleared&&!this.duel)this.style('Cool Clear',b)
+  if(this.cleared&&!this.duel&&this.record.length>1&&this.record.some(r=>r.colour===ORANGE))this.style('Cool Clear',b)
   const value=pegValue(p.colour,mult),before=this.shotTotal
   this.sum+=value;this.hits++;this.add(this.sum*this.hits-before)
   this.emit('peg',{x:o.x,y:o.y,value,colour:p.colour,fever:this.fever})
   if(!indirect)this.sound(p.colour===ORANGE?'peghit':'peghit',Math.pow(2,Math.min(24,this.hits-1)/12)*.75)
   if(p.colour===PURPLE)this.text('Point Boost!',o.x,o.y,{colour:'#ff88ff'})
   const last=!this.fever&&this.won&&!this.o.noEndOnWin
-  if(last&&(this.balllist.length>1||b.rimAt))this.style('Kick the Bucket',b)
+  if(last&&this.balllist.length===2)this.style('Multiball Madness',b)
+  else if(last&&b.rimAt&&!hat)this.style('Kick the Bucket',b)
   if(last)this.startFever()
   if(p.colour===GREEN){this.greenHit=true;if(++this.greensHit===2&&this.o.greens)this.style('Double Power',b);this.activate(this.master,b,o)}
-  if(b.bolt&&!indirect&&!hat){b.bolt=false;this.zap(b,o)}
+  if(b.bolt&&!hat){b.bolt=false;this.zap(b,o)}
  }
  distance(b,o){
   const r=this.record;r.push({at:this.ticks,colour:o.peg.colour,x:b.x,y:b.y})
@@ -331,13 +348,14 @@ class Board{
  }
  // ---- bucket, holes, lost balls -----------------------------------------
  catch(b){
-  const at={x:this.parts.bucket.x,y:this.parts.bucket.y-60},r=this.record,duelMiss=this.duel&&!this.hits
+  const at={x:this.parts.bucket.x,y:this.parts.bucket.y-60},r=this.record,free=!this.o.noFreeballs,duelMiss=free&&this.duel&&!this.hits
   this.drop(b)
   if(duelMiss){this.text('Total Miss - No Free Ball',325,300);return}
   this.sound('freeball2');this.emit('bucket')
   const skill=b.first&&(this.hits===1||r.length===2&&r[1].at-r[0].at<20&&this.ticks-r[1].at<50)
-  const counts=skill||b.first&&this.hits>0;if(counts)this.streak++
-  const wait=b.rims>0?50:150
+  const counts=skill||b.first&&this.hits>0;if(counts){this.streak++;this.streaked=true}
+  // a ball that flew back above y = 395 after the rim needs less than half the wait
+  const wait=(b.rims>0?50:150)*(520-b.rimTop>125?.4:1)
   let name=null
   if(counts&&this.streak%10===0)name='Crazy Mad Skillz'
   else if(b.hat&&this.hits)name='Hat Trick'
@@ -350,8 +368,9 @@ class Board{
   if(this.duel)this.style('Bucket Bonus',at)
   if(b.ramp)this.style('Pyramid Pickup',at)
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
+  if(!free)return
   this.caught++
-  if(!this.duel&&!this.o.noFreeballs){this.balls[this.player]++;if(!name)this.text('Free Ball!',at.x,at.y+60,{colour:'#7dff7d'})}
+  if(!this.duel){this.balls[this.player]++;if(!name)this.text('Free Ball!',at.x,at.y+60,{colour:'#7dff7d'})}
  }
  feverHole(b,h){
   const v=this.cleared&&!this.duel?100000:h.data.score/(this.duel?2:1)
@@ -417,7 +436,9 @@ class Board{
  endShot(){
   this.slow=null;this.state='clear';this.ticks=0
   if(this.has('Flippers'))this.flip(false)
-  this.gap=this.duel&&!this.orangeHit?25:50
+  // once the board is won, the pegs nobody hit vanish too
+  if(this.won)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
+  this.gap=this.hits?this.duel&&!this.orangeHit?25:50:1
  }
  clear(){ // hit pegs vanish in the order they were hit
   if(--this.gap>0)return
@@ -425,62 +446,78 @@ class Board{
   this.gap=this.popGap()
  }
  startTally(){
-  this.wait=60
+  this.wait=this.duel?150:60;this.shown=0;this.pause=0
   if(this.triple&&this.shotTotal&&(!this.duel||this.orangeHit)){this.add(this.shotTotal*2);this.text('Triple Score!',325,200,{big:true})}
   const me=this.player
-  if(this.duel&&!this.orangeHit&&!this.fever){
+  if((this.duel||Number(this.o.penalty))&&!this.orangeHit&&!this.fever){
    const mod=Number(this.o.penalty)?Number(this.o.penalty)/100:-.25,base=this.o.bank?.[me]||0
    const cut=Math.floor(Math.abs(mod)*Math.max(0,this.score[me]+base)/5)*5*Math.sign(mod)
    this.shotTotal=this.styleTotal=0;this.score[me]+=cut
    this.text('No Orange',325,190,{big:true,sub:cut?cut.toLocaleString('en-GB'):''});this.sound('penalty');this.penalised=cut
    return
   }
-  if(!this.hits&&!this.caught&&!this.duel&&!this.fever&&!this.o.noFreeballs){
+  if(!this.hits&&!this.shotTotal&&!this.caught&&!this.duel&&!this.fever&&!this.o.noFreeballs){
    const r=this.int(100),back=this.o.sureMiss?.()||r<=(this.balls[me]<1?80:60)
    if(back){this.balls[me]++;this.text('Total Miss - Free Ball!',325,280,{big:true,colour:'#7dff7d'});this.sound('freeball2')}
    else{this.text('Total Miss!',325,280,{big:true});this.sound('miss')}
    return
   }
-  if(this.hits)this.text(this.shotTotal.toLocaleString('en-GB'),325,190,{big:true,sub:this.fever?'':this.sum.toLocaleString('en-GB')+' x '+this.hits+(this.hits===1?' Peg':' Pegs')})
+  if(this.fever)this.text('0',325,190,{big:true,key:'count'})
+  else if(this.hits)this.text(this.shotTotal.toLocaleString('en-GB'),325,190,{big:true,sub:this.sum.toLocaleString('en-GB')+' x '+this.hits+(this.hits===1?' Peg':' Pegs')})
  }
  tally(){
-  if(this.fever&&this.balls[this.player]>0){ // unused balls, one every 10 ticks
-   if(this.ticks<100||this.ticks%10)return
-   this.balls[this.player]--;this.shotTotal+=this.duel?5000:10000;this.sound('scorecounter');this.wait=this.ticks+60
-   this.text('+'+(this.duel?'5,000':'10,000'),325,240,{key:'ball'})
-   return
-  }
+  if(this.fever&&!this.counted()){this.wait=this.ticks+60;return}
   if(this.ticks<this.wait)return
   this.score[this.player]+=this.shotTotal+this.styleTotal;this.lastShot=this.shotTotal+this.styleTotal
-  this.count()
+  if(!this.won||this.o.noEndOnWin)this.count()   // on a win, the count of pegs left tells a full clear from a normal one
   const out=this.duel?this.balls.every(n=>n<1):this.balls[0]<1
   if(this.fever||this.cleared||this.won&&!this.o.noEndOnWin||out){this.state='over';this.result=this.won?'cleared':'out';this.emit('over',{result:this.result});return}
   this.turn()
  }
+ // Fever: the shot score counts up in growing steps, then every unused ball is added, one each 10 ticks
+ counted(){
+  if(this.ticks<=120)return false
+  if(this.pause>0){this.pause--;return false}
+  const d=this.shotTotal-this.shown
+  if(d<=0){
+   if(this.balls[this.player]<1)return true
+   this.balls[this.player]--;this.shotTotal+=this.duel?5000:10000;this.shown=this.shotTotal;this.pause=10;this.sound('scorecounter')
+   this.text('+'+(this.duel?'5,000':'10,000'),325,240,{key:'ball'})
+  }else{
+   this.shown=Math.min(this.shotTotal,this.shown+(d<=100?10:d<=1000?100:d<=10000?200:d<=100000?1000:5000));this.sound('scorecounter')
+   if(this.shown===this.shotTotal&&this.balls[this.player]>0)this.pause=20
+  }
+  this.text(this.shown.toLocaleString('en-GB'),325,190,{big:true,key:'count'})
+  return false
+ }
  // ---- CPU and Zen -------------------------------------------------------
  think(){
   if(this.balls[this.player]<1)return
-  if(this.ticks===150)this.search=new scope.NightsSearch(this,this.o.skill[this.player])
+  if(this.ticks>=(this.shotsFired?150:100)&&!this.search)this.search=new scope.NightsSearch(this,this.o.skill[this.player],undefined,149)
   const s=this.search;if(!s)return
-  if(!s.done){s.step(10);if(s.done){this.goal=W.clampAim(s.angle);this.thinkEnd=this.ticks+100}return}
-  const d=Math.atan2(Math.sin(this.goal-this.angle),Math.cos(this.goal-this.angle))
-  this.angle+=Math.abs(d)<.004?d:Math.sign(d)*Math.max(.004,Math.abs(d)*.1)
-  if(this.ticks>=this.thinkEnd+(s.delay||0)){this.angle=this.goal;this.fire(this.goal)}
+  if(!s.done){s.step(10);if(s.done){this.goal=W.clampAim(s.angle);this.found=this.ticks}return}
+  const wait=this.ticks-this.found,d=Math.atan2(Math.sin(this.goal-this.angle),Math.cos(this.goal-this.angle)),step=Math.max(.02,Math.min(.4,Math.abs(d)*.1))
+  if(wait>=20)this.angle=Math.abs(d)<=step?this.goal:this.angle+Math.sign(d)*step
+  if(wait>=100+s.delay-Math.trunc(s.delay/10)){this.angle=this.goal;this.fire(this.goal)}
  }
  meditate(){
   const z=this.zen
-  if(this.ticks===2)z.search=new scope.NightsSearch(this,10,this.angle)
+  // the game searches in one go at tick 130 and fires 50 ticks later without allowing for that wait
+  if(this.ticks===2)z.search=new scope.NightsSearch(this,10,this.angle,128)
   if(z.search&&!z.search.done)z.search.step(this.ticks<126?6:500)
   if(this.ticks===130){this.text(z.search.message,325,140);this.angle=W.clampAim(z.search.angle)}
   if(this.ticks>=180){this.state='aim';this.fire(this.angle)}
  }
- cpuFlips(){ // chances and waits read in 00473a00; the speed bands are an estimate
-  const c=this.cpuFlip||={last:-99,up:0}
+ cpuFlips(){
+  const c=this.cpuFlip||={last:-99,up:0,flipped:false}
   if(c.up){if(this.ticks>=c.up){this.flip(false);c.up=0;c.last=this.ticks}return}
   if(this.ticks-c.last<50)return
   for(const b of this.balllist)if(b.y>360&&b.y<510&&(b.x<95||b.x>565)){
-   const s=Math.hypot(b.vx,b.vy);if(this.int(100)>(s<6?2:s<11?5:10))continue
-   this.flip(true);c.up=this.ticks+5+(this.int(100)<40?50:0);return
+   const v=Math.trunc(b.vx*b.vx+b.vy*b.vy),first=!c.flipped
+   if(this.int(100)>(v<6?first?10:2:v<11?first?20:5:first?40:10))continue
+   // near the inner end of a flipper and heading for the gap, a short flip is enough
+   const short=b.x<95?b.x>=55&&b.vx>.2:b.x<=605&&b.vx<-.2,r=short?100:this.int(100)
+   this.flip(true);c.flipped=true;c.up=this.ticks+5+(r<10?100:r<40?50:0);return
   }
  }
 }
@@ -493,5 +530,7 @@ function touches(x,y,r,o){
  return o.edges.some(e=>{const u=e.x2-e.x1,v=e.y2-e.y1,t=Math.max(0,Math.min(1,((x-e.x1)*u+(y-e.y1)*v)/(u*u+v*v||1)));return Math.hypot(e.x1+t*u-x,e.y1+t*v-y)<r})
 }
 scope.NightsBoard=Board
-scope.NightsRules={multiplier,pegValue,attackNeed,TITLES,WHEEL,touches}
+// hidden aim help in Adventure: how few balls must be left for it to start, by failed tries (00476ca0)
+const helpBalls=(tries,index)=>{if(index===0)return 6;const n=tries-(index>=5?1:0);return n>=4?3:n===3?2:n===2?1:0}
+scope.NightsRules={multiplier,helpBalls,pegValue,attackNeed,TITLES,WHEEL,touches}
 })(globalThis)

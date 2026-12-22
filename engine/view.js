@@ -38,7 +38,7 @@ class View{
    wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),confetti:this.confetti.map(p=>({...p}))}
  }
  event(e){
-  if(e.type==='text'){if(e.key)this.texts=this.texts.filter(t=>t.key!==e.key);this.texts.push({...e,age:0,life:e.big?130:90})}
+  if(e.type==='text'){if(e.key){e.age=this.texts.some(t=>t.key===e.key)?9:0;this.texts=this.texts.filter(t=>t.key!==e.key)}this.texts.push({age:0,...e,life:e.big?130:90})}
   else if(e.type==='peg')this.texts.push({text:e.value.toLocaleString('en-GB'),x:e.x,y:e.y,small:true,age:0,life:50,colour:e.fever?'#ffd23c':undefined})
   else if(['blast','bolt','portal','pop','flower'].includes(e.type))this.effects.push({...e,age:0,life:{blast:35,bolt:45,portal:25,pop:12,flower:60}[e.type]})
   else if(e.type==='extreme')this.confetti=Array.from({length:140},()=>({x:Math.random()*650,y:-Math.random()*560,vx:Math.random()-.5,vy:1+Math.random()*2,h:Math.random()*360,s:Math.random()*6}))
