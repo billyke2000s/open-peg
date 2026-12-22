@@ -3,16 +3,18 @@
 This is about the game in browser/ (PegglePort built for the browser). It has nothing to do with the hand rebuild that
 rebuilt.py and progress.py count, and it never adds to that number.
 
-Each original function that game needs was read through its row in notes.tsv, or its lines in docs/nights-spec when it has
-no note, and compared with what PegglePort c4a343f plus browser.patch does.
+THIS IS AN ESTIMATE. The descriptions in notes.tsv and docs/nights-spec were read, but most answers are a default for the
+whole class with exceptions named, not a separate check of each function against PegglePort c4a343f plus browser.patch.
+The "basis" column says which: "group" is a class default, "named" is a function picked out by name or address.
+AGENTS.md wants each function judged separately, so a "group" yes must not be quoted as confirmed.
 
-yes       the running game does this job; "where" names the PegglePort source that does it
+yes       the running game seems to do this job; "where" names the PegglePort files for that class or function
 part      some of the job is there
 no        looked for and not there
 unsure    not confirmed either way, so it does not count
 plumbing  list, text and memory handling that C++ brings along. Left out of the total, and listed in the file
 
-A "yes" is a judgement from reading. It is not a line by line comparison and not a test.
+A "yes" is not a line by line comparison and not a test.
 """
 import collections
 import csv
@@ -247,7 +249,10 @@ def main():
             area = AREAS[0][0] if where.split(",")[0] in ("physobj.cpp", "gun.cpp", "brick.cpp", "mover.cpp", "level.cpp", "sim.cpp") else \
                 AREAS[1][0] if where.split(",")[0] in ("rules.cpp", "rules_powers.cpp", "aiscore.cpp", "zen.cpp") else \
                 AREAS[2][0] if where.split(",")[0] in ("effects.cpp", "hud.cpp", "audio.cpp") else AREAS[3][0]
-        rows.append((r["address"], int(r["bytes_to_next"]), r["name"], state, where, area))
+        short = r["address"].lstrip("0")
+        by_address = any(short in a.split() for a in (*BY_ADDRESS.values(), ADDRESS_NO, ADDRESS_PART))
+        named = by_address or (name in " ".join(JUDGED[owner][2].values()).split() if owner else state != "plumbing")
+        rows.append((r["address"], int(r["bytes_to_next"]), r["name"], state, where, area, "named" if named else "group"))
     source = Path(sys.argv[1]) if len(sys.argv) > 1 else None
     if source:  # PegglePort's src folder: every file that is named has to exist
         for name in {re.split(r" ", w.strip())[0] for row in rows for w in row[4].split(",") if w}:
@@ -255,7 +260,7 @@ def main():
                 sys.exit(f"no such source file: {name}")
     with (HOME / "browser-game.tsv").open("w", encoding="utf-8", newline="") as stream:
         out = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        out.writerow(("address", "bytes_to_next", "name", "in_browser_game", "where", "area"))
+        out.writerow(("address", "bytes_to_next", "name", "in_browser_game", "where", "area", "basis"))
         out.writerows(rows)
     draw(rows)
 
@@ -268,26 +273,27 @@ def draw(rows):
     for r in rows:
         size[r[3]] += r[1]
         number[r[3]] += 1
+    group_yes = sum(r[3] == "yes" and r[6] == "group" for r in rows)
     share = lambda state, group=needed: 100 * sum(r[1] for r in group if r[3] == state) / max(1, sum(r[1] for r in group))
     colours = {"yes": "#43bd84", "part": "#a6d98f", "unsure": "#6f7f8f", "no": "#ed6675"}
     text = lambda x, y, s, size_=13, fill="#ded5e9", extra="": f'<text x="{x}" y="{y}" fill="{fill}" font-family="Segoe UI,Arial,sans-serif" font-size="{size_}" {extra}>{escape(s)}</text>'
     out = ['<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560" role="img" aria-labelledby="t d">',
            '<title id="t">Peggle Nights: how much of the original is in the browser game</title>',
-           f'<desc id="d">{share("yes"):.0f}% confirmed present, {share("part"):.0f}% partly, {share("unsure"):.0f}% not confirmed, {share("no"):.0f}% missing, by code size.</desc>',
+           f'<desc id="d">{share("yes"):.0f}% looks present, {share("part"):.0f}% partly, {share("unsure"):.0f}% not sure, {share("no"):.0f}% looks missing, by code size.</desc>',
            '<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
            '<rect width="1240" height="560" rx="26" fill="url(#g)"/>',
-           text(44, 50, "THE GAME YOU CAN PLAY · HOW MUCH OF PEGGLE NIGHTS IS IN IT", 24, "#fff3d1", 'font-weight="700"'),
+           text(44, 50, "THE GAME YOU CAN PLAY · ROUGH ESTIMATE AGAINST PEGGLE NIGHTS", 24, "#fff3d1", 'font-weight="700"'),
            text(44, 78, "PegglePort by mattsumi, running in the browser. Not the hand rebuild: that has its own chart and its own number."),
-           text(1196, 92, f'{share("yes"):.0f}%', 64, "#fff3d1", 'text-anchor="end" font-weight="700"')]
+           text(1196, 92, f'~{share("yes"):.0f}%', 64, "#fff3d1", 'text-anchor="end" font-weight="700"')]
     x = 44.0
     for state in colours:
         width = 1152 * share(state) / 100
         out.append(f'<rect x="{x:.1f}" y="116" width="{width:.1f}" height="34" fill="{colours[state]}"/>')
         x += width
-    words = {"yes": "confirmed in the game", "part": "partly there", "unsure": "not confirmed yet", "no": "missing"}
+    words = {"yes": "looks present", "part": "partly there", "unsure": "not sure", "no": "looks missing"}
     for i, state in enumerate(colours):
         out += [f'<rect x="{44 + i * 290}" y="168" width="14" height="14" rx="2" fill="{colours[state]}"/>',
-                text(66 + i * 290, 180, f"{share(state):.0f}% {words[state]} · {number[state]:,} functions")]
+                text(66 + i * 290, 180, f"{share(state):.0f}% {words[state]} · {number[state]:,}")]
     for i, (area, _) in enumerate(AREAS):
         group, y, x = [r for r in needed if r[5] == area], 226 + i * 38, 330.0
         out.append(text(44, y + 16, area, 14, "#fff3d1"))
@@ -296,9 +302,9 @@ def draw(rows):
             out.append(f'<rect x="{x:.1f}" y="{y}" width="{width:.1f}" height="22" fill="{colours[state]}"/>')
             x += width
         out.append(text(1196, y + 16, f'{share("yes", group):.0f}%', 15, "#fff3d1", 'text-anchor="end" font-weight="700"'))
-    out += [text(44, 482, f"{len(needed):,} original functions, {total:,} bytes, judged one by one from their descriptions. By code size. Only green counts.", 12, "#c5bad8"),
+    out += [text(44, 482, f"{len(needed):,} original functions, {total:,} bytes, by code size. Only green counts.", 12, "#c5bad8"),
             text(44, 502, f'Left out: {number["plumbing"]:,} list, text and memory helpers ({size["plumbing"]:,} bytes). They are listed in browser-game.tsv.', 12, "#c5bad8"),
-            text(44, 522, "This is a judgement from reading. It is not a line by line comparison and it does not mean 1:1.", 12, "#ffcf72"), "</svg>"]
+            text(44, 522, f"ESTIMATE: {group_yes:,} of the {number['yes']:,} green answers were given to a whole group, not checked function by function. It does not mean 1:1.", 12, "#ffcf72"), "</svg>"]
     (ROOT / "docs/assets/browser-game-status.svg").write_text("\n".join(out) + "\n", encoding="utf-8")
     for state in (*colours, "plumbing"):
         print(f"{state:9}{number[state]:>6,} functions {size[state]:>9,} bytes" + (f"  {share(state):.1f}%" if state in colours else ""))
