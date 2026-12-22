@@ -16,15 +16,15 @@ In the game: **Online → Create Room → Open Room**. The page shows a link mad
 
 ## Differences from desktop PegglePort
 
-- Physics and scoring use PegglePort's `Classic` rules, which match the original game. Its own default changes a few collisions and the coin flip.
-- It starts in the original 4:3 layout. **Options → Widescreen** changes that.
-- Extreme's title shows Extreme's own logo.
+- Game rules, layout and artwork are PegglePort's own; none of its engine or drawing files are changed.
+- Sound is played through the browser's audio clock, and tunes are unpacked once when the game starts.
 - Not possible in a browser: native (non-Lua) mods, mods that use the network, converting PS3 artwork, Discord and Steam features, and finding games on the local network without a room code.
 - Saves, mods and replays are kept by the browser for that site address. Clearing the site's data deletes them. Mods and replays can be downloaded from their **Open Folder** window.
 
 ## What was checked
 
-- The WebAssembly build of the engine was compared with recordings of the original Peggle Nights program: 330,055 of 330,055 ball steps and 22,408 of 22,408 scoring contacts identical. This covers the recorded boards, not every level and power.
+- 1,300 whole games, covering every level of the three editions with ten seeds each, ended with the same state in the WebAssembly engine and in PegglePort built natively from the same source.
+- Sound was measured (gaps and freezes), not listened to.
 - Play-tested in Chromium only. Not tested: Firefox, Safari, a real phone, or a match over the real internet.
 
 ## Building

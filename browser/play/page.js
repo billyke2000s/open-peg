@@ -112,6 +112,41 @@ async function begin() {
   } catch (e) { console.error(e); fail('The game could not start: ' + (e.message || e)) }
 }
 
+// ---- sound: queued a little ahead on the browser's own audio clock
+const sound = (() => {
+  const RATE = 44100, ctx = new AudioContext({sampleRate: RATE, latencyHint: 'interactive'}), queued = new Set
+  let from = 0, count = 0, was = false, gap = true, ahead = .07
+  const now = () => was ? ctx.currentTime : performance.now() / 1000, end = () => from + count / RATE
+  const restart = delay => { from = now() + delay; count = 0; gap = true }
+  for (const e of ['pointerdown', 'pointerup', 'touchend', 'keydown']) addEventListener(e, () => { if (ctx.state !== 'running') ctx.resume() }, true)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !was) return
+    for (const s of queued) if (s.at > ctx.currentTime + .08) s.stop()
+    if (end() > ctx.currentTime + .1) restart(.1)
+  })
+  return {
+    ctx, late: 0,
+    wants() {
+      const running = ctx.state === 'running'
+      if (running !== was) { was = running; restart(.02) }
+      if (end() < now()) {
+        if (was) { sound.late++; ahead = Math.min(.2, ahead * 1.25) }
+        restart(.01)
+      }
+      return end() < now() + (document.hidden ? 1.5 : ahead)
+    },
+    play(data, n) {
+      const at = end()
+      count += n
+      if (!was) return
+      const b = ctx.createBuffer(2, n, RATE), l = b.getChannelData(0), r = b.getChannelData(1), s = ctx.createBufferSource()
+      for (let i = 0; i < n; i++) { const k = gap && i < 256 ? i / 256 : 1; l[i] = data[i * 2] * k; r[i] = data[i * 2 + 1] * k }
+      gap = false
+      s.buffer = b; s.at = at; s.connect(ctx.destination); s.onended = () => queued.delete(s); queued.add(s); s.start(at)
+    },
+  }
+})()
+
 async function run(sets) {
   const canvas = $('canvas')
   M = await createPeggle({
@@ -119,6 +154,7 @@ async function run(sets) {
     print: t => console.log(t), printErr: t => console.warn(t),
     ppGame: game, ppLobby: 'wss://' + location.host + '/lobby',
     ppRoomLink: c => location.origin + '/' + c,
+    ppSoundWants: sound.wants, ppSound: sound.play,
     ppLeave: () => M.FS.syncfs(false, () => { location.href = '/' }),
     ppShowRoom: showRoom, ppCopy: copy, ppChoose: choose, ppDownload: path => give(path), ppFolder: openFolder,
     ppChooseGames() { if (confirm('Go back to the game list to open or add another Peggle game?')) location.href = '/' },
@@ -137,11 +173,11 @@ async function run(sets) {
   const save = () => { if (!saving) { saving = true; FS.syncfs(false, e => { saving = false; if (e) console.warn('not saved', e) }) } }
   setInterval(save, 4000)
   addEventListener('visibilitychange', () => { if (document.hidden) save() }); addEventListener('pagehide', save)
-  $('panel').hidden = true
-  canvas.focus()
   const args = ['--game', game.toLowerCase()]
   if (code) args.push(location.origin + '/' + code)
-  M.callMain(args)
+  M.callMain(args)  // comes back at the first picture
+  $('panel').hidden = true
+  canvas.focus()
 }
 
 // ---- invites

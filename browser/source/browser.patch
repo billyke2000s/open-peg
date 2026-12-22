@@ -1,3 +1,117 @@
+diff --git a/src/audio.cpp b/src/audio.cpp
+index 9284be7..135dbf4 100644
+--- a/src/audio.cpp
++++ b/src/audio.cpp
+@@ -17,6 +17,9 @@
+ #include <regex>
+ 
+ #include "image.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ #include "log.h"
+ 
+ #ifdef PP_HAVE_OPENMPT
+@@ -163,11 +166,48 @@ float volumeCurve(float v) {
+   return (float)std::pow(10.0, db / 2000.0);
+ }
+ 
++#if defined(__EMSCRIPTEN__) && defined(PP_HAVE_OPENMPT)
++#define PP_KEEP_TUNES
++// Unpacking a tune takes long enough in a browser to freeze the game, so each one is unpacked once, while the game
++// starts, and used again. A tune is found by its bytes, so a mod's music is never mixed up with the original.
++struct Tune {
++  std::vector<uint8_t> file;
++  openmpt_module* mod = nullptr;
++};
++static std::vector<Tune> gTunes;
++static openmpt_module* takeTune(std::vector<uint8_t>& file) {
++  for (size_t i = 0; i < gTunes.size(); i++)
++    if (gTunes[i].file == file) {
++      openmpt_module* mod = gTunes[i].mod;
++      file = std::move(gTunes[i].file);
++      gTunes.erase(gTunes.begin() + (long)i);
++      openmpt_module_set_position_seconds(mod, 0);
++      return mod;
++    }
++  return nullptr;
++}
++static void keepTune(std::vector<uint8_t>& file, openmpt_module* mod) {
++  if (gTunes.size() >= 12) {
++    openmpt_module_destroy(gTunes.front().mod);
++    gTunes.erase(gTunes.begin());
++  }
++  gTunes.push_back({std::move(file), mod});
++}
++static openmpt_module* openTune(std::vector<uint8_t>& file) {
++  int err = 0;
++  return openmpt_module_create_from_memory2(file.data(), file.size(), nullptr, nullptr, nullptr, nullptr, &err, nullptr, nullptr);
++}
++#endif
++
+ struct Audio::Music {
+ #ifdef PP_HAVE_OPENMPT
+   openmpt_module* mod = nullptr;
+   int lockOrder = -1;
++#ifdef PP_KEEP_TUNES
++  ~Music() { if (mod) keepTune(file, mod); }
++#else
+   ~Music() { if (mod) openmpt_module_destroy(mod); }
++#endif
+ #endif
+   std::vector<uint8_t> file;
+   Sample ogg;
+@@ -185,6 +225,9 @@ struct Audio::Music {
+ Audio::Audio(const Vfs& v) : vfs_(v) { loadManifest(); }
+ 
+ Audio::~Audio() {
++#ifdef __EMSCRIPTEN__
++  web::closeSound(this);
++#endif
+   if (stream_) SDL_DestroyAudioStream(stream_);
+ }
+ 
+@@ -579,7 +622,19 @@ void Audio::playMusic(const std::string& path, bool loop, int startOrder, float
+ #ifdef PP_HAVE_OPENMPT
+     m->file = std::move(h->bytes);
+     int err = 0;
++#ifdef PP_KEEP_TUNES
++    m->mod = takeTune(m->file);
++    if (!m->mod) {
++      // The tune that is playing now is asked for again, and is about to be replaced: use it instead of a second copy.
++      std::lock_guard<std::mutex> lk(mu_);
++      if (music_ && music_->path == path) music_.reset();
++      m->mod = takeTune(m->file);
++    }
++    if (!m->mod) m->mod = openTune(m->file);
++    (void)err;
++#else
+     m->mod = openmpt_module_create_from_memory2(m->file.data(), m->file.size(), nullptr, nullptr, nullptr, nullptr, &err, nullptr, nullptr);
++#endif
+     if (!m->mod) {
+       pp::log::writeOnce(pp::log::Level::Warn, "game", "cannot load music " + path);
+       return;
+@@ -702,6 +757,20 @@ void Audio::callback(void* user, SDL_AudioStream* s, int additional, int) {
+ }
+ 
+ bool Audio::openDevice() {
++#ifdef __EMSCRIPTEN__
++  // SDL's browser sound repeats its last buffer for as long as the page is busy, which is a loud buzz.
++  web::openSound([](void* self, float* out, int frames) { static_cast<Audio*>(self)->render(out, frames); }, this);
++#ifdef PP_KEEP_TUNES
++  for (int i = 0; i <= 10; i++) {
++    char name[32];
++    std::snprintf(name, sizeof name, i ? "music/%02d.mo3" : "music/PeggleBeats.mo3", i);
++    auto h = vfs_.read(name);
++    if (!h || std::any_of(gTunes.begin(), gTunes.end(), [&](const Tune& t) { return t.file == h->bytes; })) continue;
++    if (openmpt_module* mod = openTune(h->bytes)) keepTune(h->bytes, mod);
++  }
++#endif
++  return true;
++#endif
+   if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) {
+     pp::log::error("game", std::string("cannot open the audio device: ") + SDL_GetError());
+     return false;
 diff --git a/src/editor/screen.cpp b/src/editor/screen.cpp
 index 6b6d346..a2783ec 100644
 --- a/src/editor/screen.cpp
@@ -836,51 +950,6 @@ index 75c8455..e524f05 100644
  };
  
  }
-diff --git a/src/profile.h b/src/profile.h
-index f267f18..7709028 100644
---- a/src/profile.h
-+++ b/src/profile.h
-@@ -196,7 +196,11 @@ struct Settings {
-   std::string curUser;
-   int maxStage = 0, maxLevel = 0;
-   int winW = 0, winH = 0;
-+#ifdef __EMSCRIPTEN__
-+  int widescreen = 4;  // the browser build starts in the original 4:3 layout
-+#else
-   int widescreen = 0;
-+#endif
-   bool ps3ResourcePack = false;
-   bool load(const std::filesystem::path& file);
-   bool save(const std::filesystem::path& file) const;
-diff --git a/src/sim.h b/src/sim.h
-index f567f6e..80644c8 100644
---- a/src/sim.h
-+++ b/src/sim.h
-@@ -210,7 +210,11 @@ struct BoardConfig {
-   bool clearLevel = false;
-   bool coinFlipSeen = true;
-   bool nights = false;
-+#ifdef __EMSCRIPTEN__
-+  SimRules simRules = SimRules::Classic;  // the browser build plays by the original rules
-+#else
-   SimRules simRules = SimRules::FairCoin;
-+#endif
-   bool legacyMissCoin() const { return simRules != SimRules::FairCoin; }
-   bool legacyFlippers() const { return simRules == SimRules::Classic || simRules == SimRules::HD; }
-   int prevFirst = -1, prevFirstRun = 0;
-diff --git a/src/ui/game_screen.h b/src/ui/game_screen.h
-index 2b7d09f..19d9abf 100644
---- a/src/ui/game_screen.h
-+++ b/src/ui/game_screen.h
-@@ -119,7 +119,7 @@ class GameScreen : public Screen {
-   std::string controlSession_ = std::to_string(std::chrono::steady_clock::now().time_since_epoch().count());
-   bool controlArmed_ = false, controlHeld_ = false, controlFirePending_ = false;
-   std::chrono::steady_clock::time_point controlLease_;
--  bool startLevel(const std::string& name, SimRules rules = SimRules::FairCoin);
-+  bool startLevel(const std::string& name, SimRules rules = BoardConfig{}.simRules);
-   void finishLevel();
-   void applyProgress(const LevelOutcome& o, bool won);
-   void submitStats();
 diff --git a/src/ui/import_dialog.cpp b/src/ui/import_dialog.cpp
 index 91da386..067fbac 100644
 --- a/src/ui/import_dialog.cpp
@@ -1069,34 +1138,6 @@ index a948135..5a84143 100644
      if (o.setGame) {
        o.setGame(&app, [&](const std::function<bool()>& done) {
          P.last = 0;
-diff --git a/src/ui/screens.cpp b/src/ui/screens.cpp
-index 1767dc7..0d62603 100644
---- a/src/ui/screens.cpp
-+++ b/src/ui/screens.cpp
-@@ -236,7 +236,10 @@ void LoadingScreen::drawLayer(Gfx& g) {
-   if (ballState > 0)
-     if (Tex* b = g.img("IMAGE_LOAD_BALL")) g.draw(b, ballX - b->lw() / 2, ballY - b->lh() / 2);
-   if (showDeluxe) {
--    if (Tex* d = g.img("IMAGE_LOAD_DELUXE")) g.draw(d, 300, 334);
-+    // Peggle Extreme has its own word for the logo in its main.pak.
-+    Tex* d = g.img("IMAGE_LOAD_EXTREME");
-+    if (d && d->valid()) g.draw(d, 398 - d->lw() / 2, 268);
-+    else if ((d = g.img("IMAGE_LOAD_DELUXE"))) g.draw(d, 300, 334);
-     if (Tex* tm = g.img("IMAGE_LOAD_TM")) g.draw(tm, 574, 310, Mode(1, 0x000000));
-   }
- }
-@@ -574,7 +577,10 @@ void LoadingScreen::drawConsoleTitle(Gfx& g) {
-     g.drawRot(glow, cx - 30, 164, 3.165f, 718 / glow->lw(), 718 / glow->lh());
-   menuFit(g, art("title_sun", "IMAGE_LOAD_SUNHEAD"), cx - 93, 113, 135, 135);
-   if (auto* front = menuArt(g, "home_front")) g.drawStretch(front, cx - sceneWidth / 2, -.5f, sceneWidth, 601);
--  else menuFit(g, g.img(nights ? "IMAGE_LOAD_HILLBRIGHT" : "IMAGE_LOAD_HILL"), 0, 287, w, 313);
-+  else if (Tex* trees = nights ? g.img("IMAGE_LOAD_HILLBRIGHT") : nullptr; trees && trees->valid()) {
-+    const float tall = w * trees->lh() / trees->lw();  // the trees stand at both edges, so they have to span the picture
-+    g.drawStretch(trees, 0, 601 - tall, w, tall);
-+  } else menuFit(g, g.img("IMAGE_LOAD_HILL"), 0, 287, w, 313);
-   if (auto* shadow = art("title_shadow", "IMAGE_LOAD_SHADOW"))
-     g.drawStretch(shadow, cx - 201.5f, 291, 414, 212, Mode(120 / 255.f, 0x101010));
-   menuFit(g, art("logo", "IMAGE_LOAD_LOGO"), cx - 194, 155.7f, 383.4f, 190.8f);
 diff --git a/src/ui/start.cpp b/src/ui/start.cpp
 index df6340b..7fb38e2 100644
 --- a/src/ui/start.cpp
@@ -1217,10 +1258,10 @@ index 0000000..09b9fb0
 +}
 diff --git a/src/web/web.cpp b/src/web/web.cpp
 new file mode 100644
-index 0000000..abb89cf
+index 0000000..932a7df
 --- /dev/null
 +++ b/src/web/web.cpp
-@@ -0,0 +1,196 @@
+@@ -0,0 +1,224 @@
 +#include "web/web.h"
 +
 +#include <emscripten.h>
@@ -1379,7 +1420,35 @@ index 0000000..abb89cf
 +  return EM_ASM_INT({ const c = Module.ppFolderClosed; Module.ppFolderClosed = false; return c ? 1 : 0; }) != 0;
 +}
 +
++namespace {
++struct Sound {
++  void (*render)(void*, float*, int) = nullptr;
++  void* user = nullptr;
++};
++std::vector<Sound> gSounds;  // two while one game hands over to another
++
++// Keeps a little sound queued up. How much is decided by how late frames have been.
++void feedSound() {
++  if (gSounds.empty()) return;
++  constexpr int kFrames = 1024;
++  static std::vector<float> buf(kFrames * 2), one(kFrames * 2);
++  for (int i = 0; i < 100; i++) {
++    if (!EM_ASM_INT({ return Module.ppSoundWants() ? 1 : 0; })) return;
++    std::fill(buf.begin(), buf.end(), 0.0f);
++    for (const Sound& s : gSounds) {
++      s.render(s.user, one.data(), kFrames);
++      for (size_t k = 0; k < buf.size(); k++) buf[k] = std::clamp(buf[k] + one[k], -1.0f, 1.0f);
++    }
++    EM_ASM({ Module.ppSound(HEAPF32.subarray($0 >> 2, ($0 >> 2) + $1 * 2), $1); }, buf.data(), kFrames);
++  }
++}
++}
++
++void openSound(void (*render)(void*, float*, int), void* user) { gSounds.push_back({render, user}); }
++void closeSound(void* user) { std::erase_if(gSounds, [&](const Sound& s) { return s.user == user; }); }
++
 +void nextFrame() {
++  feedSound();
 +  takeChoice();
 +  runJobs();
 +  ppFrame();
@@ -1419,10 +1488,10 @@ index 0000000..abb89cf
 +}
 diff --git a/src/web/web.h b/src/web/web.h
 new file mode 100644
-index 0000000..a033c83
+index 0000000..1dcb404
 --- /dev/null
 +++ b/src/web/web.h
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,65 @@
 +#pragma once
 +// Browser support. The browser build has one thread, so background jobs run as fibers: each one runs until it
 +// waits, and gets its next turn between frames.
@@ -1469,6 +1538,9 @@ index 0000000..a033c83
 +void sleepFor(std::chrono::duration<R, P> d) { pause((int)std::chrono::duration_cast<std::chrono::milliseconds>(d).count()); }
 +void afterJobs(std::function<void()> fn);  // run this once the jobs that exist now have ended
 +void runJobs();              // one turn for each job
++// Sound. The page's own clock plays what was rendered ahead, so a slow moment is a short silence and never a buzz.
++void openSound(void (*render)(void*, float*, int), void* user);
++void closeSound(void* user);
 +void leave();                // the player quit: the page saves and goes back to the game list
 +void nextFrame();            // wait for the browser to be ready for another picture
 +const char* lobbyAddress();  // the rooms server of the site the game was opened from
@@ -1580,7 +1652,7 @@ index 0000000..b292676
 +}
 diff --git a/web/CMakeLists.txt b/web/CMakeLists.txt
 new file mode 100644
-index 0000000..b3de376
+index 0000000..c55a520
 --- /dev/null
 +++ b/web/CMakeLists.txt
 @@ -0,0 +1,66 @@
@@ -1647,6 +1719,6 @@ index 0000000..b3de376
 +target_link_libraries(peggle PRIVATE webgame)
 +set_target_properties(peggle PROPERTIES SUFFIX ".js")
 +target_link_options(peggle PRIVATE
-+  -O2 -sASYNCIFY=1 -sASYNCIFY_IGNORE_INDIRECT=1 "-sASYNCIFY_ADD=['*web*entry*','dynCall_vi']" -Wno-emcc -sASYNCIFY_STACK_SIZE=262144 -sSTACK_SIZE=2MB -sINITIAL_MEMORY=134217728 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2147483648
++  -O2 ${WEB_LINK} -sASYNCIFY=1 -sASYNCIFY_IGNORE_INDIRECT=1 "-sASYNCIFY_ADD=['*web*entry*','dynCall_vi']" -Wno-emcc -sASYNCIFY_STACK_SIZE=262144 -sSTACK_SIZE=2MB -sINITIAL_MEMORY=134217728 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2147483648
 +  -sMODULARIZE=1 -sEXPORT_NAME=createPeggle -sENVIRONMENT=web -sFORCE_FILESYSTEM=1 -lidbfs.js -sEXIT_RUNTIME=0 -sINVOKE_RUN=0
 +  -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain,stringToNewUTF8,UTF8ToString,HEAPU8 -sMIN_WEBGL_VERSION=1 -sMAX_WEBGL_VERSION=2)
