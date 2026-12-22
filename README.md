@@ -15,9 +15,9 @@
 
 ## Reverse-engineering status
 
-![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, with native-code decompile status colors](docs/assets/reverse-engineering-status.svg)
+![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, showing how much game code has been read](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. Inside the EXE, green is game code that has been read and described, pale green is partly read or sorted by an automatic rule, yellow is game code not read yet, and purple is library code; red marks native DLLs with no decompiler output. Teal marks level files the strict reader reads in full, blue marks other files the browser engine uses, and dark tiles are files of the original game that the HTML version does not use yet. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile. The [status report](docs/reverse-engineering-status.md) explains the counts and limits. File sizes do not measure whole-game 1:1 completion.
+The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. **The large number is the share of the game's own functions that have been read.** Inside the EXE, green is game code read and described, pale green is small helpers only sorted by an automatic rule, and purple is library code. Teal marks level files the strict reader reads in full, and orange marks recorded shots in a format not read yet. Blue marks art, sound, music and text, which hold no code; dark blue ones are not in the HTML version yet. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile, and the [status report](docs/reverse-engineering-status.md) explains the counts and limits. None of this measures whole-game 1:1 completion.
 
 ## Run the browser game
 

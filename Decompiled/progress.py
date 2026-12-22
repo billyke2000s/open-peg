@@ -186,17 +186,27 @@ def reading() -> dict[str, int]:
     return count
 
 
+def is_recording(name: str) -> bool:
+    return bool(re.search(r"\.pak/trailer/[^/]+\.dat$", name.lower()))
+
+
 def file_kind(name: str) -> tuple[str, str]:
-    path = Path(name)
+    path, low = Path(name), name.lower()
+    if path.name.lower() == "pegglenights.exe":
+        return "game program, see the function counts", "#ffc45c"
     if is_level(name):
         return "level file, every byte read by level_format.py", "#36c5c9"
-    if name.lower() in USED:
-        return "used by the browser engine", "#5b8df0"
-    if path.name.lower() == "pegglenights.exe":
-        return "partially decompiled executable", "#ffc45c"
+    if path.name == "[archive index]":
+        return "file list of the PAK archive, read by the loader", "#36c5c9"
+    if is_recording(name):
+        return "recorded shots in the game's own format, not read yet", "#ff9f43"
+    if low.startswith("drm/"):
+        return "copy protection, not part of the game", "#4a4666"
     if path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
-        return "native code not decompiled", "#ed6675"
-    return "game data, not used by the engine", "#4a4666"
+        return "library by another company, not Peggle code", "#8a6fb0"
+    if low in USED:
+        return "media or text, nothing to decompile; used by the HTML version", "#5b8df0"
+    return "media or text, nothing to decompile; not in the HTML version yet", "#40598f"
 
 
 USED = engine_files()
@@ -277,22 +287,23 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
     todo = seen["game"] - seen["read"] - seen["part"] - seen["pattern"]
     done_bytes = seen["read_bytes"] + seen["part_bytes"] + seen["pattern_bytes"]
     code_bytes = seen["game_bytes"] + seen["other_bytes"]
-    # Share of the map area drawn green, teal or blue. Yellow, purple, red and dark do not count.
-    exe_bytes = sum(size for name, size in files if Path(name).name.lower() == "pegglenights.exe")
-    green_bytes = exe_bytes * done_bytes / code_bytes if image_matches else 0     # both greens: read, partly read, sorted
-    map_pct = 100 * (green_bytes + sum(levels) + sum(engine)) / max(1, total_bytes)
+    recordings = sum(is_recording(name) for name, _ in files)
+    kinds = [file_kind(name)[0] for name, _ in files]
+    used_media = sum("used by the HTML" in kind for kind in kinds)
+    other_media = sum("not in the HTML" in kind for kind in kinds)
+    read_pct = 100 * seen["read"] / max(1, seen["game"])
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
-        '<title id="title">Peggle Nights installed-file decompilation treemap</title>',
-        f'<desc id="desc">WizTree-style treemap of installed Peggle Nights files and {archive_count:,} entries inside its PAK archives. Rectangle area follows bytes. The executable tile is split by code size into game code read, game code not read, and library code; level files are teal, other files used by the browser engine are blue, unused data is dark and unanalysed DLLs are red.</desc>',
+        '<title id="title">Peggle Nights reverse-engineering treemap</title>',
+        f'<desc id="desc">WizTree-style treemap of installed Peggle Nights files and {archive_count:,} entries inside its PAK archives. Rectangle area follows bytes. The large number counts game functions only. The executable tile is split by code size into game code read, sorted by a rule, not read, and library code. Level files are teal, recorded shots are orange, art, sound, music and text are blue because they hold no code, and copy protection is dark.</desc>',
         '<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>',
         f'<rect width="{width}" height="{height}" rx="26" fill="url(#bg)"/>',
-        '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · IN-GAME FILE TREEMAP</text>',
+        '<text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · WHAT IS IN THE GAME</text>',
         f'<text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">{installed_count} installed files · {archive_count:,} packed entries · {total_bytes:,} bytes · tile area follows file size</text>',
-        f'<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">{map_pct:.1f}%</text>',
-        f'<text x="980" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">Game code read or sorted: {100 * (seen["game"] - todo) // max(1, seen["game"])}%</text>',
-        '<text x="980" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">of all game files (art and sound included) read or used so far</text>',
-        '<text x="980" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by file size, not whole-game completion</text>',
+        f'<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">{read_pct:.0f}%</text>',
+        f'<text x="1040" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">of the game code has been read</text>',
+        f'<text x="1040" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">{seen["read"]:,} of {seen["game"]:,} functions · {seen["pattern"]:,} only sorted by a rule</text>',
+        '<text x="1040" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">pictures, sound and music are not code and are not counted</text>',
     ]
     rectangles = layout_install_tree(files, 32, 100, 1176, 610)
     for name, size, x, y, w, h in rectangles:
@@ -305,7 +316,7 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
             light_w = inner_w * (seen["part_bytes"] + seen["pattern_bytes"]) / code_bytes
             yellow_w = inner_w * (seen["game_bytes"] - done_bytes) / code_bytes
             if image_matches:
-                exe_fill = "#ed6675"
+                exe_fill = "#211832"
                 status_tiles = [
                     f'<rect x="{inner_x:.2f}" y="{inner_y:.2f}" width="{green_w:.2f}" height="{inner_h:.2f}" fill="#43bd84"><title>{seen["read"]:,} game functions read</title></rect>',
                     f'<rect x="{inner_x + green_w:.2f}" y="{inner_y:.2f}" width="{light_w:.2f}" height="{inner_h:.2f}" fill="#a6d98f"><title>{seen["part"]:,} game functions partly read, {seen["pattern"]:,} sorted by pattern</title></rect>',
@@ -342,23 +353,26 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
                 f'<text x="{x + 9:.2f}" y="{y + 39:.2f}" fill="#e1dcec" font-family="Segoe UI,Arial,sans-serif" font-size="10">{size:,} B · {escape(kind)}</text>',
             ])
     lines.extend([
-        '<text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">DECOMPILE STATUS COLORS</text>',
+        '<text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME CODE</text>',
+        '<text x="350" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME FILES</text>',
         '<rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>',
-        f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {seen["read"]:,} / {seen["game"]:,} game functions read</text>',
-        '<rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>',
-        f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {todo:,} game functions not read yet</text>',
+        f'<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · {seen["read"]:,} functions read</text>',
+        '<rect x="44" y="779" width="14" height="14" rx="2" fill="#a6d98f"/>',
+        f'<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · {seen["pattern"]:,} only sorted by a rule, still to read</text>',
+        '<rect x="44" y="803" width="14" height="14" rx="2" fill="#ffc45c"/>',
+        f'<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · {todo:,} not looked at</text>',
         '<rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>',
-        f'<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · {seen["other"]:,} library and compiler functions</text>',
-        '<rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>',
-        '<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · native DLLs, no decompiler output</text>',
-        '<rect x="350" y="827" width="14" height="14" rx="2" fill="#a6d98f"/>',
-        f'<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · {seen["pattern"]:,} small helpers sorted by pattern{f', {seen["part"]:,} partly read' if seen["part"] else ''}</text>',
+        f'<text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · {seen["other"]:,} library functions, not read</text>',
         '<rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>',
-        f'<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · {len(levels)} level files, every byte read</text>',
+        f'<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · {len(levels)} levels and the 2 archive lists, all read</text>',
         '<rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>',
-        f'<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · {len(engine)} other files used by the browser engine</text>',
-        '<rect x="350" y="803" width="14" height="14" rx="2" fill="#4a4666"/>',
-        '<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark · game files not in the HTML version yet</text>',
+        f'<text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · {used_media} art, sound, music, text: in the HTML</text>',
+        '<rect x="350" y="803" width="14" height="14" rx="2" fill="#40598f"/>',
+        f'<text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark blue · {other_media} the same, not in the HTML yet</text>',
+        '<rect x="350" y="827" width="14" height="14" rx="2" fill="#ff9f43"/>',
+        f'<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Orange · {recordings} recorded shots, not read yet</text>',
+        '<rect x="350" y="851" width="14" height="14" rx="2" fill="#4a4666"/>',
+        '<text x="372" y="863" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Grey · copy protection, left out on purpose</text>',
         '<path d="M660 738V1024" stroke="#514469"/>',
         '<text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RAW GHIDRA EXPORT, NOT UNDERSTANDING</text>',
         f'<text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{exported:,} Ghidra outputs / {total_functions:,} functions detected · {failed} detected failures</text>',
@@ -368,21 +382,21 @@ def render_svg(editions: list[dict[str, int | str]], categories: dict[str, int])
         f'<text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">{clean:,} no-warning outputs</text>',
         f'<text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">{flagged:,} warning-flagged outputs</text>',
         '<text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>',
-        f'<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{seen["read"]:,} of {seen["game"]:,} game functions read once · {seen["pattern"]:,} sorted by pattern</text>',
+        f'<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">{seen["read"]:,} of {seen["game"]:,} game functions read once · {seen["pattern"]:,} sorted by a rule</text>',
         '<text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>',
         '<text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>',
-        '<text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Whole flights within 1 unit · 204 / 488</text>',
-        '<text x="690" y="972" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">decoded_005582b0.c · 27,391 finite cases compared</text>',
+        '<text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Scoring and style shots · 22,408 / 22,408 match</text>',
+        '<text x="690" y="972" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">CPU shot choice · 4,000 / 4,000 match · whole ball flights · 204 / 488</text>',
         '<text x="690" y="1004" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">Whole-game 1:1 completion is not measured.</text>',
-        f'<text x="690" y="1024" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Installed EXE SHA-256 match: {"yes" if image_matches else "no"}</text>',
-        '<text x="44" y="867" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WARNING QUEUE BY CATEGORY</text>',
-        '<text x="44" y="1045" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Read means someone described what the function does, not that every line is understood.</text>',
+        f'<text x="690" y="1024" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="10">Chart made from the installed game file: {"yes" if image_matches else "no"}</text>',
+        '<text x="44" y="893" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">GHIDRA WARNINGS BY CATEGORY</text>',
+        '<text x="44" y="1056" fill="#a99db9" font-family="Segoe UI,Arial,sans-serif" font-size="10">Read means someone described what the function does, not that every line is understood.</text>',
         '</svg>',
     ])
     max_category = max(categories.values(), default=1)
     chart_x, chart_width = 286, 310
     for index, (category, count) in enumerate(sorted(categories.items(), key=lambda item: (-item[1], item[0]))):
-        y = 884 + index * 21
+        y = 908 + index * 19
         width_value = max(2, chart_width * count / max_category)
         opacity = max(0.5, 1 - index * 0.07)
         lines.insert(-1, f'<text x="44" y="{y + 9}" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="10">{escape(category)}</text>')
@@ -425,13 +439,14 @@ def render_report(editions: list[dict[str, int | str]], categories: dict[str, in
         "",
         "| Native module | Size | Decompiled status |",
         "| --- | ---: | --- |",
-        f"| PeggleNights.exe | {exe_size:,} bytes | {'Yellow/partial' if image_matches else 'Red/not mapped'}: Ghidra output exists for {row['ghidra']:,} of {row['total']:,} detected functions; {row['warning_flagged']:,} entries have warning flags. |",
+        f"| PeggleNights.exe | {exe_size:,} bytes | {'Game code read in part' if image_matches else 'Not mapped'}: Ghidra output exists for {row['ghidra']:,} of {row['total']:,} detected functions; {row['warning_flagged']:,} entries have warning flags. |",
     ]
     for name, size in dlls:
-        lines.append(f"| {name} | {size:,} bytes | Red/not decompiled in this project. |")
+        lines.append(f"| {name} | {size:,} bytes | Library by another company (sound or picture decoding). Not Peggle code, not decompiled. |")
     lines.extend([
         "",
-        f"Teal tiles are the {sum(is_level(name) for name, _ in files)} level files, which `level_format.py` reads to the last byte. Blue tiles are {sum(name.lower() in USED and not is_level(name) for name, _ in files)} other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are files of the original game that the HTML version does not use yet, such as credits, trophy room and menu art. None of these colors measures code decompilation progress.",
+"The large number counts game functions only. Pictures, sound, music and text are not code, so there is nothing in them to decompile and they do not lower it. They are blue when the HTML version uses them ([engine-files.tsv](../Decompiled/Nights/engine-files.tsv)) and dark blue when it does not yet, for example menu, trophy room and credits files. "
+        f"Teal tiles are the {sum(is_level(name) for name, _ in files)} level files, which `level_format.py` reads to the last byte, and the file lists of the two PAK archives. Orange tiles are the {sum(is_recording(name) for name, _ in files)} recorded shots in `trailer/`, in a format of the game's own that has not been read yet. Grey is the copy protection.",
         "",
         "### How much has been read",
         "",
@@ -476,20 +491,15 @@ def render_manifest(files: list[tuple[str, int]]) -> str:
     writer.writerow(("path", "size_bytes", "kind", "decompile_status"))
     image_matches = installed_image_hash() == analyzed_image_hash()
     for name, size in files:
-        path = Path(name)
-        if path.name.lower() == "pegglenights.exe":
-            kind, status = "native executable", (
-                "partial; see function status chart" if image_matches
-                else "analysis hash mismatch; status not mapped"
-            )
-        elif path.suffix.lower() in {".exe", ".dll", ".ocx", ".sys"}:
-            kind, status = "native module", "not decompiled in this project"
-        elif is_level(name):
-            kind, status = "level file", "every byte read by level_format.py"
-        elif name.lower() in USED:
-            kind, status = "game data or archive member", "used by the browser engine"
+        kind = file_kind(name)[0]
+        if Path(name).name.lower() == "pegglenights.exe":
+            status = "partial; see function status chart" if image_matches else "analysis hash mismatch; status not mapped"
+        elif is_level(name) or Path(name).name == "[archive index]":
+            status = "read"
+        elif is_recording(name):
+            status = "not read yet"
         else:
-            kind, status = "game data or archive member", "not native code"
+            status = "nothing to decompile" if "nothing to decompile" in kind else "left out"
         writer.writerow((name, size, kind, status))
     return stream.getvalue()
 

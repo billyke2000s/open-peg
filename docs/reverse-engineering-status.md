@@ -13,11 +13,11 @@
 
 | Native module | Size | Decompiled status |
 | --- | ---: | --- |
-| PeggleNights.exe | 5,278,776 bytes | Yellow/partial: Ghidra output exists for 12,421 of 12,421 detected functions; 2,748 entries have warning flags. |
-| bass.dll | 92,216 bytes | Red/not decompiled in this project. |
-| j2k-codec.dll | 94,208 bytes | Red/not decompiled in this project. |
+| PeggleNights.exe | 5,278,776 bytes | Game code read in part: Ghidra output exists for 12,421 of 12,421 detected functions; 2,748 entries have warning flags. |
+| bass.dll | 92,216 bytes | Library by another company (sound or picture decoding). Not Peggle code, not decompiled. |
+| j2k-codec.dll | 94,208 bytes | Library by another company (sound or picture decoding). Not Peggle code, not decompiled. |
 
-Teal tiles are the 73 level files, which `level_format.py` reads to the last byte. Blue tiles are 343 other files the browser engine uses, listed in [engine-files.tsv](../Decompiled/Nights/engine-files.tsv). Dark tiles are files of the original game that the HTML version does not use yet, such as credits, trophy room and menu art. None of these colors measures code decompilation progress.
+The large number counts game functions only. Pictures, sound, music and text are not code, so there is nothing in them to decompile and they do not lower it. They are blue when the HTML version uses them ([engine-files.tsv](../Decompiled/Nights/engine-files.tsv)) and dark blue when it does not yet, for example menu, trophy room and credits files. Teal tiles are the 73 level files, which `level_format.py` reads to the last byte, and the file lists of the two PAK archives. Orange tiles are the 8 recorded shots in `trailer/`, in a format of the game's own that has not been read yet. Grey is the copy protection.
 
 ### How much has been read
 
