@@ -79,14 +79,37 @@ Likely, from `004981c0`, `00499140`, `00499d00` and `004996a0`.
 - The colour is 109090, 903010 with Fireball, 8C389A with Electrobolt and AAAA60 with Zen Ball.
 - With Super Guide a band of light, 14 units wide in AA4020, follows the rest of the flight.
 
+## Fonts and texts
+
+The bitmap fonts are read from the player's `main.pak` by `nights_fonts.py`. Which font, place, colour and timing each text has was read in the code (Likely).
+
+| Text | Font | Look |
+| --- | --- | --- |
+| Score | `overload18` | right end at x = 670, or 675 when wider than 100; baseline 28 (`00463e90`) |
+| Labels in both windows | `overload11` | x = 508, or 502 when wider than 75; baselines 20 and 35 (`00463f10`, `00463f80`) |
+| Balls left | `overload32` | centred on x = 39, baseline 140 (`00465930`) |
+| Points of a peg | `overload12`, outlined | yellow, 50 ticks, under round pegs. In Fever `overload16`, growing from 0.2 to 1.6 times in 10 ticks (`004701b0`) |
+| Style shot | `overload16`, points `overload12` | 80FF80, 200 ticks, from half size to double at tick 10 and back at 30; points 15 ticks later (`0046f5f0`) |
+| Powers, Point Boost | `overload12` | 88FF88 or FF88FF, 35 ticks later, rising 0.5 a tick (`0046e9c0`) |
+| `3 Balls Left`, `Last Ball!`, a name's turn in Duel | `overload24` with an orange fade | y = 120, 360 ticks, falling from 5 times its size in 35 ticks (`0046ae20`) |
+| Sum and total of the shot | `overload16`, `overload24` | at (330,150) and (330,170). They count up as the pegs vanish, then fly to the score in 10 ticks (`00474a60`, `00471ca0`, `00475b90`) |
+
+## Extreme Fever
+
+Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
+
+- The words are ten letter pictures, 78 apart. EXTREME slides in from the left in 20 ticks, FEVER from the right in 10, 15 ticks after it. A full clear puts ULTRA on top, each letter landing from four times its size in 15 ticks, 20 ticks apart. They last 300 ticks.
+- When the last ball is gone and the pegs have vanished, two half rings of rainbow light grow round (325, 500) and the FEVER SCORE title spins in over 20 ticks.
+
 ## Estimates in the engine
 
 These were not found, so the values are ours:
 
 - y = 0 for the TLC, TL2, TR2 and TRC pieces, and y = 190 for the top of the ball stack;
 - the soft edge of the Super Guide band and of the glow around bricks;
-- all fonts, floating texts, confetti, the Fever background and the end-of-board message;
+- how fast the rainbow grows (one step a tick), its strength, the number and movement of the falling stars, and the end-of-board message;
+- the height of the first line of the Extreme Fever letters (y = 94);
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the Extreme Fever word and rays, the original lightning, spooky and pyramid effects, the original fonts, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the sparks, fireworks and rays of Fever, the original lightning, spooky and pyramid effects, and dialogue pages between stages.

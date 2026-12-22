@@ -33,7 +33,7 @@ function start(){
  const progress=mode==='Adventure'&&!player.completed?level.selectedIndex:99,powerups={}
  for(const pair of (task.Powerups||'').split(',')){const [k,v]=pair.trim().split('=');if(k)powerups[k]=+v||1}
  const power=i=>masters[i][1],reached=Math.min(11,1+Math.floor((player.completed||!player.classic?names.length:player.stage)/5))
- board=new NightsBoard({level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
+ board=new NightsBoard({names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
   covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
   masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
@@ -69,6 +69,7 @@ function finishBoard(){
   }else{player.tries=(player.tries||0)+1;player.retries=(player.retries||0)+1}
  }
  const ace=!duel&&board.won&&nightsAce[level.value]&&score>=nightsAce[level.value]
+ if(!duel)player.tops={...player.tops,[level.value]:Math.max(score,player.tops?.[level.value]||0)}
  if(ace)player.aces={...player.aces,[level.value]:true}
  if(!duel&&board.cleared)player.clears={...player.clears,[level.value]:true}
  result();if(end==='win')fx('applause')
@@ -137,16 +138,16 @@ function tick(){
 }
 function info(s){
  const i=duel&&s.player?opponentId:masterId
- let right=['Ace','Score',(nightsAce[level.value]||0).toLocaleString('en-GB')]
- if(mode==='Adventure')right=['Stage',level.selectedOptions[0]?.text.split(' ')[0]||'',((player.total||0)+(end?0:score)).toLocaleString('en-GB')]
- else if(task.ScoreReq)right=['Score','to beat',Number(task.ScoreReq).toLocaleString('en-GB')]
- return {theme:i,portrait:portraits[i],names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],right,banner:playback===null?banner:null,full:board.cleared&&!duel}
+ const n=v=>v.toLocaleString('en-GB');let left=mode==='Quick Play'?'Quick':mode,right=[['Top Score',n(player.tops?.[level.value]||0)],['Ace Score',n(nightsAce[level.value]||0)]]
+ if(mode==='Adventure'){left='Level '+(level.selectedOptions[0]?.text.split(' ')[0]||'');right=[['Total',n((player.total||0)+(end?0:score))],['Ace Score',n(nightsAce[level.value]||0)]]}
+ else if(task.ScoreReq)right=[['To beat',n(Number(task.ScoreReq))],['Total',n(bank+score)]]
+ return {theme:i,portrait:portraits[i],names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],left,right,banner:playback===null?banner:null,full:board.cleared&&!duel}
 }
 let last=0,acc=0
 function render(){
  const s=playback===null?view.capture(board,Math.min(1,acc)):recording[Math.floor(playback)],o=info(s)
  o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
- if(playback!==null)view.say('REPLAY',400,130,22,{colour:'#9fe8ff'})
+ if(playback!==null)view.write('text','Instant Replay',400,130,{align:'center'})
 }
 function draw(){render()}
 function frame(now){

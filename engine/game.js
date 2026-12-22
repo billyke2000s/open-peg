@@ -12,6 +12,18 @@ const attackNeed=n=>n>=31?15:n>=21?10:n>=16?9:n>=11?8:n>=7?n-2:n>=5?n-1:1000
 // what one green peg adds: [when none is left, otherwise]
 const TURNS={Guide:[4,3],Flippers:[3,3],Pyramid:[5,5],ZenBall:[2,1],Fireball:[2,1],ChainLightning:[2,1]}
 const TITLES={Guide:'Super Guide!',Flippers:'Flippers!',Multiball:'Multiball!',Pyramid:'Pyramid!',SpaceBlast:'Space Blast!',SpookyBall:'Spooky Ball!',ZenBall:'Zen Shot!',FlowerPower:'Flower Power!',Fireball:'Fireball!',ChainLightning:'Electrobolt!',LuckySpin:'Lucky Spin!'}
+// how each floating text looks: font, colour, ticks before it shows, ticks it lasts, rise a tick, [tick, size] steps
+const WORDS={
+ power:{colour:'#88ff88',wait:35,life:150,rise:-.5,fade:10},
+ boost:{colour:'#ff88ff',wait:35,life:100,rise:-.5,fade:10},
+ style:{font:'text',colour:'#80ff80',life:200,rise:0,fade:150,sizes:[[0,.5],[10,2],[30,1]]},
+ ball:{font:'text',life:100,rise:-1,fade:10,sizes:[[0,.2],[10,1]]},
+ turn:{font:'warm',life:360,fade:30,top:true,sizes:[[0,5],[5,4],[12,3],[21,2],[35,1]]},
+ sum:{font:'text',life:1e9,rise:0,top:true},
+ total:{font:'big',life:1e9,rise:0,top:true},
+ zen:{font:'text',life:120,fade:10}
+}
+const num=n=>n.toLocaleString('en-GB'),pegsText=(sum,n)=>num(sum)+' x '+n+(n===1?' Peg':' Pegs')
 const WHEEL=['Random','MagicHat','TripleScore','MagicHat']
 
 class Board{
@@ -71,7 +83,7 @@ class Board{
  has(k){return this.power[k]>0}
  emit(type,data={}){this.events.push({type,...data})}
  sound(name,rate=1,volume=1){this.emit('sound',{name,rate,volume})}
- text(s,x,y,o={}){this.emit('text',{text:s,x,y,...o})}
+ text(s,x,y,style,o={}){this.emit('text',{text:s,x,y,...WORDS[style],...o})}
  // ---- turns -------------------------------------------------------------
  turn(first=false){
   if(!first){
@@ -87,6 +99,11 @@ class Board{
   Object.assign(this,{state:'aim',ticks:0,greenHit:false,hits:0,sum:0,shotTotal:0,styleTotal:0,caught:0,streaked:false,orangeHit:false,shotOrange:0,greensHit:0,flips:0,record:[],shotStyles:[],stuck:0,stuckNow:false,freeing:0,zen:null,search:null,cpuFlip:null,launching:0,helped:null})
   this.shotStart=this.left
   this.shape();this.emit('turn',{player:this.player})
+  const n=this.balls[this.player]
+  if(!this.fever&&n>0&&(this.duel||n<4)){
+   const who=this.o.names?.[this.player]||'Player '+(this.player+1),wait=this.shotsFired&&!this.duel?80:0
+   this.text(this.duel?who+(n===1?"'s Last Ball!":"'s Turn"):n===1?'Last Ball!':n+' Balls Left',325+(this.duel?this.player?190:-190:0),120,'turn',{wait})
+  }
  }
  shape(){
   const fl=this.has('Flippers'),py=this.has('Pyramid')
@@ -113,7 +130,7 @@ class Board{
  fire(a=this.angle){
   if(this.state!=='aim'||this.balls[this.player]<1||this.o.cpu[this.player]&&!this.search?.done)return false
   this.angle=W.clampAim(a)
-  if(this.has('ZenBall')&&!this.zen){this.state='zen';this.ticks=0;this.zen={};this.text('Divining Best Shot...',325,140);this.sound('powerup_zen3');return true}
+  if(this.has('ZenBall')&&!this.zen){this.state='zen';this.ticks=0;this.zen={};this.text('Divining Best Shot...',325,140,'zen');this.sound('powerup_zen3');return true}
   this.balls[this.player]--;this.shotsFired=(this.shotsFired||0)+1
   const b=P.launch(this.angle,P.LAUNCH*this.o.speed)
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')})
@@ -269,11 +286,12 @@ class Board{
   if(p.colour===ORANGE){this.orangeHit=true;this.left--;if(++this.shotOrange===attackNeed(this.left+this.shotOrange))this.style('Orange Attack',b)}
   else this.other--
   if(this.cleared&&!this.duel&&this.record.length>1&&this.record.some(r=>r.colour===ORANGE))this.style('Cool Clear',b)
+  if(this.fever&&this.cleared&&!this.duel)this.emit('ultra')
   const value=pegValue(p.colour,mult),before=this.shotTotal
   this.sum+=value;this.hits++;this.add(this.sum*this.hits-before)
   this.emit('peg',{x:o.x,y:o.y,value,colour:p.colour,fever:this.fever})
   if(!indirect)this.sound(p.colour===ORANGE?'peghit':'peghit',Math.pow(2,Math.min(24,this.hits-1)/12)*.75)
-  if(p.colour===PURPLE)this.text('Point Boost!',o.x,o.y,{colour:'#ff88ff'})
+  if(p.colour===PURPLE)this.text('Point Boost!',o.x,o.y,'boost')
   const last=!this.fever&&this.won&&!this.o.noEndOnWin
   if(last&&this.balllist.length===2)this.style('Multiball Madness',b)
   else if(last&&b.rimAt&&!hat)this.style('Kick the Bucket',b)
@@ -298,7 +316,7 @@ class Board{
   THRESHOLDS.forEach((t,i)=>{
    if(before>=t||this.shotTotal<t)return
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:98})
-   else if(!this.o.noFreeballs){this.balls[this.player]++;this.text('Free Ball!',325,110+i*24,{colour:'#7dff7d'})}
+   else if(!this.o.noFreeballs){this.balls[this.player]++;this.text('Free Ball!',325,110+i*24,'ball')}
    this.sound(['extraball','extraball2','extraball3'][i])
   })
  }
@@ -307,12 +325,12 @@ class Board{
   let v=value[this.duel?1:0]
   if(name==='Bucket Bonus')v*=++this.bucketAwards
   this.styles.push(name);this.shotStyles.push(name);this.stylePoints+=v;this.styleTotal+=v
-  this.text(name+'!',at.x,at.y-10,{big:true,sub:v.toLocaleString('en-GB')});this.sound('awardfanfarev2')
+  this.text(name+'!',at.x,at.y,'style');this.text('+'+num(v),at.x,at.y+22,'style',{font:'small',wait:15});this.sound('awardfanfarev2')
  }
  // ---- powers ------------------------------------------------------------
  activate(k,b,o){
   const p=this.power;this.sound('powerup')
-  this.text(TITLES[k]||k,o.x,o.y,{colour:'#88ff88'})
+  this.text(TITLES[k]||k,o.x,o.y,'power')
   if(TURNS[k]){p[k]=(p[k]||0)+TURNS[k][p[k]>0?1:0];if(k==='Flippers'||k==='Pyramid')this.shape();else if(k==='Guide')this.sound('powerup_guide');return}
   switch(k){
   case 'Multiball':{
@@ -354,15 +372,15 @@ class Board{
  }
  prize({prize,b,o}){
   const p=this.power
-  if(prize==='MagicHat'){p.MagicHat=(p.MagicHat||0)+1+(this.hat?1:0);this.hat=true;if(!b.hat)this.addHat(b);this.text('Magic Hat!',o.x,o.y,{colour:'#88ff88'})}
-  else if(prize==='TripleScore'){p.TripleScore=(p.TripleScore||0)+1+(this.triple?1:0);this.triple=true;this.text('Triple Score!',o.x,o.y,{colour:'#88ff88'})}
+  if(prize==='MagicHat'){p.MagicHat=(p.MagicHat||0)+1+(this.hat?1:0);this.hat=true;if(!b.hat)this.addHat(b);this.text('Magic Hat!',o.x,o.y,'power')}
+  else if(prize==='TripleScore'){p.TripleScore=(p.TripleScore||0)+1+(this.triple?1:0);this.triple=true;this.text('Triple Score!',o.x,o.y,'power')}
   else{const pool=this.o.pool.filter(k=>k!=='LuckySpin');this.activate(pool.length?pool[this.int(pool.length)]:'Guide',b,o)}
  }
  // ---- bucket, holes, lost balls -----------------------------------------
  catch(b){
   const at={x:this.parts.bucket.x,y:this.parts.bucket.y-60},r=this.record,free=!this.o.noFreeballs,duelMiss=free&&this.duel&&!this.hits
   this.drop(b)
-  if(duelMiss){this.text('Total Miss - No Free Ball',325,300);return}
+  if(duelMiss){this.text('Total Miss',at.x,at.y-20,'ball',{rise:0,life:200});this.text('No Free Ball',at.x,at.y,'ball',{rise:0,life:200});return}
   this.sound('freeball2');this.emit('bucket')
   const skill=b.first&&(this.hits===1||r.length===2&&r[1].at-r[0].at<20&&this.ticks-r[1].at<50)
   const counts=skill||b.first&&this.hits>0;if(counts){this.streak++;this.streaked=true}
@@ -382,11 +400,11 @@ class Board{
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
   if(!free)return
   this.caught++
-  if(!this.duel){this.balls[this.player]++;if(!name)this.text('Free Ball!',at.x,at.y+60,{colour:'#7dff7d'})}
+  if(!this.duel){this.balls[this.player]++;if(!name)this.text('Free Ball!',at.x,at.y+60,'ball')}
  }
  feverHole(b,h){
   const v=this.cleared&&!this.duel?100000:h.data.score/(this.duel?2:1)
-  this.shotTotal+=v;this.text(v.toLocaleString('en-GB'),h.x,h.y-50,{big:true,colour:'#ffe14d'});this.emit('fever',{subid:h.data.subid,value:v});this.sound('feverhit')
+  this.shotTotal+=v;this.text(num(v),h.x,h.y-50,'ball',{font:'big'});this.emit('fever',{subid:h.data.subid,value:v});this.sound('feverhit')
   if(b.spooky)this.haunt(b);else this.drop(b)
  }
  lose(b){if(b.spooky)this.haunt(b);else this.drop(b)}
@@ -442,7 +460,7 @@ class Board{
    if(b.mover&&b.visible){b.mover={...b.mover,type:-11,anchor:[b.x,b.y],at:[b.x,b.y],radius:100,radius2:100,time:20,phase:0,offset:0};b.ticks=0;b.canmove=true;b.run=10}
   }
   for(const b of this.parts.fever){b.on=b.visible=true;b.playTo(.5)}
-  this.sound('extremefever2');this.emit('extreme');this.emit('zoom')
+  this.sound('extremefever2');this.emit('extreme',{ultra:this.cleared&&!this.duel});this.emit('zoom')
  }
  // ---- after the shot ----------------------------------------------------
  endShot(){
@@ -450,36 +468,46 @@ class Board{
   if(this.has('Flippers'))this.flip(false)
   // once the board is won, the pegs nobody hit vanish too
   if(this.won)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
+  this.vanished=0
+  if(!this.fever&&this.hits&&(!this.duel||this.orangeHit)){this.text(pegsText(this.sum,0),330,150,'sum',{key:'sum'});this.text('0',330,170,'total',{key:'total'})}
   this.gap=this.hits?this.duel&&!this.orangeHit?25:50:1
  }
  clear(){ // hit pegs vanish in the order they were hit
   if(--this.gap>0)return
-  if(!this.pop()){this.state='tally';this.ticks=0;this.startTally();return}
+  const gone=this.pop()
+  if(gone&&!this.fever&&(!this.duel||this.orangeHit)&&this.vanished<this.hits){
+   this.vanished++;this.text(pegsText(this.sum,this.vanished),330,150,'sum',{key:'sum'});this.text(num(this.sum*this.vanished),330,170,'total',{key:'total'})
+  }
+  if(!gone){this.state='tally';this.ticks=0;this.startTally();return}
   this.gap=this.popGap()
  }
  startTally(){
   this.wait=this.duel?150:60;this.shown=0;this.pause=0
-  if(this.triple&&this.shotTotal&&(!this.duel||this.orangeHit)){this.add(this.shotTotal*2);this.text('Triple Score!',325,200,{big:true})}
+  if(this.triple&&this.shotTotal&&(!this.duel||this.orangeHit)){this.add(this.shotTotal*2);this.text('Triple Score!',325,120,'style')}
   const me=this.player
   if((this.duel||Number(this.o.penalty))&&!this.orangeHit&&!this.fever){
    const mod=Number(this.o.penalty)?Number(this.o.penalty)/100:-.25,base=this.o.bank?.[me]||0
    const cut=Math.floor(Math.abs(mod)*Math.max(0,this.score[me]+base)/5)*5*Math.sign(mod)
    this.shotTotal=this.styleTotal=0;this.score[me]+=cut
-   this.text('No Orange',325,190,{big:true,sub:cut?cut.toLocaleString('en-GB'):''});this.sound('penalty');this.penalised=cut
+   this.text('No Orange',330,150,'sum',{key:'sum'});this.text(cut?num(cut):Math.round(mod*100)+'%',330,170,'total',{key:'total'});this.sound('penalty');this.penalised=cut
    return
   }
   if(!this.hits&&!this.shotTotal&&!this.caught&&!this.duel&&!this.fever&&!this.o.noFreeballs){
    const r=this.int(100),back=this.o.sureMiss?.()||r<=(this.balls[me]<1?80:60)
-   if(back){this.balls[me]++;this.text('Total Miss - Free Ball!',325,280,{big:true,colour:'#7dff7d'});this.sound('freeball2')}
-   else{this.text('Total Miss!',325,280,{big:true});this.sound('miss')}
+   if(back){this.balls[me]++;this.text('Total Miss',325,260,'ball',{rise:0,life:150});this.text('Free Ball!',325,285,'ball',{rise:0,life:150});this.sound('freeball2')}
+   else{this.text('Total Miss',325,280,'ball',{rise:0,life:150});this.sound('miss')}
    return
   }
-  if(this.fever)this.text('0',325,190,{big:true,key:'count'})
-  else if(this.hits)this.text(this.shotTotal.toLocaleString('en-GB'),325,190,{big:true,sub:this.sum.toLocaleString('en-GB')+' x '+this.hits+(this.hits===1?' Peg':' Pegs')})
+  if(this.fever){this.emit('count');this.text('0',325,205,'total',{font:'warm',key:'total'})}
+  else if(this.hits){
+   this.text(pegsText(this.sum,this.hits),330,150,'sum',{key:'sum'});this.text(num(this.shotTotal),330,170,'total',{key:'total'})
+   if(this.styleTotal)this.text('+'+num(this.styleTotal)+' Style Points',330,200,'sum',{key:'styles',colour:'#88ff88'})
+  }
  }
  tally(){
   if(this.fever&&!this.counted()){this.wait=this.ticks+60;return}
   if(this.ticks<this.wait)return
+  this.emit('fly',{player:this.player})   // the totals go up to the score
   this.score[this.player]+=this.shotTotal+this.styleTotal;this.lastShot=this.shotTotal+this.styleTotal
   if(!this.won||this.o.noEndOnWin)this.count()   // on a win, the count of pegs left tells a full clear from a normal one
   const out=this.duel?this.balls.every(n=>n<1):this.balls[0]<1
@@ -494,12 +522,12 @@ class Board{
   if(d<=0){
    if(this.balls[this.player]<1)return true
    this.balls[this.player]--;this.shotTotal+=this.duel?5000:10000;this.shown=this.shotTotal;this.pause=10;this.sound('scorecounter')
-   this.text('+'+(this.duel?'5,000':'10,000'),325,240,{key:'ball'})
+   this.text('+'+(this.duel?'5,000':'10,000'),60,250-20*Math.min(14,this.balls[this.player]),'ball',{font:'small'})
   }else{
    this.shown=Math.min(this.shotTotal,this.shown+(d<=100?10:d<=1000?100:d<=10000?200:d<=100000?1000:5000));this.sound('scorecounter')
    if(this.shown===this.shotTotal&&this.balls[this.player]>0)this.pause=20
   }
-  this.text(this.shown.toLocaleString('en-GB'),325,190,{big:true,key:'count'})
+  this.text(num(this.shown),325,205,'total',{font:'warm',key:'total'})
   return false
  }
  // ---- CPU and Zen -------------------------------------------------------
@@ -517,7 +545,7 @@ class Board{
   // the game searches in one go at tick 130 and fires 50 ticks later without allowing for that wait
   if(this.ticks===2)z.search=new scope.NightsSearch(this,10,this.angle,128)
   if(z.search&&!z.search.done)z.search.step(this.ticks<126?6:500)
-  if(this.ticks===130){this.text(z.search.message,325,140);this.angle=W.clampAim(z.search.angle)}
+  if(this.ticks===130){this.text(z.search.message,325,140,'zen');this.angle=W.clampAim(z.search.angle)}
   if(this.ticks>=180){this.state='aim';this.fire(this.angle)}
  }
  cpuFlips(){

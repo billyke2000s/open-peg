@@ -34,6 +34,7 @@ The browser's binary level parser uses heuristics. Moving objects, brick geometr
 
 - `pak.py` reads the installed `main.pak` archives.
 - `nights_data.py` builds the Nights boards, artwork and music through the strict reader in `level_format.py`.
+- `nights_fonts.py` reads the Nights bitmap fonts for `nights_data.py`.
 - `build.py` extracts Deluxe and Extreme boards, artwork, sounds, and geometry inputs.
 - `catalog.py` extracts campaign order, characters, challenge configuration, and sounds.
 - `interface.py` extracts menu and interface images.

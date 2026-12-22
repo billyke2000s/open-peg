@@ -15,6 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 from level_format import read_level
+from nights_fonts import load
 from pak import read, root
 
 OUT = Path("Nights")
@@ -23,7 +24,7 @@ SKIP = ("at", "ref", "colors", "drawsort", "drawfloat")
 ART = {
     "game": "ballpeg brick ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
             "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
-            "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef",
+            "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
@@ -124,6 +125,12 @@ def main():
     for folder, names in ART.items():
         for name in names.split():
             picture(d, f"images/{folder}/{name}").save(OUT / "art" / (name + ".png"))
+    for name in ("feverstar_green", "feverstar_blue"):   # these two borrow the mask of the red one
+        star, mask = find(d, "images/game/" + name).convert("RGBA"), find(d, "images/game/feverstar_").convert("L")
+        star.putalpha(mask)
+        star.save(OUT / "art" / (name.replace("_", "-") + ".png"))
+    fonts = load(d, picture, OUT / "art")
+    (OUT / "fonts.js").write_text("window.nightsFonts=" + json.dumps(fonts, separators=(",", ":")), encoding="utf-8")
     for name, grid in GRID.items():
         picture(d, "images/ip/" + name, grid).save(OUT / "art" / ("ip-" + name + ".png"))
     for name in levels:
