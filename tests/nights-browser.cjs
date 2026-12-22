@@ -14,7 +14,8 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
  // run the rules without waiting for the clock
  const tools=()=>{muted=true;music.level(true)
   window.drive=(done,max=200000)=>{let n=0;while(!done()&&n++<max){view.tick();tick()}if(n>max)throw Error('did not finish: '+level.value+' '+board.state);return n}
-  window.shootAll=()=>drive(()=>{if(board.state==='aim'&&!board.o.cpu[board.player]){board.aim(-.4-Math.random()*2.3);board.fire()}return !!end},900000)}
+  // a ball can rest on a flipper until the player moves it, as in the original, so press now and then
+  window.shootAll=()=>drive(()=>{if(board.state==='shot'&&!board.o.cpu[board.player]&&board.ticks%150===0)board.flip(board.ticks%300===0);if(board.state==='aim'&&!board.o.cpu[board.player]){board.aim(-.4-Math.random()*2.3);board.fire()}return !!end},900000)}
  try{
   let p=await open()
   // a shot with the mouse, in real time, with music, then a replay that changes nothing

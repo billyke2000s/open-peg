@@ -3,7 +3,7 @@
 ;(function(scope){
 'use strict'
 const f=Math.fround, TAU=2*Math.PI, RAD=Math.PI/180
-const GRAVITY=f(.05), CAP=15, SKIN=.01, LAUNCH=4, BALL_RADIUS=6
+const GRAVITY=f(.05), CAP=15, SKIN=.01, LAUNCH=4, BALL_RADIUS=6, FIRE_RADIUS=11
 const BOUNCE={round:f(.9),edge:f(.82)}, ROLL={round:1,edge:f(1.4)}
 
 // ---- movers -------------------------------------------------------------
@@ -316,5 +316,5 @@ function inHole(b,h){
 const GUN={x:325,y:30,length:92}
 function muzzle(a){const c=Math.cos(a),s=Math.sin(a);return {x:f(GUN.x+GUN.length*c+s),y:f(GUN.y+c-GUN.length*s)}}
 function launch(a,speed=LAUNCH){const m=muzzle(a);return {x:m.x,y:m.y,vx:f(speed*Math.cos(a)),vy:f(-speed*Math.sin(a)),radius:BALL_RADIUS}}
-scope.NightsPhysics={GRAVITY,CAP,LAUNCH,BALL_RADIUS,GUN,mover,brick,edges,tick,collide,Body,World,inHole,muzzle,launch}
+scope.NightsPhysics={GRAVITY,CAP,LAUNCH,BALL_RADIUS,FIRE_RADIUS,GUN,mover,brick,edges,tick,collide,Body,World,inHole,muzzle,launch}
 })(globalThis)

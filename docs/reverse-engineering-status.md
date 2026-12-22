@@ -17,13 +17,13 @@
 | bass.dll | 92,216 bytes | Library by another company (sound or picture decoding). Not Peggle code, not decompiled. |
 | j2k-codec.dll | 94,208 bytes | Library by another company (sound or picture decoding). Not Peggle code, not decompiled. |
 
-The large number counts game functions only. Pictures, sound, music and text are not code, so there is nothing in them to decompile and they do not lower it. They are blue when the HTML version uses them ([engine-files.tsv](../Decompiled/Nights/engine-files.tsv)) and dark blue when it does not yet, for example menu, trophy room and credits files. Teal tiles are the 73 level files, which `level_format.py` reads to the last byte, and the file lists of the two PAK archives. Orange tiles are the 8 recorded shots in `trailer/`, in a format of the game's own that has not been read yet. Grey is the copy protection.
+The large number counts game functions only. Pictures, sound, music and text are not code, so there is nothing in them to decompile and they do not lower it. They are blue when the HTML version uses them ([engine-files.tsv](../Decompiled/Nights/engine-files.tsv)) and dark blue when it does not yet, for example menu, trophy room and credits files. Teal tiles are the 73 level files, which `level_format.py` reads to the last byte, and the file lists of the two PAK archives. The 8 recorded shots in `trailer/` are teal too: `replay_format.py` reads every byte of them ([replay-format.md](nights-spec/replay-format.md)). Grey is the copy protection.
 
 ### How much has been read
 
-Of 3,147 game functions, **2,003 have been read and described** (84% of the game code by size), 0 are partly read (0%), and 1,144 small helpers are sorted by an automatic rule (16%). Descriptions are in [notes.tsv](../Decompiled/Nights/notes.tsv). Another 9,274 functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.
+Of 3,147 game functions, **3,147 have been read and described** (100% of the game code by size), 0 are partly read, and 0 are only sorted by an automatic rule. Descriptions are in [notes.tsv](../Decompiled/Nights/notes.tsv). Another 9,274 functions belong to the PopCap framework, libraries, the C++ runtime and compiler clean-up code. Every function is listed in [function-map.tsv](../Decompiled/Nights/function-map.tsv); block borders and classes marked `near` are inferred from address order.
 
-Read means the pseudocode was read through once and summed up in a line or two. The names are ours, the summaries can be wrong, and most were not tested by running the code. What was tested is listed in [nights-spec](nights-spec/README.md). The automatic rule was checked on samples only.
+Read means the pseudocode was read through once and summed up in a line or two. The names are ours, the summaries can be wrong, and most were not tested by running the code. What was tested is listed in [nights-spec](nights-spec/README.md).
 
 ### Function output and warning queue
 
@@ -47,7 +47,7 @@ Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruc
 
 ### Behaviour spec and browser engine
 
-[nights-spec](nights-spec/README.md) cites 161 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
+[nights-spec](nights-spec/README.md) cites 167 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
 
 ## Whole-game 1:1 status
 

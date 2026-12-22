@@ -17,7 +17,7 @@
 
 ![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, showing how much game code has been read](docs/assets/reverse-engineering-status.svg)
 
-The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. **The large number is the share of the game's own functions that have been read.** Inside the EXE, green is game code read and described, pale green is small helpers only sorted by an automatic rule, and purple is library code. Teal marks level files the strict reader reads in full, and orange marks recorded shots in a format not read yet. Blue marks art, sound, music and text, which hold no code; dark blue ones are not in the HTML version yet. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile, and the [status report](docs/reverse-engineering-status.md) explains the counts and limits. None of this measures whole-game 1:1 completion.
+The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. **The large number is the share of the game's own functions that have been read.** Inside the EXE, green is game code read and described and purple is library code, which has not been read. Teal marks level files and recorded shots that the strict readers read in full. Blue marks art, sound, music and text, which hold no code; dark blue ones are not in the HTML version yet. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile, and the [status report](docs/reverse-engineering-status.md) explains the counts and limits. None of this measures whole-game 1:1 completion.
 
 ## Run the browser game
 
@@ -59,7 +59,7 @@ The decompiled text is analysis output, not original C++ source. Types, names, i
 | `Decompiled/index.html` | Searchable source explorer |
 | `docs/reverse-engineering-status.md` | Generated work-state counts and unmeasured areas |
 | `docs/nights-spec/` | Peggle Nights behaviour spec with addresses, evidence and open questions |
-| `level_format.py`, `tools/nights/` | Strict Nights level reader and isolated checks against the native functions |
+| `level_format.py`, `replay_format.py`, `tools/nights/` | Strict Nights readers for levels and recorded shots, and isolated checks against the native functions |
 | `AGENTS.md` | Repository-wide instructions for coding agents |
 
 ## Checks

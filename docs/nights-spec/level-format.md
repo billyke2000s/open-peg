@@ -36,6 +36,9 @@ Fields in order, when present: `rolly bouncy` f32, `unk4c solidcolor outlinecolo
 `imagedx imagedy imagerot` f32, `unkc8` u32, `id` text, `unk50` u32, `sound` u8, `logic` text,
 `maxbouncevel` f32, `subid` u32, `flipperflags` u8, then the peg record, then the mover reference.
 
+`unk4c` is the board clock, used in [replays](replay-format.md) and saves only; no level file has it. `ballstopreset` (the flippers) means that a
+touch restarts the stuck-ball count.
+
 | Kind | Object | Reader | Count in the 73 files |
 | ---: | --- | --- | ---: |
 | 1 | plain object | `0049ee90` | 0 |

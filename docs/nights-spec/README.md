@@ -10,6 +10,7 @@ image embedded in `PeggleNights.exe` with SHA-256
 | [physics.md](physics.md) | Tick, launch, gravity, contacts, bounces, movers, stuck balls |
 | [rules.md](rules.md) | Peg colours, bucket, scoring, free balls, style shots, Fever |
 | [modes.md](modes.md) | Powers, Duel, CPU opponents, challenges, unlocks |
+| [replay-format.md](replay-format.md) | Saved replays and the eight recorded shots, and what they show |
 | [screen.md](screen.md) | Where artwork is drawn, and how the music follows the board |
 | [browser-guesses.md](browser-guesses.md) | Every guess in the old browser version, the finding that replaced it, and the estimates that remain |
 
@@ -40,23 +41,25 @@ is never started and no Windows API runs.
 | CPU flipper timing (`compare_misc.mjs`) | 119,700 of 119,700 ticks |
 | Two balls meeting | 2,000 of 2,000 |
 | Magic Hat flight | 7,200 of 7,200 ticks |
+| **Shots recorded by the running game** (`compare_replays.mjs`): 8 files, 7 different shots, with flippers, a fireball, moving pegs and Fever bumpers | 4,945 of 5,030 ticks within 0.001 units, largest miss 0.063. 57 of the 85 misses come from one open question, in [replay-format.md](replay-format.md) |
 | Aim limit, multiplier, board unlocks, flipper swing, Lucky Spin wheel, Try Bonus (`check_rules.py`) | Match the spec |
 
 The mover, brick and ball rows use the reference model in `physics-model.mjs`. `compare_engine.mjs` repeats the brick and ball
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
-**Not compared with native code:** the order of a whole turn, Fever timing, a ball on a moving flipper, which pegs the hat reaches, CPU test shots that set off
+**Not compared with native code:** the order of a whole turn, Fever timing, which pegs the hat reaches, CPU test shots that set off
 Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, and everything on [screen.md](screen.md). They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no
-flippers. The rule and CPU runs use made-up contacts and made-up finished shots, handed to the game's own functions with sound, text and effects cut off; the running game may never produce some of them. Shock It to Me was not run, and Crazy Mad Skillz came up once. The power runs use peg colours drawn by the test, and peg positions at the start of the board. It has not been compared with a recording of the running game. Over a whole flight tiny rounding
+flippers. The rule and CPU runs use made-up contacts and made-up finished shots, handed to the game's own functions with sound, text and effects cut off; the running game may never produce some of them. Shock It to Me was not run, and Crazy Mad Skillz came up once. The power runs use peg colours drawn by the test, and peg positions at the start of the board. Only the eight recorded shots come from the running game. Over a whole flight tiny rounding
 differences grow, so a model that matches each tick can still end elsewhere: 204 of 488 flights stayed
 within 1 unit from launch to exit.
 
 ```powershell
 pip install unicorn pefile
 python level_format.py
+python replay_format.py
 python tools/nights/compare_levels.py
 python tools/nights/record_shots.py C:\temp\peggle     # must be outside this repository
 node tools/nights/compare_physics.mjs C:\temp\peggle

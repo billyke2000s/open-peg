@@ -22,7 +22,7 @@ class Search{
  }
  add(a,delay=0,own=false){
   const A=W.clampAim(a),b=P.launch(A,P.LAUNCH*this.board.o.speed),o=this.board
-  Object.assign(b,{fire:o.has('Fireball'),bolt:o.has('ChainLightning')})
+  Object.assign(b,{fire:o.has('Fireball'),bolt:o.has('ChainLightning')});if(b.fire)b.radius=P.FIRE_RADIUS
   this.shots.push({angle:A,delay,own,balls:[b],seen:new Set(),first:[],contact:-1,orangeAt:-1,portal:-1,moving:false,left:o.left,sum:0,total:0,n:0,oranges:0,caught:false})
  }
  int(n){return this.board.int(n)}

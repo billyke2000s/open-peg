@@ -12,11 +12,11 @@ Masters and their powers come from `characters.cfg` (Confirmed). "Turns" is what
 | Multiball (Jimmy) | now | New ball at the green peg with velocity (±0.75, -3.5), going to the side away from the first ball. If the first ball wears the Magic Hat, so does the new one | Likely, `0046c400` |
 | Pyramid (Kat Tut) | 5 | Ramps from `_base.dat` beside the bucket; bucket travel narrows to 200 | Likely |
 | Space Blast (Splork) | now | Hits every peg whose centre is within **100** of the green peg | Confirmed (run), `0046c610` |
-| Flippers (Claude) | 3 | The two flipper polys, turning 30 degrees; bucket travel narrows to 130. Pressing plays 15 ticks from 0 to 60 degrees and holds; releasing plays 15 ticks back. Pressing on the way down turns it round from where it is | Shapes and swing Confirmed (run); the turn-round Likely, `00472060` |
+| Flippers (Claude) | 3 | The two flipper polys, turning 30 degrees; bucket travel narrows to 130. Pressing plays 15 ticks from 0 to 60 degrees and holds; releasing plays 15 ticks back. Pressing on the way down turns it round from where it is | Shapes and swing Confirmed (run and recorded shot); the turn-round Likely, `00472060` |
 | Spooky Ball (Renfield) | 1 | On falling out, the ball returns at the same x and y = 10 with its speed capped at 3. If a simulated drop would hit nothing it adds a random sideways push, trying three times. The bucket is covered, as it is with Fireball | Likely, `00472cb0` |
 | Flower Power (Tula) | now | Hits 20% of the remaining orange pegs, rounded up, at least 2 when 2 or more remain, **nearest to the green peg first** | Confirmed with 25 oranges (run); smaller counts Likely, `0046c9c0` |
 | Lucky Spin (Warren) | now | Spins a wheel. See below | Odds Confirmed (run) |
-| Fireball (Lord Cinderbottom) | next shot | Passes through pegs, which **vanish as they are hit**. Still bounces off walls | Likely, `00492cd0`, `00470340` |
+| Fireball (Lord Cinderbottom) | next shot | The ball's radius grows to **11**. It passes through pegs, which **vanish as they are hit**, and still bounces off walls | Radius and walls Confirmed (recorded shot); the rest Likely, `00492cd0`, `00470340` |
 | Zen Ball (Master Hu) | next shot | Plays 241 test shots and uses the best. See below | Likely |
 | Electrobolt (Marina) | next shot | The first peg hit sends a bolt towards the bucket. See below | Confirmed (run) |
 

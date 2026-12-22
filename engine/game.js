@@ -133,7 +133,7 @@ class Board{
   if(this.has('ZenBall')&&!this.zen){this.state='zen';this.ticks=0;this.zen={};this.text('Divining Best Shot...',325,140,'zen');this.sound('powerup_zen3');return true}
   this.balls[this.player]--;this.shotsFired=(this.shotsFired||0)+1
   const b=P.launch(this.angle,P.LAUNCH*this.o.speed)
-  Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')})
+  Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')});if(b.fire)b.radius=P.FIRE_RADIUS
   this.dress(b);if(this.hat)this.addHat(b)
   this.balllist=[b];this.state='shot';this.ticks=0;this.shotStart=this.left
   this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire',{x:b.x,y:b.y})
@@ -231,6 +231,7 @@ class Board{
  }
  // hit pegs then vanish one after another while the ball stays in play; with none left the balls are taken away
  unstick(){
+  if(this.fading?.length)this.fading=this.fading.filter(x=>--x[1]||(x[0].on=false)) // a popped peg stays solid for 4 more ticks
   if(this.freeing){if(--this.freeing===0)this.freeOne();return}
   if(!this.balllist.length||!this.stuckNow&&!this.balllist.every(b=>b.still>=50))return
   this.stuckNow=false;for(const b of this.balllist)b.still=0
@@ -240,13 +241,13 @@ class Board{
   this.pop();this.stuck=Math.min(this.stuck,500);for(const b of this.balllist)b.still=0
   this.freeing=this.hitQueue.length?this.popGap():0
  }
- pop(){const o=this.hitQueue.shift();if(o&&(o.on||o.visible)){o.on=o.visible=false;this.emit('pop',{x:o.x,y:o.y});this.sound('pegpop',.9+Math.random()*.2,.5)}return o}
+ pop(){const o=this.hitQueue.shift();if(o&&(o.on||o.visible)){o.visible=false;if(this.state==='shot'&&o.on)(this.fading||=[]).push([o,4]);else o.on=false;this.emit('pop',{x:o.x,y:o.y});this.sound('pegpop',.9+Math.random()*.2,.5)}return o}
  popGap(){return Math.max(1,Math.min(5,8-Math.floor(this.hitQueue.length/10)))}
  touch(b,o,hat=false){
   if(o.data.logic==='movetoggle'&&!hat)o.canmove=!o.canmove
   if(o.peg){this.hit(b,o,false,hat);return}
   switch(o.id){
-  case 'flipper':if(!b.flip){b.flip=true;this.sound('flipperbounce')}if(this.stuck>500)this.stuck=500;return
+  case 'flipper':b.still=0;if(!b.flip){b.flip=true;this.sound('flipperbounce')}if(this.stuck>500)this.stuck=500;return
   case 'wall':if(!b.wallAt)b.wallAt=this.ticks;return
   case 'freeballcover':
    if(b.fire&&!b.coverHit){b.coverHit=true;if(!this.o.covered)for(const c of this.parts.cover)c.on=c.visible=false}
@@ -416,7 +417,7 @@ class Board{
   const s=Math.hypot(b.vx,b.vy);if(s>3){b.vx=Math.fround(b.vx*3/s);b.vy=Math.fround(b.vy*3/s)}
   let vx=b.vx
   for(let i=0;i<3;i++){
-   const w=this.world.clone(),q={x:b.x,y:10,vx,vy:b.vy,radius:6,fire:b.fire};let found=false
+   const w=this.world.clone(),q={x:b.x,y:10,vx,vy:b.vy,radius:b.radius,fire:b.fire};let found=false
    for(let n=0;n<(i?350:400)&&q.y<580&&!found;n++){w.move();P.tick(q,w.solid,o=>{if(o.peg&&!o.peg.hit)found=true})}
    b.vx=Math.fround(vx);if(found)break
    vx+=1-this.int(2000)/1000
@@ -464,6 +465,8 @@ class Board{
  }
  // ---- after the shot ----------------------------------------------------
  endShot(){
+  for(const [o] of this.fading||[])o.on=false
+  this.fading=[]
   this.slow=null;this.state='clear';this.ticks=0
   if(this.has('Flippers'))this.flip(false)
   // once the board is won, the pegs nobody hit vanish too

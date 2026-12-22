@@ -113,7 +113,7 @@ reset.onclick=()=>{if(mode==='Adventure'&&!end&&board.state!=='over'&&board.scor
 function preview(){
  if(!mine()||playback!==null)return null
  const guide=board.has('Guide'),bodies=board.world.solid,g=NightsPhysics.GRAVITY*board.o.gravity,path=[]
- const b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),{fire:board.has('Fireball')})
+ const b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),board.has('Fireball')?{fire:true,radius:NightsPhysics.FIRE_RADIUS}:{})
  let at=-1,turn=0,more=guide?140:1
  for(let i=0;i<200&&b.y<540&&more>0;i++){
   const was=[b.vx,b.vy];let hits=0;NightsPhysics.tick(b,bodies,o=>{hits++;if(o.mover&&o.canmove)more=Math.min(more,5)},g);path.push([b.x,b.y])

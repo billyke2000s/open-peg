@@ -105,6 +105,11 @@ test('the button fires 8 ticks later; the pegs left over vanish after a win',()=
  for(const o of b.world.pegs.filter(p=>p.peg.colour===2))b.hit(b.balllist[0],o,true)
  assert.ok(b.won);b.balllist=[];run(b,()=>b.state==='over');assert.ok(b.world.pegs.every(p=>!p.on));assert.equal(b.cleared,false)
 })
+test('a fireball is bigger, and a peg popped in mid-shot stays solid for 4 ticks',()=>{
+ const b=make(grid(),{master:'Fireball'});b.powers??={};const has=b.has.bind(b);b.has=n=>n==='Fireball'||has(n);b.fire(-1.5);assert.equal(b.balllist[0].radius,11)
+ const c=make();c.fire(-1.5);assert.equal(c.balllist[0].radius,6);const o=c.world.pegs[0];c.hitQueue.push(o);c.freeOne()
+ for(let i=0;i<3;i++)c.unstick();assert.ok(o.on);c.unstick();assert.equal(o.on,false)
+})
 test('hidden help: only with few balls left, and only by tiny steps',()=>{
  assert.deepEqual([[0,0],[0,4],[2,4],[3,4],[4,4],[3,5],[5,30]].map(a=>R.helpBalls(...a)),[6,0,1,2,3,1,3])
  const b=make(grid(),{help:n=>n<=6,helpSteps:3,balls:6});b.aim(-1.5);const a=b.angle;b.shoot()

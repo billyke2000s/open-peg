@@ -172,7 +172,7 @@ main.pak/images/levels/Firering2_.gif	41303	media or text, nothing to decompile;
 main.pak/images/upsell/GLOWFUN_.gif	40740	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/AwardFanfareV2.ogg	40561	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/upsell/upsell1.jp2	40387	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/trailer/trailer4.dat	39627	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/trailer4.dat	39627	recorded shots, every byte read by replay_format.py	read
 main.pak/images/game/pulse2_powerup.jpg	39478	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/extraball3.ogg	39412	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/loading/nightbg.jpg	39323	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -244,8 +244,8 @@ main.pak/images/loading/SunHead.jpg	25404	media or text, nothing to decompile; n
 main.pak/images/credits/creditlogo.png	24965	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/sounds/coin_spin.ogg	24623	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/ClaudeAltportrait.jpg	24072	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/trailer/trailer1.dat	24011	recorded shots in the game's own format, not read yet	not read yet
-main.pak/trailer/trailer2.dat	23767	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/trailer1.dat	24011	recorded shots, every byte read by replay_format.py	read
+main.pak/trailer/trailer2.dat	23767	recorded shots, every byte read by replay_format.py	read
 main.pak/sounds/coin_freeball_denied.ogg	23761	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/Firering1.jp2	23351	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/game/cointails.jp2	23177	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -257,7 +257,7 @@ main.pak/characters/SplorkAltportrait.jpg	22833	media or text, nothing to decomp
 main.pak/images/game/smoke_.gif	22831	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/characters/MasterHuAltportrait.jpg	22759	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/TL2.jp2	22697	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/trailer/trailer3.dat	22509	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/trailer3.dat	22509	recorded shots, every byte read by replay_format.py	read
 main.pak/fonts/NeoSansMedium12.txt	22277	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/splork3mask.jp2	22252	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/images/ip/TR2.jp2	22230	media or text, nothing to decompile; used by the HTML version	nothing to decompile
@@ -373,7 +373,7 @@ main.pak/images/credits/bjorn.png	17532	media or text, nothing to decompile; not
 main.pak/images/mainmenu/trophy_crown_menu_gold.png	17487	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/credits/ace.png	17461	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/trophy/ClaudePic.png	17405	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/trailer/trailerFever1.dat	17295	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/trailerFever1.dat	17295	recorded shots, every byte read by replay_format.py	read
 main.pak/images/game/flametrail_.gif	17249	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/ip/TL1.jp2	17240	media or text, nothing to decompile; used by the HTML version	nothing to decompile
 main.pak/sounds/peghit_plus4b.ogg	17224	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -441,7 +441,7 @@ main.pak/images/adventure/Adventure_.gif	12960	media or text, nothing to decompi
 main.pak/images/mainmenu/sad.jp2	12891	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/mainmenu/CertificateOK.jp2	12870	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/images/decals/holidaydecal.jpg	12817	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
-main.pak/trailer/trailerFever3.dat	12759	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/trailerFever3.dat	12759	recorded shots, every byte read by replay_format.py	read
 main.pak/characters/Feature_Jimi.jp2	12710	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 levelpacks/z_spring.pak/levels/cached_thumbnails/pinwheels.jp2	12603	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/fonts/Overload24.txt	12557	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
@@ -459,8 +459,8 @@ main.pak/images/trophy/spotlight.jpg	12183	media or text, nothing to decompile; 
 main.pak/fonts/Button12.txt	12165	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/fonts/newlevels.txt	12165	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/m2_2.png	12116	media or text, nothing to decompile; used by the HTML version	nothing to decompile
-main.pak/trailer/TrailerFever.dat	12105	recorded shots in the game's own format, not read yet	not read yet
-main.pak/trailer/trailerFever2.dat	12105	recorded shots in the game's own format, not read yet	not read yet
+main.pak/trailer/TrailerFever.dat	12105	recorded shots, every byte read by replay_format.py	read
+main.pak/trailer/trailerFever2.dat	12105	recorded shots, every byte read by replay_format.py	read
 levelpacks/z_spring.pak/levels/cached_thumbnails/level15web.jp2	12080	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/dialog/Connector.jpg	12024	media or text, nothing to decompile; not in the HTML version yet	nothing to decompile
 main.pak/images/levels/dice2.png	11991	media or text, nothing to decompile; used by the HTML version	nothing to decompile

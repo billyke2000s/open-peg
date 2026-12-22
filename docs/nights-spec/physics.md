@@ -67,7 +67,7 @@ Walls, ceiling and bucket have `bouncy` 0.75. The side walls have `rolly` 0.0000
 
 A moving object's speed is how far its mover travelled this tick. Of two objects sharing a mover, only the first has a speed.
 
-Confirmed by the ball test, except flippers and `maxbouncevel`, which are Likely.
+Confirmed by the ball test. Flippers, a fireball and the Fever bumpers are Confirmed by [recorded shots](replay-format.md); `maxbouncevel` on its own is Likely.
 
 **Balls against balls** (`00492ab0`): equal masses, touching at 11.99 units. 0.95 of the speed between them along the line is swapped, even when they are already moving apart. Each ball then backs off half the overlap. Confirmed (run).
 
@@ -75,7 +75,7 @@ Confirmed by the ball test, except flippers and `maxbouncevel`, which are Likely
 
 - A hit peg stays solid. Likely (`004701b0`, `004937f0`).
 - `crumble` pegs switch off about 97 ticks after their third touch. Likely (`0049e980`). 600 pegs have this flag.
-- **Stuck ball** (`00493950`, `004729f0`): the ball counts ticks and records its position every 10. Moving 2 units or more from a recorded position resets the count, and creeping 0.2 units or more takes 5 off it, once in a row. When every ball reaches 50, the pegs hit so far vanish in order, 1 to 5 ticks apart as at the end of a shot, while the balls stay in play. If no peg was hit, the balls are removed (`0040adb0`). A second counter does the same after 1,500 ticks of a shot, then every further 1,000. Hitting a new peg pulls that counter back to 1,000, a flipper touch to 500. Likely (`00475060`, `00471ca0`, `004701b0`).
+- **Stuck ball** (`00493950`, `004729f0`): the ball counts ticks and records its position every 10. Moving 2 units or more from a recorded position resets the count, and creeping 0.2 units or more takes 5 off it, once in a row. When every ball reaches 50, the pegs hit so far vanish in order, 1 to 5 ticks apart as at the end of a shot, while the balls stay in play. A popped peg stays solid for 4 more ticks. Touching a flipper restarts the count. If no peg was hit, the balls are removed (`0040adb0`). A second counter does the same after 1,500 ticks of a shot, then every further 1,000. Hitting a new peg pulls that counter back to 1,000, a flipper touch to 500. Likely (`00475060`, `00471ca0`, `004701b0`).
 
 ## Portals
 

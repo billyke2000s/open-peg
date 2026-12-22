@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1120" viewBox="0 0 1240 1120" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights reverse-engineering treemap</title>
-<desc id="desc">WizTree-style treemap of installed Peggle Nights files and 1,261 entries inside its PAK archives. Rectangle area follows bytes. The large number counts game functions only. The executable tile is split by code size into game code read, sorted by a rule, not read, and library code. Level files are teal, recorded shots are orange, art, sound, music and text are blue because they hold no code, and copy protection is dark.</desc>
+<desc id="desc">WizTree-style treemap of installed Peggle Nights files and 1,261 entries inside its PAK archives. Rectangle area follows bytes. The large number counts game functions only. The executable tile is split by code size into game code read, sorted by a rule, not read, and library code. Level files are teal, recorded shots are teal too, art, sound, music and text are blue because they hold no code, and copy protection is dark.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="1120" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · WHAT IS IN THE GAME</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">82 installed files · 1,261 packed entries · 31,385,190 bytes · tile area follows file size</text>
-<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">64%</text>
-<text x="1040" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">of the game code has been read</text>
-<text x="1040" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">2,003 of 3,147 functions · 1,144 only sorted by a rule</text>
-<text x="1040" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">pictures, sound and music are not code and are not counted</text>
+<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">100%</text>
+<text x="1005" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">of Peggle&#8217;s own code has been read once</text>
+<text x="1005" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">3,147 of 3,147 functions · library code is not counted</text>
+<text x="1005" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">read is not the same as rebuilt: the HTML version is not finished</text>
 <rect x="32.00" y="100.00" width="33.56" height="44.28" fill="#40598f" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/12-3dragon.jp2 · 68,464 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="66.56" y="100.00" width="20.94" height="44.28" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/splork3mask_.gif · 43,467 bytes · media or text, nothing to decompile; used by the HTML version</title></rect>
 <rect x="32.00" y="145.28" width="55.51" height="15.87" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/Firering1_.gif · 41,705 bytes · media or text, nothing to decompile; used by the HTML version</title></rect>
@@ -1210,14 +1210,14 @@
 <rect x="698.95" y="671.17" width="2.79" height="2.38" fill="#40598f" stroke="#171124" stroke-width="1"><title>main.pak/fonts/OverloadMono12.gif · 561 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="698.95" y="674.55" width="2.79" height="1.89" fill="#40598f" stroke="#171124" stroke-width="1"><title>main.pak/fonts/mini7condensed5bold_layer0_.gif · 480 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="698.95" y="677.44" width="2.79" height="1.73" fill="#40598f" stroke="#171124" stroke-width="1"><title>main.pak/fonts/mini7condensed5_layer0_.gif · 453 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
-<rect x="511.77" y="680.17" width="29.37" height="28.83" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer4.dat · 39,627 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="542.14" y="680.17" width="17.40" height="28.83" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer1.dat · 24,011 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="560.54" y="680.17" width="17.21" height="28.83" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer2.dat · 23,767 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="578.75" y="680.17" width="16.25" height="28.83" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer3.dat · 22,509 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="596.00" y="680.17" width="12.25" height="28.83" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever1.dat · 17,295 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="609.26" y="680.17" width="13.54" height="19.06" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever3.dat · 12,759 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="623.79" y="680.17" width="12.79" height="19.06" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/TrailerFever.dat · 12,105 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
-<rect x="609.26" y="700.23" width="27.33" height="8.77" fill="#ff9f43" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever2.dat · 12,105 bytes · recorded shots in the game&#x27;s own format, not read yet</title></rect>
+<rect x="511.77" y="680.17" width="29.37" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer4.dat · 39,627 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="542.14" y="680.17" width="17.40" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer1.dat · 24,011 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="560.54" y="680.17" width="17.21" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer2.dat · 23,767 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="578.75" y="680.17" width="16.25" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailer3.dat · 22,509 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="596.00" y="680.17" width="12.25" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever1.dat · 17,295 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="609.26" y="680.17" width="13.54" height="19.06" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever3.dat · 12,759 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="623.79" y="680.17" width="12.79" height="19.06" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/TrailerFever.dat · 12,105 bytes · recorded shots, every byte read by replay_format.py</title></rect>
+<rect x="609.26" y="700.23" width="27.33" height="8.77" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/trailer/trailerFever2.dat · 12,105 bytes · recorded shots, every byte read by replay_format.py</title></rect>
 <rect x="637.59" y="680.17" width="35.65" height="28.83" fill="#36c5c9" stroke="#171124" stroke-width="1"><title>main.pak/[archive index] · 47,826 bytes · file list of the PAK archive, read by the loader</title></rect>
 <rect x="674.24" y="680.17" width="27.50" height="28.83" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/properties/resources.xml · 37,190 bytes · media or text, nothing to decompile; used by the HTML version</title></rect>
 <rect x="702.74" y="100.00" width="93.71" height="160.35" fill="#40598f" stroke="#171124" stroke-width="1"><title>music/progress.ogg · 668,585 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
@@ -1252,12 +1252,12 @@
 <rect x="1137.00" y="328.47" width="70.00" height="60.92" fill="#40598f" stroke="#171124" stroke-width="1"><title>music/opening.ogg · 192,342 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <text x="1142.00" y="342.47" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">opening.o…</text>
 <rect x="702.74" y="390.40" width="504.26" height="237.80" fill="#211832" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · 5,278,776 bytes · 12,421/12,421 detected functions exported · 0 detected export failures · analysis image hash matches installed executable</title></rect>
-<rect x="704.74" y="392.40" width="151.57" height="234.80" fill="#43bd84"><title>2,003 game functions read</title></rect>
-<rect x="856.31" y="392.40" width="28.16" height="234.80" fill="#a6d98f"><title>0 game functions partly read, 1,144 sorted by pattern</title></rect>
+<rect x="704.74" y="392.40" width="179.73" height="234.80" fill="#43bd84"><title>3,147 game functions read</title></rect>
+<rect x="884.47" y="392.40" width="0.00" height="234.80" fill="#a6d98f"><title>0 game functions partly read, 0 sorted by pattern</title></rect>
 <rect x="884.47" y="392.40" width="0.00" height="234.80" fill="#ffc45c"><title>0 game functions not read yet</title></rect>
 <rect x="884.47" y="392.40" width="321.53" height="234.80" fill="#8a6fb0"><title>9,274 framework, library, runtime and compiler functions, not read</title></rect>
 <text x="711.74" y="410.40" fill="#211832" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>
-<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">2,003 of 3,147 game functions read</text>
+<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">3,147 of 3,147 game functions read</text>
 <rect x="702.74" y="629.19" width="14.60" height="19.87" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/level10web.jp2 · 14,246 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="718.34" y="629.19" width="14.48" height="19.87" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/tri.jp2 · 14,141 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="702.74" y="650.07" width="30.08" height="9.38" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/PvZ01.jp2 · 14,114 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
@@ -1383,23 +1383,21 @@
 <text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME CODE</text>
 <text x="350" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME FILES</text>
 <rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 2,003 functions read</text>
+<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 3,147 functions read</text>
 <rect x="44" y="779" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · 1,144 only sorted by a rule, still to read</text>
+<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · 0 only sorted by a rule</text>
 <rect x="44" y="803" width="14" height="14" rx="2" fill="#ffc45c"/>
 <text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 0 not looked at</text>
 <rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>
 <text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · 9,274 library functions, not read</text>
 <rect x="350" y="755" width="14" height="14" rx="2" fill="#36c5c9"/>
-<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · 73 levels and the 2 archive lists, all read</text>
+<text x="372" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Teal · 73 levels, 8 recorded shots, 2 file lists: all read</text>
 <rect x="350" y="779" width="14" height="14" rx="2" fill="#5b8df0"/>
 <text x="372" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Blue · 343 art, sound, music, text: in the HTML</text>
 <rect x="350" y="803" width="14" height="14" rx="2" fill="#40598f"/>
 <text x="372" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Dark blue · 858 the same, not in the HTML yet</text>
-<rect x="350" y="827" width="14" height="14" rx="2" fill="#ff9f43"/>
-<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Orange · 8 recorded shots, not read yet</text>
-<rect x="350" y="851" width="14" height="14" rx="2" fill="#4a4666"/>
-<text x="372" y="863" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Grey · copy protection, left out on purpose</text>
+<rect x="350" y="827" width="14" height="14" rx="2" fill="#4a4666"/>
+<text x="372" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Grey · copy protection, left out on purpose</text>
 <path d="M660 738V1024" stroke="#514469"/>
 <text x="690" y="739" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="700">RAW GHIDRA EXPORT, NOT UNDERSTANDING</text>
 <text x="690" y="771" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">12,421 Ghidra outputs / 12,421 functions detected · 0 detected failures</text>
@@ -1409,7 +1407,7 @@
 <text x="690" y="833" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="11">9,673 no-warning outputs</text>
 <text x="1160" y="833" fill="#ffc45c" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">2,748 warning-flagged outputs</text>
 <text x="690" y="869" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">BEHAVIOUR WORK</text>
-<text x="690" y="892" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,003 of 3,147 game functions read once · 1,144 sorted by a rule</text>
+<text x="690" y="892" fill="#70dfbd" font-family="Segoe UI,Arial,sans-serif" font-size="12">Shots recorded by the real game · 4,945 / 5,030 ball ticks match the HTML engine</text>
 <text x="690" y="912" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Ball, one tick at a time · 334,327 / 334,526 match the native code</text>
 <text x="690" y="932" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Space Blast, Flower Power, Electrobolt · 1,097 / 1,098 runs match</text>
 <text x="690" y="952" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">Scoring and style shots · 22,408 / 22,408 match</text>
