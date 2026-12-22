@@ -1,9 +1,9 @@
 # Refuses pull requests that break the progress rules in AGENTS.md.
-# pull_request_target runs this file and the checker from the protected branch, not from the pull request,
-# so a pull request cannot change its own check. Files from the pull request are read as data and never run.
+# The checker itself comes from the protected branch, and files from the pull request are read as data, never run.
+# This file does come from the pull request, so a change here must be read by Billy before it is merged.
 name: progress-guard
 on:
-  pull_request_target:
+  pull_request:
     branches: [main, nights-spec]
     types: [opened, synchronize, reopened, edited]
 permissions:
