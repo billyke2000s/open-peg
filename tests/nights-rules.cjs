@@ -161,3 +161,26 @@ test('a peg hit after another ball fell in a Fever hole keeps the points of the 
  const b=make();b.fire(-1.5);const [p,q]=b.world.pegs.filter(p=>p.peg.colour===1),ball=b.balllist[0]
  b.hit(ball,p);const one=b.shotTotal;b.shotTotal+=100000;b.hit(ball,q);assert.equal(b.shotTotal,100000+4*one)
 })
+// ---- effects (engine/effects.js); tools/nights/compare_effects.mjs compares them with the original ----
+require('../engine/effects.js')
+const {Effects,Pen}=globalThis.NightsEffects
+function sparks(){
+ let n=0;const w={rand:()=>(n=Math.imul(n,1103515245)+12345&0x7fffffff)>>>3,share:()=>.5,balls:[],gun:{x:325,y:512},frame:1,wide:650,high:560,left:75,top:40,jimmy:[118,129],letter:{w:110,h:79,solid:()=>true},shook:0,shake(v){this.shook=v},sounds:[],sound(v){this.sounds.push(v)},told(){},done(){return null}}
+ w.rand15=()=>w.rand()&32767;return new Effects(w)
+}
+const count=s=>s.layers.map(l=>l.length)
+test('each event starts as many effects as the original, on the same layers',()=>{
+ const n=f=>{const s=sparks();f(s);return count(s)}
+ assert.deepEqual(n(s=>s.burst(300,200,true)),[0,230,0,0,0]);assert.deepEqual(n(s=>s.burst(300,200,false)),[0,40,0,0,0])
+ assert.deepEqual(n(s=>s.dirt(300,60,-1.5)),[0,0,0,75,35]);assert.deepEqual(n(s=>s.blast(300,200)),[1,103,0,0,0])
+ assert.deepEqual(n(s=>s.words(325,50,true,10)),[0,0,0,0,17]);assert.deepEqual(n(s=>s.petals(300,200)),[0,35,0,0,0])
+})
+test('effects end by themselves and only draw while they are on',()=>{
+ const s=sparks();s.burst(300,200,true);s.blast(300,200);let calls=0
+ const pen=new Pen(new Proxy({},{get:()=>()=>{calls++}}),()=>[24,24]);s.draw(pen,0);assert.ok(calls>200)
+ for(let i=0;i<120;i++)s.tick(false);assert.deepEqual(count(s),[0,0,0,0,0])
+})
+test('the words of Fever land with a shake, a whistle and a whoosh',()=>{
+ const s=sparks();s.words(325,50,true,0);for(let i=0;i<40;i++)s.tick(false)
+ assert.equal(s.w.shook,10);assert.ok(s.w.sounds.includes('WHISTLE')&&s.w.sounds.includes('FEVERHIT'))
+})

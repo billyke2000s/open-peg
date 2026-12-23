@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights: how much of the original game code is rebuilt in the HTML version</title>
-<desc id="desc">11.9% of the needed code by size is rebuilt, 46.9% is partly rebuilt and 41.2% is not. Each tile is one function and its area follows its code size.</desc>
+<desc id="desc">17.5% of the needed code by size is rebuilt, 41.3% is partly rebuilt and 41.2% is not. Each tile is one function and its area follows its code size.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="960" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REBUILT IN HTML</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">each tile is one function of the original game · tile area follows code size · hover for its name</text>
-<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">11.9%</text>
+<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">17.5%</text>
 <text x="1206" y="84" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">fully rebuilt</text>
-<rect x="44.00" y="100" width="138.15" height="30" fill="#43bd84"><title>242 functions rebuilt</title></rect>
-<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">11.9% </text>
-<rect x="182.15" y="100" width="544.56" height="30" fill="#a6d98f"><title>867 functions partly rebuilt</title></rect>
-<text x="191.15" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">46.9% partly rebuilt</text>
-<rect x="726.71" y="100" width="479.29" height="30" fill="#ffc45c"><title>1,077 functions not rebuilt</title></rect>
-<text x="735.71" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">41.2% not rebuilt</text>
+<rect x="44.00" y="100" width="202.99" height="30" fill="#43bd84"><title>341 functions rebuilt</title></rect>
+<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">17.5% rebuilt</text>
+<rect x="246.99" y="100" width="480.33" height="30" fill="#a6d98f"><title>772 functions partly rebuilt</title></rect>
+<text x="255.99" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">41.3% partly rebuilt</text>
+<rect x="727.32" y="100" width="478.68" height="30" fill="#ffc45c"><title>1,073 functions not rebuilt</title></rect>
+<text x="736.32" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">41.2% not rebuilt</text>
 <rect x="44.0" y="146.0" width="366.5" height="297.1" fill="#171124"/>
 <text x="48.0" y="156.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">No class known</text>
 <rect x="45.0" y="160.0" width="56.7" height="40.3" fill="#a6d98f"><title>00430380 AskContinueGame: partly rebuilt</title></rect>
@@ -112,7 +112,7 @@
 <rect x="205.3" y="350.4" width="21.5" height="11.0" fill="#ffc45c"><title>0047ec80 no name: not rebuilt</title></rect>
 <rect x="205.3" y="361.9" width="21.5" height="10.9" fill="#ffc45c"><title>0048fd70 no name: not rebuilt</title></rect>
 <rect x="136.8" y="373.4" width="12.8" height="18.1" fill="#43bd84"><title>00428100 StyleShotPointsTable: rebuilt</title></rect>
-<rect x="150.3" y="373.4" width="12.8" height="18.1" fill="#ffc45c"><title>00428ac0 DrawCircleCrop: not rebuilt</title></rect>
+<rect x="150.3" y="373.4" width="12.8" height="18.1" fill="#43bd84"><title>00428ac0 DrawCircleCrop: rebuilt</title></rect>
 <rect x="136.8" y="392.1" width="12.8" height="18.1" fill="#a6d98f"><title>0042e420 StartArcade: partly rebuilt</title></rect>
 <rect x="150.3" y="392.1" width="12.8" height="18.1" fill="#a6d98f"><title>0042f640 ShowStory: partly rebuilt</title></rect>
 <rect x="163.7" y="373.4" width="19.6" height="11.8" fill="#a6d98f"><title>00431dd0 ShowNewUser: partly rebuilt</title></rect>
@@ -513,7 +513,7 @@
 <rect x="379.7" y="356.5" width="8.0" height="4.6" fill="#ffc45c"><title>00402330 MoveWide: not rebuilt</title></rect>
 <rect x="379.7" y="361.7" width="8.0" height="4.6" fill="#ffc45c"><title>004032a0 no name: not rebuilt</title></rect>
 <rect x="379.7" y="366.8" width="8.0" height="4.6" fill="#ffc45c"><title>0041a3b0 SyncScoreLine: not rebuilt</title></rect>
-<rect x="388.3" y="336.6" width="7.3" height="5.0" fill="#ffc45c"><title>00428090 RandomShare: not rebuilt</title></rect>
+<rect x="388.3" y="336.6" width="7.3" height="5.0" fill="#43bd84"><title>00428090 RandomShare: rebuilt</title></rect>
 <rect x="388.3" y="342.2" width="7.3" height="5.0" fill="#43bd84"><title>00433f10 CurveChar: rebuilt</title></rect>
 <rect x="396.1" y="336.6" width="3.3" height="10.7" fill="#ffc45c"><title>0043d010 no name: not rebuilt</title></rect>
 <rect x="388.3" y="347.8" width="5.3" height="6.9" fill="#ffc45c"><title>0043d0d0 no name: not rebuilt</title></rect>
@@ -635,7 +635,7 @@
 <rect x="376.6" y="394.6" width="6.3" height="3.7" fill="#ffc45c"><title>00448a10 no name: not rebuilt</title></rect>
 <rect x="383.5" y="390.4" width="2.9" height="7.9" fill="#43bd84"><title>0044b060 SqrtF: rebuilt</title></rect>
 <rect x="376.6" y="398.9" width="6.3" height="3.7" fill="#ffc45c"><title>004558d0 no name: not rebuilt</title></rect>
-<rect x="376.6" y="403.1" width="6.3" height="3.7" fill="#ffc45c"><title>0045d290 EffectLayer: not rebuilt</title></rect>
+<rect x="376.6" y="403.1" width="6.3" height="3.7" fill="#43bd84"><title>0045d290 EffectLayer: rebuilt</title></rect>
 <rect x="383.5" y="398.9" width="2.9" height="7.9" fill="#ffc45c"><title>00460110 SyncGrade: not rebuilt</title></rect>
 <rect x="387.0" y="372.0" width="5.0" height="4.6" fill="#ffc45c"><title>00463270 SyncPair: not rebuilt</title></rect>
 <rect x="387.0" y="377.3" width="5.0" height="4.6" fill="#ffc45c"><title>00463460 no name: not rebuilt</title></rect>
@@ -706,7 +706,7 @@
 <rect x="375.9" y="439.6" width="5.1" height="2.0" fill="#a6d98f"><title>00453bd0 CharacterMgr: partly rebuilt</title></rect>
 <rect x="381.7" y="434.4" width="2.3" height="4.6" fill="#ffc45c"><title>00455730 no name: not rebuilt</title></rect>
 <rect x="384.5" y="434.4" width="2.3" height="4.6" fill="#ffc45c"><title>00455cb0 no name: not rebuilt</title></rect>
-<rect x="381.7" y="439.6" width="5.1" height="2.0" fill="#ffc45c"><title>0045d280 no name: not rebuilt</title></rect>
+<rect x="381.7" y="439.6" width="5.1" height="2.0" fill="#43bd84"><title>0045d280 no name: rebuilt</title></rect>
 <rect x="387.4" y="407.4" width="2.6" height="4.1" fill="#ffc45c"><title>00461880 no name: not rebuilt</title></rect>
 <rect x="390.6" y="407.4" width="2.6" height="4.1" fill="#ffc45c"><title>00462990 no name: not rebuilt</title></rect>
 <rect x="387.4" y="412.1" width="2.6" height="4.1" fill="#ffc45c"><title>004629b0 no name: not rebuilt</title></rect>
@@ -770,7 +770,7 @@
 <rect x="471.2" y="272.4" width="55.2" height="29.2" fill="#ffc45c"><title>0046e9c0 LogicMgr.GivePower: not rebuilt</title></rect>
 <rect x="526.9" y="160.0" width="31.6" height="48.8" fill="#a6d98f"><title>0046a190 LogicMgr::MakePegBasket: partly rebuilt</title></rect>
 <rect x="559.1" y="160.0" width="31.6" height="48.8" fill="#a6d98f"><title>00475b90 LogicMgr.FinishShot: partly rebuilt</title></rect>
-<rect x="526.9" y="209.4" width="63.7" height="21.6" fill="#a6d98f"><title>00473cb0 LogicMgr::TrailSparks: partly rebuilt</title></rect>
+<rect x="526.9" y="209.4" width="63.7" height="21.6" fill="#43bd84"><title>00473cb0 LogicMgr::TrailSparks: rebuilt</title></rect>
 <rect x="591.3" y="160.0" width="37.4" height="35.4" fill="#a6d98f"><title>00472240 LogicMgr::Click: partly rebuilt</title></rect>
 <rect x="591.3" y="196.0" width="37.4" height="35.0" fill="#ffc45c"><title>00474a60 LogicMgr.ShotOver: not rebuilt</title></rect>
 <rect x="526.9" y="231.6" width="26.3" height="47.5" fill="#a6d98f"><title>0046cd10 LogicMgr::OldLightning: partly rebuilt</title></rect>
@@ -1057,78 +1057,78 @@
 <rect x="300.4" y="735.3" width="6.9" height="3.1" fill="#ffc45c"><title>00416b50 LevelEditor::SetCycling: not rebuilt</title></rect>
 <rect x="308.8" y="443.1" width="95.3" height="296.9" fill="#171124"/>
 <text x="312.8" y="453.1" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">Effect</text>
-<rect x="309.8" y="457.1" width="46.6" height="52.7" fill="#a6d98f"><title>00458d40 Effect::DrawExtremeFever: partly rebuilt</title></rect>
-<rect x="309.8" y="510.4" width="46.6" height="21.3" fill="#a6d98f"><title>004573c0 Effect::DrawWobble: partly rebuilt</title></rect>
-<rect x="357.1" y="457.1" width="23.2" height="37.9" fill="#a6d98f"><title>00456a40 Effect::DrawCoin: partly rebuilt</title></rect>
-<rect x="380.8" y="457.1" width="21.7" height="37.9" fill="#a6d98f"><title>00455ff0 Effect::DrawLightning: partly rebuilt</title></rect>
-<rect x="357.1" y="495.6" width="22.4" height="36.0" fill="#a6d98f"><title>00459fc0 Effect::DrawJimmy: partly rebuilt</title></rect>
-<rect x="380.1" y="495.6" width="22.4" height="36.0" fill="#a6d98f"><title>0045c2c0 Effect::UpdateBanner: partly rebuilt</title></rect>
-<rect x="309.8" y="532.3" width="32.1" height="22.5" fill="#a6d98f"><title>00459810 Effect::DrawFlameWord: partly rebuilt</title></rect>
-<rect x="309.8" y="555.4" width="32.1" height="21.2" fill="#a6d98f"><title>00458140 Effect::DrawSpark: partly rebuilt</title></rect>
-<rect x="342.6" y="532.3" width="15.0" height="44.3" fill="#a6d98f"><title>0045b1b0 Effect::Draw: partly rebuilt</title></rect>
-<rect x="309.8" y="577.2" width="24.4" height="25.6" fill="#a6d98f"><title>00456680 Effect::DrawRibbon: partly rebuilt</title></rect>
+<rect x="309.8" y="457.1" width="46.6" height="52.7" fill="#43bd84"><title>00458d40 Effect::DrawExtremeFever: rebuilt</title></rect>
+<rect x="309.8" y="510.4" width="46.6" height="21.3" fill="#43bd84"><title>004573c0 Effect::DrawWobble: rebuilt</title></rect>
+<rect x="357.1" y="457.1" width="23.2" height="37.9" fill="#43bd84"><title>00456a40 Effect::DrawCoin: rebuilt</title></rect>
+<rect x="380.8" y="457.1" width="21.7" height="37.9" fill="#43bd84"><title>00455ff0 Effect::DrawLightning: rebuilt</title></rect>
+<rect x="357.1" y="495.6" width="22.4" height="36.0" fill="#43bd84"><title>00459fc0 Effect::DrawJimmy: rebuilt</title></rect>
+<rect x="380.1" y="495.6" width="22.4" height="36.0" fill="#43bd84"><title>0045c2c0 Effect::UpdateBanner: rebuilt</title></rect>
+<rect x="309.8" y="532.3" width="32.1" height="22.5" fill="#43bd84"><title>00459810 Effect::DrawFlameWord: rebuilt</title></rect>
+<rect x="309.8" y="555.4" width="32.1" height="21.2" fill="#43bd84"><title>00458140 Effect::DrawSpark: rebuilt</title></rect>
+<rect x="342.6" y="532.3" width="15.0" height="44.3" fill="#43bd84"><title>0045b1b0 Effect::Draw: rebuilt</title></rect>
+<rect x="309.8" y="577.2" width="24.4" height="25.6" fill="#43bd84"><title>00456680 Effect::DrawRibbon: rebuilt</title></rect>
 <rect x="334.8" y="577.2" width="22.7" height="25.6" fill="#a6d98f"><title>0045ceb0 Effect::Sync: partly rebuilt</title></rect>
 <rect x="358.1" y="532.3" width="29.8" height="18.1" fill="#a6d98f"><title>00457d10 Effect::DrawFeverRays: partly rebuilt</title></rect>
-<rect x="358.1" y="550.9" width="29.8" height="17.6" fill="#a6d98f"><title>0045bcb0 Effect::UpdateSparkTrail: partly rebuilt</title></rect>
-<rect x="388.5" y="532.3" width="14.0" height="36.2" fill="#a6d98f"><title>0045a590 Effect::DrawSpookyBall: partly rebuilt</title></rect>
-<rect x="358.1" y="569.1" width="29.5" height="16.8" fill="#a6d98f"><title>0045b870 Effect::UpdateFirework: partly rebuilt</title></rect>
-<rect x="358.1" y="586.5" width="29.5" height="16.3" fill="#a6d98f"><title>0045a360 Effect::DrawBloom: partly rebuilt</title></rect>
-<rect x="388.3" y="569.1" width="14.3" height="33.7" fill="#a6d98f"><title>0045cbf0 Effect::Update: partly rebuilt</title></rect>
-<rect x="309.8" y="603.4" width="23.7" height="19.7" fill="#a6d98f"><title>00458b20 Effect::DrawPyramidRay: partly rebuilt</title></rect>
-<rect x="309.8" y="623.7" width="23.7" height="19.7" fill="#a6d98f"><title>0045bfc0 Effect::BurnLetters: partly rebuilt</title></rect>
-<rect x="334.2" y="603.4" width="22.7" height="20.0" fill="#a6d98f"><title>004586e0 Effect::DrawFeverScore: partly rebuilt</title></rect>
-<rect x="334.2" y="624.0" width="22.7" height="19.4" fill="#a6d98f"><title>0045a8e0 Effect::DrawArcMark: partly rebuilt</title></rect>
-<rect x="309.8" y="644.0" width="16.0" height="26.6" fill="#a6d98f"><title>00459d10 Effect::DrawOrbiter: partly rebuilt</title></rect>
-<rect x="326.4" y="644.0" width="15.4" height="26.6" fill="#a6d98f"><title>0045bab0 Effect::UpdateHoming: partly rebuilt</title></rect>
+<rect x="358.1" y="550.9" width="29.8" height="17.6" fill="#43bd84"><title>0045bcb0 Effect::UpdateSparkTrail: rebuilt</title></rect>
+<rect x="388.5" y="532.3" width="14.0" height="36.2" fill="#43bd84"><title>0045a590 Effect::DrawSpookyBall: rebuilt</title></rect>
+<rect x="358.1" y="569.1" width="29.5" height="16.8" fill="#43bd84"><title>0045b870 Effect::UpdateFirework: rebuilt</title></rect>
+<rect x="358.1" y="586.5" width="29.5" height="16.3" fill="#43bd84"><title>0045a360 Effect::DrawBloom: rebuilt</title></rect>
+<rect x="388.3" y="569.1" width="14.3" height="33.7" fill="#43bd84"><title>0045cbf0 Effect::Update: rebuilt</title></rect>
+<rect x="309.8" y="603.4" width="23.7" height="19.7" fill="#43bd84"><title>00458b20 Effect::DrawPyramidRay: rebuilt</title></rect>
+<rect x="309.8" y="623.7" width="23.7" height="19.7" fill="#43bd84"><title>0045bfc0 Effect::BurnLetters: rebuilt</title></rect>
+<rect x="334.2" y="603.4" width="22.7" height="20.0" fill="#43bd84"><title>004586e0 Effect::DrawFeverScore: rebuilt</title></rect>
+<rect x="334.2" y="624.0" width="22.7" height="19.4" fill="#43bd84"><title>0045a8e0 Effect::DrawArcMark: rebuilt</title></rect>
+<rect x="309.8" y="644.0" width="16.0" height="26.6" fill="#43bd84"><title>00459d10 Effect::DrawOrbiter: rebuilt</title></rect>
+<rect x="326.4" y="644.0" width="15.4" height="26.6" fill="#43bd84"><title>0045bab0 Effect::UpdateHoming: rebuilt</title></rect>
 <rect x="342.5" y="644.0" width="14.4" height="26.6" fill="#a6d98f"><title>00457f80 Effect::DrawFeverStar: partly rebuilt</title></rect>
-<rect x="357.4" y="603.4" width="14.0" height="27.2" fill="#a6d98f"><title>00459b50 Effect::DrawZenSwirl: partly rebuilt</title></rect>
-<rect x="372.1" y="603.4" width="13.5" height="27.2" fill="#a6d98f"><title>00458530 Effect::DrawPegHalo: partly rebuilt</title></rect>
-<rect x="357.4" y="631.2" width="28.2" height="12.0" fill="#a6d98f"><title>0045ca60 Effect::UpdateSpookyTrail: partly rebuilt</title></rect>
-<rect x="386.2" y="603.4" width="16.3" height="20.0" fill="#a6d98f"><title>0045b5e0 Effect::UpdateRainbow: partly rebuilt</title></rect>
-<rect x="386.2" y="624.0" width="16.3" height="19.2" fill="#a6d98f"><title>00455d40 Effect::DrawSparkle: partly rebuilt</title></rect>
-<rect x="357.4" y="643.8" width="23.3" height="13.4" fill="#a6d98f"><title>00457960 Effect::DrawSpaceBurst: partly rebuilt</title></rect>
+<rect x="357.4" y="603.4" width="14.0" height="27.2" fill="#43bd84"><title>00459b50 Effect::DrawZenSwirl: rebuilt</title></rect>
+<rect x="372.1" y="603.4" width="13.5" height="27.2" fill="#43bd84"><title>00458530 Effect::DrawPegHalo: rebuilt</title></rect>
+<rect x="357.4" y="631.2" width="28.2" height="12.0" fill="#43bd84"><title>0045ca60 Effect::UpdateSpookyTrail: rebuilt</title></rect>
+<rect x="386.2" y="603.4" width="16.3" height="20.0" fill="#43bd84"><title>0045b5e0 Effect::UpdateRainbow: rebuilt</title></rect>
+<rect x="386.2" y="624.0" width="16.3" height="19.2" fill="#43bd84"><title>00455d40 Effect::DrawSparkle: rebuilt</title></rect>
+<rect x="357.4" y="643.8" width="23.3" height="13.4" fill="#43bd84"><title>00457960 Effect::DrawSpaceBurst: rebuilt</title></rect>
 <rect x="357.4" y="657.8" width="23.3" height="12.8" fill="#a6d98f"><title>00455b50 Effect::Copy: partly rebuilt</title></rect>
-<rect x="381.3" y="643.8" width="21.2" height="13.4" fill="#a6d98f"><title>00456530 Effect::DrawStreak: partly rebuilt</title></rect>
-<rect x="381.3" y="657.8" width="21.2" height="12.8" fill="#a6d98f"><title>0045aae0 Effect::DrawSpookyTrail: partly rebuilt</title></rect>
-<rect x="309.8" y="671.2" width="14.0" height="18.3" fill="#a6d98f"><title>00457830 Effect::DrawGrowGlow: partly rebuilt</title></rect>
-<rect x="324.4" y="671.2" width="14.0" height="18.3" fill="#a6d98f"><title>0045c730 Effect::UpdateJimmy: partly rebuilt</title></rect>
-<rect x="309.8" y="690.1" width="14.0" height="17.3" fill="#a6d98f"><title>00457ad0 Effect::DrawFlowerGlow: partly rebuilt</title></rect>
-<rect x="324.4" y="690.1" width="14.0" height="17.3" fill="#a6d98f"><title>00457bf0 Effect::DrawBlastStar: partly rebuilt</title></rect>
-<rect x="339.0" y="671.2" width="19.1" height="11.9" fill="#a6d98f"><title>0045afc0 Effect::DrawBat: partly rebuilt</title></rect>
-<rect x="339.0" y="683.7" width="19.1" height="11.9" fill="#a6d98f"><title>0045c860 Effect::Spiral: partly rebuilt</title></rect>
-<rect x="339.0" y="696.3" width="19.1" height="11.2" fill="#a6d98f"><title>0045a7e0 Effect::DrawPuff: partly rebuilt</title></rect>
-<rect x="309.8" y="708.1" width="14.2" height="15.1" fill="#a6d98f"><title>0045ac20 Effect::DrawFireballs: partly rebuilt</title></rect>
-<rect x="324.6" y="708.1" width="13.3" height="15.1" fill="#a6d98f"><title>00456950 Effect::DrawStamp: partly rebuilt</title></rect>
-<rect x="309.8" y="723.8" width="13.7" height="14.6" fill="#a6d98f"><title>0045aed0 Effect::DrawSmoke: partly rebuilt</title></rect>
-<rect x="324.2" y="723.8" width="13.7" height="14.6" fill="#a6d98f"><title>0045b780 Effect::UpdateBubbles: partly rebuilt</title></rect>
-<rect x="338.5" y="708.1" width="19.6" height="10.2" fill="#a6d98f"><title>0045c970 Effect::UpdateRibbonTrail: partly rebuilt</title></rect>
-<rect x="338.5" y="718.9" width="19.6" height="9.5" fill="#a6d98f"><title>00458450 Effect::DrawPulse: partly rebuilt</title></rect>
-<rect x="338.5" y="728.9" width="19.6" height="9.5" fill="#a6d98f"><title>0045adf0 Effect::DrawEmber2: partly rebuilt</title></rect>
-<rect x="358.7" y="671.2" width="17.2" height="10.8" fill="#a6d98f"><title>0045b0d0 Effect::DrawOver: partly rebuilt</title></rect>
-<rect x="358.7" y="682.6" width="17.2" height="10.8" fill="#a6d98f"><title>0045c1e0 Effect::BannerPlace: partly rebuilt</title></rect>
-<rect x="376.5" y="671.2" width="7.7" height="22.3" fill="#a6d98f"><title>00456460 Effect::DrawFire: partly rebuilt</title></rect>
-<rect x="358.7" y="694.0" width="12.4" height="13.9" fill="#a6d98f"><title>004588f0 Effect::DrawFadeText: partly rebuilt</title></rect>
-<rect x="371.8" y="694.0" width="12.4" height="13.9" fill="#a6d98f"><title>0045ad20 Effect::DrawEmber: partly rebuilt</title></rect>
-<rect x="384.8" y="671.2" width="17.7" height="8.9" fill="#a6d98f"><title>004563a0 Effect::DrawSmallAnim: partly rebuilt</title></rect>
+<rect x="381.3" y="643.8" width="21.2" height="13.4" fill="#43bd84"><title>00456530 Effect::DrawStreak: rebuilt</title></rect>
+<rect x="381.3" y="657.8" width="21.2" height="12.8" fill="#43bd84"><title>0045aae0 Effect::DrawSpookyTrail: rebuilt</title></rect>
+<rect x="309.8" y="671.2" width="14.0" height="18.3" fill="#43bd84"><title>00457830 Effect::DrawGrowGlow: rebuilt</title></rect>
+<rect x="324.4" y="671.2" width="14.0" height="18.3" fill="#43bd84"><title>0045c730 Effect::UpdateJimmy: rebuilt</title></rect>
+<rect x="309.8" y="690.1" width="14.0" height="17.3" fill="#43bd84"><title>00457ad0 Effect::DrawFlowerGlow: rebuilt</title></rect>
+<rect x="324.4" y="690.1" width="14.0" height="17.3" fill="#43bd84"><title>00457bf0 Effect::DrawBlastStar: rebuilt</title></rect>
+<rect x="339.0" y="671.2" width="19.1" height="11.9" fill="#43bd84"><title>0045afc0 Effect::DrawBat: rebuilt</title></rect>
+<rect x="339.0" y="683.7" width="19.1" height="11.9" fill="#43bd84"><title>0045c860 Effect::Spiral: rebuilt</title></rect>
+<rect x="339.0" y="696.3" width="19.1" height="11.2" fill="#43bd84"><title>0045a7e0 Effect::DrawPuff: rebuilt</title></rect>
+<rect x="309.8" y="708.1" width="14.2" height="15.1" fill="#43bd84"><title>0045ac20 Effect::DrawFireballs: rebuilt</title></rect>
+<rect x="324.6" y="708.1" width="13.3" height="15.1" fill="#43bd84"><title>00456950 Effect::DrawStamp: rebuilt</title></rect>
+<rect x="309.8" y="723.8" width="13.7" height="14.6" fill="#43bd84"><title>0045aed0 Effect::DrawSmoke: rebuilt</title></rect>
+<rect x="324.2" y="723.8" width="13.7" height="14.6" fill="#43bd84"><title>0045b780 Effect::UpdateBubbles: rebuilt</title></rect>
+<rect x="338.5" y="708.1" width="19.6" height="10.2" fill="#43bd84"><title>0045c970 Effect::UpdateRibbonTrail: rebuilt</title></rect>
+<rect x="338.5" y="718.9" width="19.6" height="9.5" fill="#43bd84"><title>00458450 Effect::DrawPulse: rebuilt</title></rect>
+<rect x="338.5" y="728.9" width="19.6" height="9.5" fill="#43bd84"><title>0045adf0 Effect::DrawEmber2: rebuilt</title></rect>
+<rect x="358.7" y="671.2" width="17.2" height="10.8" fill="#43bd84"><title>0045b0d0 Effect::DrawOver: rebuilt</title></rect>
+<rect x="358.7" y="682.6" width="17.2" height="10.8" fill="#43bd84"><title>0045c1e0 Effect::BannerPlace: rebuilt</title></rect>
+<rect x="376.5" y="671.2" width="7.7" height="22.3" fill="#43bd84"><title>00456460 Effect::DrawFire: rebuilt</title></rect>
+<rect x="358.7" y="694.0" width="12.4" height="13.9" fill="#43bd84"><title>004588f0 Effect::DrawFadeText: rebuilt</title></rect>
+<rect x="371.8" y="694.0" width="12.4" height="13.9" fill="#43bd84"><title>0045ad20 Effect::DrawEmber: rebuilt</title></rect>
+<rect x="384.8" y="671.2" width="17.7" height="8.9" fill="#43bd84"><title>004563a0 Effect::DrawSmallAnim: rebuilt</title></rect>
 <rect x="384.8" y="680.7" width="17.7" height="8.9" fill="#a6d98f"><title>00458a60 Effect::DrawFlyingObject: partly rebuilt</title></rect>
-<rect x="384.8" y="690.3" width="8.9" height="17.7" fill="#a6d98f"><title>00459f00 Effect::DrawHat: partly rebuilt</title></rect>
-<rect x="394.4" y="690.3" width="8.2" height="17.7" fill="#a6d98f"><title>00455eb0 Effect::DrawSpaceStar: partly rebuilt</title></rect>
-<rect x="358.7" y="708.5" width="15.2" height="9.5" fill="#a6d98f"><title>0045c680 Effect::FollowSpring: partly rebuilt</title></rect>
-<rect x="358.7" y="718.6" width="15.2" height="8.6" fill="#a6d98f"><title>00456e30 Effect::DrawBubbles: partly rebuilt</title></rect>
-<rect x="374.6" y="708.5" width="6.9" height="18.7" fill="#a6d98f"><title>004589c0 Effect::DrawDot: partly rebuilt</title></rect>
-<rect x="358.7" y="727.8" width="11.1" height="10.6" fill="#a6d98f"><title>00455f60 Effect::DrawGrow: partly rebuilt</title></rect>
-<rect x="370.4" y="727.8" width="11.1" height="10.6" fill="#a6d98f"><title>0045ce20 Effect::Move: partly rebuilt</title></rect>
-<rect x="382.1" y="708.5" width="13.4" height="7.7" fill="#a6d98f"><title>00455cc0 Effect::DrawRing: partly rebuilt</title></rect>
+<rect x="384.8" y="690.3" width="8.9" height="17.7" fill="#43bd84"><title>00459f00 Effect::DrawHat: rebuilt</title></rect>
+<rect x="394.4" y="690.3" width="8.2" height="17.7" fill="#43bd84"><title>00455eb0 Effect::DrawSpaceStar: rebuilt</title></rect>
+<rect x="358.7" y="708.5" width="15.2" height="9.5" fill="#43bd84"><title>0045c680 Effect::FollowSpring: rebuilt</title></rect>
+<rect x="358.7" y="718.6" width="15.2" height="8.6" fill="#43bd84"><title>00456e30 Effect::DrawBubbles: rebuilt</title></rect>
+<rect x="374.6" y="708.5" width="6.9" height="18.7" fill="#43bd84"><title>004589c0 Effect::DrawDot: rebuilt</title></rect>
+<rect x="358.7" y="727.8" width="11.1" height="10.6" fill="#43bd84"><title>00455f60 Effect::DrawGrow: rebuilt</title></rect>
+<rect x="370.4" y="727.8" width="11.1" height="10.6" fill="#43bd84"><title>0045ce20 Effect::Move: rebuilt</title></rect>
+<rect x="382.1" y="708.5" width="13.4" height="7.7" fill="#43bd84"><title>00455cc0 Effect::DrawRing: rebuilt</title></rect>
 <rect x="382.1" y="716.8" width="13.4" height="7.7" fill="#43bd84"><title>0045b4b0 Effect::UpdateFlip: rebuilt</title></rect>
-<rect x="396.1" y="708.5" width="6.4" height="16.0" fill="#a6d98f"><title>0045bf40 Effect::UpdateNext: partly rebuilt</title></rect>
-<rect x="382.1" y="725.2" width="5.8" height="10.7" fill="#a6d98f"><title>0045b590 Effect::Jitter: partly rebuilt</title></rect>
-<rect x="388.5" y="725.2" width="4.5" height="10.7" fill="#a6d98f"><title>0045b550 Effect::Bounce: partly rebuilt</title></rect>
-<rect x="382.1" y="736.5" width="10.9" height="1.9" fill="#a6d98f"><title>0045b530 Effect::EndTop: partly rebuilt</title></rect>
-<rect x="393.7" y="725.2" width="5.7" height="4.0" fill="#a6d98f"><title>0045b760 Effect::Slow1: partly rebuilt</title></rect>
-<rect x="393.7" y="729.8" width="5.7" height="4.0" fill="#a6d98f"><title>0045bc90 Effect::Slow2: partly rebuilt</title></rect>
-<rect x="400.0" y="725.2" width="2.5" height="8.6" fill="#a6d98f"><title>0045bf20 Effect::MarkBall: partly rebuilt</title></rect>
-<rect x="393.7" y="734.4" width="5.7" height="4.0" fill="#a6d98f"><title>0045c660 Effect::EndBottom: partly rebuilt</title></rect>
-<rect x="400.0" y="734.4" width="2.5" height="4.0" fill="#a6d98f"><title>0045bf10 Effect::Slow3: partly rebuilt</title></rect>
+<rect x="396.1" y="708.5" width="6.4" height="16.0" fill="#43bd84"><title>0045bf40 Effect::UpdateNext: rebuilt</title></rect>
+<rect x="382.1" y="725.2" width="5.8" height="10.7" fill="#43bd84"><title>0045b590 Effect::Jitter: rebuilt</title></rect>
+<rect x="388.5" y="725.2" width="4.5" height="10.7" fill="#43bd84"><title>0045b550 Effect::Bounce: rebuilt</title></rect>
+<rect x="382.1" y="736.5" width="10.9" height="1.9" fill="#43bd84"><title>0045b530 Effect::EndTop: rebuilt</title></rect>
+<rect x="393.7" y="725.2" width="5.7" height="4.0" fill="#43bd84"><title>0045b760 Effect::Slow1: rebuilt</title></rect>
+<rect x="393.7" y="729.8" width="5.7" height="4.0" fill="#43bd84"><title>0045bc90 Effect::Slow2: rebuilt</title></rect>
+<rect x="400.0" y="725.2" width="2.5" height="8.6" fill="#43bd84"><title>0045bf20 Effect::MarkBall: rebuilt</title></rect>
+<rect x="393.7" y="734.4" width="5.7" height="4.0" fill="#43bd84"><title>0045c660 Effect::EndBottom: rebuilt</title></rect>
+<rect x="400.0" y="734.4" width="2.5" height="4.0" fill="#43bd84"><title>0045bf10 Effect::Slow3: rebuilt</title></rect>
 <rect x="404.1" y="443.1" width="130.6" height="166.3" fill="#171124"/>
 <text x="408.1" y="453.1" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">LoadingScreen</text>
 <rect x="405.1" y="457.1" width="45.7" height="77.1" fill="#ffc45c"><title>004ba620 LoadingScreen::PartShare: not rebuilt</title></rect>
@@ -1329,39 +1329,39 @@
 <rect x="794.2" y="451.7" width="4.8" height="1.9" fill="#a6d98f"><title>00426a60 Resources::Picture: partly rebuilt</title></rect>
 <rect x="800.6" y="146.0" width="149.9" height="79.5" fill="#171124"/>
 <text x="804.6" y="156.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">EffectMgr</text>
-<rect x="801.6" y="160.0" width="27.3" height="47.8" fill="#a6d98f"><title>0045e900 EffectMgr::Firework: partly rebuilt</title></rect>
-<rect x="829.5" y="160.0" width="20.6" height="47.8" fill="#a6d98f"><title>0045e030 EffectMgr::Dirt: partly rebuilt</title></rect>
-<rect x="801.6" y="208.4" width="48.5" height="15.5" fill="#a6d98f"><title>00456fd0 EffectMgr::Burst: partly rebuilt</title></rect>
-<rect x="850.7" y="160.0" width="26.0" height="25.3" fill="#a6d98f"><title>0045d6c0 EffectMgr::ExtremeFever: partly rebuilt</title></rect>
-<rect x="850.7" y="185.9" width="26.0" height="18.7" fill="#a6d98f"><title>0045db10 EffectMgr::BigExplosion: partly rebuilt</title></rect>
-<rect x="850.7" y="205.2" width="26.0" height="18.7" fill="#a6d98f"><title>0045dda0 EffectMgr::SmallExplosion: partly rebuilt</title></rect>
+<rect x="801.6" y="160.0" width="27.3" height="47.8" fill="#43bd84"><title>0045e900 EffectMgr::Firework: rebuilt</title></rect>
+<rect x="829.5" y="160.0" width="20.6" height="47.8" fill="#43bd84"><title>0045e030 EffectMgr::Dirt: rebuilt</title></rect>
+<rect x="801.6" y="208.4" width="48.5" height="15.5" fill="#43bd84"><title>00456fd0 EffectMgr::Burst: rebuilt</title></rect>
+<rect x="850.7" y="160.0" width="26.0" height="25.3" fill="#43bd84"><title>0045d6c0 EffectMgr::ExtremeFever: rebuilt</title></rect>
+<rect x="850.7" y="185.9" width="26.0" height="18.7" fill="#43bd84"><title>0045db10 EffectMgr::BigExplosion: rebuilt</title></rect>
+<rect x="850.7" y="205.2" width="26.0" height="18.7" fill="#43bd84"><title>0045dda0 EffectMgr::SmallExplosion: rebuilt</title></rect>
 <rect x="877.3" y="160.0" width="26.2" height="16.2" fill="#a6d98f"><title>0045f790 EffectMgr::ShowBounce: partly rebuilt</title></rect>
-<rect x="877.3" y="176.8" width="26.2" height="15.3" fill="#a6d98f"><title>0045f1c0 EffectMgr::ZenGlow: partly rebuilt</title></rect>
-<rect x="904.1" y="160.0" width="10.5" height="32.1" fill="#a6d98f"><title>0045e6b0 EffectMgr::SpaceBlast: partly rebuilt</title></rect>
-<rect x="877.3" y="192.7" width="12.1" height="21.1" fill="#a6d98f"><title>0045e550 EffectMgr::GatherIn: partly rebuilt</title></rect>
-<rect x="890.0" y="192.7" width="10.4" height="21.1" fill="#a6d98f"><title>0045d590 EffectMgr::Fountain: partly rebuilt</title></rect>
-<rect x="877.3" y="214.4" width="23.1" height="9.5" fill="#a6d98f"><title>0045f600 EffectMgr::ZenShot: partly rebuilt</title></rect>
-<rect x="901.0" y="192.7" width="13.6" height="15.3" fill="#a6d98f"><title>0045d3b0 EffectMgr::Add: partly rebuilt</title></rect>
-<rect x="901.0" y="208.6" width="13.6" height="15.3" fill="#a6d98f"><title>0045f4e0 EffectMgr::FlowerPetals: partly rebuilt</title></rect>
+<rect x="877.3" y="176.8" width="26.2" height="15.3" fill="#43bd84"><title>0045f1c0 EffectMgr::ZenGlow: rebuilt</title></rect>
+<rect x="904.1" y="160.0" width="10.5" height="32.1" fill="#43bd84"><title>0045e6b0 EffectMgr::SpaceBlast: rebuilt</title></rect>
+<rect x="877.3" y="192.7" width="12.1" height="21.1" fill="#43bd84"><title>0045e550 EffectMgr::GatherIn: rebuilt</title></rect>
+<rect x="890.0" y="192.7" width="10.4" height="21.1" fill="#43bd84"><title>0045d590 EffectMgr::Fountain: rebuilt</title></rect>
+<rect x="877.3" y="214.4" width="23.1" height="9.5" fill="#43bd84"><title>0045f600 EffectMgr::ZenShot: rebuilt</title></rect>
+<rect x="901.0" y="192.7" width="13.6" height="15.3" fill="#43bd84"><title>0045d3b0 EffectMgr::Add: rebuilt</title></rect>
+<rect x="901.0" y="208.6" width="13.6" height="15.3" fill="#43bd84"><title>0045f4e0 EffectMgr::FlowerPetals: rebuilt</title></rect>
 <rect x="915.2" y="160.0" width="17.4" height="10.5" fill="#a6d98f"><title>0045d2b0 EffectMgr::AddCopy: partly rebuilt</title></rect>
-<rect x="915.2" y="171.1" width="17.4" height="10.5" fill="#a6d98f"><title>0045f3e0 EffectMgr::ShowJimmy: partly rebuilt</title></rect>
-<rect x="933.2" y="160.0" width="15.7" height="10.9" fill="#a6d98f"><title>0045fb30 EffectMgr::RemoveType: partly rebuilt</title></rect>
-<rect x="933.2" y="171.5" width="15.7" height="10.1" fill="#a6d98f"><title>0045f0e0 EffectMgr::PyramidRay: partly rebuilt</title></rect>
+<rect x="915.2" y="171.1" width="17.4" height="10.5" fill="#43bd84"><title>0045f3e0 EffectMgr::ShowJimmy: rebuilt</title></rect>
+<rect x="933.2" y="160.0" width="15.7" height="10.9" fill="#43bd84"><title>0045fb30 EffectMgr::RemoveType: rebuilt</title></rect>
+<rect x="933.2" y="171.5" width="15.7" height="10.1" fill="#43bd84"><title>0045f0e0 EffectMgr::PyramidRay: rebuilt</title></rect>
 <rect x="915.2" y="182.2" width="12.8" height="12.5" fill="#a6d98f"><title>0045fa50 EffectMgr::GetRibbons: partly rebuilt</title></rect>
-<rect x="928.6" y="182.2" width="9.9" height="12.5" fill="#a6d98f"><title>0045da30 EffectMgr::AddBubble: partly rebuilt</title></rect>
-<rect x="939.1" y="182.2" width="9.9" height="12.5" fill="#a6d98f"><title>0045efc0 EffectMgr::StartExtremeFever: partly rebuilt</title></rect>
-<rect x="915.2" y="195.3" width="13.9" height="8.9" fill="#a6d98f"><title>0045fca0 EffectMgr::Update: partly rebuilt</title></rect>
-<rect x="915.2" y="204.8" width="13.9" height="8.9" fill="#a6d98f"><title>0045fd50 EffectMgr::UpdateSlow: partly rebuilt</title></rect>
-<rect x="929.7" y="195.3" width="4.7" height="18.4" fill="#a6d98f"><title>0045e880 EffectMgr::AddSpin: partly rebuilt</title></rect>
-<rect x="915.2" y="214.4" width="9.3" height="9.5" fill="#a6d98f"><title>0045f9d0 EffectMgr::Find: partly rebuilt</title></rect>
-<rect x="925.1" y="214.4" width="9.3" height="9.5" fill="#a6d98f"><title>0045fc20 EffectMgr::DrawLayer: partly rebuilt</title></rect>
-<rect x="934.9" y="195.3" width="7.3" height="10.5" fill="#a6d98f"><title>0045f070 EffectMgr::EndLong: partly rebuilt</title></rect>
+<rect x="928.6" y="182.2" width="9.9" height="12.5" fill="#43bd84"><title>0045da30 EffectMgr::AddBubble: rebuilt</title></rect>
+<rect x="939.1" y="182.2" width="9.9" height="12.5" fill="#43bd84"><title>0045efc0 EffectMgr::StartExtremeFever: rebuilt</title></rect>
+<rect x="915.2" y="195.3" width="13.9" height="8.9" fill="#43bd84"><title>0045fca0 EffectMgr::Update: rebuilt</title></rect>
+<rect x="915.2" y="204.8" width="13.9" height="8.9" fill="#43bd84"><title>0045fd50 EffectMgr::UpdateSlow: rebuilt</title></rect>
+<rect x="929.7" y="195.3" width="4.7" height="18.4" fill="#43bd84"><title>0045e880 EffectMgr::AddSpin: rebuilt</title></rect>
+<rect x="915.2" y="214.4" width="9.3" height="9.5" fill="#43bd84"><title>0045f9d0 EffectMgr::Find: rebuilt</title></rect>
+<rect x="925.1" y="214.4" width="9.3" height="9.5" fill="#43bd84"><title>0045fc20 EffectMgr::DrawLayer: rebuilt</title></rect>
+<rect x="934.9" y="195.3" width="7.3" height="10.5" fill="#43bd84"><title>0045f070 EffectMgr::EndLong: rebuilt</title></rect>
 <rect x="942.8" y="195.3" width="6.1" height="10.5" fill="#a6d98f"><title>0045d1c0 EffectMgr::SyncOld: partly rebuilt</title></rect>
-<rect x="934.9" y="206.5" width="14.0" height="4.5" fill="#a6d98f"><title>0045f730 EffectMgr::AddWing: partly rebuilt</title></rect>
+<rect x="934.9" y="206.5" width="14.0" height="4.5" fill="#43bd84"><title>0045f730 EffectMgr::AddWing: rebuilt</title></rect>
 <rect x="934.9" y="211.6" width="8.2" height="6.5" fill="#43bd84"><title>0045d540 EffectMgr::AddCard: rebuilt</title></rect>
-<rect x="934.9" y="218.8" width="8.2" height="5.1" fill="#a6d98f"><title>0045d4d0 EffectMgr::AddFlash: partly rebuilt</title></rect>
-<rect x="943.7" y="211.6" width="5.2" height="5.8" fill="#a6d98f"><title>0045d510 EffectMgr::AddDelayed: partly rebuilt</title></rect>
-<rect x="943.7" y="218.1" width="5.2" height="5.8" fill="#a6d98f"><title>0045dae0 EffectMgr::AddCentre: partly rebuilt</title></rect>
+<rect x="934.9" y="218.8" width="8.2" height="5.1" fill="#43bd84"><title>0045d4d0 EffectMgr::AddFlash: rebuilt</title></rect>
+<rect x="943.7" y="211.6" width="5.2" height="5.8" fill="#43bd84"><title>0045d510 EffectMgr::AddDelayed: rebuilt</title></rect>
+<rect x="943.7" y="218.1" width="5.2" height="5.8" fill="#43bd84"><title>0045dae0 EffectMgr::AddCentre: rebuilt</title></rect>
 <rect x="800.6" y="225.5" width="149.9" height="77.5" fill="#171124"/>
 <text x="804.6" y="235.5" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">ThunderballApp</text>
 <rect x="801.6" y="239.5" width="44.6" height="36.6" fill="#a6d98f"><title>0042b050 ThunderballApp::Init: partly rebuilt</title></rect>
@@ -2334,11 +2334,11 @@
 <rect x="1202.5" y="734.1" width="1.9" height="4.3" fill="#ffc45c"><title>00403180 Widget::UpdateF: not rebuilt</title></rect>
 <text x="44" y="774" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHAT THE COLOURS MEAN</text>
 <rect x="44" y="786" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">242 rebuilt: the HTML does the whole job of the function</text>
+<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">341 rebuilt: the HTML does the whole job of the function</text>
 <rect x="44" y="810" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">867 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
+<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">772 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
 <rect x="44" y="834" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,077 not rebuilt: not done, or not judged one by one yet</text>
+<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,073 not rebuilt: not done, or not judged one by one yet</text>
 <text x="44" y="878" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,186 functions, 705,984 bytes counted. Left out: 928 for memory, Windows and lists,</text>
 <text x="44" y="896" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">which a browser does itself, and 33 for the shop and copy protection.</text>
 <text x="44" y="926" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12">Most are a judgement by class or name. Those with a row in evidence.tsv were judged one by one.</text>

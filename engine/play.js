@@ -46,7 +46,7 @@ function openMenu(){menuState=null;fever?.pause();aiming=false;screens.show('men
 sound.onclick=()=>{muted=!muted;sound.textContent=muted?'Sound off':'Sound on';music.level(muted);if(fever)fever.muted=muted;if(menuMusic)menuMusic.muted=muted}
 function flag(k){return /^(true|1|yes)$/i.test(task[k])}
 function theme(i=board.player){return duel&&i?opponentId:masterId}
-function clearReplay(){recording=[];playback=null;replay.disabled=true;replay.textContent='Replay'}
+function clearReplay(){recording=[];view.takeSteps();playback=null;replay.disabled=true;replay.textContent='Replay'}
 replay.onclick=()=>{
  if(!recording.length||replay.disabled)return
  playback=playback===null?0:null;replay.textContent=playback===null?'Replay':'Stop';replay.blur()
@@ -151,7 +151,11 @@ function preview(){
  return {path,at,turn,length:guide?80:40}
 }
 // ---- main loop: 100 ticks a second, less during slow motion ------------------------
-function step(){if(board.clock())tick();else board.panels()}   // one frame of 10 ms
+function step(){   // one frame of 10 ms; while the board is slowed, most effects move a part of a step every frame (0040e1e0)
+ if(board.clock()){tick();view.effectsTick(board)}else board.panels()
+ if(board.slow)view.effectsSlow(board.slow.rate/1000)
+}
+view.sound=(n,rate,volume)=>fx(n,rate,volume)
 function tick(){
  for(const b of board.balllist){b.px=b.x;b.py=b.y}
  board.tick()
@@ -164,7 +168,7 @@ function tick(){
   else if(e.type==='turn')replay.disabled=!recording.length
  }
  board.events.length=0
- if(['shot','spin','clear','coin'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push(view.capture(board))
+ if(['shot','spin','clear','coin'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push({...view.capture(board),steps:view.takeSteps()})
 }
 function info(s){
  const i=duel&&s.player?opponentId:masterId
@@ -176,7 +180,7 @@ function info(s){
 let last=0,acc=0
 function render(){
  const s=playback===null?view.capture(board,Math.min(1,board.slow?(board.slow.part+board.slow.rate*acc)/1000:acc)):recording[Math.floor(playback)],o=info(s)
- o.live=playback===null;o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
+ o.live=playback===null;if(!o.live)view.replayTo(Math.floor(playback),recording);o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
  if(playback!==null)view.write('text','Instant Replay',400,130,{align:'center'})
 }
 function draw(){render()}

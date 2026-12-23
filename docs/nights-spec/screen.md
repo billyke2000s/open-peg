@@ -99,7 +99,7 @@ The bitmap fonts are read from the player's `main.pak` by `nights_fonts.py`. Whi
 Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
 
 - The words are ten letter pictures, 78 apart. EXTREME slides in from the left in 20 ticks, FEVER from the right in 10, 15 ticks after it. A full clear puts ULTRA on top, each letter landing from four times its size in 15 ticks, 20 ticks apart. They last 300 ticks.
-- When the last ball is gone and the pegs have vanished, two half rings of rainbow light grow round (325, 500) and the FEVER SCORE title spins in over 20 ticks.
+- When the last ball is gone and the pegs have vanished, a half ring of rainbow light grows round (325, 500), a step and a half a tick (`00458d40`), and the FEVER SCORE title spins in over 20 ticks.
 
 ## Estimates in the engine
 
@@ -107,10 +107,11 @@ These were not found, so the values are ours:
 
 - y = 0 for the TLC, TL2, TR2 and TRC pieces, and y = 190 for the top of the ball stack;
 - the soft edge of the Super Guide band and of the glow around bricks;
-- the exact number, colours and paths of sparks. Counts, speeds and lifetimes follow `0045db10`, `0045dda0`, `0045e030` and `0045e900`, but their random parts are simplified;
-- how fast the rainbow grows (one step a tick), its strength, the number and movement of the falling stars, and the end-of-board message;
+- the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
+- which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
+- the end-of-board message;
 - the height of the first line of the Extreme Fever letters (y = 94);
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the turning rays of Fever, the ghost, halo and pyramid ray effects, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the ribbons and badge at the end of a board, and dialogue pages between stages.
