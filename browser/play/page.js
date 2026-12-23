@@ -259,7 +259,7 @@ function openFolder(dir, title, accept) {
 }
 $('dirClose').onclick = () => $('dir').close()
 
-// ---- phones: drag to aim, tap to click, FIRE shoots where you are aiming
+// ---- phones: drag to aim, the arrows nudge the aim, FIRE shoots, tap to click
 const canvas = $('canvas')
 const mouse = (type, t, buttons) => canvas.dispatchEvent(new MouseEvent(type, {bubbles: true, cancelable: true, view: window, clientX: t.clientX, clientY: t.clientY, screenX: t.screenX, screenY: t.screenY, button: 0, buttons, detail: 1}))
 let start = null
@@ -269,12 +269,25 @@ for (const type of ['touchstart', 'touchmove', 'touchend', 'touchcancel']) canva
   $('touch').hidden = false
   if (type === 'touchstart') start = {x: t.clientX, y: t.clientY, at: performance.now(), moved: false}
   if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > 10) start.moved = true
-  mouse('mousemove', t, 0)
+  // a finger rolls a little as it lifts: that must not move an aim already lined up
+  if (type !== 'touchend' && type !== 'touchcancel' || !start?.moved) mouse('mousemove', t, 0)
   if (type === 'touchend' && start && !start.moved && performance.now() - start.at < 350) { mouse('mousedown', t, 1); setTimeout(() => mouse('mouseup', t, 0), 60) }
 }, {passive: false, capture: true})
-const key = type => window.dispatchEvent(new KeyboardEvent(type, {key: ' ', code: 'Space', keyCode: 32, which: 32, bubbles: true}))
-$('fire').onpointerdown = e => { e.preventDefault(); key('keydown') }
-$('fire').onpointerup = $('fire').onpointercancel = () => key('keyup')
+const key = (type, name, code) => window.dispatchEvent(new KeyboardEvent(type, {key: name, code: name, keyCode: code, which: code, bubbles: true}))
+const press = (name, code) => { key('keydown', name, code); setTimeout(() => key('keyup', name, code), 30) }
+function hold(id, down, up) {
+  const b = $(id); let on = false
+  b.onpointerdown = e => { e.preventDefault(); if (on) return; on = true; b.setPointerCapture(e.pointerId); b.classList.add('on'); navigator.vibrate?.(12); down() }
+  b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => { if (!on) return; on = false; b.classList.remove('on'); up() }
+  b.oncontextmenu = e => e.preventDefault()
+}
+hold('fire', () => key('keydown', 'Enter', 13), () => key('keyup', 'Enter', 13))  // Enter shoots, Space pauses
+// one small step at a tap, and steady steps while held
+for (const [id, name, code] of [['left', 'ArrowLeft', 37], ['right', 'ArrowRight', 39]]) {
+  let t = 0
+  const step = () => press(name, code)
+  hold(id, () => { step(); t = setTimeout(() => { t = setInterval(step, 40) }, 300) }, () => { clearTimeout(t); clearInterval(t) })
+}
 if (matchMedia('(pointer:coarse)').matches) $('filesLabel').hidden = false; else $('filesLabel').hidden = true
 
 // ---- a phone's keyboard only comes up for a text box of the page, so an unseen one lies over the game's own
