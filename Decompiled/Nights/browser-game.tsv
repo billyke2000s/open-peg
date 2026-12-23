@@ -143,7 +143,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0040f150	48	Board::CheatKey	no		Rules, powers and computer player	
 0040f180	16		plumbing		Menus, story and windows	
 0040f190	2352	Board::ShowChallengeProgress	part	ui/screens2.cpp:drawTrophyInfo	Rules, powers and computer player	
-0040fac0	1056	Board::DrawTitle	part	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	title shows and fades; no trailing copies
+0040fac0	1056	Board::DrawTitle	part	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	title shows and fades; not settled how many copies the original draws while it grows
 0040fee0	272	Board::CollectEmitters	yes	sim.cpp:addLevel	Rules, powers and computer player	
 0040fff0	32	Board::CheatSound	no		Rules, powers and computer player	
 00410060	112	EditVal::FromText	yes	editor/model.cpp:setPropText	Level editor	
@@ -873,19 +873,19 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00458a60	192	Effect::DrawFlyingObject	unsure		Effects and score display	
 00458b20	544	Effect::DrawPyramidRay	yes	effects.cpp:fxDrawOne	Effects and score display	
 00458d40	2768	Effect::DrawExtremeFever	yes	effects.cpp:fxDrawOne	Effects and score display	
-00459810	832	Effect::DrawFlameWord	part	effects.cpp:fxDrawOne	Effects and score display	ribbon does not fly to the score area; words have no flame trail
+00459810	832	Effect::DrawFlameWord	yes	effects.cpp:fxFlameTrail	Effects and score display	
 00459b50	448	Effect::DrawZenSwirl	part	render.cpp:draw	Effects and score display	one turning picture, not two
 00459d10	496	Effect::DrawOrbiter	no		Effects and score display	
 00459f00	192	Effect::DrawHat	yes	effects.cpp:fxDrawOne	Effects and score display	
 00459fc0	928	Effect::DrawJimmy	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045a360	560	Effect::DrawBloom	unsure		Effects and score display	
-0045a590	592	Effect::DrawSpookyBall	no		Effects and score display	
+0045a590	592	Effect::DrawSpookyBall	part	effects.cpp:fxDrawOne	Effects and score display	ball shrinks into a linked hole; the hat shrinking with it is built but not seen yet
 0045a7e0	256	Effect::DrawPuff	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045a8e0	512	Effect::DrawArcMark	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045aae0	320	Effect::DrawSpookyTrail	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045ac20	256	Effect::DrawFireballs	no		Effects and score display	
 0045ad20	208	Effect::DrawEmber	yes	effects.cpp:fxDrawOne	Effects and score display	
-0045adf0	224	Effect::DrawEmber2	unsure		Effects and score display	
+0045adf0	224	Effect::DrawEmber2	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045aed0	240	Effect::DrawSmoke	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045afc0	272	Effect::DrawBat	yes	effects.cpp:fxDrawOne	Effects and score display	
 0045b0d0	224	Effect::DrawOver	yes	effects.cpp:fxDrawOne	Effects and score display	
@@ -904,9 +904,9 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0045bf10	16	Effect::Slow3	yes	effects.cpp:fxUpdateOne	Effects and score display	
 0045bf20	32	Effect::MarkBall	unsure		Effects and score display	
 0045bf40	128	Effect::UpdateNext	no		Effects and score display	
-0045bfc0	544	Effect::BurnLetters	no		Effects and score display	
+0045bfc0	544	Effect::BurnLetters	yes	effects.cpp:fxBurnLetter	Effects and score display	
 0045c1e0	224	Effect::BannerPlace	yes	effects.cpp:fxDrawOne	Effects and score display	
-0045c2c0	928	Effect::UpdateBanner	part	effects.cpp:fxUpdateOne	Effects and score display	shakes the screen, drops no flames
+0045c2c0	928	Effect::UpdateBanner	yes	effects.cpp:fxUpdateOne	Effects and score display	
 0045c660	32	Effect::EndBottom	yes	effects.cpp:fxUpdateOne	Effects and score display	
 0045c680	176	Effect::FollowSpring	unsure		Effects and score display	
 0045c730	304	Effect::UpdateJimmy	yes	effects.cpp:fxUpdateOne	Effects and score display	
@@ -928,8 +928,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0045d6c0	880	EffectMgr::ExtremeFever	yes	effects.cpp:fxSpawn	Effects and score display	
 0045da30	176	EffectMgr::AddBubble	yes	effects.cpp:fxBubble	Effects and score display	
 0045dae0	48	EffectMgr::AddCentre	unsure		Effects and score display	
-0045db10	656	EffectMgr::BigExplosion	part	effects.cpp:fxSpawn	Effects and score display	streaks and sparks yes, no shake
-0045dda0	656	EffectMgr::SmallExplosion	no		Effects and score display	
+0045db10	656	EffectMgr::BigExplosion	part	effects.cpp:fxSpawn	Effects and score display	streaks and sparks yes; the 20 tick shake is built but not confirmed on screen
+0045dda0	656	EffectMgr::SmallExplosion	yes	effects.cpp:fxSmallExplosion	Effects and score display	
 0045e030	1312	EffectMgr::Dirt	yes	effects.cpp:fxCannonBlast	Effects and score display	
 0045e550	352	EffectMgr::GatherIn	yes	effects.cpp:fxZenPowerup	Effects and score display	
 0045e6b0	464	EffectMgr::SpaceBlast	part	effects.cpp:fxSpaceBlast	Effects and score display	no wobble of the background
@@ -1066,10 +1066,10 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0046ada0	64	LogicMgr::BallsReady	yes	rules.cpp:beginTurn	Rules, powers and computer player	
 0046ade0	64	LogicMgr::SetDuelMasters	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
 0046ae20	736	LogicMgr::ShowTurnText	yes	inlevel.cpp:turnMessage	Rules, powers and computer player	
-0046b100	1216	LogicMgr::ShowTip	part	inlevel.cpp:showTip	Rules, powers and computer player	tips show; the little arrow pictures are not drawn
+0046b100	1216	LogicMgr::ShowTip	part	inlevel.cpp:showTip	Rules, powers and computer player	tips and both arrows seen; the swaying mouse pointer is built but not seen yet
 0046b5c0	304	LogicMgr::DebugText	no		Rules, powers and computer player	
 0046b6f0	608		yes	rules.cpp:beginTurn	Menus, story and windows	
-0046b950	320	LogicMgr::StartTurn	part	rules.cpp:beginTurn	Rules, powers and computer player	no turn text
+0046b950	320	LogicMgr::StartTurn	yes	inlevel.cpp:turnMessage	Rules, powers and computer player	
 0046ba90	80	LogicMgr::IsAhead	yes	ui/game_screen.cpp:finishLevel	Rules, powers and computer player	
 0046bae0	128	LogicMgr::HasWon	yes	rules.cpp:levelWon	Rules, powers and computer player	
 0046bb60	32	LogicMgr::OrangeLeft	yes	rules.cpp:pegHit	Rules, powers and computer player	
@@ -1084,7 +1084,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0046c7f0	464	LogicMgr::BlastAroundBall	yes	rules_powers.cpp:timeBomb	Rules, powers and computer player	
 0046c9c0	848		yes	rules.cpp:doFlower	Rules, powers and computer player	
 0046cd10	1408	LogicMgr::OldLightning	no		Rules, powers and computer player	
-0046d290	4144		part	rules_powers.cpp:chainLightning	Rules, powers and computer player	pegs, bolts and score yes; the 40 tick screen shake was not found
+0046d290	4144		yes	rules_powers.cpp:chainLightning	Rules, powers and computer player	
 0046e2c0	32	PowerOrder	unsure		Rules, powers and computer player	
 0046e2e0	336		yes	rules.cpp:doLuckySpin	Rules, powers and computer player	
 0046e430	256	LogicMgr::GiveSpinPrize	yes	rules.cpp:finishSlotMachine	Rules, powers and computer player	
@@ -1098,7 +1098,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0046f180	32	LogicMgr::StopTotalSound	unsure		Rules, powers and computer player	
 0046f1a0	48	LogicMgr::StopSlide	unsure		Rules, powers and computer player	
 0046f1d0	624		yes	rules.cpp:startFever	Rules, powers and computer player	
-0046f440	352	LogicMgr::ShowSuperDuper	no		Rules, powers and computer player	
+0046f440	352	LogicMgr::ShowSuperDuper	unsure		Rules, powers and computer player	this is Jimmy Lightning skating past; code for it exists but it has not been seen on screen
 0046f5a0	80	LogicMgr::ShotStyle	yes	rules.cpp:awardStyle	Rules, powers and computer player	
 0046f5f0	1968	LogicMgr::StyleShot	yes	effects.cpp:fxStyleText	Rules, powers and computer player	
 0046fda0	64	LogicMgr::GunStyle	unsure		Rules, powers and computer player	
@@ -1125,7 +1125,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 004732a0	176	LogicMgr::HideTexts	unsure		Rules, powers and computer player	
 00473350	32	LogicMgr::ClearTexts	unsure		Rules, powers and computer player	
 00473370	288	LogicMgr::LevelShown	part	ui/game_screen.cpp:showStageDialog	Rules, powers and computer player	
-00473490	688	LogicMgr::UpdateLevelStart	part	inlevel.cpp:inLevelTick	Rules, powers and computer player	pegs appear one by one; no Duel Rules window
+00473490	688	LogicMgr::UpdateLevelStart	yes	ui/game_screen.cpp:showDuelRules	Rules, powers and computer player	
 00473740	80	LogicMgr::UpdateStart	no		Rules, powers and computer player	
 00473790	624	LogicMgr::UpdateAim	yes	effects.cpp:advance	Rules, powers and computer player	
 00473a00	688	LogicMgr::UpdateCpuFlippers	yes	ui/game_screen.cpp:aiFlippers	Rules, powers and computer player	
@@ -1138,8 +1138,8 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00475330	32	LogicMgr::UpdateTurnStart	unsure		Rules, powers and computer player	
 00475350	640		yes	rules.cpp:feverTally	Rules, powers and computer player	
 004755d0	336	LogicMgr::ShowStylePoints	no		Rules, powers and computer player	
-00475720	400	LogicMgr::ShowShotScore	part	effects.cpp:fxFeverTally	Rules, powers and computer player	Fever total only; nothing draws the total of a normal shot
-004758b0	736	LogicMgr::UpdateShotScore	part	effects.cpp:fxFeverTally	Rules, powers and computer player	Fever total only; nothing draws the total of a normal shot
+00475720	400	LogicMgr::ShowShotScore	yes	inlevel.cpp:shotTotals	Rules, powers and computer player	
+004758b0	736	LogicMgr::UpdateShotScore	yes	inlevel.cpp:shotTotals	Rules, powers and computer player	
 00475b90	1728		yes	rules.cpp:updatePostShot	Rules, powers and computer player	
 00476250	112		yes	rules.cpp:updateTotalMiss	Rules, powers and computer player	
 004762c0	272		yes	rules.cpp:updateTotalMiss	Rules, powers and computer player	
@@ -1149,7 +1149,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00476b70	48		yes	rules.cpp:tryBonus	Rules, powers and computer player	
 00476ba0	256		part	zen.cpp:zenSearch	Menus, story and windows	
 00476ca0	192	LogicMgr::HelpLevel	no		Rules, powers and computer player	
-00476d60	1088	LogicMgr::UpdateCannon	part	effects.cpp:fxCannonBlast	Rules, powers and computer player	no sparks round a loaded Electrobolt
+00476d60	1088	LogicMgr::UpdateCannon	yes	effects.cpp:fxBallTrails	Rules, powers and computer player	
 004771a0	448	LogicMgr::Update	yes	sim.cpp:stepCore	Rules, powers and computer player	
 00477360	448	LogicMgr::DrawReplay	yes	ui/game_screen.cpp:drawOverlay	Rules, powers and computer player	
 00477520	656	LogicMgr::DrawFlipHelp	part	inlevel.cpp:drawFlipHint	Rules, powers and computer player	built; not yet watched on screen
@@ -1513,7 +1513,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 00493e20	240	Ball	yes	editor/model.cpp:propsFor	Menus, story and windows	
 00493f10	512	Ball::DrawShadow	part	render.cpp:drawBall	Ball, pegs and physics	no peg glow in the shadow; no five trailing copies
 00494110	240	Ball::DrawHat	yes	render.cpp:drawBall	Ball, pegs and physics	
-00494200	1472	Ball::Draw	part	render.cpp:drawBall	Ball, pegs and physics	no peg glow in the shadow; no five trailing copies
+00494200	1472	Ball::Draw	part	render.cpp:drawBall	Ball, pegs and physics	Electrobolt sparks yes; no peg glow in the shadow
 004947c0	16	Brick	plumbing		Menus, story and windows	
 004949d0	16	Brick	plumbing		Menus, story and windows	
 004949e0	32	Brick::Texture	yes	render.cpp:drawBrickPeg	Ball, pegs and physics	
@@ -1623,7 +1623,7 @@ address	bytes_to_next	name	in_browser_game	where	area	remark
 0049e090	32		plumbing		Menus, story and windows	
 0049e0b0	256	PegInfo::DrawValue	yes	effects.cpp:fxSpawn	Effects and score display	
 0049e1b0	672	PegInfo::DrawBall	yes	render.cpp:drawPeg	Effects and score display	
-0049e450	384	PegInfo::DrawBrick	part	render.cpp:drawBrickPeg	Effects and score display	no 20 tick fade between colours
+0049e450	384	PegInfo::DrawBrick	yes	render.cpp:drawBrickPeg	Effects and score display	
 0049e5d0	544	PegInfo::DrawGlow	yes	render.cpp:drawPegGlow	Effects and score display	
 0049e7f0	384	PegInfo::DrawPop	yes	render.cpp:drawBigPulse	Effects and score display	
 0049e970	16	PegInfo::NextGlow	unsure		Effects and score display	
