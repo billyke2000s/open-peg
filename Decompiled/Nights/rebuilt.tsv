@@ -1269,7 +1269,7 @@ address	bytes_to_next	rebuilt	name
 0045afc0	272	part	Effect::DrawBat
 0045b0d0	224	part	Effect::DrawOver
 0045b1b0	768	part	Effect::Draw
-0045b4b0	128	part	Effect::UpdateFlip
+0045b4b0	128	yes	Effect::UpdateFlip
 0045b530	32	part	Effect::EndTop
 0045b550	64	part	Effect::Bounce
 0045b590	80	part	Effect::Jitter
@@ -1306,7 +1306,7 @@ address	bytes_to_next	rebuilt	name
 0045d3b0	288	part	EffectMgr::Add
 0045d4d0	64	part	EffectMgr::AddFlash
 0045d510	48	part	EffectMgr::AddDelayed
-0045d540	80	part	EffectMgr::AddCard
+0045d540	80	yes	EffectMgr::AddCard
 0045d590	304	part	EffectMgr::Fountain
 0045d6c0	880	part	EffectMgr::ExtremeFever
 0045da30	176	part	EffectMgr::AddBubble
@@ -1383,12 +1383,12 @@ address	bytes_to_next	rebuilt	name
 004628c0	48	browser	ImageName::dtor
 004628f0	48	part	ImageMgr::Put
 00462920	48	part	ImageMgr::Keep
-00462950	64	part	InterfaceMgr::ShooterX
+00462950	64	yes	InterfaceMgr::ShooterX
 00462990	16	no	
 004629a0	16	part	ImageMgr::Get
 004629b0	16	no	
 004629c0	96	part	InterfaceMgr::PickAhead
-00462a20	64	part	InterfaceMgr::ItemsLeft
+00462a20	64	yes	InterfaceMgr::ItemsLeft
 00462a60	560	browser	InterfaceMgr::ctor
 00462c90	48	browser	InterfaceMgr::`deleting destructor'
 00462cc0	496	browser	InterfaceMgr::dtor
@@ -1399,9 +1399,9 @@ address	bytes_to_next	rebuilt	name
 00463480	32	part	InterfaceMgr::PreparePicture
 004634a0	1440	no	InterfaceMgr.LoadFrame
 00463a40	384	part	InterfaceMgr::Reset
-00463bc0	80	part	InterfaceMgr::CheckBonus
-00463c10	176	part	InterfaceMgr::FillBalls
-00463cc0	224	part	InterfaceMgr::AddBalls
+00463bc0	80	yes	InterfaceMgr::CheckBonus
+00463c10	176	yes	InterfaceMgr::FillBalls
+00463cc0	224	yes	InterfaceMgr::AddBalls
 00463da0	224	part	InterfaceMgr::UseBall
 00463e80	16	no	
 00463e90	112	no	DrawScoreRight
@@ -1417,7 +1417,7 @@ address	bytes_to_next	rebuilt	name
 00464e50	1104	no	InterfaceMgr.DrawFeverMeter
 004652a0	688	part	InterfaceMgr::DrawFreeBallMeter
 00465550	16	no	
-00465560	176	no	InterfaceMgr.DrawBallTube
+00465560	176	yes	InterfaceMgr.DrawBallTube
 00465610	64	part	InterfaceMgr::DrawBase
 00465650	736	no	InterfaceMgr.Draw
 00465930	992	part	InterfaceMgr::DrawBallCount
@@ -1428,10 +1428,10 @@ address	bytes_to_next	rebuilt	name
 00465d90	320	part	InterfaceMgr::LoadTopScore
 00465ed0	64	part	InterfaceMgr::SetLevel
 00465f10	384	part	InterfaceMgr::UpdateFreeBallMeter
-00466090	1264	part	InterfaceMgr::UpdateTube
+00466090	1264	yes	InterfaceMgr::UpdateTube
 00466580	80	part	InterfaceMgr::FinishCount
 004665d0	256	part	InterfaceMgr::CountScores
-004666d0	64	part	InterfaceMgr::ScoreShown
+004666d0	64	yes	InterfaceMgr::ScoreShown
 00466710	48	part	InterfaceMgr::SetScore
 00466740	16	no	
 00466750	160	browser	LevelStats::Clear
@@ -1518,7 +1518,7 @@ address	bytes_to_next	rebuilt	name
 00471620	1296	no	LogicMgr.UseHits
 00471b30	80	part	LogicMgr::FeverSound
 00471b80	288	no	LogicMgr.StartSlowMotion
-00471ca0	960	no	LogicMgr.PopNextPeg
+00471ca0	960	part	LogicMgr.PopNextPeg
 00472060	304	no	LogicMgr.MoveFlippers
 00472190	64	part	LogicMgr::MouseLeave
 004721d0	112	part	LogicMgr::MouseMove
@@ -1541,17 +1541,17 @@ address	bytes_to_next	rebuilt	name
 00473cb0	1552	part	LogicMgr::TrailSparks
 004742c0	1952	part	LogicMgr::UpdateBalls
 00474a60	1472	no	LogicMgr.ShotOver
-00475020	64	part	LogicMgr::NeedsOrange
+00475020	64	yes	LogicMgr::NeedsOrange
 00475060	320	no	LogicMgr.UpdateShot
 004751a0	400	part	LogicMgr::SkipLevelStart
 00475330	32	part	LogicMgr::UpdateTurnStart
-00475350	640	no	LogicMgr.CountLeftBalls
+00475350	640	part	LogicMgr.CountLeftBalls
 004755d0	336	part	LogicMgr::ShowStylePoints
 00475720	400	part	LogicMgr::ShowShotScore
 004758b0	736	part	LogicMgr::UpdateShotScore
-00475b90	1728	no	LogicMgr.FinishShot
-00476250	112	no	LogicMgr.CoinWins
-004762c0	272	no	LogicMgr.CoinDone
+00475b90	1728	part	LogicMgr.FinishShot
+00476250	112	yes	LogicMgr.CoinWins
+004762c0	272	yes	LogicMgr.CoinDone
 004763d0	80	part	LogicMgr::UpdateCount
 00476420	640	part	LogicMgr::UpdateLevelDone
 004766a0	1232	no	LogicMgr.UpdateZen

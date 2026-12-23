@@ -111,7 +111,7 @@ test('last orange with two balls is Multiball Madness, after the rim Kick the Bu
  }
 })
 test('the button fires 8 ticks later; the pegs left over vanish after a win',()=>{
- const b=make();b.aim(-1.5);assert.ok(b.shoot());assert.equal(run(b,()=>b.state==='shot'),8);assert.equal(b.balls[0],9)
+ const b=make();b.aim(-1.5);assert.equal(b.shoot(),false);run(b,()=>!b.loading);assert.ok(b.shoot());assert.equal(run(b,()=>b.state==='shot'),8);assert.equal(b.balls[0],9)
  for(const o of b.world.pegs.filter(p=>p.peg.colour===2))b.hit(b.balllist[0],o,true)
  assert.ok(b.won);b.balllist=[];run(b,()=>b.state==='over');assert.ok(b.world.pegs.every(p=>!p.on));assert.equal(b.cleared,false)
 })
@@ -122,10 +122,22 @@ test('a fireball is bigger, and a peg popped in mid-shot stays solid for 4 ticks
 })
 test('hidden help: only with few balls left, and only by tiny steps',()=>{
  assert.deepEqual([[0,0],[0,4],[2,4],[3,4],[4,4],[3,5],[5,30]].map(a=>R.helpBalls(...a)),[6,0,1,2,3,1,3])
- const b=make(grid(),{help:n=>n<=6,helpSteps:3,balls:6});b.aim(-1.5);const a=b.angle;b.shoot()
+ const b=make(grid(),{help:n=>n<=6,helpSteps:3,balls:6});run(b,()=>!b.loading);b.aim(-1.5);const a=b.angle;b.shoot()
  assert.ok(Math.abs(b.helped-a)<.0031);run(b,()=>b.state==='shot')
 })
 test('oranges flash 140 ticks into a turn, and rings mark the last six at 75',()=>{
  const b=make(grid(),{orange:5});b.shotsFired=1;for(let i=0;i<140;i++)b.tick()
  assert.equal(events(b,'ring').length,5);assert.deepEqual(events(b,'flash').map(e=>[e.colour,e.times]),[[2,2]])
+})
+test('a shot that does nothing flips a coin: it lands on the side already decided, and heads gives the ball back',()=>{
+ for(const win of [true,false]){
+  const b=make();b.o.sureMiss=()=>win;b.int=m=>m===100?99:0;b.fire(-1.5);b.balllist=[];b.ticks=0
+  run(b,()=>b.state==='coin');assert.equal(b.balls[0],9)
+  const ticks=run(b,()=>b.coin.angle<0);assert.ok(ticks>=100&&ticks<=141,String(ticks))
+  run(b,()=>b.state==='aim');assert.equal(b.balls[0],win?10:9);assert.equal(b.tube.balls.length,b.balls[0])
+ }
+})
+test('the panel counts up to the score after the words have flown there',()=>{
+ const b=make();b.fire(-1.5);b.hit(b.balllist[0],b.world.pegs.find(p=>p.peg.colour===2),true);b.balllist=[]
+ run(b,()=>b.score[0]>0);assert.equal(b.panel[0],0);assert.equal(run(b,()=>b.panel[0]===b.score[0]),109+b.score[0]/10)
 })

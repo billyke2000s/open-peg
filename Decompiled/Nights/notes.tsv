@@ -1269,7 +1269,7 @@ address	name	what_it_does	how
 0045afc0	Effect::DrawBat	Small flapping animation, one picture every 12 ticks, at a third size	read
 0045b0d0	Effect::DrawOver	Draws one object's picture again over it, fading at the end	read
 0045b1b0	Effect::Draw	Sends each effect type (1 to about 0x33) to its drawing function	read
-0045b4b0	Effect::UpdateFlip	Turning card effect, 9 degrees a tick, resting at 93 and 273	read
+0045b4b0	Effect::UpdateFlip	"The ""Total Miss!"" coin: 9 degrees a tick, stepping over the edge-on angles, and from tick 101 stops at the first right side up"	read
 0045b530	Effect::EndTop	Ends above the screen	read
 0045b550	Effect::Bounce	Turns back at the sides; ends below 630	read
 0045b590	Effect::Jitter	Random slow-down	read
@@ -1306,7 +1306,7 @@ address	name	what_it_does	how
 0045d3b0	EffectMgr::Add	Makes an effect of a type at a place, on one of five drawing layers, living 100 ticks unless changed	read
 0045d4d0	EffectMgr::AddFlash	Flash	read
 0045d510	EffectMgr::AddDelayed	Effect that starts 126 ticks later	read
-0045d540	EffectMgr::AddCard	Turning card	read
+0045d540	EffectMgr::AddCard	Starts the coin at a random angle for 250 ticks, with the side it must land on	read
 0045d590	EffectMgr::Fountain	50 dots thrown up in a circle	read
 0045d6c0	EffectMgr::ExtremeFever	"Builds the words ""ultra extreme fever"" from letter effects"	read
 0045da30	EffectMgr::AddBubble	One bubble with one of 6 rising speeds and one of 4 pictures	read
@@ -1383,12 +1383,12 @@ address	name	what_it_does	how
 004628c0	ImageName::dtor	Frees a name	read
 004628f0	ImageMgr::Put	Stores one picture	read
 00462920	ImageMgr::Keep	Marks a picture as used	read
-00462950	InterfaceMgr::ShooterX	Place of a flying piece in the last 30 ticks	read
+00462950	InterfaceMgr::ShooterX	Height where the lowest ball in the tube rests: lower with more balls on it, and squeezed 40 further before the spring fires	read
 00462990		Returns the IMAGE_INT_BALL picture	read
 004629a0	ImageMgr::Get	Picture by name	read
 004629b0		Returns the constant 25	read
 004629c0	InterfaceMgr::PickAhead	Random entry ahead	read
-00462a20	InterfaceMgr::ItemsLeft	Entries not yet used	read
+00462a20	InterfaceMgr::ItemsLeft	Balls in the tube, at most 25	read
 00462a60	InterfaceMgr::ctor	Makes the screen frame pictures	read
 00462c90	InterfaceMgr::`deleting destructor'	Destroys a InterfaceMgr and frees its memory if asked	read
 00462cc0	InterfaceMgr::dtor	Frees them	read
@@ -1399,10 +1399,10 @@ address	name	what_it_does	how
 00463480	InterfaceMgr::PreparePicture	Makes a picture to draw on	read
 004634a0	InterfaceMgr.LoadFrame	Loads the frame pictures for the stage's Master, keeps the old ones to fade from, cuts the frame into its five parts and fills the four side strips	read
 00463a40	InterfaceMgr::Reset	Clears the panels for a new board	read
-00463bc0	InterfaceMgr::CheckBonus	Goes on when nothing is left to count	read
+00463bc0	InterfaceMgr::CheckBonus	Starts the spring that sends the top ball to the cannon; with an empty tube the cannon counts as loaded at once	read
 00463c10	InterfaceMgr::FillBalls	Drops all the balls into the tube at a level start	read
 00463cc0	InterfaceMgr::AddBalls	Drops up to 3 new balls into the tube	read
-00463da0	InterfaceMgr::UseBall	Sends the lowest ball down the tube when one is fired	read
+00463da0	InterfaceMgr::UseBall	Pushes one ball into the tube from below, lifting the others. No caller was seen to use it in play	read
 00463e80		Raises the number at +b4 to the new value if that is higher	read
 00463e90	DrawScoreRight	Draws a big score at y 28, right aligned to 670 or 295, moved over when wider than 100	read
 00463f00		Passes on to 00463f10, which draws one score line	read
@@ -1452,7 +1452,7 @@ address	name	what_it_does	how
 00468190	LogicMgr::SetState	Next state; the start also makes the title	read
 004681b0	LogicMgr::AddScore	Changes the score, never below 0	read
 00468200	LogicMgr.AddShotPoints	Adds to the shot's points and gives an extra ball each time it passes 25,000, 75,000 or 125,000. In a Duel it gives a style shot instead of the ball. Skipped when extra balls are off or the level is won	read
-00468360	LogicMgr::AddPowerTurns	Adds green power turns	read
+00468360	LogicMgr::AddPowerTurns	Adds or takes balls for the current player and drops the new ones into the tube. The name is wrong: it does not touch power turns	read
 004683d0	LogicMgr::Reset	Clears all rule counters for a new board and names the players Player1 and Player2	read
 00468940	LogicMgr::AutoAim	Keeps the gun on the mouse	read
 004689d0	LogicMgr.AngleThrough	Works out the gun angle that makes the ball pass through a point: a first guess from distance and slope, then ten tries 0.01 apart, keeping the closest fall	read
@@ -1518,7 +1518,7 @@ address	name	what_it_does	how
 00471620	LogicMgr.UseHits	Goes through this tick's touches: flippers, walls counted for style shots, the bucket cover opening for a Fireball, bumpers, holes, the bucket edge and pegs, with the bounce sounds. When every ball in Fever is low and slow it lets the slow motion go	read
 00471b30	LogicMgr::FeverSound	Looping sound near the last peg	read
 00471b80	LogicMgr.StartSlowMotion	Starts the slow motion for the last peg: 100 of 1,000 speed, music turned down, its sound, and notes a ball that is nearly still	read
-00471ca0	LogicMgr.PopNextPeg	"After a shot takes the lit pegs off one at a time, 8 ticks apart and quicker with more pegs (at most 5, at least 1), and counts the words ""x Pegs"" with each"	read
+00471ca0	LogicMgr.PopNextPeg	"After a shot takes the lit pegs off one at a time, 5 ticks apart and quicker with more than 39 left (at least 1), and counts the words ""x Pegs"" with each"	read
 00472060	LogicMgr.MoveFlippers	Moves every flipper up or down with its sound; a press only works in the second half of its swing	read
 00472190	LogicMgr::MouseLeave	Zen: aim again after a mouse change	read
 004721d0	LogicMgr::MouseMove	Zen: the same when the mouse moved	read

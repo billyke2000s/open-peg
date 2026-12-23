@@ -25,7 +25,7 @@ ART = {
     "game": "ballpeg brick ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
             "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
             "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar "
-            "streak spacestar fireballfire",
+            "streak spacestar fireballfire coinheads cointails coinhilight",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
@@ -44,6 +44,10 @@ GRID = {"b": (1, 11), "blc": (11, 1), "brc": (11, 1), "l1": (11, 1), "l2": (11, 
         "shooterbacks": (1, 11), "banners": (2, 11)}
 
 
+# pictures that share one mask ("alphaimage" in properties/resources.xml)
+MASK = {"coinheads": "coin_", "cointails": "coin_"}
+
+
 def find(d, name, suffix=""):
     for ext in (".jp2", ".jpg", ".gif", ".png"):
         if name + suffix + ext in d:
@@ -53,6 +57,9 @@ def find(d, name, suffix=""):
 
 def picture(d, name, grid=(1, 1)):
     image, mask = find(d, name), find(d, name, "_")
+    folder, _, file = name.rpartition("/")
+    if file in MASK:
+        mask = find(d, folder + "/" + MASK[file])
     if image is None and mask is None:
         raise SystemExit(f"main.pak has no image {name}")
     if image is None:                      # mask only: a white shape, or a black shadow

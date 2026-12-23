@@ -86,11 +86,27 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confir
 - That slow motion holds for 100 ticks, then speeds up by 2% a tick and is back to normal 45 ticks later (`0040e2c0`).
 - Fever then restarts at a tenth, climbs by 0.1% a tick to half speed (`0046f1d0`, `00474a60`). It returns to normal speed once every ball is below y = 400 and moving at 3 a tick or less.
 
-## End of a board
+## The ball tube (`00466090`)
+
+Each ball has a height and a speed. The spring holds the lowest one at `410 + 3 x balls landed`; the others stack 20 apart above it.
+Each tick a ball in the air gains 0.15 speed. The lowest one bounces with 0.35 of its speed if that was 1 or more. Two that meet
+share 0.375 of their speeds, unless that is under 1. A new ball drops in at y = 100. Loading squeezes the spring for 20 ticks, then
+throws the top ball up at 15 and the rest at 1.5; the ball is in the cannon when it passes y = 130, or after 60 ticks.
+Confirmed (run): every height and speed to the last bit, in the 53-bit arithmetic of the test rig.
+
+## End of a shot and of a board
 
 | Finding | Address | Confidence |
 | --- | --- | --- |
-| Hit pegs vanish in the order they were hit, 50 ticks after the shot ends (25 after a Duel shot with no orange). Gap between pegs: `8 - left/10` ticks, kept between 1 and 5. Once the board is won, the pegs nobody hit vanish as well | `00474a60`, `00471ca0` | Likely |
+| Hit pegs vanish in the order they were hit, 50 ticks after the shot ends (25 after a Duel shot with no orange). Gap between pegs: `8 - left/10` ticks, kept between 1 and 5. Once the board is won, the pegs nobody hit vanish as well | `00474a60`, `00471ca0` | Confirmed (run) |
+| Pegs taken away during the shot to free a stuck ball are still counted, one pop each, before the ones left. Not on a shot that is short of an orange | `00474a60`, `00471ca0` | Confirmed (run) |
+| Triple score: 124 ticks more after the last peg. The two extra shares are added on the 74th, and can pass a free ball step | `00475b90` | Confirmed (run) |
+| The points go to the score at once. The panel starts to count 110 ticks later, 140 with style points or after a lost share with a peg hit, in the same steps as Fever's count, or 5,000 a tick once the board is over | `00475b90`, `004665d0` | Confirmed (run) |
+| Total miss: the coin turns 9 degrees a tick from a random angle, and from tick 101 stops at the first right side up. Tails goes to the next turn, heads adds a ball first | `0045b4b0`, `004762c0` | Confirmed (run) |
+| Next turn: as soon as the ball tube is still, but not before 150 ticks in Duel | `004763d0` | Confirmed (run) |
+| The cannon is empty until the spring has sent up the top ball. The button works 28 ticks after that; before then a click does nothing | `00466090`, `00473790`, `00472240` | Confirmed (run), the ignored click Likely |
+| Fever's count starts 120 ticks after the last peg, or 100 without 3D drawing, and rests 20 ticks before the first ball | `004758b0`, `00475350` | Confirmed (run) |
+| The end screen waits until the panel shows the full score, and 100 ticks more | `00476420` | Likely |
 | Firing: the ball leaves 8 ticks after the button, with the `guncock` sound at once. Zen Ball and the CPU do not wait | `00476d60` | Likely |
 | Try Bonus: 100,000 on the first try, 50,000 on the second, 25,000 on the third, then nothing. Adventure only | `00476b70` | Confirmed (run) |
 | Efficiency Bonus for finishing Adventure: `(50 - retries) x 200,000`, never below 100,000 | `0041b190` | Likely |

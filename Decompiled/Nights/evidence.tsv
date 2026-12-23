@@ -1,5 +1,21 @@
 address	state	html_file	html_function	test
+0045b4b0	yes	engine/game.js	flipCoin	tools/nights/compare_turns.mjs
+0045d540	yes	engine/game.js	settle	
+00462950	yes	engine/game.js	Tube.rest	tools/nights/compare_tube.mjs
+00462a20	yes	engine/game.js	Tube.tick	tools/nights/compare_tube.mjs
+00463bc0	yes	engine/game.js	Tube.load	tools/nights/compare_tube.mjs
+00463c10	yes	engine/game.js	Tube.fill	tools/nights/compare_tube.mjs
+00463cc0	yes	engine/game.js	Tube.add	tools/nights/compare_tube.mjs
+00465560	yes	engine/view.js	meters	
+00466090	yes	engine/game.js	Tube.tick	tools/nights/compare_tube.mjs
+004666d0	yes	engine/game.js	done	
 00466b10	yes	engine/game.js	shuffle	tools/nights/compare_colours.mjs
 00468e50	yes	engine/game.js	colour	tools/nights/compare_colours.mjs
 004692c0	yes	engine/game.js	addGreens	tools/nights/compare_colours.mjs
 00469600	yes	engine/game.js	movePurple	tools/nights/compare_colours.mjs
+00471ca0	part	engine/game.js	popNext	
+00475020	yes	engine/game.js	noOrange	tools/nights/compare_turns.mjs
+00475350	part	engine/game.js	countBall	
+00475b90	part	engine/game.js	settle	
+00476250	yes	engine/game.js	settle	tools/nights/compare_turns.mjs
+004762c0	yes	engine/game.js	coinDone	tools/nights/compare_turns.mjs

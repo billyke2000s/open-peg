@@ -26,6 +26,54 @@ const WORDS={
 const num=n=>n.toLocaleString('en-GB'),pegsText=(sum,n)=>num(sum)+' x '+n+(n===1?' Peg':' Pegs')
 const WHEEL=['Random','MagicHat','TripleScore','MagicHat']
 
+// The tube of spare balls on the left, one step a tick. balls: [place of the ball's top edge, speed], the lowest one first.
+// The next turn waits until it is still, and the cannon is loaded when its top ball has gone up the pipe.
+const f32=Math.fround,TOP=130,FALL=f32(.15),BOUNCE=f32(-.35)
+class Tube{
+ constructor(n=0){this.spring=0;this.fill(n)}
+ fill(n){
+  this.landed=this.low=Math.min(n,15);this.push=0;this.balls=[]
+  for(let i=0,y=this.rest();i<n;i++,y-=20)this.balls.push([y,0])
+  this.still=true;this.loaded=false
+ }
+ // where the lowest ball sits: the pile weighs the spring down, and loading squeezes it 40 further
+ rest(){const s=this.spring,y=410+this.low*3+this.push;return s<21?y+2*s:s<30?y+(30-s)*2:y}
+ // balls dropped in at the top; true if the drop is heard
+ add(n){const heard=(n-this.balls.length)*4+56>=0&&n<3;this.still=false;for(let i=0;i<n;i++)this.balls.push([100-20*i,0]);return heard}
+ // a ball pushed in from below
+ below(){this.still=false;this.balls.unshift([0,0]);this.push+=20;this.balls[0][0]=this.rest();for(const b of this.balls.slice(0,25))b[1]=-1}
+ load(){if(!this.balls.length)this.loaded=true;else{this.still=false;this.spring=1}}
+ tick(){
+  const a=this.balls
+  if(!a.length||this.still){if(this.spring){this.loaded=true;this.spring=0}return}
+  if(this.push)this.push=Math.max(0,this.push-3)
+  const n=Math.min(25,a.length)
+  if(this.spring&&++this.spring===20)for(let i=n-1;i>=0;i--)a[i][1]=i===n-1?-15:-1.5
+  const floor=this.rest(),full=Math.min(15,a.length)-(this.spring>19?1:0);let gap=false
+  if(!full)this.landed=0
+  const b=a[0];b[0]=f32(b[0]+b[1])
+  if(b[0]>floor){b[0]=floor;b[1]=Math.abs(b[1])>=1?f32(b[1]*BOUNCE):0;this.landed=Math.max(this.landed,1)}
+  else if(b[0]<floor){gap=true;b[1]=f32(b[1]+FALL)}
+  for(let i=1;i<n;i++){
+   const b=a[i],under=a[i-1],room=f32(under[0]-(b[1]+b[0])-20)
+   if(room>=0){if(room>5)gap=true;b[1]=f32(b[1]+FALL);b[0]=f32(b[1]+b[0]);continue}
+   b[0]=f32(under[0]-20)
+   let hit=f32(f32(Math.abs(b[1])+Math.abs(under[1]))*.375);if(hit<1)hit=0
+   b[1]=f32(Math.min(0,b[1])-hit);under[1]=f32(Math.max(0,under[1])+hit)
+   if(!gap)this.landed=Math.max(this.landed,i+1)
+  }
+  if(full<this.landed||this.landed>0&&full-this.landed>3)this.landed=full
+  if(this.spring>20&&a[a.length-1][0]<TOP||this.spring>60){
+   this.spring=0;a.pop();if(a.length>=25)a[24]=[TOP,0];this.loaded=true
+  }
+  if(!this.push&&!this.spring)this.still=a.slice(0,25).every(b=>!b[1])
+  if(this.low===this.landed)return
+  if(this.low<this.landed){if(++this.low===this.landed&&full<this.low)this.landed=full}else this.low--
+  this.still=false
+ }
+}
+// ticks until the next peg vanishes, by how many are left; and the steps a score counts up in
+const popGap=n=>Math.max(1,Math.min(5,8-Math.floor(n/10))),countStep=d=>d>100000?5000:d>10000?1000:d>1000?200:d>100?100:10
 class Board{
  constructor(o){
   this.o=Object.assign({orange:25,greens:true,purple:true,balls:10,duel:false,cpu:[false,false],skill:[0,0],masters:['Guide','Guide'],powerups:{},pool:[],bonuses:{},gravity:1,speed:1},o)
@@ -41,6 +89,7 @@ class Board{
   this.balllist=[];this.hitQueue=[];this.angle=-Math.PI/2;this.travel=260;this.slow=null
   this.parts={rims:this.world.id('freeball').filter(b=>b.kind!=='hole'),ramps:this.world.id('bumperhole'),cover:this.world.id('freeballcover'),flippers:this.world.id('flipper'),fever:this.world.id('fever'),bucket:this.world.id('freeball').find(b=>b.kind==='hole')}
   this.hides=this.parts.rims.map(b=>[b,b.on,b.visible])
+  this.panel=[0,0];this.panelWait=0;this.coin=null;this.tube=new Tube();this.loading=0
   this.colour();this.turn(true)
  }
  // ---- colours -----------------------------------------------------------
@@ -119,6 +168,8 @@ class Board{
   Object.assign(this,{state:'aim',ticks:0,greenHit:false,hits:0,sum:0,shotTotal:0,styleTotal:0,caught:0,streaked:false,orangeHit:false,shotOrange:0,greensHit:0,flips:0,record:[],shotStyles:[],stuck:0,stuckNow:false,freeing:0,zen:null,search:null,cpuFlip:null,launching:0,helped:null})
   this.shotStart=this.left
   this.shape();this.emit('turn',{player:this.player})
+  if(first||this.duel)this.tube.fill(this.balls[this.player])
+  this.tube.load();this.loading=1   // the cannon is empty until the top ball has gone up the pipe
   const n=this.balls[this.player]
   if(!this.fever&&n>0&&(this.duel||n<4)){
    const who=this.o.names?.[this.player]||'Player '+(this.player+1),wait=this.shotsFired&&!this.duel?80:0
@@ -139,7 +190,7 @@ class Board{
  aim(a){if(this.state==='aim'&&!this.o.cpu[this.player])this.angle=W.clampAim(a)}
  // the player's button: the ball leaves 8 ticks later
  shoot(){
-  if(this.state!=='aim'||this.launching||this.balls[this.player]<1||this.o.cpu[this.player])return false
+  if(this.state!=='aim'||this.loading||this.launching||this.balls[this.player]<1||this.o.cpu[this.player])return false
   if(this.has('ZenBall'))return this.fire()
   this.launching=8;this.sound('guncock')
   if(!this.has('Guide')&&(this.triple||this.o.help?.(this.balls[this.player]))){
@@ -189,15 +240,20 @@ class Board{
   this.world.move();this.crumble()
   switch(this.state){
   case 'aim':
+   if(this.loading>1&&++this.loading===30)this.loading=0
    if(this.launching){if(--this.launching===0)this.fire(this.helped??this.angle)}
    else if(this.o.cpu[this.player])this.think()
    this.remind();break
   case 'zen':this.meditate();break
   case 'shot':this.shot();break
   case 'clear':this.clear();break
+  case 'coin':this.coinDone();break
   case 'tally':this.tally();break
+  case 'done':this.done();break
   case 'spin':this.spin();break
   }
+  this.countPanel();this.tube.tick();if(this.tube.loaded){this.tube.loaded=false;this.loading=2}
+  if(this.coin)this.flipCoin()
  }
  // while aiming, one colour of peg flashes, and later the last few oranges are ringed
  remind(){
@@ -259,10 +315,9 @@ class Board{
  }
  freeOne(){
   this.pop();this.stuck=Math.min(this.stuck,500);for(const b of this.balllist)b.still=0
-  this.freeing=this.hitQueue.length?this.popGap():0
+  this.freeing=this.hitQueue.length?popGap(this.hitQueue.length):0
  }
  pop(){const o=this.hitQueue.shift();if(o&&(o.on||o.visible)){o.visible=false;if(this.state==='shot'&&o.on)(this.fading||=[]).push([o,4]);else o.on=false;this.emit('pop',{x:o.x,y:o.y});this.sound('pegpop',.9+Math.random()*.2,.5)}return o}
- popGap(){return Math.max(1,Math.min(5,8-Math.floor(this.hitQueue.length/10)))}
  touch(b,o,hat=false){
   if(o.data.logic==='movetoggle'&&!hat)o.canmove=!o.canmove
   if(o.peg){this.hit(b,o,false,hat);return}
@@ -337,7 +392,7 @@ class Board{
   THRESHOLDS.forEach((t,i)=>{
    if(before>=t||this.shotTotal<t)return
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:98})
-   else if(!this.o.noFreeballs){this.balls[this.player]++;this.text('Free Ball!',325,110+i*24,'ball')}
+   else if(!this.o.noFreeballs){this.addBall();this.text('Free Ball!',325,110+i*24,'ball')}
    this.sound(['extraball','extraball2','extraball3'][i])
   })
  }
@@ -421,7 +476,7 @@ class Board{
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
   if(!free)return
   this.caught++
-  if(!this.duel){this.balls[this.player]++;if(!name)this.text('Free Ball!',at.x,at.y+60,'ball')}
+  if(!this.duel){this.addBall();if(!name)this.text('Free Ball!',at.x,at.y+60,'ball')}
  }
  feverHole(b,h){
   const v=this.cleared&&!this.duel?100000:h.data.score/(this.duel?2:1)
@@ -491,67 +546,113 @@ class Board{
   if(this.has('Flippers'))this.flip(false)
   // once the board is won, the pegs nobody hit vanish too
   if(this.won)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
-  this.vanished=0
-  if(!this.fever&&this.hits&&(!this.duel||this.orangeHit)){this.text(pegsText(this.sum,0),330,150,'sum',{key:'sum'});this.text('0',330,170,'total',{key:'total'})}
-  this.gap=this.hits?this.duel&&!this.orangeHit?25:50:1
+  // pegs already taken away to free a stuck ball are counted first, without a peg (00474a60)
+  this.ghosts=this.noOrange?0:Math.max(0,this.hits-this.hitQueue.length);this.vanished=this.noOrange?this.hits-this.hitQueue.length:0
+  this.tripling=0;this.shown=0;this.pause=0;this.styled=this.fever||this.noOrange?0:this.styleTotal
+  if(this.hits)this.gap=this.noOrange?25:50
+  else{this.gap=this.freeing;this.freeing=0}
+  if(!this.fever&&this.hits&&!this.noOrange){this.text(pegsText(this.sum,0),330,150,'sum',{key:'sum'});this.text('0',330,170,'total',{key:'total'})}
  }
- clear(){ // hit pegs vanish in the order they were hit
-  if(--this.gap>0)return
-  const gone=this.pop()
-  if(gone&&!this.fever&&(!this.duel||this.orangeHit)&&this.vanished<this.hits){
-   this.vanished++;this.text(pegsText(this.sum,this.vanished),330,150,'sum',{key:'sum'});this.text(num(this.sum*this.vanished),330,170,'total',{key:'total'})
-  }
-  if(!gone){this.state='tally';this.ticks=0;this.startTally();return}
-  this.gap=this.popGap()
- }
- startTally(){
-  this.wait=this.duel?150:60;this.shown=0;this.pause=0
-  if(this.triple&&this.shotTotal&&(!this.duel||this.orangeHit)){this.add(this.shotTotal*2);this.text('Triple Score!',325,120,'style')}
-  const me=this.player
-  if((this.duel||Number(this.o.penalty))&&!this.orangeHit&&!this.fever){
-   const mod=Number(this.o.penalty)?Number(this.o.penalty)/100:-.25,base=this.o.bank?.[me]||0
-   const cut=Math.floor(Math.abs(mod)*Math.max(0,this.score[me]+base)/5)*5*Math.sign(mod)
-   this.shotTotal=this.styleTotal=0;this.score[me]+=cut
-   this.text('No Orange',330,150,'sum',{key:'sum'});this.text(cut?num(cut):Math.round(mod*100)+'%',330,170,'total',{key:'total'});this.sound('penalty');this.penalised=cut
+ // a Duel, or a challenge that asks for it, takes points off a shot without an orange peg
+ get noOrange(){return !this.orangeHit&&(this.duel||!!Number(this.o.penalty))}
+ addBall(){this.balls[this.player]++;if(this.tube.add(1))this.sound('ball_add')}
+ clear(){ // hit pegs vanish in the order they were hit, then the shot is counted (00475b90)
+  if(this.gap&&--this.gap===0)this.popNext()
+  if(this.fever&&this.counting()||this.gap)return
+  if(this.triple&&!this.tripling&&(!this.duel||this.orangeHit))this.tripling=1
+  if(this.tripling&&this.tripling<125){
+   if(++this.tripling===75&&(this.sum||this.fever)){
+    this.add(this.shotTotal*2);this.shown=this.shotTotal
+    this.text('Triple Score!',330,150,'sum',{key:'sum'});this.text(num(this.shotTotal),330,170,'total',{key:'total'})
+   }
    return
   }
-  if(!this.hits&&!this.shotTotal&&!this.caught&&!this.duel&&!this.fever&&!this.o.noFreeballs){
-   const r=this.int(100),back=this.o.sureMiss?.()||r<=(this.balls[me]<1?80:60)
-   if(back){this.balls[me]++;this.text('Total Miss',325,260,'ball',{rise:0,life:150});this.text('Free Ball!',325,285,'ball',{rise:0,life:150});this.sound('freeball2')}
-   else{this.text('Total Miss',325,280,'ball',{rise:0,life:150});this.sound('miss')}
-   return
-  }
-  if(this.fever){this.emit('count');this.text('0',325,205,'total',{font:'warm',key:'total'})}
-  else if(this.hits){
-   this.text(pegsText(this.sum,this.hits),330,150,'sum',{key:'sum'});this.text(num(this.shotTotal),330,170,'total',{key:'total'})
-   if(this.styleTotal)this.text('+'+num(this.styleTotal)+' Style Points',330,200,'sum',{key:'styles',colour:'#88ff88'})
-  }
+  this.settle()
  }
- tally(){
-  if(this.fever&&!this.counted()){this.wait=this.ticks+60;return}
-  if(this.ticks<this.wait)return
-  this.emit('fly',{player:this.player})   // the totals go up to the score
-  this.score[this.player]+=this.shotTotal+this.styleTotal;this.lastShot=this.shotTotal+this.styleTotal
+ popNext(){ // 00471ca0
+  if(!this.hitQueue.length&&this.ghosts<1)return
+  let left
+  if(this.ghosts>0)left=this.hitQueue.length+this.ghosts--
+  else{this.pop();left=this.hitQueue.length}
+  if(left>0)this.gap=popGap(left)
+  this.vanished++
+  if(this.fever||this.noOrange)return
+  const n=Math.max(1,this.orangeHit?Math.min(this.hits,this.vanished):this.hits-this.hitQueue.length-this.ghosts)
+  this.text(pegsText(this.sum,n),330,150,'sum',{key:'sum'});this.text(num(this.sum*n+Math.max(0,this.shotTotal-this.sum*this.hits)),330,170,'total',{key:'total'})   // extra points, as from a triple bonus, are in it from the first peg
+ }
+ settle(){ // the shot's points go to the score, or a shot that did nothing starts the coin flip
+  const me=this.player;let wait=0
+  if(this.noOrange){
+   const share=Number(this.o.penalty)?Number(this.o.penalty)/100:-.25,cut=Math.floor(Math.abs(share)*this.score[me]/5)*5*Math.sign(share)
+   this.shotTotal=this.styleTotal=0;this.score[me]=Math.max(0,this.score[me]+cut);if(this.hits)wait=30
+   this.text('No Orange',330,150,'sum',{key:'sum',wait});this.text(cut?num(cut):Math.round(share*100)+'%',330,170,'total',{key:'total',wait});this.sound('penalty');this.penalised=cut
+  }else if(this.shotTotal<1&&!this.hits&&!this.duel&&!this.caught&&!this.o.noFreeballs){
+   // decided now, shown by the coin: 61 in 100, or 81 with no ball left (00476250)
+   const roll=this.int(100),win=!!(this.o.sureMiss?.()||roll<=(this.balls[me]<1?80:60))
+   this.coin={age:0,angle:this.int(360),win};this.state='coin';this.ticks=0;this.sound('coin_spin');return
+  }
+  const total=this.shotTotal+this.styleTotal;this.score[me]+=total;this.lastShot=total
+  if(this.styled)this.text('+'+num(this.styled)+' Style Points',330,this.fever?290:200,'sum',{key:'styles',colour:'#88ff88',wait:20})
+  if(this.sum||this.duel||this.fever){
+   const hold=this.styled?130:100;this.emit('fly',{player:me,hold})   // the total goes up to the score, which then counts to it
+   this.panelWait=Math.max(this.panelWait,wait+hold+10)
+  }
+  this.state='tally';this.ticks=0
+ }
+ tally(){ // 004763d0: the next turn waits until the tube of balls is still
+  if(this.duel&&this.ticks<150||!this.tube.still)return
   if(!this.won||this.o.noEndOnWin)this.count()   // on a win, the count of pegs left tells a full clear from a normal one
-  const out=this.duel?this.balls.every(n=>n<1):this.balls[0]<1
-  if(this.fever||this.cleared||this.won&&!this.o.noEndOnWin||out){this.state='over';this.result=this.won?'cleared':'out';this.emit('over',{result:this.result});return}
-  this.turn()
+  this.next(this.fever||this.cleared||this.won&&!this.o.noEndOnWin)
  }
- // Fever: the shot score counts up in growing steps, then every unused ball is added, one each 10 ticks
- counted(){
-  if(this.ticks<=120)return false
-  if(this.pause>0){this.pause--;return false}
-  const d=this.shotTotal-this.shown
-  if(d<=0){
-   if(this.balls[this.player]<1)return true
-   this.balls[this.player]--;this.shotTotal+=this.duel?5000:10000;this.shown=this.shotTotal;this.pause=10;this.sound('scorecounter')
-   this.text('+'+(this.duel?'5,000':'10,000'),60,250-20*Math.min(14,this.balls[this.player]),'ball',{font:'small'})
-  }else{
-   this.shown=Math.min(this.shotTotal,this.shown+(d<=100?10:d<=1000?100:d<=10000?200:d<=100000?1000:5000));this.sound('scorecounter')
-   if(this.shown===this.shotTotal&&this.balls[this.player]>0)this.pause=20
+ next(end=false){
+  if(end||(this.duel?this.balls.every(n=>n<1):this.balls[0]<1)){this.state='done';this.ticks=0}else this.turn()
+ }
+ done(){ // the end screen waits for the score to finish counting
+  if(this.panel.some((n,i)=>n!==this.score[i]))this.ticks=0
+  if(this.ticks<=100)return
+  this.state='over';this.result=this.won?'cleared':'out';this.emit('over',{result:this.result})
+ }
+ // the coin turns 9 degrees a tick, never quite edge on; from tick 101 it stops at the first right side up (0045b4b0)
+ flipCoin(){
+  const c=this.coin;if(++c.age>250){this.coin=null;return}
+  if(c.angle<0)return
+  const was=c.angle;c.angle=(was+9)%360
+  if(c.angle>=88&&c.angle<=92)c.angle=93;else if(c.angle>=268&&c.angle<=272)c.angle=273
+  if(c.age>100&&(c.win?c.angle<was:was<=180&&c.angle>=180))c.angle=-c.age
+ }
+ coinDone(){ // 004762c0
+  if(this.coin&&this.coin.angle>=0)return
+  if(this.coin.win){this.sound('freeball2');this.addBall();this.state='tally';this.ticks=0}
+  else{this.sound('coin_freeball_denied');this.count();this.next()}
+ }
+ // the score on the panel catches up in steps (004665d0)
+ countPanel(){
+  if(this.panelWait){this.panelWait--;return}
+  for(const i of [0,1]){
+   const d=this.score[i]-this.panel[i],n=Math.abs(d);if(!d)continue
+   let step=d>0&&this.state==='done'?5000:countStep(n)
+   if(d<0&&n>100000)step+=1000   // counting down takes both of the largest steps
+   this.panel[i]+=Math.sign(d)*Math.min(n,step)
   }
+ }
+ // Fever: the shot score counts up in growing steps, then every unused ball is added, one each 10 ticks (004758b0).
+ // True while it is still busy
+ counting(){
+  if(this.ticks<2){if(this.hitQueue.length)this.ticks=0;else{this.ticks=2;this.emit('count');this.sound('rainbow')}return true}
+  if(this.ticks<=120){if(this.ticks===70){this.styled=this.styleTotal;this.text('0',325,205,'total',{font:'warm',key:'total'})}return true}
+  if(this.pause>0){this.pause--;return true}
+  if(this.shown>=this.shotTotal)return this.countBall()
+  this.shown=Math.min(this.shotTotal,this.shown+countStep(this.shotTotal-this.shown));this.sound('scorecounter')
   this.text(num(this.shown),325,205,'total',{font:'warm',key:'total'})
-  return false
+  if(this.shown===this.shotTotal&&this.tube.balls.length)this.pause=20
+  return true
+ }
+ countBall(){ // 00475350
+  const n=this.tube.balls.length-1;if(n<0)return false
+  this.text('+'+(this.duel?'5,000':'10,000'),60,250-20*Math.min(14,n),'ball',{font:'small'})
+  this.balls[this.player]=n;this.tube.fill(n);this.shotTotal+=this.duel?5000:10000;this.shown=this.shotTotal;this.pause=10;this.sound('scorecounter')
+  this.text(num(this.shown),325,205,'total',{font:'warm',key:'total'})
+  return true
  }
  // ---- CPU and Zen -------------------------------------------------------
  think(){
@@ -593,6 +694,7 @@ function touches(x,y,r,o){
  return o.edges.some(e=>{const u=e.x2-e.x1,v=e.y2-e.y1,t=Math.max(0,Math.min(1,((x-e.x1)*u+(y-e.y1)*v)/(u*u+v*v||1)));return Math.hypot(e.x1+t*u-x,e.y1+t*v-y)<r})
 }
 scope.NightsBoard=Board
+scope.NightsTube=Tube
 // hidden aim help in Adventure: how few balls must be left for it to start, by failed tries (00476ca0)
 const helpBalls=(tries,index)=>{if(index===0)return 6;const n=tries-(index>=5?1:0);return n>=4?3:n===3?2:n===2?1:0}
 scope.NightsRules={multiplier,helpBalls,pegValue,attackNeed,TITLES,WHEEL,touches}
