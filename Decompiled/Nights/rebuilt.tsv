@@ -1249,7 +1249,7 @@ address	bytes_to_next	rebuilt	name
 004586e0	528	yes	Effect::DrawFeverScore
 004588f0	208	yes	Effect::DrawFadeText
 004589c0	160	yes	Effect::DrawDot
-00458a60	192	part	Effect::DrawFlyingObject
+00458a60	192	yes	Effect::DrawFlyingObject
 00458b20	544	yes	Effect::DrawPyramidRay
 00458d40	2768	yes	Effect::DrawExtremeFever
 00459810	832	yes	Effect::DrawFlameWord
@@ -1336,31 +1336,31 @@ address	bytes_to_next	rebuilt	name
 0045fe00	128	browser	FloatingText::ctor
 0045fe80	48	browser	FloatingText::`deleting destructor'
 0045feb0	256	browser	FloatingText::dtor
-0045ffb0	352	part	FloatingText::Reset
+0045ffb0	352	yes	FloatingText::Reset
 00460110	32	no	SyncGrade
 00460130	48	no	SyncPlace
 00460160	800	part	FloatingText::Sync
-00460480	912	part	FloatingText::SetText
-00460810	64	part	FloatingText::Wait
-00460850	224	part	FloatingText::AddPoint
-00460930	192	part	FloatingText::MoveBy
-004609f0	112	part	FloatingText::Follow
-00460a60	416	part	FloatingText::Cache
-00460c00	176	part	FloatingText::UpdateSize
-00460cb0	400	part	FloatingText::UpdatePlace
-00460e40	304	part	FloatingText::Update
-00460f70	160	part	FloatingText::Swing
-00461010	1984	part	FloatingText::Draw
+00460480	912	yes	FloatingText::SetText
+00460810	64	yes	FloatingText::Wait
+00460850	224	yes	FloatingText::AddPoint
+00460930	192	yes	FloatingText::MoveBy
+004609f0	112	yes	FloatingText::Follow
+00460a60	416	yes	FloatingText::Cache
+00460c00	176	yes	FloatingText::UpdateSize
+00460cb0	400	yes	FloatingText::UpdatePlace
+00460e40	304	yes	FloatingText::Update
+00460f70	160	yes	FloatingText::Swing
+00461010	1984	yes	FloatingText::Draw
 004617d0	32	browser	FloatingTextMgr::ctor
 004617f0	48	browser	FloatingTextMgr::`deleting destructor'
 00461820	48	browser	FloatingTextMgr::dtor
 00461850	48	part	FloatingTextMgr::Sync
 00461880	16	no	
-00461890	192	part	FloatingTextMgr::Add
-00461950	96	part	FloatingTextMgr::Remove
-004619b0	96	part	FloatingTextMgr::Find
-00461a10	160	part	FloatingTextMgr::Update
-00461ab0	96	part	FloatingTextMgr::Draw
+00461890	192	yes	FloatingTextMgr::Add
+00461950	96	yes	FloatingTextMgr::Remove
+004619b0	96	yes	FloatingTextMgr::Find
+00461a10	160	yes	FloatingTextMgr::Update
+00461ab0	96	yes	FloatingTextMgr::Draw
 00461b10	32	browser	HighScore::ctor
 00461b30	32	no	HighScore::Sync
 00461b50	48	browser	HighScoreMgr::ctor
@@ -1387,7 +1387,7 @@ address	bytes_to_next	rebuilt	name
 00462990	16	no	
 004629a0	16	part	ImageMgr::Get
 004629b0	16	no	
-004629c0	96	part	InterfaceMgr::PickAhead
+004629c0	96	yes	InterfaceMgr::PickAhead
 00462a20	64	yes	InterfaceMgr::ItemsLeft
 00462a60	560	browser	InterfaceMgr::ctor
 00462c90	48	browser	InterfaceMgr::`deleting destructor'
@@ -1457,7 +1457,7 @@ address	bytes_to_next	rebuilt	name
 00468940	144	part	LogicMgr::AutoAim
 004689d0	816	no	LogicMgr.AngleThrough
 00468d00	208	no	LogicMgr.SetAimLimited
-00468dd0	128	part	LogicMgr::AddText
+00468dd0	128	yes	LogicMgr::AddText
 00468e50	1136	yes	LogicMgr.SortPegs
 004692c0	832	yes	LogicMgr.PlaceGreens
 00469600	640	yes	LogicMgr.PlacePurple
@@ -1474,7 +1474,7 @@ address	bytes_to_next	rebuilt	name
 0046ace0	192	part	LogicMgr::EndPowers
 0046ada0	64	part	LogicMgr::BallsReady
 0046ade0	64	part	LogicMgr::SetDuelMasters
-0046ae20	736	part	LogicMgr::ShowTurnText
+0046ae20	736	yes	LogicMgr::ShowTurnText
 0046b100	1216	part	LogicMgr::ShowTip
 0046b5c0	304	part	LogicMgr::DebugText
 0046b6f0	608	no	LogicMgr.NextTurn
@@ -1496,9 +1496,9 @@ address	bytes_to_next	rebuilt	name
 0046d290	4144	part	LogicMgr.Electrobolt
 0046e2c0	32	yes	PowerOrder
 0046e2e0	336	no	LogicMgr.StartSpin
-0046e430	256	part	LogicMgr::GiveSpinPrize
-0046e530	128	no	FormatScore
-0046e5b0	672	no	LogicMgr.GiveSpin
+0046e430	256	yes	LogicMgr::GiveSpinPrize
+0046e530	128	yes	FormatScore
+0046e5b0	672	yes	LogicMgr.GiveSpin
 0046e850	32	part	LogicMgr::GetMultiplierKind
 0046e870	32	part	LogicMgr::SetMultiplierKind
 0046e890	304	no	LogicMgr.RandomPower
@@ -1510,7 +1510,7 @@ address	bytes_to_next	rebuilt	name
 0046f440	352	part	LogicMgr::ShowSuperDuper
 0046f5a0	80	part	LogicMgr::ShotStyle
 0046f5f0	1968	part	LogicMgr::StyleShot
-0046fda0	64	part	LogicMgr::GunStyle
+0046fda0	64	yes	LogicMgr::GunStyle
 0046fde0	976	yes	LogicMgr::CheckLongShots
 004701b0	3312	part	LogicMgr.HitPeg
 00470ea0	1312	yes	LogicMgr.BucketCatch
@@ -1518,7 +1518,7 @@ address	bytes_to_next	rebuilt	name
 00471620	1296	part	LogicMgr.UseHits
 00471b30	80	yes	LogicMgr::FeverSound
 00471b80	288	part	LogicMgr.StartSlowMotion
-00471ca0	960	part	LogicMgr.PopNextPeg
+00471ca0	960	yes	LogicMgr.PopNextPeg
 00472060	304	no	LogicMgr.MoveFlippers
 00472190	64	part	LogicMgr::MouseLeave
 004721d0	112	part	LogicMgr::MouseMove
@@ -1545,9 +1545,9 @@ address	bytes_to_next	rebuilt	name
 00475060	320	no	LogicMgr.UpdateShot
 004751a0	400	part	LogicMgr::SkipLevelStart
 00475330	32	part	LogicMgr::UpdateTurnStart
-00475350	640	part	LogicMgr.CountLeftBalls
-004755d0	336	part	LogicMgr::ShowStylePoints
-00475720	400	part	LogicMgr::ShowShotScore
+00475350	640	yes	LogicMgr.CountLeftBalls
+004755d0	336	yes	LogicMgr::ShowStylePoints
+00475720	400	yes	LogicMgr::ShowShotScore
 004758b0	736	part	LogicMgr::UpdateShotScore
 00475b90	1728	part	LogicMgr.FinishShot
 00476250	112	yes	LogicMgr.CoinWins

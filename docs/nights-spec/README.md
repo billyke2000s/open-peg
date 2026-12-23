@@ -36,6 +36,10 @@ is never started and no Windows API runs.
 | Which pegs become orange, purple and green, at the start and on later turns (`record_colours.py`, `compare_colours.mjs`), given the same random numbers | 3,252 of 3,252 picks on 61 boards, 500 made-up games, 160 of them Duels: every peg the same colour |
 | The end of a turn, from the ball leaving until the next one can be fired or the board is over (`record_turns.py`, `compare_turns.mjs`) | 600 of 600 made-up turns, 247,069 of 247,069 ticks: same stage, pegs lit, points, scores, panel, balls, tube, coin and loaded cannon. 300 are Duels, 138 end in Fever, 57 flip the coin |
 | Turns with points from a Fever hole between pegs (`record_turns.py OUT_DIR 200`) | 200 of 200 turns, 85,137 of 85,137 ticks. 58 of them have hole points before a later peg |
+| The words on screen through whole turns, with a fifth of them in a challenge whose boards share their balls (`record_turns.py`, `compare_turns.mjs`) | 550 of 550 turns, 234,729 of 234,729 ticks. Each word's text, font, colour, place, size, turn, age and fading: 33,422 of 33,422 times they were written down |
+| The words each contact makes: points, style shots, powers, catches (`record_rules.py`, `compare_rules.mjs`) | 18,424 of 18,424 words in 400 games |
+| Single words with random settings: how they move, fade, blink, swing and what they draw (`record_words.py`, `compare_words.mjs`) | 1,200 of 1,200 words, 50,835 of 50,835 ticks, 264,597 of 264,597 drawing calls. 45 whole numbers are one apart, from rounding |
+| The words of every power, wheel prize and style shot, one function at a time | 196 of 196 |
 | Seeing the last peg coming (`record_slow.py`, `compare_slow.mjs`) | 20,000 of 20,000 made-up balls on 200 boards, 2,513 of them seen coming. Moving pegs stand still in it, as in the game |
 | The slow motion clock | 236,138 of 236,138 frames in 300 runs, half of them Fever |
 | The tube of balls (`record_tube.py`, `compare_tube.mjs`) | 200,400 of 200,400 steps in 400 random runs, every ball's height and speed to the last bit |
@@ -59,7 +63,7 @@ The mover, brick and ball rows use the reference model in `physics-model.mjs`. `
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
 **Not compared with native code:** the few lines that decide when to look for the last peg (read only), the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
-Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects above. They follow the spec. `npm run nights` checks some of them against it.
+Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects and words above. They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no

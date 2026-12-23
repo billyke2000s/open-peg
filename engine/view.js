@@ -8,27 +8,30 @@ const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3
 // art file behind each picture name of the original, where the two differ
 const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYES:'spookball',SPOOKYTRAIL:'ball_',PYRAMIDBALL:'pyramidpower',LIGHTNING_BACK:'grittyblurry',LIGHTNING_FRONT:'boltstrike3',LIGHTNING_FRONT_SMALL:'boltstrike4',
  STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser'}
+const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm'}
 const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
 // style words with petals round them, and those that can bring Jimmy Lightning, one shot in five (0046f5f0)
 const PETALS=new Set(['Orange Attack','Cool Clear','Multiball Madness','Hat Trick','Hot Stuff','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Kick the Bucket','Lucky Bounce','Double Power'])
 const JIMMY=new Set(['Extreme Slide','Orange Attack','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Double Power'])
+const from=(im,s)=>im.k?s.map(v=>v*im.k):s   // a picture made here has more dots than its size
 // Carries out the drawing calls of engine/effects.js on the page's canvas
 class Brush{
  constructor(view){this.v=view}
  // the picture in the wanted colour. Light that is added can be dimmed instead, which keeps the number of tinted copies small
  ink(im,[r,g,b,a],add){
+  if(im.pic)return [im.pic,a/255]
   const v=this.v,name=FILE[im]||im.toLowerCase();let k=a/255;if(im==='BACKGROUND')return [v.background,k]
   if(add){const m=Math.max(r,g,b)/255;if(!m)return [null,0];k*=m;[r,g,b]=[r,g,b].map(q=>Math.round(q/m/8.5)*8.5|0)}
   return [r>250&&g>250&&b>250?v.art(name):v.tint(name,'rgb('+[r,g,b]+')'),k]
  }
  put(im,colour,add,go){const [pic,k]=this.ink(im,colour,add);if(!pic||!(pic.naturalWidth||pic.width)||k<=0)return;const c=this.v.c;c.save();c.globalAlpha*=Math.min(1,k);if(add)c.globalCompositeOperation='lighter';go(c,pic);c.restore()}
  fill([x,y,w,h],[r,g,b,a],add){const c=this.v.c;c.save();if(add)c.globalCompositeOperation='lighter';c.fillStyle='rgba('+r+','+g+','+b+','+a/255+')';c.fillRect(x,y,w,h);c.restore()}
- blt(im,x,y,s,colour,add){this.put(im,colour,add,(c,p)=>c.drawImage(p,...s,x,y,s[2],s[3]))}
+ blt(im,x,y,s,colour,add){this.put(im,colour,add,(c,p)=>c.drawImage(p,...from(im,s),x,y,s[2],s[3]))}
  bltf(...a){this.blt(...a)}
- stretch(im,d,s,colour,add){if(d[2]>0&&d[3]>0)this.put(im,colour,add,(c,p)=>c.drawImage(p,...s,...d))}
+ stretch(im,d,s,colour,add){if(d[2]>0&&d[3]>0)this.put(im,colour,add,(c,p)=>c.drawImage(p,...from(im,s),...d))}
  mirror(im,x,y,s,colour,add){this.put(im,colour,add,(c,p)=>{c.translate(x+s[2],y);c.scale(-1,1);c.drawImage(p,...s,0,0,s[2],s[3])})}
- rot(im,x,y,s,colour,add,angle,cx,cy){this.put(im,colour,add,(c,p)=>{c.translate(x+cx,y+cy);c.rotate(-angle);c.drawImage(p,...s,-cx,-cy,s[2],s[3])})}
- matrix(im,x,y,m,s,colour,add){this.put(im,colour,add,(c,p)=>{c.transform(m[0],m[3],m[1],m[4],x+m[2],y+m[5]);c.drawImage(p,...s,-s[2]/2,-s[3]/2,s[2],s[3])})}
+ rot(im,x,y,s,colour,add,angle,cx,cy){this.put(im,colour,add,(c,p)=>{c.translate(x+cx,y+cy);c.rotate(-angle);c.drawImage(p,...from(im,s),-cx,-cy,s[2],s[3])})}
+ matrix(im,x,y,m,s,colour,add){this.put(im,colour,add,(c,p)=>{c.transform(m[0],m[3],m[1],m[4],x+m[2],y+m[5]);c.drawImage(p,...from(im,s),-s[2]/2,-s[3]/2,s[2],s[3])})}
  // three corners, each [x, y, place across and down the picture]
  tris(im,[A,B,C],colour,add){
   this.put(im,colour,add,(c,p)=>{
@@ -44,14 +47,17 @@ class Brush{
    if(w>0&&h>0){c.transform(x[0],y[0],x[1],y[1],x[2],y[2]);c.drawImage(p,l,t,w,h,l,t,w,h)}
   })
  }
- font(f){return f===14?'text':'warm'}
+ font(f){return FONT[f]||'small'}
  width(s,f){return Math.round(this.v.wide(this.font(f),s))}
- metrics(f){const l=(window.nightsFonts||{})[this.font(f)]?.layers[0];return {ascent:l?.ascent||16,height:Math.round((l?.ascent||16)*1.25)}}
+ // base line and height of the game's own letters: the tallest one from the base of its layer (00520ec2)
+ metrics(f){const F=(window.nightsFonts||{})[this.font(f)];return F?{ascent:Math.max(...F.layers.map(l=>l.ascent)),height:Math.max(...F.layers.map(l=>l.height||0))}:{ascent:14,height:18}}
+ // a picture of its own, drawn once: words that grow, shrink or swing
+ picture(w,h,go){const v=this.v,k=2,pic=document.createElement('canvas'),keep=v.c;pic.width=w*k;pic.height=h*k;v.c=pic.getContext('2d');v.c.scale(k,k);go(new scope.NightsEffects.Pen(this,v.pen.sizes));v.c=keep;return {w,h,pic,k}}
  text(s,x,y,[r,g,b,a]){const v=this.v,c=v.c;c.save();c.globalAlpha*=a/255;v.write(this.font(v.pen.font),s,x,y,{colour:'#'+[r,g,b].map(q=>q.toString(16).padStart(2,'0')).join('')});c.restore()}
 }
 class View{
  constructor(canvas,folder){
-  this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.texts=[];this.effects=[];this.steps=[]
+  this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.effects=[];this.steps=[]
   for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
   this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:this.art(FILE[n]||n.toLowerCase());return [im.naturalWidth||1,im.naturalHeight||1]})
@@ -66,7 +72,7 @@ class View{
   this.k=this.canvas.width/800
  }
  load(board,name){
-  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.steps=[];this.live=this.effectsFor(true);this.again=null;this.luck=0;this.lastAngle=board.angle;this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
+  this.background=this.image(name+'.jpg');this.effects=[];this.steps=[];this.live=this.effectsFor(true);this.again=null;this.luck=0;this.lastAngle=board.angle;this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
   for(const b of this.bodies)if(b.data.image)this.art('level-'+b.data.image)
   // drawing order: background, everything else, then the two foreground layers over the ball
   const layer=b=>b.data.background?0:b.data.foreground2?3:b.data.foreground?2:1
@@ -83,7 +89,7 @@ class View{
   return {at,show,balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),fire:b.fire,spooky:b.spooky,hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.panel.slice(),tube:{rest:g.tube.rest(),y:g.tube.balls.slice(0,25).map(b=>Math.trunc(b[0]))},loading:g.loading,coin:g.coin&&{...g.coin},count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
   if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
@@ -92,28 +98,9 @@ class View{
   if(e.type==='bolt')this.shake=40
   else if(e.type==='shake')this.shake=Math.max(this.shake,e.ticks)
   this.start(e)
-  if(e.type==='text'){
-   const old=e.key&&this.texts.find(t=>t.key===e.key);if(old&&!old.leaving){old.text=e.text;return}
-   this.texts.push({font:'small',colour:'#ffff00',wait:0,life:100,rise:-.1,fade:0,...e,age:-(e.wait||0)})
-  }
-  else if(e.type==='peg'){
-   const b=this.bodies.find(b=>b.x===e.x&&b.y===e.y)
-   this.texts.push({text:e.value.toLocaleString('en-GB'),x:e.x,y:e.y+(b?.radius||0),colour:'#ffff00',top:true,age:0,life:50,rise:0,fade:10,...e.fever?{font:'text',sizes:[[0,.2],[10,1.6],[12,1.3]]}:{font:'small'}})
-  }
-  else if(e.type==='turn')this.texts=this.texts.filter(t=>!t.key||t.leaving)
-  // the total and the style points stay for `hold` ticks, then shrink into the score window in 10; the words above them just end
-  else if(e.type==='fly'){for(const t of this.texts)if(t.key&&!t.leaving){
-   const at=Math.max(0,t.age)+e.hold-(t.key==='styles'?20:0);t.leaving=true;t.life=at
-   if(t.key!=='sum'){t.fly=[e.player?530:170,-60,t.x,t.y,at];t.life=at+10}
-  }}
-  else if(['portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{portal:25,flower:100}[e.type]})
+  if(['portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{portal:25,flower:100}[e.type]})
  }
  tick(){
-  for(const t of this.texts){
-   if(++t.age<0)continue
-   const f=t.fly;if(f&&t.age>f[4]){const q=Math.min(1,(t.age-f[4])/10);t.x=f[2]+(f[0]-f[2])*q;t.y=f[3]+(f[1]-f[3])*q;t.sizes=[[0,1-.5*q]]}else if(!f)t.y+=t.rise
-  }
-  this.texts=this.texts.filter(t=>t.age<t.life)
   for(const e of this.effects)e.age++
   this.effects=this.effects.filter(e=>e.age<e.life)
  }
@@ -164,7 +151,8 @@ class View{
   else if(e.type==='pyramid'){const b=this.bodies.find(b=>b.data.image==='bumperc');if(b)this.run('pyramid',e.x,e.y,{x:b.x,y:b.y})}
   else if(e.type==='style'){if(PETALS.has(e.name))this.run('petals',e.x,e.y);if(JIMMY.has(e.name)&&this.luck<20)this.greet()}
   else if(e.type==='slide'&&(e.n===20||this.luck<20))this.greet()
-  else if(e.type==='count'){this.run('rainbow');this.run('centre')}
+  else if(e.type==='count')this.run('rainbow')
+  else if(e.type==='centre')this.run('centre')
   else if(e.type==='fly'&&this.inFever)this.run('finish')
  }
  greet(){ // 0046f440: Jimmy comes from the side without balls, one at a time
@@ -238,7 +226,13 @@ class View{
   for(const [im,q,x,y,a] of out){c.globalAlpha=a;c.drawImage(im,...q,x-left+1,y-top+1,q[2],q[3])}
   const v={pic,wide,top:top-1,left:left-1,high:low-top};if(cache.size>400)cache.clear();cache.set(key,v);return v
  }
- wide(font,text){return this.line(font,text,'#ffffff')?.wide||text.length*8}
+ // length of a line, from the font's own table, so it is known before the pictures have loaded
+ wide(font,text){
+  const F=(window.nightsFonts||{})[font];if(!F)return text.length*8
+  const own=(l,c)=>c&&(l.width[c]===undefined&&F.map[c]||c);let wide=0
+  for(const l of F.layers){let x=0;for(let i=0;i<text.length;i++){const c=own(l,text[i]);x+=(l.width[c]||0)+l.space+(l.kern[c+own(l,text[i+1])]||0)}wide=Math.max(wide,x)}
+  return wide
+ }
  write(font,text,x,y,o={}){
   const l=this.line(font,text,o.colour||'#ffffff')
   if(!l)return this.say(text,x,y,{label:12,turns:12,small:14,score:18,balls:32,big:27}[font]||19,{colour:o.colour,align:o.align})
@@ -339,15 +333,15 @@ class View{
   for(const i of this.order[1])this.body(s,i)
   if(info.aim)this.aim(info.aim,info.guide,s.powers)
   if(s.coin){const q=s.coin;this.live.show(this.pen.reset(),{type:8,x:325,y:280,age:q.age,life:250,n:q.angle,colour:q.win?1:0})}
-  this.layer(0,info)
+  this.layer(0,info);this.words(s,-1)
   for(const b of s.balls)this.ball(b,s.time)
   for(const i of this.order[2])this.body(s,i)
   this.layer(1,info)
   for(const i of this.order[3])this.body(s,i)
-  this.extras(s,info);this.layer(2,info);c.restore()
+  this.extras(s,info);c.restore()
   this.meters(s,info);c.drawImage(this.frame(info.theme),0,0);this.over(s,info)
   this.launcher(s,info)
-  c.save();c.translate(BX,BY);this.words(s,info);this.layer(3,info);c.restore()
+  c.save();c.translate(BX,BY);this.words(s,0,1);this.layer(2,info);this.words(s,2);this.layer(3,info);this.words(s,3);c.restore()
   if(s.wheel)this.spin(s.wheel)
   if(info.banner)this.message(info.banner)
  }
@@ -426,16 +420,8 @@ class View{
    info.right.forEach(([t,n],i)=>{label(t,false,i?35:20);if(n)this.write('label',n,678,i?35:20,{align:'right'})})
   }
  }
- words(s){
-  const c=this.c
-  for(const t of s.texts){
-   if(t.age<0)continue
-   c.save();c.globalAlpha=t.fade&&t.age>t.life-t.fade?Math.max(0,(t.life-t.age)/t.fade):1
-   let k=1;const z=t.sizes;if(z){k=z.at(-1)[1];for(let i=1;i<z.length;i++)if(t.age<z[i][0]){const q=(t.age-z[i-1][0])/(z[i][0]-z[i-1][0]);k=z[i-1][1]+(z[i][1]-z[i-1][1])*q;break}}
-   const w=this.wide(t.font,t.text)/2;c.translate(t.fly?t.x:Math.max(w+2,Math.min(648-w,t.x)),t.y);c.scale(k,k);this.write(t.font,t.text,0,0,{colour:t.colour||'#ffff00',align:'center',from:t.top?'top':'middle'})
-   c.restore()
-  }
- }
+ // the words of one layer, drawn by engine/texts.js
+ words(s,...layers){this.pen.reset();for(const l of layers)for(const w of s.texts)if(w.layer===l)w.draw(this.pen)}
  spin(w){
   const c=this.c,A=n=>this.art(n),im=A('spinner');if(!im.naturalWidth)return
   const x=400-im.naturalWidth/2,y=300-im.naturalHeight/2;c.fillStyle='#08041caa';c.fillRect(0,0,800,600);this.put(im,x,y)

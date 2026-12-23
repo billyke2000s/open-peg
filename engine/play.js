@@ -59,8 +59,8 @@ function start(){
  const progress=mode==='Adventure'&&!player.completed?level.selectedIndex:99,powerups={}
  for(const pair of (task.Powerups||'').split(',')){const [k,v]=pair.trim().split('=');if(k)powerups[k]=+v||1}
  const power=i=>masters[i][1],reached=Math.min(11,1+Math.floor((player.completed||!player.classic?names.length:player.stage)/5))
- board=new NightsBoard({names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
-  covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
+ board=new NightsBoard({ruler:view.brush,names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
+  covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),shared:sharedSupply(),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
   masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
   progress:mode==='Adventure'?level.selectedIndex:player.completed?99:player.stage||0,newest:mode==='Adventure'&&!player.completed&&level.selectedIndex===(player.stage||0),

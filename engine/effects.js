@@ -5,7 +5,7 @@
 'use strict'
 const F=Math.fround,I=Math.trunc,{sin,cos,atan2,sqrt,min,max,abs}=Math,RAD=F(Math.PI),HALF=F(Math.PI/2),TURN=F(2*Math.PI),EIGHTH=F(Math.PI/4),GRAVITY=F(.05)
 // rows and columns of the pictures that hold several frames, and ticks per frame
-const GRID={SPARKLE:[1,14],SMOKE:[1,20],EMBER:[1,8,6],FLECK:[4,1],FIREBALLFIRE:[30,1],BUBBLES:[1,5],SPOOKYPOOF1:[2,1],SPOOKYPOOF2:[2,1],XFEVER:[10,1],XFEVERGLOW:[7,1],LIGHTNING_FRONT:[1,5],LIGHTNING_FRONT_SMALL:[1,5],COINHILIGHT:[2,1]}
+const GRID={SPARKLE:[1,14],SMOKE:[1,20],EMBER:[1,8,6],FLECK:[4,1],FIREBALLFIRE:[30,1],BUBBLES:[1,5],SPOOKYPOOF1:[2,1],SPOOKYPOOF2:[2,1],XFEVER:[10,1],XFEVERGLOW:[7,1],LIGHTNING_FRONT:[1,5],LIGHTNING_FRONT_SMALL:[1,5],COINHILIGHT:[2,1],TIPARROW:[1,2]}
 const JIMMY=['Extreme!','Tubular!','Radical!','Awesome!','Insane!','Freak Out!','Whoa...','Wicked!','Mad Skills!','Excellent!','Rock On!','Toasty!']
 const GLOW=[0,1,4,0,0,0,5,6,3,2]
 const hue=(h,light=128)=>{ // 0054f880 at full strength
@@ -39,7 +39,7 @@ class Shape{
 class Pen{
  constructor(device,sizes,solid=true){this.device=device;this.sizes=sizes;this.solid=solid;this.reset()}
  reset(){this.tinted=false;this.add=0;this.rgba=[255,255,255,255];this.clip=null;return this}
- size(im){const s=this.sizes(im),g=GRID[im]||[1,1];return {w:s[0],h:s[1],rows:g[0],cols:g[1],cw:I(s[0]/g[1]),ch:I(s[1]/g[0])}}
+ size(im){if(im.w)return {w:im.w,h:im.h,rows:1,cols:1,cw:im.w,ch:im.h};const s=this.sizes(im),g=GRID[im]||[1,1];return {w:s[0],h:s[1],rows:g[0],cols:g[1],cw:I(s[0]/g[1]),ch:I(s[1]/g[0])}}
  cel(im,n){const s=this.size(im);return [(n%s.cols)*s.cw,I(n/s.cols)*s.ch,s.cw,s.ch]}
  full(im){const s=this.size(im);return [0,0,s.w,s.h]}
  tint(on){this.tinted=on;return this}
@@ -54,6 +54,15 @@ class Pen{
   const r=this.cut(x,y,src[2],src[3]);if(!r||r[2]<1||r[3]<1)return
   if(mirror)this.device.mirror(im,r[0],r[1],[src[0]+src[2]-r[0]-r[2]+x,src[1]-y+r[1],r[2],r[3]],this.c,this.add)
   else this.device.blt(im,r[0],r[1],[src[0]-x+r[0],src[1]-y+r[1],r[2],r[3]],this.c,this.add)
+ }
+ // 0051c890: a picture's nine parts laid out as a box, the middle ones repeated
+ box(im,x,y,w,h){
+  const s=this.full(im),a=I(s[2]/3),b=I(s[3]/3),mw=s[2]-2*a,mh=s[3]-2*b,keep=this.clip
+  this.pic(im,x,y,[0,0,a,b]);this.pic(im,x+w-a,y,[a+mw,0,a,b]);this.pic(im,x,y+h-b,[0,b+mh,a,b]);this.pic(im,x+w-a,y+h-b,[a+mw,b+mh,a,b])
+  const within=(l,t,r,d,go)=>{const q=this.cut(l,t,r,d);if(q){this.clip=q;go()}this.clip=keep},cols=I((w-2*a+mw-1)/mw),rows=I((h-2*b+mh-1)/mh)
+  within(x+a,y,w-2*a,h,()=>{for(let i=0;i<cols;i++){this.pic(im,x+a+i*mw,y,[a,0,mw,b]);this.pic(im,x+a+i*mw,y+h-b,[a,b+mh,mw,b])}})
+  within(x,y+b,w,h-2*b,()=>{for(let i=0;i<rows;i++){this.pic(im,x,y+b+i*mh,[0,b,a,mh]);this.pic(im,x+w-a,y+b+i*mh,[a+mw,b,a,mh])}})
+  within(x+a,y+b,w-2*a,h-2*b,()=>{for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)this.pic(im,x+a+i*mw,y+b+j*mh,[a,b,mw,mh])})
  }
  float(im,x,y,src=this.full(im)){this.device.bltf(im,F(x),F(y),src,this.c,this.add)}
  stretch(im,x,y,w,h,src=this.full(im)){this.device.stretch(im,[I(x),I(y),I(w),I(h)],src,this.c,this.add)}
