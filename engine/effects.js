@@ -7,7 +7,8 @@ const F=Math.fround,I=Math.trunc,{sin,cos,atan2,sqrt,min,max,abs}=Math,RAD=F(Mat
 // rows and columns of the pictures that hold several frames, and ticks per frame
 const GRID={SPARKLE:[1,14],SMOKE:[1,20],EMBER:[1,8,6],FLECK:[4,1],FIREBALLFIRE:[30,1],BUBBLES:[1,5],SPOOKYPOOF1:[2,1],SPOOKYPOOF2:[2,1],XFEVER:[10,1],XFEVERGLOW:[7,1],LIGHTNING_FRONT:[1,5],LIGHTNING_FRONT_SMALL:[1,5],COINHILIGHT:[2,1],TIPARROW:[1,2],
  INT_FREEBALLMETER:[1,3],INT_FREEBALLMETERTOP:[1,3],INT_FBLIGHTUP:[3,1],INT_FBFREEBALL:[3,2],INT_FBPOINTS:[3,2],INT_FEVERBARS:[4,1],INT_FEVERBARLITES:[4,1],REPLAYBUTTON:[2,1],
- IP_SHOOTERBACK:[11,1],IP_ORBGLOW:[11,1],IP_POWERUPBANNER:[11,2],CANNON:[3,1]}
+ IP_SHOOTERBACK:[11,1],IP_ORBGLOW:[11,1],IP_POWERUPBANNER:[11,2],CANNON:[3,1],
+ BALLPEG:[8,1],LIGHTNING_BALLSPARK:[1,7],LIGHTNING_SPARK:[1,4]}
 const JIMMY=['Extreme!','Tubular!','Radical!','Awesome!','Insane!','Freak Out!','Whoa...','Wicked!','Mad Skills!','Excellent!','Rock On!','Toasty!']
 const GLOW=[0,1,4,0,0,0,5,6,3,2]
 const hue=(h,light=128)=>{ // 0054f880 at full strength

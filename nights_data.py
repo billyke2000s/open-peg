@@ -27,7 +27,7 @@ ART = {
             "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar "
             "streak spacestar fireballfire coinheads cointails coinhilight "
             "sparkle_medium fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 "
-            "spookyghost pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble "
+            "lightningstrip boltolite spookyghost pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble "
             "blueribbon acedribbon masterbadge hat bubbles ball_",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover fblightup "

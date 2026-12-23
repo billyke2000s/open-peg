@@ -64,7 +64,7 @@ function start(){
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
   progress:mode==='Adventure'?level.selectedIndex:player.completed?99:player.stage||0,newest:mode==='Adventure'&&!player.completed&&level.selectedIndex===(player.stage||0),
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
-  sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
+  flips:player.flips,sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0];board.panel=board.score.slice()
  board.meters.master(theme());view.load(board,level.value);view.host.select(theme());view.host.frame(true)
  showLesson();if(!resume.hidden)music.board(board.left);sync()
@@ -153,9 +153,22 @@ function preview(){
 function step(){   // one frame of 10 ms; while the board is slowed, most effects move a part of a step every frame (0040e1e0)
  board.meters.master(theme());board.shut=replay.disabled
  if(board.clock()){tick();view.effectsTick(board);view.hostTick(board,theme())}else{board.panels();view.host.settle()}
+ humming()
  if(board.slow)view.effectsSlow(board.slow.rate/1000)
 }
 view.sound=(n,rate,volume)=>fx(n,rate,volume)
+// the fireball's burning and the Electrobolt's humming go on as long as there is one, in the cannon or on the board (00492550, 004925e0)
+const hums={}
+function hum(name,on,wait=0){
+ const a=hums[name]??=Object.assign(new Audio('Nights/'+name+'.ogg'),{loop:true,ticks:0})
+ a.ticks=on?a.ticks+1:0;const go=on&&a.ticks>wait&&!muted;a.volume=Math.min(1,.45*(nightsVolume[name]??1))
+ if(go&&a.paused)a.play().catch(()=>{});else if(!go&&!a.paused){a.pause();a.currentTime=0}
+}
+function humming(){
+ const aim=(board.state==='aim'||board.state==='zen')&&board.balls[board.player]>0&&board.loading!==1,bolt=!!board.loaded.bolt
+ if(bolt&&!hums.lightning_shockwave?.ticks)fx('lightning_shockstart')
+ hum('fireballloopv4',aim&&board.has('Fireball')||board.balllist.some(b=>b.fire));hum('lightning_shockwave',bolt||board.balllist.some(b=>b.bolt),40)
+}
 function tick(){
  for(const b of board.balllist){b.px=b.x;b.py=b.y}
  board.tick()
@@ -163,6 +176,7 @@ function tick(){
   view.event(e)
   if(e.type==='sound')fx(e.name,e.rate,e.volume)
   else if(e.type==='extreme'){music.stop();fever=new Audio('Nights/odetojoy.ogg');fever.muted=muted;fever.volume=.45;fever.play().catch(()=>{})}
+  else if(e.type==='flip'){player.flips=Math.min(100,(player.flips||0)+1);save()}
   else if(e.type==='peg')music.oranges(board.left)
   else if(e.type==='over')finishBoard()
   else if(e.type==='turn')replay.disabled=!recording.length
@@ -189,6 +203,7 @@ function draw(){render()}
 function frame(now){
  requestAnimationFrame(frame)
  const dt=Math.min(.05,(now-last)/1000||0);last=now
+ if(screens.open||lobby.open||playback!==null||end)for(const n in hums)hum(n,false)
  if(screens.open){acc+=dt*100;while(acc>=1){acc--;screens.tick()}return screens.draw()}
  if(lobby.open)return
  if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
