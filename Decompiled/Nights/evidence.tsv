@@ -1,4 +1,9 @@
 address	state	html_file	html_function	test
+0040adb0	yes	engine/game.js	unstick	
+0040d890	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs
+0040da80	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs
+0040dac0	yes	engine/game.js	lastPegAhead	tools/nights/compare_slow.mjs
+0040e2c0	yes	engine/game.js	clock	tools/nights/compare_slow.mjs
 0045b4b0	yes	engine/game.js	flipCoin	tools/nights/compare_turns.mjs
 0045d540	yes	engine/game.js	settle	
 00462950	yes	engine/game.js	Tube.rest	tools/nights/compare_tube.mjs
@@ -10,12 +15,40 @@ address	state	html_file	html_function	test
 00466090	yes	engine/game.js	Tube.tick	tools/nights/compare_tube.mjs
 004666d0	yes	engine/game.js	done	
 00466b10	yes	engine/game.js	shuffle	tools/nights/compare_colours.mjs
+00468200	yes	engine/game.js	add	tools/nights/compare_turns.mjs
 00468e50	yes	engine/game.js	colour	tools/nights/compare_colours.mjs
 004692c0	yes	engine/game.js	addGreens	tools/nights/compare_colours.mjs
 00469600	yes	engine/game.js	movePurple	tools/nights/compare_colours.mjs
+0046bb60	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs
+0046bb80	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs
+0046c400	yes	engine/game.js	activate	
+0046c610	yes	engine/game.js	activate	tools/nights/compare_powers.mjs
+0046c9c0	yes	engine/game.js	activate	tools/nights/compare_powers.mjs
+0046d290	part	engine/game.js	zap	tools/nights/compare_powers.mjs
+0046f1d0	part	engine/game.js	startFever	
+0046fde0	yes	engine/game.js	distance	tools/nights/compare_rules.mjs
+004701b0	part	engine/game.js	hit	tools/nights/compare_rules.mjs
+00470ea0	yes	engine/game.js	catch	tools/nights/compare_rules.mjs
+004713c0	part	engine/game.js	touch	tools/nights/compare_rules.mjs
+00471620	part	engine/game.js	touch	tools/nights/compare_rules.mjs
+00471b30	yes	engine/game.js	clock	
+00471b80	part	engine/game.js	slowDown	
 00471ca0	part	engine/game.js	popNext	
+004729f0	yes	engine/game.js	unstick	
+00472cb0	part	engine/game.js	haunt	
+004731e0	yes	engine/game.js	shot	
+00473a00	yes	engine/game.js	cpuFlips	tools/nights/compare_misc.mjs
 00475020	yes	engine/game.js	noOrange	tools/nights/compare_turns.mjs
 00475350	part	engine/game.js	countBall	
 00475b90	part	engine/game.js	settle	
 00476250	yes	engine/game.js	settle	tools/nights/compare_turns.mjs
 004762c0	yes	engine/game.js	coinDone	tools/nights/compare_turns.mjs
+00492350	yes	engine/game.js	place	
+004923c0	yes	engine/game.js	touch	
+004926d0	yes	engine/game.js	addHat	tools/nights/compare_misc.mjs
+00492830	yes	engine/physics.js	collide	tools/nights/compare_misc.mjs
+004928c0	yes	engine/physics.js	hitCircle	tools/nights/compare_engine.mjs
+00492ab0	yes	engine/physics.js	collide	tools/nights/compare_misc.mjs
+00493390	yes	engine/physics.js	tick	tools/nights/compare_engine.mjs
+00493700	yes	engine/physics.js	willHit	tools/nights/compare_slow.mjs
+00493950	yes	engine/game.js	shot	

@@ -27,7 +27,7 @@ Read means the pseudocode was read through once and summed up in a line or two. 
 
 ### How much is rebuilt in the HTML version
 
-216 functions are rebuilt, 880 partly rebuilt and 1,090 not rebuilt. The states are in [rebuilt.tsv](../Decompiled/Nights/rebuilt.tsv), and the proof for the ones judged one by one is in [evidence.tsv](../Decompiled/Nights/evidence.tsv). Partly rebuilt functions never add to the large number.
+242 functions are rebuilt, 867 partly rebuilt and 1,077 not rebuilt. The states are in [rebuilt.tsv](../Decompiled/Nights/rebuilt.tsv), and the proof for the ones judged one by one is in [evidence.tsv](../Decompiled/Nights/evidence.tsv). Partly rebuilt functions never add to the large number.
 
 ### Function output and warning queue
 
@@ -51,7 +51,7 @@ Decompiled/Nights/decoded_005582b0.c contains one independent routine reconstruc
 
 ### Behaviour spec and browser engine
 
-[nights-spec](nights-spec/README.md) cites 184 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
+[nights-spec](nights-spec/README.md) cites 187 native functions by address and lists what was run against the native code, with the misses. The browser engine in `engine/` is written from it. A cited function has been read for the spec; that does not mean all of it is understood.
 
 ## Whole-game 1:1 status
 

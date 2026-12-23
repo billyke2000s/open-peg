@@ -35,6 +35,9 @@ is never started and no Windows API runs.
 | Space Blast, Flower Power: 366 runs each on 61 boards (`compare_powers.mjs`) | 366 of 366 each, same pegs in the same order |
 | Which pegs become orange, purple and green, at the start and on later turns (`record_colours.py`, `compare_colours.mjs`), given the same random numbers | 3,252 of 3,252 picks on 61 boards, 500 made-up games, 160 of them Duels: every peg the same colour |
 | The end of a turn, from the ball leaving until the next one can be fired or the board is over (`record_turns.py`, `compare_turns.mjs`) | 600 of 600 made-up turns, 247,069 of 247,069 ticks: same stage, pegs lit, points, scores, panel, balls, tube, coin and loaded cannon. 300 are Duels, 138 end in Fever, 57 flip the coin |
+| Turns with points from a Fever hole between pegs (`record_turns.py OUT_DIR 200`) | 200 of 200 turns, 85,137 of 85,137 ticks. 58 of them have hole points before a later peg |
+| Seeing the last peg coming (`record_slow.py`, `compare_slow.mjs`) | 20,000 of 20,000 made-up balls on 200 boards, 2,513 of them seen coming. Moving pegs stand still in it, as in the game |
+| The slow motion clock | 236,138 of 236,138 frames in 300 runs, half of them Fever |
 | The tube of balls (`record_tube.py`, `compare_tube.mjs`) | 200,400 of 200,400 steps in 400 random runs, every ball's height and speed to the last bit |
 | Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
@@ -52,7 +55,7 @@ is never started and no Windows API runs.
 The mover, brick and ball rows use the reference model in `physics-model.mjs`. `compare_engine.mjs` repeats the brick and ball
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
-**Not compared with native code:** when Fever and its slow motion start, the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
+**Not compared with native code:** the few lines that decide when to look for the last peg (read only), the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
 Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, and everything on [screen.md](screen.md). They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but

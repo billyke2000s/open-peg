@@ -151,6 +151,7 @@ function preview(){
  return {path,at,turn,length:guide?80:40}
 }
 // ---- main loop: 100 ticks a second, less during slow motion ------------------------
+function step(){if(board.clock())tick();else board.panels()}   // one frame of 10 ms
 function tick(){
  for(const b of board.balllist){b.px=b.x;b.py=b.y}
  board.tick()
@@ -174,7 +175,7 @@ function info(s){
 }
 let last=0,acc=0
 function render(){
- const s=playback===null?view.capture(board,Math.min(1,acc)):recording[Math.floor(playback)],o=info(s)
+ const s=playback===null?view.capture(board,Math.min(1,board.slow?(board.slow.part+board.slow.rate*acc)/1000:acc)):recording[Math.floor(playback)],o=info(s)
  o.live=playback===null;o.aim=preview();o.guide=board.has('Guide');view.draw(s,o)
  if(playback!==null)view.write('text','Instant Replay',400,130,{align:'center'})
 }
@@ -186,8 +187,7 @@ function frame(now){
  if(lobby.open)return
  if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
  else{
-  acc+=dt*100*board.speed;for(let i=dt*100;i>0;i--){view.tick();view.follow(board)}
-  while(acc>=1){acc--;tick()}
+  acc+=dt*100;while(acc>=1){acc--;view.tick();view.follow(board);step()}
   sync()
  }
  render()

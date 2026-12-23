@@ -11,7 +11,7 @@ for(const [n,c] of cases.entries()){
  b.addGreens=()=>{};b.world.pegs.forEach((o,i)=>{o.peg.colour=c.colours[i];o.kind=c.kinds[i]});b.count()
  b.score=c.score.slice();b.panel=c.score.slice();b.tube.spring=0;b.tube.fill(c.balls[c.player]);b.state='shot';b.loading=0
  const ball={x:300,y:300,vx:0,vy:0,radius:6,first:true};b.dress(ball);b.balllist=[ball]
- for(const [j,t] of c.hit){b.ticks=b.time=t;b.touch(ball,b.world.pegs[j])}
+ for(const [n,[j,t]] of c.hit.entries()){b.ticks=b.time=t;b.touch(ball,b.world.pegs[j]);for(const [at,v] of c.holes||[])if(at===n+1)b.add(v)}
  for(let i=0;i<c.gone;i++)b.pop()
  b.freeing=0;b.triple=c.triple;b.caught=+c.caught;b.int=m=>m===100?c.roll:m===360?c.start:Math.floor(Math.random()*m)
  b.styleTotal=c.sum[3]   // no style shots here: compare_rules.mjs has them
