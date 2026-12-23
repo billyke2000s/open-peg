@@ -164,6 +164,7 @@ async function run(sets) {
     ppLeave: () => M.FS.syncfs(false, () => { location.href = '/' }),
     ppShowRoom: showRoom, ppCopy: copy, ppChoose: choose, ppDownload: path => give(path), ppFolder: openFolder,
     ppChooseGames() { if (confirm('Go back to the game list to open or add another Peggle game?')) location.href = '/' },
+    ppTextBox: textBox,
     onAbort: why => fail('The game stopped: ' + why + '\nReload the page to carry on from your last save.'),
   })
   const FS = M.FS
@@ -275,4 +276,43 @@ const key = type => window.dispatchEvent(new KeyboardEvent(type, {key: ' ', code
 $('fire').onpointerdown = e => { e.preventDefault(); key('keydown') }
 $('fire').onpointerup = $('fire').onpointercancel = () => key('keyup')
 if (matchMedia('(pointer:coarse)').matches) $('filesLabel').hidden = false; else $('filesLabel').hidden = true
+
+// ---- a phone's keyboard only comes up for a text box of the page, so an unseen one lies over the game's own
+const type = $('type')
+let touched = matchMedia('(pointer:coarse)').matches, typed = null, place = null, raised = 0
+addEventListener('touchstart', () => { touched = true }, {capture: true, passive: true})
+function lay() {
+  if (!place) return
+  const [x, y, w, h] = place, wide = innerWidth, high = canvas.offsetHeight, view = window.visualViewport
+  // a finger needs some room: grow the box upwards, where there are no buttons
+  const tall = Math.max(h * high, 48), top = y * high + h * high - tall
+  Object.assign(type.style, {left: x * wide + 'px', top: top + 'px', width: w * wide + 'px', height: tall + 'px'})
+  // when the keyboard still covers the box, lift the picture
+  const over = view && document.activeElement === type ? Math.max(0, top + tall + 12 - (view.offsetTop + view.height)) : 0
+  if (over !== raised) { raised = over; canvas.style.transform = type.style.transform = over ? 'translateY(' + -over + 'px)' : '' }
+}
+function textBox(x, y, w, h, text, most) {   // the game calls this for every picture while it shows a text box
+  if (x === undefined || !touched) {
+    if (!type.hidden) { type.blur(); type.hidden = true; place = [0, 0, 0, 0]; lay(); place = typed = null; canvas.focus() }
+    return null
+  }
+  place = [x, y, w, h]
+  if (type.hidden) {
+    type.hidden = false; type.value = text; type.maxLength = most; typed = null
+    lay(); type.focus({preventScroll: true})
+  }
+  lay()
+  if (typed !== null) { const t = typed; typed = null; if (t !== text) return t }
+  else if (type.value.toLowerCase() !== text.toLowerCase()) type.value = text   // a letter the game has no room for
+  return null
+}
+type.oninput = () => { typed = type.value }
+for (const kind of ['keydown', 'keypress', 'keyup']) type.addEventListener(kind, e => {
+  e.stopPropagation()   // or the game would type every letter twice
+  if (kind !== 'keydown' || e.isComposing && e.key !== 'Enter' || e.key !== 'Enter' && e.key !== 'Escape') return
+  e.preventDefault()
+  const pass = kind => window.dispatchEvent(new KeyboardEvent(kind, {key: e.key, code: e.key, keyCode: e.key === 'Enter' ? 13 : 27, which: e.key === 'Enter' ? 13 : 27, bubbles: true}))
+  setTimeout(() => { pass('keydown'); setTimeout(() => pass('keyup'), 60) }, 60)   // after the game has taken the last letter
+})
+for (const kind of ['resize', 'scroll']) window.visualViewport?.addEventListener(kind, lay)
 begin()
