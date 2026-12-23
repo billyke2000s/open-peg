@@ -88,11 +88,22 @@ The bitmap fonts are read from the player's `main.pak` by `nights_fonts.py`. Whi
 | Score | `overload18` | right end at x = 670, or 675 when wider than 100; baseline 28 (`00463e90`) |
 | Labels in both windows | `overload11` | x = 508, or 502 when wider than 75; baselines 20 and 35 (`00463f10`, `00463f80`) |
 | Balls left | `overload32` | centred on x = 39, baseline 140 (`00465930`) |
-| Points of a peg | `overload12`, outlined | yellow, 50 ticks, under round pegs. In Fever `overload16`, growing from 0.2 to 1.6 times in 10 ticks (`004701b0`) |
-| Style shot | `overload16`, points `overload12` | 80FF80, 200 ticks, from half size to double at tick 10 and back at 30; points 15 ticks later (`0046f5f0`) |
+| Points of a peg | `overload12`, outlined | yellow, 50 ticks, under round pegs. In Fever `overload16`, growing from 0.2 to 1.6 times in 10 ticks, then 1.3 (`004701b0`) |
+| Style shot | `overload16`, points `overload12` | 80FF80, 10 above the ball, from half size to double at tick 10 and back at 30; points 15 ticks later. 200 ticks, or 250 with petals, which also swing round for 10 ticks (`0046f5f0`) |
 | Powers, Point Boost | `overload12` | 88FF88 or FF88FF, 35 ticks later, rising 0.5 a tick (`0046e9c0`) |
-| `3 Balls Left`, `Last Ball!`, a name's turn in Duel | `overload24` with an orange fade | y = 120, 360 ticks, falling from 5 times its size in 35 ticks (`0046ae20`) |
+| `3 Balls Left`, `Last Ball!`, a name's turn in Duel | `overload24` with an orange fade | y = 120, 360 ticks. Falling from 5 times its size: in 50 ticks alone, in 35 in a Duel, where it then goes up to y = 10 (`0046ae20`) |
 | Sum and total of the shot | `overload16`, `overload24` | at (330,150) and (330,170). They count up as the pegs vanish, then fly to the score in 10 ticks (`00474a60`, `00471ca0`, `00475b90`) |
+| Fever's score | `bonk60` | at (325,205); the style points under it (`00475720`, `004758b0`) |
+| `Free Ball!`, `Total Miss` | `overload16`, `overload12` | goes up from the bucket and moves along with it (`00470ea0`) |
+
+These rows are Confirmed (run): the game's own words were compared with `engine/texts.js` and `engine/game.js`, with stand-in letters 7 wide. The real length of a line comes from the font file and is not compared.
+
+- A power says how long it lasts: `Super Guide`, `ZenBall`, `Fireball` and `Electrobolt` add `Next Turn` or `Next 3 Turns`, `Flippers` and `Pyramid` add `3 Turns`. `SpookyBall!` stands alone. Multiball, Space Blast, Flower Power and Lucky Spin say nothing, unless the wheel gave them. In Fever only the wheel's powers are named.
+- The wheel's prizes say `Magic Hat!` or `Score Tripler` and the turns, this one included.
+- Both greens in one shot have a name for each Master: Double Guide, Flip Out, Triple Play, Pyramid Pileup, Big Bang, Spooktacular, Zen Maniac, Petal to the Metal, Great Balls of Fire, Spin Again and Power Surge.
+- Points of 10,000 or more have commas in a style shot's words; smaller ones do not. The points over a peg never do.
+- A free ball for points and a ball in a Fever hole show no words.
+- When a challenge gives a number of balls for several boards, the balls left after Fever are not cashed in: they go on to the next board (`00475350`).
 
 ## Extreme Fever
 

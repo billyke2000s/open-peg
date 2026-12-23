@@ -1,7 +1,7 @@
 import fs from 'node:fs';import {createRequire} from 'node:module'
 // node tools/nights/compare_slow.mjs OUT_DIR   (slow.json and levels.json written by record_slow.py)
 // Asks engine/game.js the same: is this ball about to reach the last peg, and which frames of slow motion move the board?
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','game'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','game'])need('../../engine/'+f+'.js')
 const Board=globalThis.NightsBoard,read=f=>JSON.parse(fs.readFileSync(process.argv[2]+'/'+f)),N=read('slow.json'),L=read('levels.json'),bad=[]
 let balls=0,same=0,seen=0;const kinds={}
 const POWER={1:'Guide',5:'SpaceBlast',9:'FlowerPower'}

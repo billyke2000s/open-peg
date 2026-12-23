@@ -1,7 +1,7 @@
 // Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
 // It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
 const test=require('node:test'),assert=require('node:assert/strict')
-for(const f of ['physics','powers','game','cpu'])require('../engine/'+f+'.js')
+for(const f of ['physics','powers','texts','game','cpu'])require('../engine/'+f+'.js')
 const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
 
 // ---- made-up boards ------------------------------------------------------
@@ -183,4 +183,20 @@ test('effects end by themselves and only draw while they are on',()=>{
 test('the words of Fever land with a shake, a whistle and a whoosh',()=>{
  const s=sparks();s.words(325,50,true,0);for(let i=0;i<40;i++)s.tick(false)
  assert.equal(s.w.shook,10);assert.ok(s.w.sounds.includes('WHISTLE')&&s.w.sounds.includes('FEVERHIT'))
+})
+// ---- floating words (engine/texts.js); tools/nights/compare_words.mjs and compare_turns.mjs compare them with the original ----
+test('a power says how many turns it lasts, and the words are the original\'s',()=>{
+ const said=(k,had,o={})=>{const b=make(grid(),{masters:[k,k],...o});b.fire(-1.5);b.texts.all=[];b.power[k]=had;b.activate(k,b.balllist[0],b.world.pegs[0]);return b.texts.all.map(w=>w.text)}
+ assert.deepEqual(said('Guide',0),['Super Guide\nNext 3 Turns']);assert.deepEqual(said('Fireball',0),['Fireball\nNext Turn']);assert.deepEqual(said('Flippers',4),['Flippers\n7 Turns'])
+})
+test('words over the pegs last 50 ticks and the total flies to the score',()=>{
+ const b=make();b.fire(-1.5);b.texts.all=[];b.hit(b.balllist[0],b.world.pegs.find(p=>p.peg.colour===2),true)
+ const w=b.texts.all[0];assert.equal(w.life,50);b.balllist=[];run(b,()=>b.state==='tally');const total=b.word('total'),y=total.y
+ for(let i=0;i<108;i++)b.tick();assert.ok(total.y<y-150&&total.size<1);for(let i=0;i<5;i++)b.tick();assert.equal(b.word('total'),null)
+})
+test('balls shared with the next board of a challenge are not cashed in after Fever',()=>{
+ for(const shared of [false,true]){
+  const b=make(grid(),{shared});b.fire(-1.5);for(const p of b.world.pegs)if(p.peg.colour===2)b.hit(b.balllist[0],p,true)
+  assert.ok(b.fever);b.balllist=[];run(b,()=>b.state==='done');assert.ok(shared?b.balls[0]>=9:b.balls[0]===0,String(b.balls[0]))
+ }
 })

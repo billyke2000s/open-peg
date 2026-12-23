@@ -8,7 +8,7 @@ import re
 FONTS = {
     "score": ("overload18", ""), "label": ("overload11", ""), "balls": ("overload32", ""), "turns": ("overload10", "outline"),
     "small": ("overload12", "outline"), "text": ("overload16", "outline"), "big": ("overload24", "outline"),
-    "warm": ("overload24", "font2"),
+    "warm": ("overload24", "font2"), "bonk": ("bonk60", ""),
     "title": ("overload24", "font1"), "name": ("overload16", "outline2"), "plain": ("neosansmedium12", "outline"), "plainb": ("neosansmedium12", ""),
     "mono": ("ocraextended9fat", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""),
 }
@@ -54,7 +54,7 @@ def parse(text, tag):
         elif key == "setcharmap":
             chars.update(zip(value(a[0]), value(a[1])))
         elif key == "createlayer":
-            layers[a[0]] = {"tags": [], "order": 0, "mult": [1, 1, 1, 1], "add": [0, 0, 0, 0], "offset": [0, 0], "ascent": 0,
+            layers[a[0]] = {"tags": [], "order": 0, "mult": [1, 1, 1, 1], "add": [0, 0, 0, 0], "offset": [0, 0], "ascent": 0, "height": 0,
                             "space": 0, "width": {}, "rect": {}, "shift": {}, "kern": {}}
         elif key == "createlayerfrom":
             layers[a[0]] = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in layers[a[1]].items()}
@@ -67,6 +67,7 @@ def parse(text, tag):
                 q["width"].update(zip(v[0], v[1]))
             elif kind == "setimagemap":
                 q["rect"].update(zip(v[0], v[1]))
+                q["height"] = max(r[3] + q["shift"].get(c, [0, 0])[1] for c, r in q["rect"].items())   # 00520ec2, with the offsets known so far
             elif kind == "setcharoffsets":
                 q["shift"].update(zip(v[0], v[1]))
             elif kind == "setkerningpairs":

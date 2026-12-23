@@ -7,9 +7,11 @@ the function that handles them in the game (00471620). It calls the hit (004701b
 (00470ea0) and score (00468200) code itself. The contacts are made up; the rules that run are the game's own.
 """
 import sys,json,random
+from check_rules import st0
 from pathlib import Path
 from rig import ROOT,levels
 from rules_rig import Rules
+from words_rig import Spoken
 class Shots(Rules):
     def __init__(s,data,base,rng,duel,clear):
         super().__init__();s.rng=rng;lg=s.board(data,duel,clear);s.duel=duel
@@ -50,14 +52,18 @@ class Shots(Rules):
     def state(s):
         lg=s.lg;p=s.i32(lg+0x1ac)
         return [s.i32(lg+0x188),s.i32(lg+0x18c),s.i32(lg+0x1b0),s.i32(lg+0x190),s.i32(lg+0x208+4*p),s.i32(lg+0x3d4),s.i32(lg+0x414),s.i32(lg+0x420),s.r8(lg+0x102),[s.i32(lg+0x2f8+4*(31*p+k)) for k in range(24)]]
+class Told(Spoken,Shots):
+    last=0
+    def new(s):   # the words made since the last contact
+        w=[q for q in s.shown(4) if q[1]>s.last];s.last=max([s.last]+[q[1] for q in w]);return w
 def main():
     out=Path(sys.argv[1]).resolve();n=int(sys.argv[2]) if len(sys.argv)>2 else 150
     if ROOT in [out,*out.parents]:raise SystemExit('Choose a folder outside the repository: these files contain level data.')
     import level_format as L
     lv=levels(packs=False);b=lv['_base'];base=(b,L.read_level(b)['objects']);names=[k for k in sorted(lv) if k!='_base'];cases=[]
     for c in range(n):
-        rng=random.Random(c);duel=c%4==3;clear=c%8==6;name=rng.choice(names);g=Shots(lv[name],base,rng,duel,clear);lg=g.lg
-        case={'duel':duel,'clear':clear,'kinds':[o['kind'] for _,_,o in g.pegs],'colours':g.colours,'shots':[]};left=list(range(len(g.pegs)))
+        rng=random.Random(c);duel=c%4==3;clear=c%8==6;name=rng.choice(names);g=Told(lv[name],base,rng,duel,clear);g.speak();g.quiet(0x54fd60,1);lg=g.lg
+        case={'duel':duel,'clear':clear,'kinds':[o['kind'] for _,_,o in g.pegs],'colours':g.colours,'spots':[[st0(g,g.r32(g.r32(p)+0x78),ecx=p),st0(g,g.r32(g.r32(p)+0x7c),ecx=p),g.rf(p+0x13c)] for p,_,_ in g.pegs],'bucket':[g.rf(g.base['freeball*'][0][0]+o) for o in(0xec,0xf0)],'shots':[]};left=list(range(len(g.pegs)))
         for shot in range(rng.randint(2,14)):
             if not left:break
             g.turn();t=0;fire=rng.random()<.2;py=rng.random()<.2;balls=[g.ball(True,fire)];ev=[]
@@ -79,7 +85,7 @@ def main():
                     if j in left:left.remove(j)
                     obj=g.pegs[j][0]
                 else:j=0;obj=g.base[kind][0][0]
-                g.touch(b,obj);ev.append([kind,t,bi,x,y,vx,vy,j,g.state()])
+                g.touch(b,obj);ev.append([kind,t,bi,x,y,vx,vy,j,g.state(),g.new()])
             fever=g.r8(lg+0x102)
             for bi,b in enumerate(balls):
                 t+=rng.randint(1,200);g.w32(lg+8,t)
@@ -88,7 +94,7 @@ def main():
                 elif rng.random()<.75:j=0;obj=g.base['freeball*'][0][0];kind='bucket'
                 else:continue
                 up=rng.choice([10000,300,390,400]) if g.i32(b+0x180)>0 else 10000;g.w32(b+0x190,up)
-                g.touch(b,obj);ev.append([kind,t,bi,0,up,0,0,j,g.state()])
+                g.touch(b,obj);ev.append([kind,t,bi,0,up,0,0,j,g.state(),g.new()])
             case['shots'].append({'fire':fire,'pyramid':py,'events':ev})
             if fever:break
         case['holes']=[o.get('score') for _,o in g.base['fever*']]

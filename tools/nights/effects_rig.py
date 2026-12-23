@@ -80,9 +80,9 @@ class Stage(Rules):
         return p
     def fresh(s,solid=1):
         """a clean Graphics: no shift, no clipping, white, normal drawing"""
-        g=s.g;s.u.mem_write(g,b'\0'*0x100);s.w32(g+4,s.dev);s.wf(g+0x10,1.);s.wf(g+0x14,1.)
+        g=s.g;s.u.mem_write(g,b'\0'*0x68);s.w32(g+4,s.dev);s.wf(g+0x10,1.);s.wf(g+0x14,1.)
         for o,v in((0x20,-5000),(0x24,-5000),(0x28,20000),(0x2c,20000),(0x30,255),(0x34,255),(0x38,255),(0x3c,255)):s.w32(g+o,v)
-        s.w32(g+0x40,s.font);s.w8(g+0x4c,solid)
+        s.w32(g+0x40,s.font);s.w8(g+0x4a,1);s.w8(g+0x4c,solid)
     def roll(s):
         v=s.rng.getrandbits(31);s.rolls.append(v);return v
     def roll15(s):

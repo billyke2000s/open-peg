@@ -49,7 +49,7 @@ The travel narrows to 130 with flippers or 200 with the pyramid, and eases back 
 
 ## Style shots
 
-Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confirmed (run), except Shock It to Me and Double Power's name.
+Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confirmed (run), except Shock It to Me. Double Power's name was run for each Master.
 
 | Shot | Single | Duel | Condition |
 | --- | ---: | ---: | --- |
@@ -70,7 +70,7 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confir
 | Hat Trick | 10,000 | 2,500 | Caught while wearing the magic hat, with a peg hit |
 | Pyramid Pickup | 10,000 | 5,000 | Caught after touching a pyramid ramp |
 | Eye of the Pyramid | 10,000 | 5,000 | Caught directly with the pyramid active, with a peg hit |
-| Double power | 25,000 | 2,500 | Both greens in one shot. The name depends on the Master |
+| Double power | 25,000 | 2,500 | Both greens in one shot. The name depends on the Master, see [screen.md](screen.md) |
 | Multiball Madness | 25,000 | 5,000 | Exactly two balls in play when the last orange is hit, or a green hit with Multiball after Fever has started that makes two |
 | Shock It to Me | 25,000 | 5,000 | An Electrobolt that hits 12 pegs or more (`0046e1ed`) |
 | Bucket Bonus | 0 | 2,500 | Bucket catch in Duel. The nth bucket catch of the board, both players counted together, pays 2,500 x n (`0046f789`) |
