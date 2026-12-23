@@ -42,6 +42,8 @@ ART = {
     "dialog": "brownbutton1 replaybutton",
     "ip": "ballotron fevermeter lwindow rwindow shooterorb shooter",
 }
+# the parts of the game's windows, saved with "dlg-" in front (engine/dialog.js)
+WINDOW = ("dialogbox connector segment button3 blueframe masterstage masterstageprogbar stageprogress tip playbutton1 playwidget1")
 # (columns, rows) of sheets whose mask is stored once ("alphagrid" in properties/resources.xml)
 GRID = {"b": (1, 11), "blc": (11, 1), "brc": (11, 1), "l1": (11, 1), "l2": (11, 1), "r1": (11, 1), "r2": (11, 1),
         "tl1": (1, 11), "tl2": (1, 11), "tr1": (1, 11), "tr2": (1, 11), "tlc": (1, 11), "trc": (1, 11),
@@ -222,6 +224,11 @@ def main():
     for folder, names in ART.items():
         for name in names.split():
             picture(d, f"images/{folder}/{name}").save(OUT / "art" / (name + ".png"))
+    for name in WINDOW.split():
+        picture(d, "images/dialog/" + name).save(OUT / "art" / ("dlg-" + name + ".png"))
+    for n in range(1, 12):                               # the Masters as they stand in the end window of Adventure
+        path = re.search(r'<Image id="CHARACTER_NEW%d"\s+path="([^"]+)"' % n, d["properties/resources.xml"].decode("cp1252"))[1]
+        picture(d, "characters/" + path.lower().split("/")[-1]).save(OUT / "art" / ("chr-character-new%d.png" % n))
     sheet, mask = find(d, "images/dialog/purplebutton").convert("RGBA"), Image.new("L", (51, 153))
     for row in range(3):                                 # all three rows share the mask of one round button
         mask.paste(find(d, "images/dialog/roundbutton", "_").convert("L"), (0, 51 * row))
@@ -242,6 +249,9 @@ def main():
             raise SystemExit(f"main.pak has no background for {name}")
         back.convert("RGB").save(OUT / (name + ".jpg"), quality=93)
     text = re.sub(r"/\*.*?\*/|//[^\n]*", "", d["levels/stages.cfg"].decode("cp1252"), flags=re.S)
+    quoted = lambda s: re.findall(r'^\s*Tip:[ \t]*"(.*)"\s*$', s, re.M)
+    masters = d["characters/characters.cfg"].decode("cp1252").replace("\r", "")
+    tips = {"all": quoted(text.replace("\r", "")), "masters": [quoted(b) for b in re.split(r"(?m)^Character\s", masters)[1:]]}
     ace = {}
     for row in re.findall(r"^\s*Level:[ \t]*(.+)", text, re.M):
         a = next(csv.reader([row.strip()], skipinitialspace=True))
@@ -256,6 +266,7 @@ def main():
         "window.boards=" + json.dumps(levels, separators=(",", ":")) + ";window.nightsBase=" + json.dumps(base, separators=(",", ":"))
         + ";window.nightsAce=" + json.dumps(ace) + ";window.nightsVolume=" + json.dumps(volume)
         + ";window.nightsTunes=" + json.dumps(tunes) + ";window.nightsMenu=" + json.dumps(menu, separators=(",", ":"))
+        + ";window.nightsTips=" + json.dumps(tips, separators=(",", ":"))
         + ";window.nightsFaces=" + json.dumps(looks, separators=(",", ":")))
     print("Nights", len(levels), "boards,", sum("peg" in o for v in levels.values() for o in v), "pegs,", len(used), "level images,", len(ace), "Ace scores")
     if missing:

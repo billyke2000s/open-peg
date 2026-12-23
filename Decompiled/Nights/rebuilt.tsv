@@ -123,8 +123,8 @@ address	bytes_to_next	rebuilt	name
 00406350	96	part	Board::CountChallenge
 004063b0	272	part	Board::ChallengePassed
 004064c0	336	part	Board::PickEndDialog
-00406610	208	part	Board::ShowEndLevel
-004066e0	112	part	Board::PlaceEndDialog
+00406610	208	yes	Board::ShowEndLevel
+004066e0	112	yes	Board::PlaceEndDialog
 00406750	112	part	Board::ReturnToEndDialog
 004067c0	224	part	Board::ShowCharacterDialog
 004068a0	400	part	Board::ShowStageDialogs
@@ -369,7 +369,7 @@ address	bytes_to_next	rebuilt	name
 0041b050	16	part	PlayerInfo::SetOption
 0041b060	144	part	Profile::BestStyle
 0041b0f0	96	part	PlayerInfo::ChallengeWins
-0041b150	48	part	PlayerInfo::CountRetry
+0041b150	48	yes	PlayerInfo::CountRetry
 0041b180	16	no	PlayerInfo.LevelNumber
 0041b190	32	no	PlayerInfo.RetryBonus
 0041b1b0	96	part	PlayerInfo::SetHint
@@ -2655,28 +2655,28 @@ address	bytes_to_next	rebuilt	name
 004b14d0	48	browser	EndLevelDialog::`deleting destructor'
 004b1500	208	browser	EndLevelDialog::dtor
 004b15d0	2608	part	EndLevelDialog::Setup
-004b2000	544	part	EndLevelDialog::CollectScores
-004b2220	304	part	EndLevelDialog::PickTip
-004b2350	384	part	EndLevelDialog::Resize
-004b24d0	480	part	EndLevelDialog::Height
+004b2000	544	yes	EndLevelDialog::CollectScores
+004b2220	304	yes	EndLevelDialog::PickTip
+004b2350	384	yes	EndLevelDialog::Resize
+004b24d0	480	yes	EndLevelDialog::Height
 004b26b0	96	part	EndLevelDialog::Show
 004b2710	1264	part	EndLevelDialog::ButtonPressed
-004b2c00	144	part	EndLevelDialog::NameDone
-004b2c90	16	part	CountPart
-004b2ca0	672	part	EndLevelDialog::Update
-004b2f40	80	part	EndLevelDialog::Update2
-004b2f90	944	part	EndLevelDialog::DrawHighScores
-004b3340	256	part	EndLevelDialog::DrawSmallLine
-004b3440	272	part	EndLevelDialog::DrawBigLine
-004b3550	1392	part	EndLevelDialog::DrawResults
-004b3ac0	432	part	EndLevelDialog::DrawStage
-004b3c70	1168	part	EndLevelDialog::DrawAdventureDone
-004b4100	1552	part	EndLevelDialog::DrawDuel
-004b4710	176	part	EndLevelDialog::DrawTrophy
-004b47c0	192	part	EndLevelDialog::DrawTip
-004b4880	240	part	EndLevelDialog::Draw
-004b4970	80	part	EndLevelDialog::MouseMove
-004b49c0	128	part	EndLevelDialog::MouseDown
+004b2c00	144	yes	EndLevelDialog::NameDone
+004b2c90	16	yes	CountPart
+004b2ca0	672	yes	EndLevelDialog::Update
+004b2f40	80	yes	EndLevelDialog::Update2
+004b2f90	944	yes	EndLevelDialog::DrawHighScores
+004b3340	256	yes	EndLevelDialog::DrawSmallLine
+004b3440	272	yes	EndLevelDialog::DrawBigLine
+004b3550	1392	yes	EndLevelDialog::DrawResults
+004b3ac0	432	yes	EndLevelDialog::DrawStage
+004b3c70	1168	yes	EndLevelDialog::DrawAdventureDone
+004b4100	1552	yes	EndLevelDialog::DrawDuel
+004b4710	176	yes	EndLevelDialog::DrawTrophy
+004b47c0	192	yes	EndLevelDialog::DrawTip
+004b4880	240	yes	EndLevelDialog::Draw
+004b4970	80	yes	EndLevelDialog::MouseMove
+004b49c0	128	yes	EndLevelDialog::MouseDown
 004b4a40	16	part	EndLevelDialog
 004b4a50	544	browser	HelpScreen::ctor
 004b4c70	48	browser	HelpScreen::`deleting destructor'
@@ -2921,13 +2921,13 @@ address	bytes_to_next	rebuilt	name
 004cc040	656	part	StageDialog::Draw
 004cc2d0	112	part	StageDialog::ButtonPressed
 004cc340	160	browser	ThunderButton::ctor
-004cc3e0	64	part	ThunderButton::StartBlink
-004cc420	16	no	
+004cc3e0	64	yes	ThunderButton::StartBlink
+004cc420	16	yes	
 004cc430	192	part	ThunderButton::MouseEnter
-004cc4f0	64	part	ThunderButton::MouseDown
+004cc4f0	64	yes	ThunderButton::MouseDown
 004cc530	48	part	ThunderButton::MouseUp
-004cc560	64	part	ThunderButton::Update
-004cc5a0	512	part	ThunderButton::Draw
+004cc560	64	yes	ThunderButton::Update
+004cc5a0	512	yes	ThunderButton::Draw
 004cc7a0	80	browser	SimpleButton::ctor
 004cc7f0	48	browser	SimpleButton::`deleting destructor'
 004cc820	208	no	SimpleButton::Draw
@@ -2950,22 +2950,22 @@ address	bytes_to_next	rebuilt	name
 004cd0b0	32	browser	ThunderFrame::ctor
 004cd0d0	48	browser	ThunderFrame::`deleting destructor'
 004cd100	64	no	ThunderFrame
-004cd140	96	no	ThunderDialog::MakeButton
+004cd140	96	yes	ThunderDialog::MakeButton
 004cd1a0	496	browser	ThunderDialog::ctor
 004cd390	48	browser	ThunderDialog::`deleting destructor'
 004cd3c0	32	browser	ThunderDialog::dtor
-004cd3e0	16	no	ThunderDialog::IsMoving
-004cd3f0	160	no	ThunderDialog::SlideIn
-004cd490	112	no	ThunderDialog::SlideOut
-004cd500	32	no	ThunderDialog::Land
+004cd3e0	16	yes	ThunderDialog::IsMoving
+004cd3f0	160	yes	ThunderDialog::SlideIn
+004cd490	112	yes	ThunderDialog::SlideOut
+004cd500	32	yes	ThunderDialog::Land
 004cd520	48	no	ThunderDialog::Landed
-004cd550	16	no	ThunderDialog::ContentLeft
-004cd560	32	no	ThunderDialog::ContentMiddle
-004cd580	48	no	ThunderDialog::ContentTop
-004cd5b0	32	no	ThunderDialog::ContentWidth
-004cd5d0	336	no	ThunderDialog::Update
-004cd720	176	no	ThunderDialog::Draw
-004cd7d0	32	no	ThunderDialog::MouseDown
+004cd550	16	yes	ThunderDialog::ContentLeft
+004cd560	32	yes	ThunderDialog::ContentMiddle
+004cd580	48	yes	ThunderDialog::ContentTop
+004cd5b0	32	yes	ThunderDialog::ContentWidth
+004cd5d0	336	yes	ThunderDialog::Update
+004cd720	176	yes	ThunderDialog::Draw
+004cd7d0	32	yes	ThunderDialog::MouseDown
 004cd7f0	16	shop	DownloadOrPlayDialog
 004cd800	704	browser	TrophyScreen::ctor
 004cdac0	48	browser	TrophyScreen::`deleting destructor'

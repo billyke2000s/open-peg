@@ -10,7 +10,7 @@ FONTS = {
     "small": ("overload12", "outline"), "text": ("overload16", "outline"), "big": ("overload24", "outline"),
     "warm": ("overload24", "font2"), "bonk": ("bonk60", ""),
     "title": ("overload24", "font1"), "name": ("overload16", "outline2"), "plain": ("neosansmedium12", "outline"), "plainb": ("neosansmedium12", ""),
-    "mono": ("ocraextended9fat", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""),
+    "mono": ("ocraextended9fat", ""), "mono12": ("overloadmono12", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""),
 }
 TOKEN = re.compile(r"\s*(?:#[^\n]*\n\s*)*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|[(),;]|[^\s(),;'\"]+)")
 
@@ -55,7 +55,7 @@ def parse(text, tag):
             chars.update(zip(value(a[0]), value(a[1])))
         elif key == "createlayer":
             layers[a[0]] = {"tags": [], "order": 0, "mult": [1, 1, 1, 1], "add": [0, 0, 0, 0], "offset": [0, 0], "ascent": 0, "height": 0,
-                            "space": 0, "width": {}, "rect": {}, "shift": {}, "kern": {}}
+                            "space": 0, "pad": 0, "gap": 0, "width": {}, "rect": {}, "shift": {}, "kern": {}}
         elif key == "createlayerfrom":
             layers[a[0]] = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in layers[a[1]].items()}
         elif key.startswith("layer") and a[0] in layers:
@@ -76,7 +76,7 @@ def parse(text, tag):
                 q["tags"] = [t.lower() for t in v[0]]
             else:
                 name = {"setascent": "ascent", "setoffset": "offset", "setcolormult": "mult", "setcoloradd": "add",
-                        "setbaseorder": "order", "setspacing": "space"}.get(kind)
+                        "setbaseorder": "order", "setspacing": "space", "setascentpadding": "pad", "setlinespacingoffset": "gap", "setheight": "fixed"}.get(kind)
                 if name:
                     q[name] = v[0]
     use = [q for q in layers.values() if all(t == tag for t in q.pop("tags"))]

@@ -52,7 +52,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   }))
   // Adventure: win, reload, still on board 2
   await p.evaluate(()=>{proposed='Adventure';configure();go.click();for(const b of board.world.pegs)if(b.peg.colour===2)b.on=false;board.count();const o=board.world.pegs.find(b=>b.peg.colour===2);o.on=true;board.count();board.fire(-1.5);board.hit(board.balllist[0],o,true);drive(()=>!!end)})
-  assert.equal(await p.evaluate(()=>end),'win');assert.match(await p.evaluate(()=>banner[1]),/Try Bonus 100,000/)
+  assert.equal(await p.evaluate(()=>end),'win');assert.deepEqual(await p.evaluate(()=>[over.title,over.o.bonus,over.buttons[2].text]),['Level Complete!',100000,'Next Level'])
   await p.reload();await p.waitForFunction(()=>typeof screens==='object'&&screens.name==='menu');assert.equal(await p.evaluate(()=>player.stage),1);step('Adventure progress is kept')
   await p.evaluate(()=>localStorage.setItem(key,'{'));await p.reload();await p.waitForFunction(()=>typeof screens==='object'&&screens.name==='menu');assert.equal(await p.evaluate(()=>player.name),'Guest');step('broken save is replaced')
   // the original menu, level picker and challenge room, with the mouse

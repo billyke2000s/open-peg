@@ -245,3 +245,50 @@ address	state	html_file	html_function	test
 0049e090	yes	engine/pieces.js	blink	tools/nights/compare_pieces.mjs
 0049e1b0	yes	engine/pieces.js	peg	tools/nights/compare_pieces.mjs
 0049e980	yes	engine/pieces.js	pegTick	tools/nights/compare_pieces.mjs
+004b2000	yes	engine/dialog.js	collect	tools/nights/compare_endlevel.mjs
+004b2350	yes	engine/dialog.js	place	tools/nights/compare_endlevel.mjs
+004b24d0	yes	engine/dialog.js	height	tools/nights/compare_endlevel.mjs
+004b2c90	yes	engine/dialog.js	count	tools/nights/compare_endlevel.mjs
+004b2ca0	yes	engine/dialog.js	count	tools/nights/compare_endlevel.mjs
+004b2f40	yes	engine/dialog.js	tick	tools/nights/compare_endlevel.mjs
+004b2f90	yes	engine/dialog.js	highScores	tools/nights/compare_endlevel.mjs
+004b3340	yes	engine/dialog.js	smallLine	tools/nights/compare_endlevel.mjs
+004b3440	yes	engine/dialog.js	bigLine	tools/nights/compare_endlevel.mjs
+004b3550	yes	engine/dialog.js	drawResults	tools/nights/compare_endlevel.mjs
+004b3ac0	yes	engine/dialog.js	stagePicture	tools/nights/compare_endlevel.mjs
+004b3c70	yes	engine/dialog.js	adventureDone	tools/nights/compare_endlevel.mjs
+004b4100	yes	engine/dialog.js	duelTable	tools/nights/compare_endlevel.mjs
+004b4710	yes	engine/dialog.js	draw	tools/nights/compare_endlevel.mjs
+004b47c0	yes	engine/dialog.js	drawTip	tools/nights/compare_endlevel.mjs
+004b4880	yes	engine/dialog.js	draw	tools/nights/compare_endlevel.mjs
+004066e0	yes	engine/dialog.js	open	tools/nights/compare_endlevel.mjs
+004cc560	yes	engine/dialog.js	tick	tools/nights/compare_endlevel.mjs
+004cc5a0	yes	engine/dialog.js	draw	tools/nights/compare_endlevel.mjs
+004cd3e0	yes	engine/dialog.js	moving	tools/nights/compare_endlevel.mjs
+004cd3f0	yes	engine/dialog.js	slideIn	tools/nights/compare_endlevel.mjs
+004cd490	yes	engine/dialog.js	slideOut	tools/nights/compare_endlevel.mjs
+004cd580	yes	engine/dialog.js	contentTop	tools/nights/compare_endlevel.mjs
+004cd5b0	yes	engine/dialog.js	adventureDone	tools/nights/compare_endlevel.mjs
+004cd550	yes	engine/dialog.js	adventureDone	tools/nights/compare_endlevel.mjs
+004cd560	yes	engine/dialog.js	drawTip	tools/nights/compare_endlevel.mjs
+004cd5d0	yes	engine/dialog.js	slide	tools/nights/compare_endlevel.mjs
+004cd720	yes	engine/dialog.js	draw	tools/nights/compare_endlevel.mjs
+004cc3e0	yes	engine/dialog.js	start	
+004cc420	yes	engine/dialog.js	enter	
+004cc4f0	yes	engine/dialog.js	press	
+004cd500	yes	engine/dialog.js	land	
+004cd7d0	yes	engine/dialog.js	move	
+004cd140	yes	engine/dialog.js	constructor	
+004b2220	yes	engine/play.js	nextTip	
+0041b150	yes	engine/play.js	nextTip	
+00406610	yes	engine/play.js	finishBoard	
+004b2c00	yes	engine/play.js	rename	
+004b4970	yes	engine/dialog.js	naming	
+004b49c0	yes	engine/dialog.js	naming	
+004b15d0	part	engine/dialog.js	setup	
+004b2710	part	engine/play.js	choose	
+004064c0	part	engine/play.js	finishBoard	
+0040a5d0	part	engine/play.js	countDuel	
+0040a440	part	engine/play.js	finishBoard	
+004cc430	part	engine/dialog.js	enter	
+004cc530	part	engine/dialog.js	release	
