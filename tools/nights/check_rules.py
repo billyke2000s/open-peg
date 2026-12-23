@@ -2,7 +2,7 @@
 
 Each block names the function it calls. Used as evidence in docs/nights-spec.
 """
-import math,struct
+import math,random,struct
 from collections import Counter
 from rig import Rig,levels
 def st0(g,f,*args,**regs):
@@ -60,6 +60,16 @@ def wheel(g,angles=range(0,360),delays=range(0,100,7)):
             while g.r32(obj+0x184)==0:g.call(0x4cba80,ebx=obj);n+=1
             res[g.r32(obj+0x180)]+=1;ticks.append(n)
     return res,min(ticks),max(ticks)
+def starter(g,games=200,boards=30):
+    """who starts each Duel board: 00469c40 to 00469cac, run with random numbers from here"""
+    lg=g.alloc(0x600);rng=random.Random(5);g.patch(0x56b510,lambda:rng.getrandbits(31));swaps=0;firsts=Counter()
+    for _ in range(games):
+        g.w32(0x6c8068,0xffffffff);g.w32(0x7051c0,0);row=[]   # as they are when the program starts
+        for _ in range(boards):
+            g.set('esi',lg);g.set('ebx',1);g.set('esp',g.STACK+0x100000);g.set('ebp',g.STACK+0x101000)
+            g.u.emu_start(0x469c40,0x469cac,count=1000);row.append(g.i32(lg+0x1ac))
+        firsts[row[0]]+=1;swaps+=sum(a!=b for a,b in zip(row,row[1:]))
+    return dict(firsts),swaps,games*(boards-1)
 def flipper(g):
     objs=[o for o in g.load(levels()['_base'])];out=[]
     for o in objs:
@@ -81,5 +91,6 @@ if __name__=='__main__':
     m,s,c=orange(g);print('score multiplier 0046a060 by oranges left',m,'| cleared with ClearLevel',c);print('0046a0b0 ',s)
     print('try bonus 00476b70',tries(g))
     print('level unlocked 0041afb0: mismatches with the stated rule',unlocked(g))
+    print('Duel starter 00469c40: first board, then boards where the other player starts, out of',starter(g))
     for f in flipper(g):print('flipper mover type',f[0],'time',f[1],'changes',f[2],'phase',f[3])
     print('wheel 004cba80 final segment, min ticks, max ticks',wheel(g))

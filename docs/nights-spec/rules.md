@@ -8,10 +8,10 @@ Shot score, style shots, the streak and ball awards were run on 500 made-up game
 | Finding | Address |
 | --- | --- |
 | At level start every peg becomes unhit, solid and visible, whatever the file says | `00468e50`, `0049f6c0` |
-| Only `variable` pegs are recoloured (7,329 of 7,768). Others keep the colour in the file | `00468e50` |
-| Variable pegs are shuffled with 1,000 random swaps, then taken until the board has 25 orange, or `NumOrange` | `00468e50`, `00466b10`, `00408460` |
-| Green: 2 (1 in Duel, replaced once per board, at the turn after it is hit), chosen from blue variable pegs above y = 350 when possible and at least 150 apart. From the second Adventure board on | `004692c0`, `0046b6f0` |
-| Purple: 1, a random blue peg, moved every turn. From the third Adventure board on | `00469600` |
+| Only `variable` pegs can become orange (7,329 of 7,768). The rest keep an orange set in the file; a purple or green set there turns blue unless it is the newest Adventure level. **Confirmed** | `00468e50` |
+| Variable pegs are mixed with 1,000 swaps of two random places, then taken from the end until the board has 25 orange, or `NumOrange`. **Confirmed** | `00468e50`, `00466b10`, `00408460` |
+| Green, picked after the purple: 2 (1 in Duel, replaced once per board, at the turn after it is hit). Any blue peg above y = 350, or a blue variable one if there are none. The list is mixed, then read twice: first for pegs at least 150 from the last green, then for any. From the second Adventure board on. **Confirmed** | `004692c0`, `0046b6f0` |
+| Purple: 1, one set in the level file first, else a random blue peg; moved after every shot that hit a peg. From the third Adventure board on. **Confirmed** | `00469600`, `0046b6f0` |
 
 ## Shot score (`004701b0`, `00468200`, `0046a060`)
 

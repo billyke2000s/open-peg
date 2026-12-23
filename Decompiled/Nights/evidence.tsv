@@ -1,1 +1,5 @@
 address	state	html_file	html_function	test
+00466b10	yes	engine/game.js	shuffle	tools/nights/compare_colours.mjs
+00468e50	yes	engine/game.js	colour	tools/nights/compare_colours.mjs
+004692c0	yes	engine/game.js	addGreens	tools/nights/compare_colours.mjs
+00469600	yes	engine/game.js	movePurple	tools/nights/compare_colours.mjs

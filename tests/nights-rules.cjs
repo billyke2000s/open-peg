@@ -23,6 +23,16 @@ test('colours: 25 orange, 2 green well apart, 1 purple',()=>{
   const [p,q]=n(4);assert.ok(Math.hypot(p.x-q.x,p.y-q.y)>=150)
  }
 })
+test('greens come from the top of the board, closer than 150 only when nothing else is left',()=>{
+ for(let s=0;s<50;s++)assert.ok(make(grid(),{random:seeded(s)}).world.pegs.filter(p=>p.peg.colour===4).every(p=>p.y<350))
+ const tight=make([peg(300,200),peg(320,200),peg(340,200),peg(300,470)],{orange:0,purple:false})
+ assert.deepEqual(tight.world.pegs.filter(p=>p.peg.colour===4).map(p=>p.y),[200,200])
+})
+test('a green or purple peg set in the level file only shows on the newest level',()=>{
+ const level=()=>[...grid(),peg(300,470,3,false),peg(350,470,4,false)]
+ assert.ok(make(level(),{newest:true}).world.pegs.slice(-2).every((p,i)=>p.peg.colour===3+i))
+ assert.ok(make(level()).world.pegs.slice(-2).every(p=>p.peg.colour!==4))
+})
 test('fixed pegs keep the colour in the file',()=>{
  const level=[...grid(),peg(300,470,1,false),peg(350,470,2,false)],b=make(level)
  assert.deepEqual(b.world.pegs.slice(-2).map(p=>p.peg.colour),[1,2])
@@ -68,7 +78,7 @@ test('a bucket catch gives a ball; NoFreeballs stops it',()=>{
 test('power turns: multiball adds a ball, counters drop with each turn',()=>{
  const b=make(grid(),{masters:['Multiball','Guide']});b.aim(-1.5);b.fire()
  const g=b.world.pegs.find(p=>p.peg.colour===4);b.hit(b.balllist[0],g,true);assert.equal(b.balllist.length,2)
- const c=make(grid(),{powerups:{Guide:3}});c.fire(-1.2);run(c,()=>c.state==='aim');assert.equal(c.powers[0].Guide,2)
+ const c=make(grid(),{greens:false,powerups:{Guide:3}});c.fire(-1.2);run(c,()=>c.state==='aim');assert.equal(c.powers[0].Guide,2)
 })
 test('last orange starts Fever; unused balls pay 10,000 each',()=>{
  const b=make(grid(),{orange:1});b.fire(-1.5)

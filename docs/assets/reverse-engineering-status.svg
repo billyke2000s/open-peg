@@ -5,7 +5,7 @@
 <rect width="1240" height="1120" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · WHAT IS IN THE GAME</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">82 installed files · 1,261 packed entries · 31,385,190 bytes · tile area follows file size</text>
-<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">9%</text>
+<text x="1206" y="80" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="64" font-weight="700">10%</text>
 <text x="1005" y="34" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700">decompiled AND rebuilt in the HTML version</text>
 <text x="1005" y="56" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">another 46% is partly rebuilt · 100% has been read</text>
 <text x="1005" y="76" fill="#a99db9" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="11">by code size; only finished parts count; library code is not counted</text>
@@ -1252,13 +1252,13 @@
 <rect x="1137.00" y="328.47" width="70.00" height="60.92" fill="#40598f" stroke="#171124" stroke-width="1"><title>music/opening.ogg · 192,342 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <text x="1142.00" y="342.47" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">opening.o…</text>
 <rect x="702.74" y="390.40" width="504.26" height="237.80" fill="#211832" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · 5,278,776 bytes · 12,421/12,421 detected functions exported · 0 detected export failures · analysis image hash matches installed executable</title></rect>
-<rect x="704.74" y="392.40" width="13.15" height="234.80" fill="#43bd84"><title>199 functions: rebuilt in the HTML</title></rect>
-<rect x="717.89" y="392.40" width="64.16" height="234.80" fill="#a6d98f"><title>887 functions: partly rebuilt</title></rect>
-<rect x="782.05" y="392.40" width="61.59" height="234.80" fill="#ffc45c"><title>1,100 functions: read, not rebuilt</title></rect>
+<rect x="704.74" y="392.40" width="13.69" height="234.80" fill="#43bd84"><title>203 functions: rebuilt in the HTML</title></rect>
+<rect x="718.43" y="392.40" width="64.16" height="234.80" fill="#a6d98f"><title>887 functions: partly rebuilt</title></rect>
+<rect x="782.59" y="392.40" width="61.05" height="234.80" fill="#ffc45c"><title>1,096 functions: read, not rebuilt</title></rect>
 <rect x="843.64" y="392.40" width="40.83" height="234.80" fill="#6f7f8f"><title>961 functions: not needed in a browser</title></rect>
 <rect x="884.47" y="392.40" width="321.53" height="234.80" fill="#8a6fb0"><title>9,274 functions: library code, not read</title></rect>
 <text x="711.74" y="410.40" fill="#211832" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>
-<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">199 of 2,186 needed functions rebuilt</text>
+<text x="711.74" y="426.40" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="10">203 of 2,186 needed functions rebuilt</text>
 <rect x="702.74" y="629.19" width="14.60" height="19.87" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/level10web.jp2 · 14,246 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="718.34" y="629.19" width="14.48" height="19.87" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/tri.jp2 · 14,141 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
 <rect x="702.74" y="650.07" width="30.08" height="9.38" fill="#40598f" stroke="#171124" stroke-width="1"><title>levelpacks/z_spring.pak/levels/cached_thumbnails/PvZ01.jp2 · 14,114 bytes · media or text, nothing to decompile; not in the HTML version yet</title></rect>
@@ -1384,11 +1384,11 @@
 <text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME CODE</text>
 <text x="350" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME FILES</text>
 <rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 199 functions read and rebuilt</text>
+<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 203 functions read and rebuilt</text>
 <rect x="44" y="779" width="14" height="14" rx="2" fill="#a6d98f"/>
 <text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Pale green · 887 read, partly rebuilt</text>
 <rect x="44" y="803" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 1,100 read, not rebuilt yet</text>
+<text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 1,096 read, not rebuilt yet</text>
 <rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>
 <text x="66" y="839" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Purple · 9,274 library functions, not read</text>
 <rect x="44" y="851" width="14" height="14" rx="2" fill="#6f7f8f"/>

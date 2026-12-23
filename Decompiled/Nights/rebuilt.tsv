@@ -96,7 +96,7 @@ address	bytes_to_next	rebuilt	name
 00403e70	16	no	SexyFileDialog
 00403e80	272	browser	LevelFileBox::dtor
 00403f90	32	no	HasReplay
-00403fb0	2208	no	
+00403fb0	2208	no	Board.ctor
 00404850	48	browser	Board::`deleting destructor'
 00404880	1552	browser	Board::dtor
 00404e90	192	browser	LevelData::dtor
@@ -121,7 +121,7 @@ address	bytes_to_next	rebuilt	name
 00406160	368	part	Board::PlayReplay
 004062d0	128	part	Board::ShowAllPegs
 00406350	96	part	Board::CountChallenge
-004063b0	272	part	Board
+004063b0	272	part	Board::ChallengePassed
 004064c0	336	part	Board::PickEndDialog
 00406610	208	part	Board::ShowEndLevel
 004066e0	112	part	Board::PlaceEndDialog
@@ -144,14 +144,14 @@ address	bytes_to_next	rebuilt	name
 00407010	304	part	Board::Pause
 00407140	64	part	Board::CountDuel
 00407180	416	browser	Board::Clear
-00407320	1680	part	Board
+00407320	1680	part	Board::ChooseMasters
 004079b0	1072	part	Board::StartLevel
 00407de0	400	part	Board::NewGame
 00407f70	832	part	Board::SetupBonusTexts
-004082b0	432	part	Board
-00408460	688	part	Board
+004082b0	432	part	Board::PlayLevelMusic
+00408460	688	part	Board::Begin
 00408710	96	part	Board::PauseReplay
-00408770	315	part	Board
+00408770	315	part	Board::ReadSaved
 004088ab	245	part	Board::LoadLevelFailed
 004089a0	256	part	Board::BakeBackground
 00408aa0	128	part	Board::BakeCannonHole
@@ -173,7 +173,7 @@ address	bytes_to_next	rebuilt	name
 0040a8f0	656	part	Board::RemoveObject
 0040ab80	352	part	Board::MoveObjectInList
 0040ace0	208	part	Board::FindObject
-0040adb0	128	part	Board
+0040adb0	128	part	Board::DropMovingBalls
 0040ae30	48	part	Board::KeyF
 0040ae60	48	part	Board::MouseLeave
 0040ae90	48	part	Board::MouseMove
@@ -197,13 +197,13 @@ address	bytes_to_next	rebuilt	name
 0040d870	32	part	Board::ReplayDone
 0040d890	496	part	Board::AllWithin100
 0040da80	64	part	Board::FewBalls
-0040dac0	864	part	Board
-0040de20	768	part	Board
+0040dac0	864	part	Board::LastPegAhead
+0040de20	768	part	Board::StepObjects
 0040e120	192	part	Board::NewBall
 0040e1e0	224	part	Board::Update
-0040e2c0	288	part	Board
+0040e2c0	288	part	Board::StepSlowClock
 0040e3e0	128	part	Board::ResetTexts
-0040e460	1744	part	Board
+0040e460	1744	part	Board::Tick
 0040eb30	32	browser	Board::dtor2
 0040eb50	880	part	Board::ShowHint
 0040eec0	208	part	Board::HideHint
@@ -360,7 +360,7 @@ address	bytes_to_next	rebuilt	name
 0041ae30	240	part	Profile::Delete
 0041af20	96	part	PlayerInfo::DeleteSave
 0041af80	48	part	PlayerInfo::DeleteSaves
-0041afb0	48	no	
+0041afb0	48	no	PlayerInfo.HasReached
 0041afe0	16	part	PlayerInfo::SetDuelLevel
 0041aff0	32	part	PlayerInfo::SetMaster
 0041b010	32	part	PlayerInfo::SetDuelMaster
@@ -370,8 +370,8 @@ address	bytes_to_next	rebuilt	name
 0041b060	144	part	Profile::BestStyle
 0041b0f0	96	part	PlayerInfo::ChallengeWins
 0041b150	48	part	PlayerInfo::CountRetry
-0041b180	16	no	
-0041b190	32	no	
+0041b180	16	no	PlayerInfo.LevelNumber
+0041b190	32	no	PlayerInfo.RetryBonus
 0041b1b0	96	part	PlayerInfo::SetHint
 0041b210	48	part	PlayerInfo::CountDuel
 0041b240	48	part	PlayerInfo::LastLevel
@@ -434,7 +434,7 @@ address	bytes_to_next	rebuilt	name
 00428290	32	no	
 004282b0	192	no	SetWindowTitle
 00428370	16	no	
-00428380	640	no	
+00428380	640	no	MakeObject
 00428600	256	part	Image::SolidRect
 00428700	336	part	Image::Multiply
 00428850	144	browser	CopyPart
@@ -463,7 +463,7 @@ address	bytes_to_next	rebuilt	name
 0042a1c0	336	part	Image::Grey
 0042a310	96	no	Main
 0042a370	208	browser	Settings::ctor
-0042a440	1472	no	
+0042a440	1472	no	ThunderballApp.ctor
 0042aa00	48	browser	ThunderballApp::`deleting destructor'
 0042aa30	736	browser	ThunderballApp::dtor
 0042ad10	144	browser	FileParts::dtor
@@ -494,9 +494,9 @@ address	bytes_to_next	rebuilt	name
 0042c520	32	part	ThunderballApp::SetMusicVolume
 0042c540	16	part	ThunderballApp::MusicVolume
 0042c550	128	part	ThunderballApp::StopSongs
-0042c5d0	144	part	ThunderballApp
+0042c5d0	144	part	ThunderballApp::ReturnToSong
 0042c660	96	part	ThunderballApp::MusicPlace
-0042c6c0	80	part	ThunderballApp
+0042c6c0	80	part	ThunderballApp::MusicPart
 0042c710	160	part	ThunderballApp::StopOtherSongs
 0042c7b0	192	browser	StopOtherMusic
 0042c870	1008	part	PlaySong
@@ -694,10 +694,10 @@ address	bytes_to_next	rebuilt	name
 00438840	112	browser	LightningRod::ctor
 004388b0	48	browser	LightningRod::dtor
 004388e0	48	part	LightningRod::Reset
-00438910	1808	no	
+00438910	1808	no	LightningRod.Update
 00439020	352	part	LightningRod::Draw
 00439180	432	part	LightningRod::DrawRings
-00439330	416	no	
+00439330	416	no	BucketAt
 004394d0	64	yes	BucketTop
 00439510	32	part	LightningRod::Follow
 00439530	704	browser	InstituteLounge::ctor
@@ -1047,8 +1047,8 @@ address	bytes_to_next	rebuilt	name
 00448be0	80	browser	
 00448c30	288	browser	
 00448d50	128	browser	ShuffleList
-00448dd0	176	no	
-00448e80	272	no	
+00448dd0	176	no	ReadObjectRef
+00448e80	272	no	ReadMoverRef
 00448f90	288	no	
 004490b0	288	no	
 004491d0	352	no	
@@ -1120,7 +1120,7 @@ address	bytes_to_next	rebuilt	name
 0044ba30	720	yes	AIBall::FlowerPower
 0044bd00	2800	yes	AIBall::Electrobolt
 0044c7f0	480	yes	AIBall::RateMoment
-0044c9d0	1808	yes	AIBall
+0044c9d0	1808	yes	AIBall::Hit
 0044d0e0	960	yes	AIBall::Step
 0044d4a0	272	browser	AIMgr::ctor
 0044d5b0	48	browser	AIMgr::`deleting destructor'
@@ -1132,13 +1132,13 @@ address	bytes_to_next	rebuilt	name
 0044dba0	48	yes	CPU::GetBest
 0044dbd0	336	yes	AIMgr::TurnGun
 0044dd20	128	yes	CPU::StartSearch
-0044dda0	5392	no	
+0044dda0	5392	no	AIMgr.StartSearch
 0044f2b0	32	yes	CPU::ErrorEnd2
 0044f2d0	64	no	HigherFirst
 0044f310	16	part	PhysObj::DrawPlain
-0044f320	1456	no	
+0044f320	1456	no	AIMgr.StepSearch
 0044f8d0	112	yes	StepAngle
-0044f940	3056	no	
+0044f940	3056	no	AIMgr.UpdateSearch
 00450530	16	browser	
 00450540	48	no	SameName
 00450570	96	browser	CharacterData::ctor
@@ -1175,10 +1175,10 @@ address	bytes_to_next	rebuilt	name
 00452bc0	336	part	CharacterMgr::UpdateEyes
 00452d10	816	part	CharacterMgr::UpdateFrame
 00453040	304	part	CharacterMgr::UpdateTurns
-00453170	832	part	CharacterMgr
+00453170	832	part	CharacterMgr::DrawShooter
 004534b0	64	no	TutorialDialog::OpenClip
 004534f0	1248	part	CharacterMgr::DrawFace
-004539d0	496	part	CharacterMgr
+004539d0	496	part	CharacterMgr::DrawTurnCount
 00453bc0	16	part	CharacterMgr
 00453bd0	16	part	CharacterMgr
 00453be0	416	part	CharacterMgr::Update
@@ -1192,7 +1192,7 @@ address	bytes_to_next	rebuilt	name
 004542c0	208	yes	CollisionMgr::Remove
 00454390	832	yes	CollisionMgr::Sort
 004546d0	240	yes	CollisionMgr::NotePair
-004547c0	384	no	
+004547c0	384	no	CollisionMgr.RunPairs
 00454940	432	yes	CollisionMgr::FindNear
 00454af0	1072	yes	CollisionMgr::MoveBall
 00454f20	112	browser	DebugMgr::ctor
@@ -1397,16 +1397,16 @@ address	bytes_to_next	rebuilt	name
 00463290	464	part	InterfaceMgr::SplitFrame
 00463460	32	no	
 00463480	32	part	InterfaceMgr::PreparePicture
-004634a0	1440	no	
+004634a0	1440	no	InterfaceMgr.LoadFrame
 00463a40	384	part	InterfaceMgr::Reset
 00463bc0	80	part	InterfaceMgr::CheckBonus
 00463c10	176	part	InterfaceMgr::FillBalls
 00463cc0	224	part	InterfaceMgr::AddBalls
 00463da0	224	part	InterfaceMgr::UseBall
 00463e80	16	no	
-00463e90	112	no	
+00463e90	112	no	DrawScoreRight
 00463f00	16	no	
-00463f10	112	no	
+00463f10	112	no	DrawScoreSmall
 00463f80	112	part	InterfaceMgr::DrawPower
 00463ff0	320	part	InterfaceMgr::ShowBallsLeft
 00464130	336	part	InterfaceMgr::DrawScoreLight
@@ -1414,12 +1414,12 @@ address	bytes_to_next	rebuilt	name
 00464610	512	part	InterfaceMgr::DrawAdventureScores
 00464810	848	part	InterfaceMgr::DrawChallengeScores
 00464b60	752	part	InterfaceMgr::DrawDuelScores
-00464e50	1104	no	
+00464e50	1104	no	InterfaceMgr.DrawFeverMeter
 004652a0	688	part	InterfaceMgr::DrawFreeBallMeter
 00465550	16	no	
-00465560	176	no	
+00465560	176	no	InterfaceMgr.DrawBallTube
 00465610	64	part	InterfaceMgr::DrawBase
-00465650	736	no	
+00465650	736	no	InterfaceMgr.Draw
 00465930	992	part	InterfaceMgr::DrawBallCount
 00465d10	48	part	InterfaceMgr::BallCount
 00465d40	32	part	InterfaceMgr::ResetTube
@@ -1436,7 +1436,7 @@ address	bytes_to_next	rebuilt	name
 00466740	16	no	
 00466750	160	browser	LevelStats::Clear
 004667f0	800	part	InterfaceMgr::Update
-00466b10	160	no	
+00466b10	160	yes	ShufflePegs
 00466bb0	16	no	
 00466bc0	112	browser	SparkCache::dtor
 00466c30	544	browser	LogicMgr::ctor
@@ -1451,84 +1451,84 @@ address	bytes_to_next	rebuilt	name
 00468100	144	part	LogicMgr::Rewind
 00468190	32	part	LogicMgr::SetState
 004681b0	80	part	LogicMgr::AddScore
-00468200	352	no	
+00468200	352	no	LogicMgr.AddShotPoints
 00468360	112	part	LogicMgr::AddPowerTurns
 004683d0	1392	part	LogicMgr::Reset
 00468940	144	part	LogicMgr::AutoAim
-004689d0	816	no	
-00468d00	208	no	
+004689d0	816	no	LogicMgr.AngleThrough
+00468d00	208	no	LogicMgr.SetAimLimited
 00468dd0	128	part	LogicMgr::AddText
-00468e50	1136	no	
-004692c0	832	no	
-00469600	640	no	
+00468e50	1136	yes	LogicMgr.SortPegs
+004692c0	832	yes	LogicMgr.PlaceGreens
+00469600	640	yes	LogicMgr.PlacePurple
 00469880	16	no	
-00469890	1856	no	
+00469890	1856	no	LogicMgr.Start
 00469fd0	144	part	LogicMgr::ResetPegs
-0046a060	80	no	
-0046a0b0	64	no	
+0046a060	80	no	MultiplierNow
+0046a0b0	64	no	MusicPartNow
 0046a0f0	160	part	LogicMgr::InSideGap
 0046a190	1728	part	LogicMgr::MakePegBasket
 0046a850	336	part	LogicMgr::ShowPyramid
 0046a9a0	160	part	LogicMgr::CoverBucket
-0046aa40	672	no	
+0046aa40	672	no	LogicMgr.PowerChanged
 0046ace0	192	part	LogicMgr::EndPowers
 0046ada0	64	part	LogicMgr::BallsReady
 0046ade0	64	part	LogicMgr::SetDuelMasters
 0046ae20	736	part	LogicMgr::ShowTurnText
 0046b100	1216	part	LogicMgr::ShowTip
 0046b5c0	304	part	LogicMgr::DebugText
-0046b6f0	608	no	
+0046b6f0	608	no	LogicMgr.NextTurn
 0046b950	320	part	LogicMgr::StartTurn
 0046ba90	80	part	LogicMgr::IsAhead
 0046bae0	128	part	LogicMgr::HasWon
 0046bb60	32	part	LogicMgr::OrangeLeft
 0046bb80	80	part	LogicMgr::LastOrange
 0046bbd0	656	part	LogicMgr::LogLevel
-0046be60	240	no	
+0046be60	240	no	LogicMgr.EndLevel
 0046bf50	80	part	LogicMgr::StyleKinds
 0046bfa0	656	part	LogicMgr::ShowLevelDone
 0046c230	464	part	LogicMgr::StartShot
-0046c400	528	no	
-0046c610	480	no	
+0046c400	528	no	LogicMgr.Multiball
+0046c610	480	no	LogicMgr.SpaceBlast
 0046c7f0	464	part	LogicMgr::BlastAroundBall
-0046c9c0	848	no	
+0046c9c0	848	no	LogicMgr.FlowerPower
 0046cd10	1408	part	LogicMgr::OldLightning
-0046d290	4144	no	
+0046d290	4144	no	LogicMgr.Electrobolt
 0046e2c0	32	yes	PowerOrder
-0046e2e0	336	no	
+0046e2e0	336	no	LogicMgr.StartSpin
 0046e430	256	part	LogicMgr::GiveSpinPrize
 0046e530	128	no	FormatScore
-0046e5b0	672	no	
+0046e5b0	672	no	LogicMgr.GiveSpin
 0046e850	32	part	LogicMgr::GetMultiplierKind
 0046e870	32	part	LogicMgr::SetMultiplierKind
-0046e890	304	no	
-0046e9c0	1808	no	
+0046e890	304	no	LogicMgr.RandomPower
+0046e9c0	1808	no	LogicMgr.GivePower
 0046f0d0	176	part	LogicMgr::ShowExtremeFever
 0046f180	32	part	LogicMgr::StopTotalSound
 0046f1a0	48	part	LogicMgr::StopSlide
-0046f1d0	624	no	
+0046f1d0	624	no	LogicMgr.StartFever
 0046f440	352	part	LogicMgr::ShowSuperDuper
 0046f5a0	80	part	LogicMgr::ShotStyle
 0046f5f0	1968	part	LogicMgr::StyleShot
 0046fda0	64	part	LogicMgr::GunStyle
 0046fde0	976	part	LogicMgr::CheckLongShots
-004701b0	3312	no	
-00470ea0	1312	no	
-004713c0	608	no	
-00471620	1296	no	
+004701b0	3312	no	LogicMgr.HitPeg
+00470ea0	1312	no	LogicMgr.BucketCatch
+004713c0	608	no	LogicMgr.HoleHit
+00471620	1296	no	LogicMgr.UseHits
 00471b30	80	part	LogicMgr::FeverSound
-00471b80	288	no	
-00471ca0	960	no	
-00472060	304	no	
+00471b80	288	no	LogicMgr.StartSlowMotion
+00471ca0	960	no	LogicMgr.PopNextPeg
+00472060	304	no	LogicMgr.MoveFlippers
 00472190	64	part	LogicMgr::MouseLeave
 004721d0	112	part	LogicMgr::MouseMove
 00472240	1488	part	LogicMgr::Click
 00472810	224	part	LogicMgr::Release
 004728f0	240	part	LogicMgr::AimKey
 004729e0	16	no	MyEdit
-004729f0	288	no	
-00472b10	416	no	
-00472cb0	1104	no	
+004729f0	288	no	LogicMgr.ClearStuck
+00472b10	416	no	LogicMgr.ResizeBucket
+00472cb0	1104	no	LogicMgr.SpookyReturn
 00473100	224	part	LogicMgr::NoteBumper
 004731e0	192	part	LogicMgr::ReturnSpooky
 004732a0	176	part	LogicMgr::HideTexts
@@ -1540,23 +1540,23 @@ address	bytes_to_next	rebuilt	name
 00473a00	688	part	LogicMgr::UpdateCpuFlippers
 00473cb0	1552	part	LogicMgr::TrailSparks
 004742c0	1952	part	LogicMgr::UpdateBalls
-00474a60	1472	no	
+00474a60	1472	no	LogicMgr.ShotOver
 00475020	64	part	LogicMgr::NeedsOrange
-00475060	320	no	
+00475060	320	no	LogicMgr.UpdateShot
 004751a0	400	part	LogicMgr::SkipLevelStart
 00475330	32	part	LogicMgr::UpdateTurnStart
-00475350	640	no	
+00475350	640	no	LogicMgr.CountLeftBalls
 004755d0	336	part	LogicMgr::ShowStylePoints
 00475720	400	part	LogicMgr::ShowShotScore
 004758b0	736	part	LogicMgr::UpdateShotScore
-00475b90	1728	no	
-00476250	112	no	
-004762c0	272	no	
+00475b90	1728	no	LogicMgr.FinishShot
+00476250	112	no	LogicMgr.CoinWins
+004762c0	272	no	LogicMgr.CoinDone
 004763d0	80	part	LogicMgr::UpdateCount
 00476420	640	part	LogicMgr::UpdateLevelDone
-004766a0	1232	no	
-00476b70	48	no	
-00476ba0	256	no	
+004766a0	1232	no	LogicMgr.UpdateZen
+00476b70	48	no	TripleBonusSize
+00476ba0	256	no	LogicMgr.FindZenShot
 00476ca0	192	part	LogicMgr::HelpLevel
 00476d60	1088	part	LogicMgr::UpdateCannon
 004771a0	448	part	LogicMgr::Update
@@ -1661,7 +1661,7 @@ address	bytes_to_next	rebuilt	name
 0047c010	16	browser	
 0047c020	96	browser	TrophyMgr::dtor
 0047c080	112	browser	TrophyMgr::Clear
-0047c0f0	3920	no	
+0047c0f0	3920	no	TrophyParser::Setting
 0047d040	1296	part	TrophyMgr::ReadTrophy
 0047d550	112	browser	TrophyPage::ctor
 0047d5c0	208	browser	TrophyPage::dtor
@@ -2229,9 +2229,9 @@ address	bytes_to_next	rebuilt	name
 00491c60	48	browser	Ball::`deleting destructor'
 00491c90	240	browser	Ball::dtor
 00491d80	64	part	Ball::FreeSparks
-00491dc0	1424	part	Ball
+00491dc0	1424	part	Ball::Sync
 00492350	112	part	Ball::PlaceFresh
-004923c0	80	part	Ball
+004923c0	80	part	Ball::ComeOutOf
 00492410	64	part	Ball::KeepPlace
 00492450	32	part	Ball::Place
 00492470	80	part	Ball::MoveTo
@@ -2245,24 +2245,24 @@ address	bytes_to_next	rebuilt	name
 00492670	32	part	Ball::SetFire
 00492690	48	part	Ball::SetSpooky
 004926c0	16	part	Ball::SetFireRadius
-004926d0	272	part	Ball
+004926d0	272	part	Ball::GiveHat
 004927e0	16	part	Ball
 004927f0	64	part	Ball::SetBox
 00492830	144	part	Ball::Touches
-004928c0	496	part	Ball
-00492ab0	544	part	Ball
-00492cd0	624	part	Ball
+004928c0	496	part	Ball::PathToBall
+00492ab0	544	part	Ball::HitBall
+00492cd0	624	part	Ball::HitCircle
 00492f40	80	part	HitPair
-00492f90	1024	part	Ball
-00493390	880	part	Ball
+00492f90	1024	part	Ball::HitWall
+00493390	880	part	Ball::Move
 00493700	208	part	Ball::WillHit
 004937d0	32	part	Ball::StepBack
-004937f0	96	part	Ball
+004937f0	96	part	Ball::CanTouch
 00493850	32	part	Ball::UpdateSpooky
 00493870	224	part	Ball::UpdateSparks
-00493950	1136	part	Ball
+00493950	1136	part	Ball::Update
 00493dc0	96	part	Ball::SetDrawPlace
-00493e20	240	part	Ball
+00493e20	240	part	Ball::EditValue
 00493f10	512	part	Ball::DrawShadow
 00494110	240	part	Ball::DrawHat
 00494200	1472	part	Ball::Draw
@@ -2274,8 +2274,8 @@ address	bytes_to_next	rebuilt	name
 004949e0	32	part	Brick::Texture
 00494a00	2880	part	Brick::Cache
 00495540	64	part	Brick::GetPicture
-00495580	656	part	Brick
-00495810	3760	part	Brick
+00495580	656	part	Brick::Sync
+00495810	3760	part	Brick::Build
 004966c0	16	part	Brick
 004966d0	80	part	Brick::Changed
 00496720	176	part	Brick::Corners
@@ -2290,18 +2290,18 @@ address	bytes_to_next	rebuilt	name
 004971d0	176	part	Brick::DragMid
 00497280	176	part	Brick::MouseDown
 00497330	128	part	Brick::Flip
-004973b0	672	part	Brick
+004973b0	672	part	Brick::EditValue
 00497650	240	part	Brick::DrawColour
 00497740	208	part	Brick::DrawShadow
 00497810	64	part	Brick::DrawTop
 00497850	16	yes	Gun
-00497860	368	yes	Gun
+00497860	368	yes	Gun.ctor
 004979d0	48	browser	Gun::`deleting destructor'
 00497a00	192	yes	Gun::ClearTurns
 00497ac0	128	yes	Gun::Reset
-00497b40	304	yes	Gun
+00497b40	304	yes	Gun::Sync
 00497c70	80	yes	Gun::ClearGuide
-00497cc0	928	yes	Gun
+00497cc0	928	yes	Gun::Build
 00498060	256	yes	Gun::TurnSpeed
 00498160	96	yes	Gun::UpdateEye
 004981c0	1248	yes	Gun::TraceShot
@@ -2315,7 +2315,7 @@ address	bytes_to_next	rebuilt	name
 00498da0	112	yes	Gun::LoadBall
 00498e10	64	yes	Gun::LoadSpooky
 00498e50	32	yes	Gun::LoadFireball
-00498e70	480	yes	Gun
+00498e70	480	yes	Gun::Fire
 00499050	16	yes	Gun::HasBall
 00499060	112	yes	Gun::DrawTurned
 004990d0	112	yes	Gun::DrawTurnedPlain
@@ -2330,13 +2330,13 @@ address	bytes_to_next	rebuilt	name
 00499e80	112	browser	Hole::ctor
 00499ef0	48	browser	Hole::`deleting destructor'
 00499f20	128	browser	Hole::dtor
-00499fa0	560	yes	Hole
-0049a1d0	320	yes	Hole
+00499fa0	560	yes	Hole::Sync
+0049a1d0	320	yes	Hole::EditValue
 0049a310	176	yes	Hole::DrawEditor
 0049a3c0	80	yes	Hole::MoveBy
 0049a410	64	yes	Hole::MoveTo
 0049a450	112	yes	Hole::SetSize
-0049a4c0	288	yes	Hole
+0049a4c0	288	yes	Hole::HitBall
 0049a5e0	16	yes	Hole
 0049a5f0	48	yes	Hole::Update
 0049a620	880	yes	Hole::DrawPlain
@@ -2346,14 +2346,14 @@ address	bytes_to_next	rebuilt	name
 0049adb0	48	browser	Line::`deleting destructor'
 0049ade0	112	browser	Line::ctor
 0049ae50	16	browser	Line::dtor
-0049ae60	384	yes	Line
+0049ae60	384	yes	Line::Sync
 0049afe0	368	yes	Line::SetPoints
 0049b150	64	yes	Line::MoveBy
 0049b190	192	yes	Line::MoveTo
 0049b250	80	yes	Line::Project
-0049b2a0	448	yes	Line
-0049b460	864	yes	Line
-0049b7c0	1184	yes	Line
+0049b2a0	448	yes	PathToPoint
+0049b460	864	yes	Line::PathToLine
+0049b7c0	1184	yes	Line::Overlaps
 0049bc60	400	yes	Line::HitBall
 0049bdf0	512	yes	LineCircle
 0049bff0	336	yes	Line::Distance
@@ -2373,21 +2373,21 @@ address	bytes_to_next	rebuilt	name
 0049ca40	48	browser	Mover::`deleting destructor'
 0049ca70	112	yes	Mover::Reset
 0049cae0	128	browser	Mover::dtor
-0049cb60	784	yes	Mover
-0049ce70	928	yes	Mover
+0049cb60	784	yes	Mover::Sync
+0049ce70	928	yes	Mover::EditValue
 0049d210	48	no	
 0049d240	64	yes	Mover::MoveBy
 0049d280	144	yes	Mover::TimeAt
-0049d310	288	no	
-0049d430	2160	no	
+0049d310	288	no	MoverPlace
+0049d430	2160	no	MoverMove
 0049dca0	256	yes	Mover::DrawPath
 0049dda0	64	browser	PegInfo::ctor
 0049dde0	48	browser	PegInfo::`deleting destructor'
 0049de10	80	browser	PegInfo::dtor
 0049de60	32	yes	PegInfo::ResetHits
 0049de80	16	yes	PegInfo
-0049de90	288	yes	PegInfo
-0049dfb0	208	yes	PegInfo
+0049de90	288	yes	PegInfo::Sync
+0049dfb0	208	yes	PegInfo::EditValue
 0049e080	16	no	
 0049e090	32	no	
 0049e0b0	256	yes	PegInfo::DrawValue
@@ -2396,12 +2396,12 @@ address	bytes_to_next	rebuilt	name
 0049e5d0	544	yes	PegInfo::DrawGlow
 0049e7f0	384	yes	PegInfo::DrawPop
 0049e970	16	yes	PegInfo::NextGlow
-0049e980	464	no	
+0049e980	464	no	PegInfo.Update
 0049eb50	256	browser	PhysObj::ctor
 0049ec50	48	browser	PhysObj::`deleting destructor'
 0049ec80	240	part	PhysObj::Reset
 0049ed70	288	browser	PhysObj::dtor
-0049ee90	1312	part	PhysObj
+0049ee90	1312	part	PhysObj::Sync
 0049f3b0	336	part	PhysObj::LoadPicture
 0049f500	16	no	Emitter
 0049f510	48	part	PhysObj::FreePicture
@@ -2419,7 +2419,7 @@ address	bytes_to_next	rebuilt	name
 0049f8c0	112	part	PhysObj::Place
 0049f930	16	no	Emitter
 0049f940	112	part	PhysObj::Flip
-0049f9b0	2624	part	PhysObj
+0049f9b0	2624	part	PhysObj::EditValue
 004a03f0	16	browser	MyEdit|MyLevelEdit|MyReplayEdit
 004a0400	48	part	PhysObj::MoveBox
 004a0430	160	part	PhysObj::MakePeg
@@ -2441,7 +2441,7 @@ address	bytes_to_next	rebuilt	name
 004a0d70	48	browser	Poly::`deleting destructor'
 004a0da0	208	browser	Poly::ctorBox
 004a0e70	96	yes	Poly::Reset
-004a0ed0	768	yes	Poly
+004a0ed0	768	yes	Poly::Sync
 004a11d0	32	yes	Poly
 004a11f0	240	yes	Poly::MakeBox
 004a12e0	224	browser	Poly::dtor
@@ -2454,7 +2454,7 @@ address	bytes_to_next	rebuilt	name
 004a1dc0	368	yes	Poly::TurnBox
 004a1f30	224	yes	Poly::EdgeBox
 004a2010	160	yes	Poly::SetNormal
-004a20b0	944	yes	Poly
+004a20b0	944	yes	Poly::HitBall
 004a2460	64	yes	Poly::MoveBy
 004a24a0	320	yes	Poly::MoveTo
 004a25e0	112	yes	Poly::MoveLater
@@ -2484,14 +2484,14 @@ address	bytes_to_next	rebuilt	name
 004a46f0	528	yes	Poly::PointNear
 004a4900	336	yes	Poly::HitsBox
 004a4a50	320	yes	Poly::Flip
-004a4b90	1040	yes	Poly
+004a4b90	1040	yes	Poly::EditValue
 004a4fa0	1024	browser	Emitter::ctor
 004a53a0	48	browser	Emitter::`deleting destructor'
 004a53d0	816	browser	Emitter::dtor
 004a5700	144	no	Emitter::SyncCurve
-004a5790	2112	no	Emitter
+004a5790	2112	no	Emitter::Sync
 004a5fd0	352	no	Emitter::EditCurve
-004a6130	2048	no	Emitter
+004a6130	2048	no	Emitter::EditValue
 004a6930	96	no	Emitter::DrawBox
 004a6990	80	no	Emitter::MoveBy
 004a69e0	64	no	Emitter::MoveTo
@@ -2564,7 +2564,7 @@ address	bytes_to_next	rebuilt	name
 004aa730	16	no	EditorWidget
 004aa740	16	no	ContinueDialog
 004aa750	176	no	MakeGreyFace
-004aa800	3312	no	
+004aa800	3312	no	CharacterDialog.ctor
 004ab4f0	48	browser	CharacterDialog::`deleting destructor'
 004ab520	256	browser	CharacterDialog::dtor
 004ab620	352	part	CharacterDialog::Resize
@@ -2715,7 +2715,7 @@ address	bytes_to_next	rebuilt	name
 004b9c00	32	yes	LevelScreen::MouseLeave
 004b9c20	1872	yes	LevelScreen::Draw
 004ba370	192	yes	LevelScreen::Pick
-004ba430	176	yes	LevelScreen
+004ba430	176	yes	LevelScreen::IsOpen
 004ba4e0	80	yes	LevelScreen::MouseDown
 004ba530	176	yes	LevelScreen::ButtonPressed
 004ba5e0	32	no	LoadingScreen::InPopCap
@@ -2762,11 +2762,11 @@ address	bytes_to_next	rebuilt	name
 004c19d0	240	part	MainMenu::ShowLocked
 004c1ac0	32	part	MainMenu::MouseDown
 004c1ae0	32	part	MainMenu::MouseMove
-004c1b00	784	part	MainMenu
+004c1b00	784	part	MainMenu::ButtonPressed
 004c1e10	96	part	MainMenu::KeyChar
 004c1e70	48	part	MainMenu::SecretDone
-004c1ea0	480	no	
-004c2080	32	no	
+004c1ea0	480	no	MainMenu.StartMode
+004c2080	32	no	MainMenu.ChallengeLocked
 004c20a0	224	part	MainMenu::ChangeUser
 004c2180	512	part	MainMenu::AskDownload
 004c2380	784	browser	NewUserDialog::ctor
@@ -2909,7 +2909,7 @@ address	bytes_to_next	rebuilt	name
 004cb160	1344	part	SlotMachineDialog::Draw
 004cb6a0	624	part	SlotMachineDialog::FindPart
 004cb910	368	part	SlotMachineDialog::Skip
-004cba80	464	part	SlotMachineDialog
+004cba80	464	part	SlotMachineDialog::Spin
 004cbc50	336	part	SlotMachineDialog::Update
 004cbda0	400	browser	StageDialog::ctor
 004cbf30	48	browser	StageDialog::`deleting destructor'
@@ -2984,7 +2984,7 @@ address	bytes_to_next	rebuilt	name
 004cf190	240	part	TrophyScreen::Pick
 004cf280	16	part	TrophyScreen
 004cf290	48	part	TrophyScreen::MouseDown
-004cf2c0	672	part	TrophyScreen
+004cf2c0	672	part	TrophyScreen::ButtonPressed
 004cf560	1184	browser	UserDialog::ctor
 004cfa00	48	browser	UserDialog::`deleting destructor'
 004cfa30	128	browser	UserDialog::dtor

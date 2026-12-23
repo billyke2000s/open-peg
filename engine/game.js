@@ -44,33 +44,53 @@ class Board{
   this.colour();this.turn(true)
  }
  // ---- colours -----------------------------------------------------------
- int(n){return Math.floor(this.random()*n)}
- colour(){
+ // the original takes a whole random number and keeps the remainder; a test can hand over the game's own numbers
+ int(n){return this.o.rand?this.o.rand()%n:Math.floor(this.random()*n)}
+ // 00466b10: 1,000 swaps of two random places
+ shuffle(list){if(list.length>1)for(let i=0;i<1000;i++){const a=this.int(list.length),b=this.int(list.length);[list[a],list[b]]=[list[b],list[a]]}return list}
+ colour(){ // 00468e50, then the purple before the greens, as 00469890 does
   const pegs=this.world.pegs
   for(const b of pegs){b.on=b.visible=true;b.peg.hit=false}
-  const v=pegs.filter(b=>b.peg.variable)
-  for(let i=v.length-1;i>0;i--){const j=this.int(i+1);[v[i],v[j]]=[v[j],v[i]]}
+  const mixed=this.shuffle(pegs.filter(b=>b.peg.variable))
   let n=pegs.filter(b=>!b.peg.variable&&b.peg.colour===ORANGE).length
-  for(const b of v)b.peg.colour=n<this.o.orange?(n++,ORANGE):BLUE
+  while(n<this.o.orange&&mixed.length){mixed.pop().peg.colour=ORANGE;n++}
+  for(const b of mixed)b.peg.colour=BLUE
+  // colours set in the level file only show while the player is on that level for the first time
+  if(!this.o.newest)for(const b of pegs)if(!b.peg.variable&&b.peg.colour!==ORANGE)b.peg.colour=BLUE
+  this.purple=null
+  if(this.o.purple)this.movePurple()
   if(this.o.greens)this.addGreens(this.duel?1:2)
-  this.count();if(this.o.purple)this.movePurple()
-  this.started=this.left
+  this.count();this.started=this.left
  }
+ // every peg that is not orange and not hit yet, in level order
+ others(){return this.world.pegs.filter(b=>!b.peg.hit&&b.peg.colour!==ORANGE)}
+ // 004692c0: any blue peg above y = 350, else one that may be orange; 150 from the last green, then anywhere
  addGreens(want){
-  const blue=this.world.pegs.filter(b=>b.on&&!b.peg.hit&&b.peg.colour===BLUE&&b.peg.variable)
-  const have=this.world.pegs.filter(b=>b.on&&!b.peg.hit&&b.peg.colour===GREEN)
-  const pick=list=>{const b=list[this.int(list.length)];b.peg.colour=GREEN;have.push(b);blue.splice(blue.indexOf(b),1)}
-  while(have.length<want&&blue.length){
-   const far=blue.filter(b=>have.every(g=>Math.hypot(g.x-b.x,g.y-b.y)>=150)),high=far.filter(b=>b.y<350)
-   pick(high.length?high:far.length?far:blue)
+  let last={x:-1000,y:-1000},list=[]
+  for(const b of this.others()){
+   if(b.peg.colour===GREEN){last=b;want--}
+   else if(b.peg.colour===BLUE&&b.y<350)list.push(b)
+  }
+  if(want<=0)return
+  if(!list.length)list=this.others().filter(b=>b.peg.colour===BLUE&&b.peg.variable)
+  this.shuffle(list)
+  for(const near of [false,true])for(const b of list){
+   if(want<=0)return
+   if(b.peg.colour===GREEN||!near&&(last.x-b.x)**2+(last.y-b.y)**2<22500)continue
+   if(!near)last=b
+   b.peg.colour=GREEN;want--
   }
  }
+ // 00469600: a purple peg from the level file is used first; otherwise a random blue one
  movePurple(){
-  const old=this.world.pegs.find(b=>b.peg.colour===PURPLE&&!b.peg.hit&&b.on)
-  const blue=this.world.pegs.filter(b=>b.on&&!b.peg.hit&&b.peg.colour===BLUE)
+  const old=this.purple,blue=[]
+  for(const b of this.others()){
+   if(b.peg.colour===PURPLE&&b!==old){this.purple=b;return}
+   if(b.peg.colour===BLUE)blue.push(b)
+  }
   if(!blue.length)return
-  blue[this.int(blue.length)].peg.colour=PURPLE
-  if(old)old.peg.colour=BLUE
+  if(old&&!old.peg.hit)old.peg.colour=BLUE
+  this.purple=blue[this.int(blue.length)];this.purple.peg.colour=PURPLE
  }
  count(){
   this.left=this.other=0

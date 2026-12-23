@@ -4,7 +4,7 @@ edition.textContent=document.title='Peggle Nights'
 catalog.stages.forEach(([n,t],i)=>level.add(new Option((Math.floor(i/5)+1)+'-'+(i%5+1)+' · '+t,n)))
 if(boards.tilt){const o=new Option('Pinball Wizard','tilt');o.hidden=true;level.add(o)}
 document.querySelector('#hud').hidden=true
-let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starters=[],portraits={}
+let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starter=-1,portraits={}
 // modes.js reads these when a board ends
 let score=0,left=0,balls=0,items=[],styles=[],stylePoints=0
 const view=new NightsView(canvas,'Nights')
@@ -51,9 +51,8 @@ replay.onclick=()=>{
  if(!recording.length||replay.disabled)return
  playback=playback===null?0:null;replay.textContent=playback===null?'Replay':'Stop';replay.blur()
 }
-function firstPlayer(){ // random, but never the same one three times running
- let p=Math.floor(Math.random()*2);if(starters.length>1&&starters.at(-1)===p&&starters.at(-2)===p)p=1-p
- starters.push(p);return p
+function firstPlayer(){ // 00469c40: random for the first Duel board after the game opens, then the other player every time
+ starter=starter<0?Math.floor(Math.random()*2):1-starter;return starter
 }
 function start(){
  if(screens.open)screens.close();clearReplay();fever?.pause();fever=null;banner=null;end=null;aiming=false
