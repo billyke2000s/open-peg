@@ -10,8 +10,10 @@ const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYE
  STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser',
  INT_FEVERMETER:'lprogressbar',INT_FEVERMETERTOP:'lptop',INT_FEVERMETERBOTTOM:'lpbottom',INT_FREEBALLMETER:'rightprogressbar',INT_FREEBALLMETERTOP:'rpbtop',INT_BALL:'oldball',INT_BALLGLASS:'rglass',
  IP_SHOOTERBACK:'ip-shooterbacks',IP_ORBGLOW:'ip-orbglow',IP_POWERUPBANNER:'ip-banners',CHR_YINYANGEYE:'yinyangeye'}
-const file=n=>FILE[n]||n.replace(/^INT_/,'').toLowerCase()
-const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls',OVERLOAD10OUTLINE:'turns'}
+const file=n=>FILE[n]||(/^(DLG|CHR_CHARACTER)_/.test(n)?n.toLowerCase().replaceAll('_','-'):n.replace(/^INT_/,'').toLowerCase())
+const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls',OVERLOAD10OUTLINE:'turns',39:'plainb',61:'title',63:'plain',OVERLOAD12OUTLINE:'small',OVERLOAD16OUTLINE:'text',OVERLOADMONO12:'mono12',BUTTON:'button'}
+// 00428e60: edge, letters and light of the text on a button, each rrggbbaa: a kind of button has three, for resting, under the mouse and pressed
+const LETTERS='00264ccce7fff3ff19b24c5a 003366ccffff00ff33d8665a 003f7fccffff00ff4cff7f5a 000056ccdfa0ffff9966ff5a 00007fccefb0ffffbf99ff5a 0000c4ccffd0ffffe5ccff5a 560700ccffba02fffc5e005a 4c000cccfac841ffffaf005a c41400ccf6fd42fff4b2145a 821c01fffff3a3ffffcc005a b32702fffffadaffffe4005a e55e04fffffffffffffeac5a 0f5e14ccd3f65cff0add285a 0f5e14ccd3f65cff0add285a 510c72ccf3b1fdffdd54ff5a 540f51ccf5b3ffffd151ea5a 5b1e54fffb54eaffcc2bb75a 600256fffe94e7ffe08cef5a e533ccfffdb6f7ffff99ff5a 1333d8ff65f3f8ff4cc4f75a 1a3bd6ffffffffffd2f7ff5a 0a5dccffc2f6ffff7ffaff5a 006a29fffffde4fff6ff005a'.split(' ').map(s=>{const [e,m,l]=[0,8,16].map(i=>[0,2,4,6].map(j=>parseInt(s.slice(i+j,i+j+2),16)/255));return [[e],[m],[[0,0,0,0],l]]})
 const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
 // style words with petals round them, and those that can bring Jimmy Lightning, one shot in five (0046f5f0)
 const PETALS=new Set(['Orange Attack','Cool Clear','Multiball Madness','Hat Trick','Hot Stuff','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Kick the Bucket','Lucky Bounce','Double Power'])
@@ -53,16 +55,20 @@ class Brush{
  font(f){return FONT[f]||'small'}
  width(s,f){return Math.round(this.v.wide(this.font(f),s))}
  // base line and height of the game's own letters: the tallest one from the base of its layer (00520ec2)
- metrics(f){const F=(window.nightsFonts||{})[this.font(f)];return F?{ascent:Math.max(...F.layers.map(l=>l.ascent)),height:Math.max(...F.layers.map(l=>l.height||0))}:{ascent:14,height:18}}
+ metrics(f){
+  const F=(window.nightsFonts||{})[this.font(f)];if(!F)return {ascent:14,height:18,pad:0,line:18}
+  const all=k=>F.layers.map(l=>l[k]||0),height=Math.max(...F.layers.map(l=>l.fixed||l.height||0));return {ascent:Math.max(...all('ascent')),height,pad:Math.min(...all('pad')),line:height+Math.max(...all('gap'))}
+ }
  // a picture of its own, drawn once: words that grow, shrink or swing
  picture(w,h,go){const v=this.v,k=2,pic=document.createElement('canvas'),keep=v.c;pic.width=w*k;pic.height=h*k;v.c=pic.getContext('2d');v.c.scale(k,k);go(new scope.NightsEffects.Pen(this,v.pen.sizes));v.c=keep;return {w,h,pic,k}}
- text(s,x,y,[r,g,b,a]){const v=this.v,c=v.c;c.save();c.globalAlpha*=a/255;v.write(this.font(v.pen.font),s,x,y,{colour:'#'+[r,g,b].map(q=>q.toString(16).padStart(2,'0')).join('')});c.restore()}
+ text(s,x,y,[r,g,b,a]){const v=this.v,c=v.c;c.save();c.globalAlpha*=a/255;v.write(this.font(v.pen.font),s,x,y,{colour:'#'+[r,g,b].map(q=>q.toString(16).padStart(2,'0')).join(''),letters:v.pen.letters});c.restore()}
 }
 class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.effects=[];this.steps=[]
   for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
   for(const n of 'rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover replaybutton fblightup fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3 lightningstrip boltolite yinyangeye ip-orbglow ip-seams'.split(' '))this.art(n)
+  for(const n of 'dialogbox connector segment button3 blueframe masterstage masterstageprogbar stageprogress tip playbutton1 playwidget1'.split(' '))this.art('dlg-'+n);for(let i=1;i<12;i++)this.art('chr-character-new'+i)
   ;(window.nightsFaces||[]).forEach((f,i)=>{for(const n of ['face','lids','eye'])this.art(n+i)})
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
   this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:n==='CANNON'?{naturalWidth:82,naturalHeight:192}:this.art(file(n));return [im.naturalWidth||1,im.naturalHeight||1]})
@@ -223,12 +229,12 @@ class View{
   c.fillStyle=o.colour||'#fff';c.fillText(s,x,y)
  }
  // The game's own bitmap fonts, from Nights/fonts.js. A line is put together once for each font and colour, then reused.
- line(font,text,colour){
-  const F=(window.nightsFonts||{})[font],key=font+colour+text;if(!F||F.layers.some(l=>!this.art(l.image).naturalWidth))return null
+ line(font,text,colour,letters){
+  const own=font==='button'&&letters!=null?LETTERS[letters]:null,F=(window.nightsFonts||{})[font],key=font+(own?letters+'/':'')+colour+text;if(!F||F.layers.some(l=>!this.art(l.image).naturalWidth))return null
   const cache=this.lines??=new Map();if(cache.has(key))return cache.get(key)
   const c0=colour.match(/\w\w/g).map(h=>parseInt(h,16)/255),out=[];let wide=0,top=1e9,low=-1e9,left=0
-  for(const l of F.layers){
-   const m=l.mult,a=l.add,rgb=[0,1,2].map(i=>Math.round(255*Math.min(1,c0[i]*m[i]+a[i]))),im=this.tint(l.image,'rgb('+rgb+')',true);let x=0
+  for(const [n,l] of F.layers.entries()){
+   const m=own?own[n]?.[0]||l.mult:l.mult,a=own?own[n]?.[1]||[0,0,0,0]:l.add,rgb=[0,1,2].map(i=>Math.round(255*Math.min(1,c0[i]*m[i]+a[i]))),im=this.tint(l.image,'rgb('+rgb+')',true);let x=0
    for(let i=0;i<text.length;i++){
     const raw=text[i],ch=l.width[raw]===undefined&&F.map[raw]||raw,next=text[i+1]&&(l.width[text[i+1]]===undefined&&F.map[text[i+1]]||text[i+1])
     const q=l.rect[ch],o=l.shift[ch]||[0,0];if(q){const px=x+l.offset[0]+o[0],py=l.offset[1]+o[1]-l.ascent;out.push([im,q,px,py,Math.min(1,m[3]+a[3])]);top=Math.min(top,py);low=Math.max(low,py+q[3]);left=Math.min(left,px)}
@@ -249,7 +255,7 @@ class View{
   return wide
  }
  write(font,text,x,y,o={}){
-  const l=this.line(font,text,o.colour||'#ffffff')
+  const l=this.line(font,text,o.colour||'#ffffff',o.letters)
   if(!l)return this.say(text,x,y,{label:12,turns:12,small:14,score:18,balls:32,big:27}[font]||19,{colour:o.colour,align:o.align})
   this.c.drawImage(l.pic,x+l.left-(o.align==='center'?l.wide/2:o.align==='right'?l.wide:0),o.from==='top'?y:o.from==='middle'?y-l.high/2:y+l.top)
  }
@@ -367,7 +373,7 @@ class View{
   if(s.flipTip&&s.state==='shot')for(const x of [80,630])this.write('small','Click to Flip',x,510,{colour:'#ffff00'})   // 00477520
   c.save();c.translate(BX,BY);this.layer(2,info);this.words(s,2);this.layer(3,info);this.words(s,3);c.restore()
   if(s.wheel)this.spin(s.wheel)
-  if(info.banner)this.message(info.banner)
+  for(const w of info.windows||[])this.window(w)
  }
  // dots every 4 ticks, an arrow head at the end or a mark at the first touch (00499140), and with Super Guide a band
  // of light along the rest of the flight (004996a0)
@@ -436,7 +442,8 @@ class View{
   if(!w.done||Math.floor(w.done/20)%2){const [n,u,v]=[['randomon',75,19],['haton',19,76],['tripleon',72,212],['haton',206,76]][w.quarter];this.put(A(n),x+u,y+v)}
   const a=A('arrow');if(a.naturalWidth){c.save();c.translate(x+130+44,y+91+84);c.rotate(-w.angle);c.drawImage(a,-44,-84);c.restore()}
  }
- message([big,small]){const c=this.c;c.fillStyle='#130b38d8';c.fillRect(75,235,650,130);this.write('warm',big,400,282,{align:'center',from:'middle'});this.write('text',small.replaceAll('•','-'),400,330,{align:'center',from:'middle'})}
+ // a window of engine/dialog.js, drawn from its own corner, then its buttons
+ window(w){const c=this.c,g=this.pen.reset();c.save();c.translate(w.x,w.y);w.draw(g);c.restore();for(const b of w.buttons)b.draw(g.reset())}
 }
 scope.NightsView=View
 })(globalThis)

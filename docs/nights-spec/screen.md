@@ -147,6 +147,21 @@ Confirmed (run), compared with `engine/pieces.js`, except the first two lines of
 - Blinking pegs show the lit peg as added light: 10 ticks dark, 20 up to 200 of 255, 20 down (`0049e1b0`, `0061efb0`).
 - `Click to Flip` stands at (80,510) and (630,510) during a shot with Flippers, until a player has flipped twice (`0046aa40`, `00477520`).
 
+## Windows and the end of a level
+
+Confirmed (run), compared with `engine/dialog.js`, except the lines marked read.
+
+- A window hangs from a chain and falls in from above: a fifth of the way each tick, at least 10 and at most 40. It leaves upwards by 40 a tick (`004cd3f0`, `004cd490`, `004cd5d0`). It can fall too far and come back, which the end window does not use.
+- Buttons are three rows of one picture: at rest, under the mouse, pressed. The light comes on by 0.2 a tick and goes by 0.08 (`004cc340`, `004cc560`). The main button of the end window glows up and down over 150 ticks in Adventure (`004cc5a0`). The letters of a button have their own three colours for each state (`00428e60`).
+- The end window is 440 wide, or 500 with the table of a Duel, and as high as its contents. It stands in the middle, between y = 55 and 590 (`004066e0`, `004b24d0`).
+- After a win in Adventure it shows the Master of the stage, five parts of a bar with the newest one blinking, and counts from nothing: shot points, Fever points, style points, then the bonus for the first three tries, at most 1,500 a tick, starting 50 ticks after it has landed. The total in the score window follows (`004b2000`, `004b2ca0`).
+- After the last level the picture gives way to retries, Efficiency Bonus and final score (`004b3c70`).
+- `Your Score` turns into `ACED!!` as soon as the count passes the Ace Score. The bonus for the try is not part of the level's score, so it does not help with the Ace.
+- A new high score in Quick Play is listed among the best ten in changing colours. A click on it changes the name (read: `004b49c0`).
+- In a Duel both scores count up together for 200 ticks, and the winner is named once the lower one is passed (`004b4100`).
+- Otherwise there is a tip: the shared ones in turn, every fifth time one about the Master (read: `004b2220`, `0041b150`).
+- Which window a mode shows is read from `004064c0`: Adventure won or lost; Quick Play and Duel always offer another level, the menu or the same level; a challenge offers another try, the next level or the trophy menu.
+
 ## Extreme Fever
 
 Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
@@ -162,7 +177,7 @@ These were not found, so the values are ours:
 - the soft edge of the Super Guide band and of the glow around bricks;
 - the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
 - which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
-- the end-of-board message;
+- in the end window: a trophy just won is not announced, the question before a challenge starts again is not asked, and the name of a high score is typed into the browser's own box. In the original the button after a lost level keeps the look of `Next Level` if a level was won before on the same screen; here it does not;
 - the Master growing towards the middle of the board at the start and end of a level, and the CPU's target the Master looks at while the CPU thinks (`0044dba0`), are not shown;
 - when the panels' counters start is read from the code (`0046c230`, `00474a60`, `00475b90`, `004701b0`, `00468200`), not compared;
 - in a challenge the light on a score window that fades in while the mouse is over it (`0040f190`) is not started, and the number of shots a player has fired starts again on each board;

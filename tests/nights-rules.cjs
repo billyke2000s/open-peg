@@ -200,6 +200,17 @@ test('balls shared with the next board of a challenge are not cashed in after Fe
   assert.ok(b.fever);b.balllist=[];run(b,()=>b.state==='done');assert.ok(shared?b.balls[0]>=9:b.balls[0]===0,String(b.balls[0]))
  }
 })
+// ---- the end window (engine/dialog.js); tools/nights/compare_endlevel.mjs compares it with the original ----
+test('the end window counts an Adventure win up to the full score, and its buttons press',()=>{
+ require('../engine/effects.js');require('../engine/dialog.js')
+ const {EndLevel}=NightsDialogs,pen=new NightsEffects.Pen({width:s=>7*s.length,metrics:()=>({ascent:20,pad:4,height:26,line:26}),text(){},fill(){},blt(){}},()=>[60,60]),heard=[]
+ const w=new EndLevel({kind:0,mode:'Adventure',stage:2,level:3,ahead:true,ace:50000,score:90000,total:1140000,bonus:50000,tries:1,fever:40000,style:5000,scores:[90000,0],names:['A','B'],tip:'x'},n=>heard.push(n)).open(pen)
+ let n=0;while(w.moving){w.tick();assert.ok(++n<200)}
+ assert.deepEqual([w.total,w.yours,w.tip,w.x],[1000000,0,'',180]);for(let i=0;i<600;i++)w.tick()
+ assert.deepEqual([w.total,w.yours,w.now],[1140000,90000,[45000,40000,5000,50000,0]]);w.draw(pen.reset())
+ const go=w.buttons[2],at=[go.x+5,go.y+5];assert.equal(go.text,'Next Level');w.press(at);assert.equal(w.release([0,0]),null);w.press(at);assert.equal(w.release(at),'go');assert.ok(heard.includes('scorecounter'))
+ w.slideOut();for(let i=0;i<60;i++)w.tick();assert.ok(w.gone)
+})
 // ---- panels (engine/panels.js); tools/nights/compare_panels.mjs compares them with the original ----
 test('the free ball meter follows the shot, a free ball lights its sign, and the meter empties after the shot',()=>{
  const b=make();b.fire(-1.5);b.add(20000);for(let i=0;i<200;i++)b.panels();assert.equal(b.meters.level,20000)

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights: how much of the original game code is rebuilt in the HTML version</title>
-<desc id="desc">22.1% of the needed code by size is rebuilt, 37.2% is partly rebuilt and 40.7% is not. Each tile is one function and its area follows its code size.</desc>
+<desc id="desc">23.7% of the needed code by size is rebuilt, 35.7% is partly rebuilt and 40.5% is not. Each tile is one function and its area follows its code size.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="960" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REBUILT IN HTML</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">each tile is one function of the original game · tile area follows code size · hover for its name</text>
-<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">22.1%</text>
+<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">23.7%</text>
 <text x="1206" y="84" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">fully rebuilt</text>
-<rect x="44.00" y="100" width="256.45" height="30" fill="#43bd84"><title>435 functions rebuilt</title></rect>
-<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">22.1% rebuilt</text>
-<rect x="300.45" y="100" width="432.74" height="30" fill="#a6d98f"><title>694 functions partly rebuilt</title></rect>
-<text x="309.45" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">37.2% partly rebuilt</text>
-<rect x="733.19" y="100" width="472.81" height="30" fill="#ffc45c"><title>1,057 functions not rebuilt</title></rect>
-<text x="742.19" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.7% not rebuilt</text>
+<rect x="44.00" y="100" width="275.59" height="30" fill="#43bd84"><title>475 functions rebuilt</title></rect>
+<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">23.7% rebuilt</text>
+<rect x="319.59" y="100" width="415.41" height="30" fill="#a6d98f"><title>667 functions partly rebuilt</title></rect>
+<text x="328.59" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">35.7% partly rebuilt</text>
+<rect x="735.01" y="100" width="470.99" height="30" fill="#ffc45c"><title>1,044 functions not rebuilt</title></rect>
+<text x="744.01" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.5% not rebuilt</text>
 <rect x="44.0" y="146.0" width="366.5" height="297.1" fill="#171124"/>
 <text x="48.0" y="156.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">No class known</text>
 <rect x="45.0" y="160.0" width="56.7" height="40.3" fill="#a6d98f"><title>00430380 AskContinueGame: partly rebuilt</title></rect>
@@ -746,7 +746,7 @@
 <rect x="392.9" y="434.1" width="2.2" height="4.7" fill="#ffc45c"><title>004aa730 EditorWidget: not rebuilt</title></rect>
 <rect x="395.7" y="434.1" width="2.2" height="4.7" fill="#ffc45c"><title>004aa740 ContinueDialog: not rebuilt</title></rect>
 <rect x="392.9" y="439.5" width="4.9" height="2.1" fill="#ffc45c"><title>004aed20 EditorWidget: not rebuilt</title></rect>
-<rect x="398.5" y="424.8" width="2.6" height="4.1" fill="#a6d98f"><title>004b2c90 CountPart: partly rebuilt</title></rect>
+<rect x="398.5" y="424.8" width="2.6" height="4.1" fill="#43bd84"><title>004b2c90 CountPart: rebuilt</title></rect>
 <rect x="401.6" y="424.8" width="2.6" height="4.1" fill="#a6d98f"><title>004b4a40 EndLevelDialog: partly rebuilt</title></rect>
 <rect x="398.5" y="429.4" width="2.6" height="4.1" fill="#ffc45c"><title>004b8810 no name: not rebuilt</title></rect>
 <rect x="401.6" y="429.4" width="2.6" height="4.1" fill="#a6d98f"><title>004c53f0 ReplayDialog: partly rebuilt</title></rect>
@@ -756,7 +756,7 @@
 <rect x="398.5" y="434.1" width="2.2" height="4.7" fill="#a6d98f"><title>004cc010 StageDialog: partly rebuilt</title></rect>
 <rect x="401.2" y="434.1" width="2.2" height="4.7" fill="#a6d98f"><title>004cc020 StageDialog: partly rebuilt</title></rect>
 <rect x="398.5" y="439.5" width="4.9" height="2.1" fill="#a6d98f"><title>004cc030 StageDialog: partly rebuilt</title></rect>
-<rect x="404.0" y="434.1" width="2.2" height="4.7" fill="#ffc45c"><title>004cc420 no name: not rebuilt</title></rect>
+<rect x="404.0" y="434.1" width="2.2" height="4.7" fill="#43bd84"><title>004cc420 no name: rebuilt</title></rect>
 <rect x="406.8" y="434.1" width="2.2" height="4.7" fill="#a6d98f"><title>004cf280 TrophyScreen: partly rebuilt</title></rect>
 <rect x="404.0" y="439.5" width="4.9" height="2.1" fill="#a6d98f"><title>004cfdf0 UserDialog: partly rebuilt</title></rect>
 <rect x="410.5" y="146.0" width="219.8" height="297.1" fill="#171124"/>
@@ -927,7 +927,7 @@
 <rect x="218.7" y="599.1" width="12.8" height="14.2" fill="#a6d98f"><title>004067c0 Board::ShowCharacterDialog: partly rebuilt</title></rect>
 <rect x="232.1" y="599.1" width="12.8" height="14.2" fill="#a6d98f"><title>0040e1e0 Board::Update: partly rebuilt</title></rect>
 <rect x="245.5" y="536.1" width="15.3" height="11.0" fill="#a6d98f"><title>00405ba0 Board::CanSave: partly rebuilt</title></rect>
-<rect x="245.5" y="547.7" width="15.3" height="11.0" fill="#a6d98f"><title>00406610 Board::ShowEndLevel: partly rebuilt</title></rect>
+<rect x="245.5" y="547.7" width="15.3" height="11.0" fill="#43bd84"><title>00406610 Board::ShowEndLevel: rebuilt</title></rect>
 <rect x="261.5" y="536.1" width="15.3" height="11.0" fill="#a6d98f"><title>00406ba0 Board::ShowReplayDialog: partly rebuilt</title></rect>
 <rect x="261.5" y="547.7" width="15.3" height="11.0" fill="#a6d98f"><title>0040ace0 Board::FindObject: partly rebuilt</title></rect>
 <rect x="245.5" y="559.3" width="10.0" height="16.8" fill="#a6d98f"><title>0040b240 Board::KeyChar: partly rebuilt</title></rect>
@@ -950,7 +950,7 @@
 <rect x="261.5" y="590.8" width="15.4" height="6.5" fill="#a6d98f"><title>0040e3e0 Board::ResetTexts: partly rebuilt</title></rect>
 <rect x="245.5" y="597.9" width="12.7" height="7.9" fill="#a6d98f"><title>0040f060 Board::AnyBallHatted: partly rebuilt</title></rect>
 <rect x="245.5" y="606.5" width="12.7" height="6.9" fill="#a6d98f"><title>00406010 Board::StartReplayPanel: partly rebuilt</title></rect>
-<rect x="258.8" y="597.9" width="5.6" height="15.4" fill="#a6d98f"><title>004066e0 Board::PlaceEndDialog: partly rebuilt</title></rect>
+<rect x="258.8" y="597.9" width="5.6" height="15.4" fill="#43bd84"><title>004066e0 Board::PlaceEndDialog: rebuilt</title></rect>
 <rect x="265.0" y="597.9" width="11.8" height="7.4" fill="#a6d98f"><title>00406750 Board::ReturnToEndDialog: partly rebuilt</title></rect>
 <rect x="265.0" y="605.9" width="11.8" height="7.4" fill="#a6d98f"><title>00406a30 Board::ShowSpin: partly rebuilt</title></rect>
 <rect x="277.5" y="576.6" width="9.8" height="9.0" fill="#a6d98f"><title>00409fc0 Board::SaveChallengeWin: partly rebuilt</title></rect>
@@ -1299,27 +1299,27 @@
 <rect x="630.3" y="303.0" width="86.1" height="152.2" fill="#171124"/>
 <text x="634.3" y="313.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">EndLevelDial…</text>
 <rect x="631.3" y="317.0" width="50.7" height="43.1" fill="#a6d98f"><title>004b15d0 EndLevelDialog::Setup: partly rebuilt</title></rect>
-<rect x="631.3" y="360.7" width="50.7" height="25.4" fill="#a6d98f"><title>004b4100 EndLevelDialog::DrawDuel: partly rebuilt</title></rect>
-<rect x="682.7" y="317.0" width="32.2" height="36.0" fill="#a6d98f"><title>004b3550 EndLevelDialog::DrawResults: partly rebuilt</title></rect>
+<rect x="631.3" y="360.7" width="50.7" height="25.4" fill="#43bd84"><title>004b4100 EndLevelDialog::DrawDuel: rebuilt</title></rect>
+<rect x="682.7" y="317.0" width="32.2" height="36.0" fill="#43bd84"><title>004b3550 EndLevelDialog::DrawResults: rebuilt</title></rect>
 <rect x="682.7" y="353.6" width="32.2" height="32.6" fill="#a6d98f"><title>004b2710 EndLevelDialog::ButtonPressed: partly rebuilt</title></rect>
-<rect x="631.3" y="386.8" width="41.9" height="23.1" fill="#a6d98f"><title>004b3c70 EndLevelDialog::DrawAdventureDone: partly rebuilt</title></rect>
-<rect x="631.3" y="410.5" width="41.9" height="18.5" fill="#a6d98f"><title>004b2f90 EndLevelDialog::DrawHighScores: partly rebuilt</title></rect>
-<rect x="631.3" y="429.6" width="22.9" height="24.1" fill="#a6d98f"><title>004b2ca0 EndLevelDialog::Update: partly rebuilt</title></rect>
-<rect x="654.8" y="429.6" width="18.4" height="24.1" fill="#a6d98f"><title>004b2000 EndLevelDialog::CollectScores: partly rebuilt</title></rect>
-<rect x="673.8" y="386.8" width="14.6" height="26.6" fill="#a6d98f"><title>004b24d0 EndLevelDialog::Height: partly rebuilt</title></rect>
-<rect x="689.0" y="386.8" width="13.1" height="26.6" fill="#a6d98f"><title>004b3ac0 EndLevelDialog::DrawStage: partly rebuilt</title></rect>
-<rect x="673.8" y="414.0" width="28.2" height="10.9" fill="#a6d98f"><title>004b2350 EndLevelDialog::Resize: partly rebuilt</title></rect>
-<rect x="702.6" y="386.8" width="12.2" height="19.8" fill="#a6d98f"><title>004b2220 EndLevelDialog::PickTip: partly rebuilt</title></rect>
-<rect x="702.6" y="407.2" width="12.2" height="17.7" fill="#a6d98f"><title>004b3440 EndLevelDialog::DrawBigLine: partly rebuilt</title></rect>
-<rect x="673.8" y="425.5" width="12.7" height="15.9" fill="#a6d98f"><title>004b3340 EndLevelDialog::DrawSmallLine: partly rebuilt</title></rect>
-<rect x="687.1" y="425.5" width="11.9" height="15.9" fill="#a6d98f"><title>004b4880 EndLevelDialog::Draw: partly rebuilt</title></rect>
-<rect x="673.8" y="442.0" width="12.9" height="11.7" fill="#a6d98f"><title>004b47c0 EndLevelDialog::DrawTip: partly rebuilt</title></rect>
-<rect x="687.3" y="442.0" width="11.8" height="11.7" fill="#a6d98f"><title>004b4710 EndLevelDialog::DrawTrophy: partly rebuilt</title></rect>
-<rect x="699.6" y="425.5" width="7.8" height="14.2" fill="#a6d98f"><title>004b2c00 EndLevelDialog::NameDone: partly rebuilt</title></rect>
-<rect x="708.0" y="425.5" width="6.8" height="14.2" fill="#a6d98f"><title>004b49c0 EndLevelDialog::MouseDown: partly rebuilt</title></rect>
+<rect x="631.3" y="386.8" width="41.9" height="23.1" fill="#43bd84"><title>004b3c70 EndLevelDialog::DrawAdventureDone: rebuilt</title></rect>
+<rect x="631.3" y="410.5" width="41.9" height="18.5" fill="#43bd84"><title>004b2f90 EndLevelDialog::DrawHighScores: rebuilt</title></rect>
+<rect x="631.3" y="429.6" width="22.9" height="24.1" fill="#43bd84"><title>004b2ca0 EndLevelDialog::Update: rebuilt</title></rect>
+<rect x="654.8" y="429.6" width="18.4" height="24.1" fill="#43bd84"><title>004b2000 EndLevelDialog::CollectScores: rebuilt</title></rect>
+<rect x="673.8" y="386.8" width="14.6" height="26.6" fill="#43bd84"><title>004b24d0 EndLevelDialog::Height: rebuilt</title></rect>
+<rect x="689.0" y="386.8" width="13.1" height="26.6" fill="#43bd84"><title>004b3ac0 EndLevelDialog::DrawStage: rebuilt</title></rect>
+<rect x="673.8" y="414.0" width="28.2" height="10.9" fill="#43bd84"><title>004b2350 EndLevelDialog::Resize: rebuilt</title></rect>
+<rect x="702.6" y="386.8" width="12.2" height="19.8" fill="#43bd84"><title>004b2220 EndLevelDialog::PickTip: rebuilt</title></rect>
+<rect x="702.6" y="407.2" width="12.2" height="17.7" fill="#43bd84"><title>004b3440 EndLevelDialog::DrawBigLine: rebuilt</title></rect>
+<rect x="673.8" y="425.5" width="12.7" height="15.9" fill="#43bd84"><title>004b3340 EndLevelDialog::DrawSmallLine: rebuilt</title></rect>
+<rect x="687.1" y="425.5" width="11.9" height="15.9" fill="#43bd84"><title>004b4880 EndLevelDialog::Draw: rebuilt</title></rect>
+<rect x="673.8" y="442.0" width="12.9" height="11.7" fill="#43bd84"><title>004b47c0 EndLevelDialog::DrawTip: rebuilt</title></rect>
+<rect x="687.3" y="442.0" width="11.8" height="11.7" fill="#43bd84"><title>004b4710 EndLevelDialog::DrawTrophy: rebuilt</title></rect>
+<rect x="699.6" y="425.5" width="7.8" height="14.2" fill="#43bd84"><title>004b2c00 EndLevelDialog::NameDone: rebuilt</title></rect>
+<rect x="708.0" y="425.5" width="6.8" height="14.2" fill="#43bd84"><title>004b49c0 EndLevelDialog::MouseDown: rebuilt</title></rect>
 <rect x="699.6" y="440.3" width="10.3" height="7.0" fill="#a6d98f"><title>004b26b0 EndLevelDialog::Show: partly rebuilt</title></rect>
-<rect x="699.6" y="447.9" width="10.3" height="5.7" fill="#a6d98f"><title>004b2f40 EndLevelDialog::Update2: partly rebuilt</title></rect>
-<rect x="710.5" y="440.3" width="4.3" height="13.4" fill="#a6d98f"><title>004b4970 EndLevelDialog::MouseMove: partly rebuilt</title></rect>
+<rect x="699.6" y="447.9" width="10.3" height="5.7" fill="#43bd84"><title>004b2f40 EndLevelDialog::Update2: rebuilt</title></rect>
+<rect x="710.5" y="440.3" width="4.3" height="13.4" fill="#43bd84"><title>004b4970 EndLevelDialog::MouseMove: rebuilt</title></rect>
 <rect x="716.4" y="303.0" width="84.2" height="152.2" fill="#171124"/>
 <text x="720.4" y="313.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">Resources</text>
 <rect x="717.4" y="317.0" width="81.6" height="73.2" fill="#a6d98f"><title>00422580 Resources::Fonts: partly rebuilt</title></rect>
@@ -1942,7 +1942,7 @@
 <rect x="993.4" y="573.7" width="6.1" height="8.1" fill="#a6d98f"><title>0041a370 PlayerInfo::ResetAdventure: partly rebuilt</title></rect>
 <rect x="1000.1" y="573.7" width="4.4" height="8.1" fill="#a6d98f"><title>0041af80 PlayerInfo::DeleteSaves: partly rebuilt</title></rect>
 <rect x="993.4" y="582.5" width="5.2" height="6.9" fill="#ffc45c"><title>0041afb0 PlayerInfo.HasReached: not rebuilt</title></rect>
-<rect x="999.3" y="582.5" width="5.2" height="6.9" fill="#a6d98f"><title>0041b150 PlayerInfo::CountRetry: partly rebuilt</title></rect>
+<rect x="999.3" y="582.5" width="5.2" height="6.9" fill="#43bd84"><title>0041b150 PlayerInfo::CountRetry: rebuilt</title></rect>
 <rect x="1005.1" y="573.7" width="7.5" height="4.8" fill="#a6d98f"><title>0041b210 PlayerInfo::CountDuel: partly rebuilt</title></rect>
 <rect x="1005.1" y="579.1" width="7.5" height="4.8" fill="#a6d98f"><title>0041b240 PlayerInfo::LastLevel: partly rebuilt</title></rect>
 <rect x="1005.1" y="584.5" width="7.5" height="4.8" fill="#a6d98f"><title>0041b5f0 PlayerInfo::FinishAdventure: partly rebuilt</title></rect>
@@ -2174,19 +2174,19 @@
 <rect x="1138.3" y="634.3" width="8.1" height="5.7" fill="#a6d98f"><title>00478940 SoundMgr::Duck: partly rebuilt</title></rect>
 <rect x="1147.0" y="634.3" width="3.8" height="5.7" fill="#a6d98f"><title>00478980 SoundMgr::ResetDuck: partly rebuilt</title></rect>
 <rect x="1121.9" y="641.7" width="30.5" height="36.4" fill="#171124"/>
-<rect x="1122.9" y="642.7" width="13.6" height="19.8" fill="#ffc45c"><title>004cd5d0 ThunderDialog::Update: not rebuilt</title></rect>
-<rect x="1137.1" y="642.7" width="13.6" height="10.1" fill="#ffc45c"><title>004cd720 ThunderDialog::Draw: not rebuilt</title></rect>
-<rect x="1137.1" y="653.3" width="13.6" height="9.1" fill="#ffc45c"><title>004cd3f0 ThunderDialog::SlideIn: not rebuilt</title></rect>
-<rect x="1122.9" y="663.0" width="12.2" height="7.0" fill="#ffc45c"><title>004cd490 ThunderDialog::SlideOut: not rebuilt</title></rect>
-<rect x="1122.9" y="670.6" width="12.2" height="5.9" fill="#ffc45c"><title>004cd140 ThunderDialog::MakeButton: not rebuilt</title></rect>
+<rect x="1122.9" y="642.7" width="13.6" height="19.8" fill="#43bd84"><title>004cd5d0 ThunderDialog::Update: rebuilt</title></rect>
+<rect x="1137.1" y="642.7" width="13.6" height="10.1" fill="#43bd84"><title>004cd720 ThunderDialog::Draw: rebuilt</title></rect>
+<rect x="1137.1" y="653.3" width="13.6" height="9.1" fill="#43bd84"><title>004cd3f0 ThunderDialog::SlideIn: rebuilt</title></rect>
+<rect x="1122.9" y="663.0" width="12.2" height="7.0" fill="#43bd84"><title>004cd490 ThunderDialog::SlideOut: rebuilt</title></rect>
+<rect x="1122.9" y="670.6" width="12.2" height="5.9" fill="#43bd84"><title>004cd140 ThunderDialog::MakeButton: rebuilt</title></rect>
 <rect x="1135.7" y="663.0" width="2.3" height="13.5" fill="#ffc45c"><title>004cd520 ThunderDialog::Landed: not rebuilt</title></rect>
-<rect x="1138.6" y="663.0" width="4.9" height="7.0" fill="#ffc45c"><title>004cd580 ThunderDialog::ContentTop: not rebuilt</title></rect>
-<rect x="1144.1" y="663.0" width="3.0" height="7.0" fill="#ffc45c"><title>004cd500 ThunderDialog::Land: not rebuilt</title></rect>
-<rect x="1147.7" y="663.0" width="3.0" height="7.0" fill="#ffc45c"><title>004cd560 ThunderDialog::ContentMiddle: not rebuilt</title></rect>
-<rect x="1138.6" y="670.6" width="3.7" height="5.9" fill="#ffc45c"><title>004cd5b0 ThunderDialog::ContentWidth: not rebuilt</title></rect>
-<rect x="1142.9" y="670.6" width="3.7" height="5.9" fill="#ffc45c"><title>004cd7d0 ThunderDialog::MouseDown: not rebuilt</title></rect>
-<rect x="1147.1" y="670.6" width="3.7" height="2.6" fill="#ffc45c"><title>004cd3e0 ThunderDialog::IsMoving: not rebuilt</title></rect>
-<rect x="1147.1" y="673.9" width="3.7" height="2.6" fill="#ffc45c"><title>004cd550 ThunderDialog::ContentLeft: not rebuilt</title></rect>
+<rect x="1138.6" y="663.0" width="4.9" height="7.0" fill="#43bd84"><title>004cd580 ThunderDialog::ContentTop: rebuilt</title></rect>
+<rect x="1144.1" y="663.0" width="3.0" height="7.0" fill="#43bd84"><title>004cd500 ThunderDialog::Land: rebuilt</title></rect>
+<rect x="1147.7" y="663.0" width="3.0" height="7.0" fill="#43bd84"><title>004cd560 ThunderDialog::ContentMiddle: rebuilt</title></rect>
+<rect x="1138.6" y="670.6" width="3.7" height="5.9" fill="#43bd84"><title>004cd5b0 ThunderDialog::ContentWidth: rebuilt</title></rect>
+<rect x="1142.9" y="670.6" width="3.7" height="5.9" fill="#43bd84"><title>004cd7d0 ThunderDialog::MouseDown: rebuilt</title></rect>
+<rect x="1147.1" y="670.6" width="3.7" height="2.6" fill="#43bd84"><title>004cd3e0 ThunderDialog::IsMoving: rebuilt</title></rect>
+<rect x="1147.1" y="673.9" width="3.7" height="2.6" fill="#43bd84"><title>004cd550 ThunderDialog::ContentLeft: rebuilt</title></rect>
 <rect x="1152.4" y="603.7" width="27.6" height="40.3" fill="#171124"/>
 <rect x="1153.4" y="604.7" width="16.7" height="21.0" fill="#a6d98f"><title>004cfab0 UserDialog::Resize: partly rebuilt</title></rect>
 <rect x="1170.6" y="604.7" width="7.7" height="21.0" fill="#a6d98f"><title>004cfe60 UserDialog::ButtonPressed: partly rebuilt</title></rect>
@@ -2205,11 +2205,11 @@
 <rect x="1195.6" y="634.2" width="8.8" height="3.8" fill="#ffc45c"><title>004ccd10 ThunderCheckbox::MouseEnter: not rebuilt</title></rect>
 <rect x="1195.6" y="638.6" width="8.8" height="3.8" fill="#ffc45c"><title>004ccdf0 ThunderCheckbox::MouseUp: not rebuilt</title></rect>
 <rect x="1152.4" y="644.0" width="27.0" height="34.1" fill="#171124"/>
-<rect x="1153.4" y="645.0" width="24.4" height="16.8" fill="#a6d98f"><title>004cc5a0 ThunderButton::Draw: partly rebuilt</title></rect>
+<rect x="1153.4" y="645.0" width="24.4" height="16.8" fill="#43bd84"><title>004cc5a0 ThunderButton::Draw: rebuilt</title></rect>
 <rect x="1153.4" y="662.4" width="10.5" height="14.1" fill="#a6d98f"><title>004cc430 ThunderButton::MouseEnter: partly rebuilt</title></rect>
-<rect x="1164.5" y="662.4" width="3.1" height="14.1" fill="#a6d98f"><title>004cc3e0 ThunderButton::StartBlink: partly rebuilt</title></rect>
-<rect x="1168.2" y="662.4" width="9.6" height="4.7" fill="#a6d98f"><title>004cc4f0 ThunderButton::MouseDown: partly rebuilt</title></rect>
-<rect x="1168.2" y="667.7" width="9.6" height="4.7" fill="#a6d98f"><title>004cc560 ThunderButton::Update: partly rebuilt</title></rect>
+<rect x="1164.5" y="662.4" width="3.1" height="14.1" fill="#43bd84"><title>004cc3e0 ThunderButton::StartBlink: rebuilt</title></rect>
+<rect x="1168.2" y="662.4" width="9.6" height="4.7" fill="#43bd84"><title>004cc4f0 ThunderButton::MouseDown: rebuilt</title></rect>
+<rect x="1168.2" y="667.7" width="9.6" height="4.7" fill="#43bd84"><title>004cc560 ThunderButton::Update: rebuilt</title></rect>
 <rect x="1168.2" y="673.1" width="9.6" height="3.4" fill="#a6d98f"><title>004cc530 ThunderButton::MouseUp: partly rebuilt</title></rect>
 <rect x="1179.4" y="644.0" width="26.6" height="34.1" fill="#171124"/>
 <rect x="1180.4" y="645.0" width="11.7" height="22.7" fill="#a6d98f"><title>00428700 Image::Multiply: partly rebuilt</title></rect>
@@ -2334,11 +2334,11 @@
 <rect x="1202.5" y="734.1" width="1.9" height="4.3" fill="#ffc45c"><title>00403180 Widget::UpdateF: not rebuilt</title></rect>
 <text x="44" y="774" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHAT THE COLOURS MEAN</text>
 <rect x="44" y="786" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">435 rebuilt: the HTML does the whole job of the function</text>
+<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">475 rebuilt: the HTML does the whole job of the function</text>
 <rect x="44" y="810" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">694 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
+<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">667 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
 <rect x="44" y="834" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,057 not rebuilt: not done, or not judged one by one yet</text>
+<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,044 not rebuilt: not done, or not judged one by one yet</text>
 <text x="44" y="878" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,186 functions, 705,984 bytes counted. Left out: 928 for memory, Windows and lists,</text>
 <text x="44" y="896" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">which a browser does itself, and 33 for the shop and copy protection.</text>
 <text x="44" y="926" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12">Most are a judgement by class or name. Those with a row in evidence.tsv were judged one by one.</text>

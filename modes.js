@@ -8,7 +8,7 @@ function readProfiles(){
     name:typeof p?.name==='string'?p.name:'Guest',
     stage:Number.isInteger(p?.stage)&&stages[p.stage]?p.stage:0,
     best:p?.best&&typeof p.best==='object'?p.best:{},
-    classic:!!p?.classic,tries:p?.tries|0,flips:p?.flips|0,retries:p?.retries|0,marks:p?.marks||{},tops:p?.tops||{},total:+p?.total||0,missed:!!p?.missed,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
+    classic:!!p?.classic,tries:p?.tries|0,flips:p?.flips|0,retries:p?.retries|0,marks:p?.marks||{},tops:p?.tops||{},total:+p?.total||0,missed:!!p?.missed,finished:p?.finished|0,anew:!!p?.anew,tips:p?.tips&&typeof p.tips==='object'?p.tips:null,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
    }))
    if(!Number.isInteger(saved.active)||!saved.players[saved.active])saved.active=0
    return saved

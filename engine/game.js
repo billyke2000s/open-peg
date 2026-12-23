@@ -92,7 +92,7 @@ class Board{
   this.parts={rims:this.world.id('freeball').filter(b=>b.kind!=='hole'),ramps:this.world.id('bumperhole'),cover:this.world.id('freeballcover'),flippers:this.world.id('flipper'),fever:this.world.id('fever'),bucket:this.world.id('freeball').find(b=>b.kind==='hole')}
   this.hides=this.parts.rims.map(b=>[b,b.on,b.visible])
   this.panel=[0,0];this.panelWait=0;this.coin=null;this.tube=new Tube();this.loading=0
-  this.meters=new Panels();this.shut=true;this.shots=[0,0]   // the panels' own counters; whether the replay button is covered; shots by each player
+  this.meters=new Panels();this.shut=true;this.shots=[0,0];this.freed=[0,0];this.feverPoints=[0,0]   // the panels' own counters; whether the replay button is covered; shots, free balls and Fever points of each player
   for(const b of this.world.pegs)Pieces.freshPeg(b.peg)
   this.loaded={};this.aimed=null   // what the ball in the cannon carries, and the peg an Electrobolt is aimed at
   this.colour();this.turn(true)
@@ -431,6 +431,7 @@ class Board{
    this.meters.won(this.shotTotal)
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:88})
    else if(!this.o.noFreeballs)this.addBall()
+   if(!this.o.noFreeballs)this.freed[this.player]++   // 0046830a
    if(!this.o.noFreeballs)this.sound(['extraball','extraball2','extraball3'][i])
   })
  }
@@ -534,7 +535,7 @@ class Board{
   if(b.ramp)this.style('Pyramid Pickup',at)
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
   if(!free)return
-  this.caught++;if(!name&&!this.duel)this.sound('freeball2')   // a style shot has its own sound
+  this.caught++;this.freed[this.player]++;if(!name&&!this.duel)this.sound('freeball2')   // a style shot has its own sound
   if(!this.duel){this.addBall();if(!name)this.words.free=this.bucketText('Free Ball!',TEXT,0).id}
  }
  bucketText(s,font,up){const k=this.parts.bucket;return this.text(s,k.x,k.y-up,font,{vy:-1,layer:-1,vanish:10}).grow(0,.2).grow(10,1).follow(k)}   // it stays with the bucket
@@ -686,7 +687,7 @@ class Board{
    const roll=this.int(100),win=!!(this.o.sureMiss?.()||roll<=(this.balls[me]<1?80:60))
    this.coin={age:0,angle:this.int(360),win};this.state='coin';this.ticks=0;this.sound('coin_spin');return
   }
-  const total=this.shotTotal+this.styleTotal;this.score[me]+=total;this.lastShot=total
+  const total=this.shotTotal+this.styleTotal;this.score[me]+=total;this.lastShot=total;if(this.fever)this.feverPoints[me]=this.shotTotal
   // the total goes up to the score after a while and shrinks on the way, the style points with it; the score then counts to it
   const sums=this.word('total'),styles=this.word('styles'),x=me?530:170
   if(sums){

@@ -8,7 +8,7 @@ const F=Math.fround,I=Math.trunc,{sin,cos,atan2,sqrt,min,max,abs}=Math,RAD=F(Mat
 const GRID={SPARKLE:[1,14],SMOKE:[1,20],EMBER:[1,8,6],FLECK:[4,1],FIREBALLFIRE:[30,1],BUBBLES:[1,5],SPOOKYPOOF1:[2,1],SPOOKYPOOF2:[2,1],XFEVER:[10,1],XFEVERGLOW:[7,1],LIGHTNING_FRONT:[1,5],LIGHTNING_FRONT_SMALL:[1,5],COINHILIGHT:[2,1],TIPARROW:[1,2],
  INT_FREEBALLMETER:[1,3],INT_FREEBALLMETERTOP:[1,3],INT_FBLIGHTUP:[3,1],INT_FBFREEBALL:[3,2],INT_FBPOINTS:[3,2],INT_FEVERBARS:[4,1],INT_FEVERBARLITES:[4,1],REPLAYBUTTON:[2,1],
  IP_SHOOTERBACK:[11,1],IP_ORBGLOW:[11,1],IP_POWERUPBANNER:[11,2],CANNON:[3,1],
- BALLPEG:[8,1],LIGHTNING_BALLSPARK:[1,7],LIGHTNING_SPARK:[1,4]}
+ BALLPEG:[8,1],DLG_MASTERSTAGEPROGBAR:[2,1],LIGHTNING_BALLSPARK:[1,7],LIGHTNING_SPARK:[1,4]}
 const JIMMY=['Extreme!','Tubular!','Radical!','Awesome!','Insane!','Freak Out!','Whoa...','Wicked!','Mad Skills!','Excellent!','Rock On!','Toasty!']
 const GLOW=[0,1,4,0,0,0,5,6,3,2]
 const hue=(h,light=128)=>{ // 0054f880 at full strength
@@ -58,15 +58,17 @@ class Pen{
   if(mirror)this.device.mirror(im,r[0],r[1],[src[0]+src[2]-r[0]-r[2]+x,src[1]-y+r[1],r[2],r[3]],this.c,this.add)
   else this.device.blt(im,r[0],r[1],[src[0]-x+r[0],src[1]-y+r[1],r[2],r[3]],this.c,this.add)
  }
- // 0051c890: a picture's nine parts laid out as a box, the middle ones repeated
- box(im,x,y,w,h){
-  const s=this.full(im),a=I(s[2]/3),b=I(s[3]/3),mw=s[2]-2*a,mh=s[3]-2*b,keep=this.clip
-  this.pic(im,x,y,[0,0,a,b]);this.pic(im,x+w-a,y,[a+mw,0,a,b]);this.pic(im,x,y+h-b,[0,b+mh,a,b]);this.pic(im,x+w-a,y+h-b,[a+mw,b+mh,a,b])
+ // 0051c890: nine parts of a picture, or of a piece of it, laid out as a box, the middle ones repeated
+ part(im,s,x,y,w,h){
+  if(s[2]<3||s[3]<3)return   // the picture has not loaded yet
+  const l=s[0],t=s[1],a=I(s[2]/3),b=I(s[3]/3),mw=s[2]-2*a,mh=s[3]-2*b,keep=this.clip,piece=(u,v,p,q)=>[l+u,t+v,p,q]
+  this.pic(im,x,y,piece(0,0,a,b));this.pic(im,x+w-a,y,piece(a+mw,0,a,b));this.pic(im,x,y+h-b,piece(0,b+mh,a,b));this.pic(im,x+w-a,y+h-b,piece(a+mw,b+mh,a,b))
   const within=(l,t,r,d,go)=>{const q=this.cut(l,t,r,d);if(q){this.clip=q;go()}this.clip=keep},cols=I((w-2*a+mw-1)/mw),rows=I((h-2*b+mh-1)/mh)
-  within(x+a,y,w-2*a,h,()=>{for(let i=0;i<cols;i++){this.pic(im,x+a+i*mw,y,[a,0,mw,b]);this.pic(im,x+a+i*mw,y+h-b,[a,b+mh,mw,b])}})
-  within(x,y+b,w,h-2*b,()=>{for(let i=0;i<rows;i++){this.pic(im,x,y+b+i*mh,[0,b,a,mh]);this.pic(im,x+w-a,y+b+i*mh,[a+mw,b,a,mh])}})
-  within(x+a,y+b,w-2*a,h-2*b,()=>{for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)this.pic(im,x+a+i*mw,y+b+j*mh,[a,b,mw,mh])})
+  within(x+a,y,w-2*a,h,()=>{for(let i=0;i<cols;i++){this.pic(im,x+a+i*mw,y,piece(a,0,mw,b));this.pic(im,x+a+i*mw,y+h-b,piece(a,b+mh,mw,b))}})
+  within(x,y+b,w,h-2*b,()=>{for(let i=0;i<rows;i++){this.pic(im,x,y+b+i*mh,piece(0,b,a,mh));this.pic(im,x+w-a,y+b+i*mh,piece(a+mw,b,a,mh))}})
+  within(x+a,y+b,w-2*a,h-2*b,()=>{for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)this.pic(im,x+a+i*mw,y+b+j*mh,piece(a,b,mw,mh))})
  }
+ box(im,x,y,w,h){this.part(im,this.full(im),x,y,w,h)}
  float(im,x,y,src=this.full(im)){this.device.bltf(im,F(x),F(y),src,this.c,this.add)}
  stretch(im,x,y,w,h,src=this.full(im)){this.device.stretch(im,[I(x),I(y),I(w),I(h)],src,this.c,this.add)}
  spin(im,x,y,angle,cx,cy,src=this.full(im)){this.device.rot(im,F(x),F(y),src,this.c,this.add,angle,F(cx),F(cy))}
