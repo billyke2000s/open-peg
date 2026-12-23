@@ -11,7 +11,7 @@ const pegValue=(colour,mult)=>(colour===PURPLE&&mult>=100?100:POINTS[colour])*mu
 const attackNeed=n=>n>=31?15:n>=21?10:n>=16?9:n>=11?8:n>=7?n-2:n>=5?n-1:1000
 // what one green peg adds: [when none is left, otherwise]
 const TURNS={Guide:[4,3],Flippers:[3,3],Pyramid:[5,5],ZenBall:[2,1],Fireball:[2,1],ChainLightning:[2,1]}
-const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts
+const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts,{Panels}=scope.NightsPanels
 // what floats up when a green peg or the wheel gives a power. A name with turns is followed by how many (0046e530)
 const TITLES={Guide:'Super Guide',Flippers:'Flippers',Multiball:'Multiball!',Pyramid:'Pyramid',SpookyBall:'SpookyBall!',ZenBall:'ZenBall',Fireball:'Fireball',ChainLightning:'Electrobolt'}
 const turnsText=(name,n,next='')=>n<1?'':name+'\n'+(n===1||n>999?'Next Turn':(next&&next+' ')+n+' Turns')
@@ -91,6 +91,7 @@ class Board{
   this.parts={rims:this.world.id('freeball').filter(b=>b.kind!=='hole'),ramps:this.world.id('bumperhole'),cover:this.world.id('freeballcover'),flippers:this.world.id('flipper'),fever:this.world.id('fever'),bucket:this.world.id('freeball').find(b=>b.kind==='hole')}
   this.hides=this.parts.rims.map(b=>[b,b.on,b.visible])
   this.panel=[0,0];this.panelWait=0;this.coin=null;this.tube=new Tube();this.loading=0
+  this.meters=new Panels();this.shut=true;this.shots=[0,0]   // the panels' own counters; whether the replay button is covered; shots by each player
   this.colour();this.turn(true)
  }
  // ---- colours -----------------------------------------------------------
@@ -207,7 +208,7 @@ class Board{
   if(this.state!=='aim'||this.balls[this.player]<1||this.o.cpu[this.player]&&!this.search?.done)return false
   this.angle=W.clampAim(a)
   if(this.has('ZenBall')&&!this.zen){this.state='zen';this.ticks=0;this.zen={};return true}
-  this.balls[this.player]--;this.shotsFired=(this.shotsFired||0)+1
+  this.balls[this.player]--;this.shotsFired=(this.shotsFired||0)+1;this.shots[this.player]++;this.meters.shoot(this.left)
   const b=P.launch(this.angle,P.LAUNCH*this.o.speed)
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')});if(b.fire)b.radius=P.FIRE_RADIUS
   this.dress(b);if(this.hat)this.addHat(b)
@@ -260,7 +261,10 @@ class Board{
   }
   this.panels();if(this.coin)this.flipCoin()
  }
- panels(){this.texts.tick();this.countPanel();this.tube.tick();if(this.tube.loaded){this.tube.loaded=false;this.loading=2}}
+ panels(){
+  this.texts.tick();this.countPanel();this.meters.tick({shooting:this.state==='shot',fever:this.fever,shot:this.shotTotal,left:this.left,paused:this.state==='over',shut:this.shut})
+  this.tube.tick();if(this.tube.loaded){this.tube.loaded=false;this.loading=2}
+ }
  // while aiming, one colour of peg flashes, and later the last few oranges are ringed
  remind(){
   const first=!this.shotsFired,{progress:n=99,newest=false}=this.o
@@ -366,6 +370,7 @@ class Board{
   const mult=multiplier(this.left,this.o.clearLevel)
   if(p.colour===ORANGE){this.orangeHit=true;this.left--;if(++this.shotOrange===attackNeed(this.left+this.shotOrange))this.style('Orange Attack',b)}
   else this.other--
+  const now=multiplier(this.left,this.o.clearLevel);if(now!==mult&&now<100)this.meters.multiplied()
   if(this.cleared&&!this.duel&&this.record.length>1&&this.record.some(r=>r.colour===ORANGE))this.style('Cool Clear',b)
   if(this.fever&&this.cleared&&!this.duel)this.emit('ultra')
   const value=pegValue(p.colour,mult)
@@ -398,6 +403,7 @@ class Board{
   if(this.won)return
   THRESHOLDS.forEach((t,i)=>{
    if(before>=t||this.shotTotal<t)return
+   this.meters.won(this.shotTotal)
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:88})
    else if(!this.o.noFreeballs)this.addBall()
    if(!this.o.noFreeballs)this.sound(['extraball','extraball2','extraball3'][i])
@@ -583,7 +589,7 @@ class Board{
   if(this.fever&&s&&!s.goal&&this.balllist.every(b=>lost(b)||b.y>=400&&b.vx*b.vx+b.vy*b.vy<=9))s.goal=1000
  }
  startFever(){
-  this.fever=true
+  this.fever=true;this.meters.startFever()
   if(this.slowable){this.slowDown();this.slow.goal=500;this.slow.hold=10000}
   for(const b of [...this.parts.rims,...this.parts.ramps,...this.parts.cover,this.parts.bucket]){
    b.on=false
@@ -596,7 +602,7 @@ class Board{
  endShot(){
   for(const [o] of this.fading||[])o.on=false
   this.fading=[]
-  this.slow=null;this.state='clear';this.ticks=0
+  this.slow=null;this.state='clear';this.ticks=0;this.meters.count()
   if(this.has('Flippers'))this.flip(false)
   // once the board is won, the pegs nobody hit vanish too
   if(this.won)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
@@ -642,6 +648,7 @@ class Board{
   this.word('sum')?.set(pegsText(this.sum,n));this.word('total')?.set(num(this.sum*n+Math.max(0,this.shotTotal-this.sum*this.hits)))   // extra points, as from a triple bonus, are in it from the first peg
  }
  settle(){ // the shot's points go to the score, or a shot that did nothing starts the coin flip
+  this.meters.settle()
   const me=this.player;let wait=0
   if(this.noOrange){
    const share=Number(this.o.penalty)?Number(this.o.penalty)/100:-.25,cut=Math.floor(Math.abs(share)*this.score[me]/5)*5*Math.sign(share)

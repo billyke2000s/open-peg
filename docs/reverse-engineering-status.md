@@ -27,7 +27,7 @@ Read means the pseudocode was read through once and summed up in a line or two. 
 
 ### How much is rebuilt in the HTML version
 
-370 functions are rebuilt, 745 partly rebuilt and 1,071 not rebuilt. The states are in [rebuilt.tsv](../Decompiled/Nights/rebuilt.tsv), and the proof for the ones judged one by one is in [evidence.tsv](../Decompiled/Nights/evidence.tsv). Partly rebuilt functions never add to the large number.
+394 functions are rebuilt, 730 partly rebuilt and 1,062 not rebuilt. The states are in [rebuilt.tsv](../Decompiled/Nights/rebuilt.tsv), and the proof for the ones judged one by one is in [evidence.tsv](../Decompiled/Nights/evidence.tsv). Partly rebuilt functions never add to the large number.
 
 ### Function output and warning queue
 

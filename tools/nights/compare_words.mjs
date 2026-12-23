@@ -1,7 +1,7 @@
 // node tools/nights/compare_words.mjs WORDS.json   (written by record_words.py)
 // Moves and draws the same floating words with engine/texts.js and compares every value and every drawing call.
 import fs from 'node:fs';import {createRequire} from 'node:module';import {STYLES,bonuses,wordsDiffer} from './styles.mjs'
-const need=createRequire(import.meta.url);for(const f of ['effects','physics','powers','texts','game'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['effects','physics','powers','texts','panels','game'])need('../../engine/'+f+'.js')
 const {Pen}=globalThis.NightsEffects,{List}=globalThis.NightsTexts,N=JSON.parse(fs.readFileSync(process.argv[2]))
 const REAL=new Set(['x','y','vx','vy','size','turn','spin'])
 let odd=0

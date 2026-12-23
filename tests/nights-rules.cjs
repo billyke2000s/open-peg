@@ -1,7 +1,7 @@
 // Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
 // It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
 const test=require('node:test'),assert=require('node:assert/strict')
-for(const f of ['physics','powers','texts','game','cpu'])require('../engine/'+f+'.js')
+for(const f of ['physics','powers','texts','panels','game','cpu'])require('../engine/'+f+'.js')
 const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
 
 // ---- made-up boards ------------------------------------------------------
@@ -199,4 +199,15 @@ test('balls shared with the next board of a challenge are not cashed in after Fe
   const b=make(grid(),{shared});b.fire(-1.5);for(const p of b.world.pegs)if(p.peg.colour===2)b.hit(b.balllist[0],p,true)
   assert.ok(b.fever);b.balllist=[];run(b,()=>b.state==='done');assert.ok(shared?b.balls[0]>=9:b.balls[0]===0,String(b.balls[0]))
  }
+})
+// ---- panels (engine/panels.js); tools/nights/compare_panels.mjs compares them with the original ----
+test('the free ball meter follows the shot, a free ball lights its sign, and the meter empties after the shot',()=>{
+ const b=make();b.fire(-1.5);b.add(20000);for(let i=0;i<200;i++)b.panels();assert.equal(b.meters.level,20000)
+ b.add(6000);assert.equal(b.meters.free,1);b.panels();assert.equal(b.meters.level,25000)
+ b.sum=100;b.hits=1;b.balllist=[];run(b,()=>b.state==='tally');assert.equal(b.meters.goal,0);run(b,()=>!b.meters.level)
+})
+test('new parts of the Fever meter blink when the ball is gone, and a new multiplier lights its mark',()=>{
+ const b=make();b.fire(-1.5);assert.equal(b.meters.from,25-b.left);const need=b.left-15
+ b.world.pegs.filter(p=>p.peg.colour===2).slice(0,need).forEach((p,i)=>{b.hit(b.balllist[0],p,true);assert.equal(!!b.meters.hot,i===need-1)})
+ b.balllist=[];run(b,()=>b.state==='clear');assert.ok(b.meters.fresh>0)
 })

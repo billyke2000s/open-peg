@@ -14,10 +14,13 @@ the code, not compared with a picture of the running game.
 | Ball tube: back, balls, glass, plunger | (24,180), x = 30, (3,92), x = 28 | `00465650`, `00465560` |
 | Fever meter: one piece for each orange hit | x = 737, y = 509 - 14i | `00464e50` |
 | Fever meter bars x2, x3, x5, x10 | x = 734, y = 371, 301, 244, 203; lit after 10, 15, 19 and 22 oranges | `00464e50` |
+| Free ball meter, both sides of the tube | x = 5 and 59, y = 165 to 513 | `004652a0` |
+| Free ball sign and its glow | centred on (39,125), glow at (0,20) | `00465930` |
+| Replay button and its lid | (736,540), lid at (735,538) | `00403fb0`, `00465650` |
 | Power banner, turn counter | (343,1), (382,17) with the number centred on x = 400 | `004539d0` |
 | Shooter | back at (333,25); three frames, centre 72 from the pivot (400,70) | `00453170` |
-| Score text | right window: label at x = 508, number ends at x = 670. The left window is 380 further left | `00463f10`, `00463e90` |
-| Highlight on the current player's window | (113,2) or (492,2) | `00463e90` |
+| Score text | right window: label at x = 508, number ends at x = 670. In the left window labels are 380 and numbers 375 further left | `00463f10`, `00463e90` |
+| Highlight on the current player's window | (113,2) or (492,2) | `00464130`, `00464b60` |
 
 Frame pieces have one picture for each of the 11 Masters. The cell mask is stored once and reused
 (`alphagrid` in `resources.xml`, Confirmed from the file).
@@ -105,6 +108,20 @@ These rows are Confirmed (run): the game's own words were compared with `engine/
 - A free ball for points and a ball in a Fever hole show no words.
 - When a challenge gives a number of balls for several boards, the balls left after Fever are not cashed in: they go on to the next board (`00475350`).
 
+## Panels
+
+Confirmed (run): the game's own functions were compared with `engine/panels.js`, every counter and every drawing call.
+
+- Free ball meter (`004652a0`, `00465f10`): it fills to 25,000, then to 75,000 in the next colour over the first, then to 125,000. It runs after the shot's points by 10 to 5,000 a tick and jumps to a step the shot has passed. After the shot it runs back down.
+- A free ball for points (`00465930`): the sign blinks for 400 ticks in place of the number of balls, with the glow in the colour of the step. In a Duel it says points instead of free ball.
+- Fever meter (`00464e50`): a light runs up the parts added by this shot, one part each 10 ticks, then rests for 40. When the ball is gone the new parts blink for 180 ticks. A new multiplier mark blinks for 120. In Fever lights run up the whole meter, the marks blink in turn and the round light goes through six pictures, 10 ticks each.
+- Left and right windows: Quick shows your score, the top score and the ace score. Adventure shows the stage, your score and, once there is one, the total. A challenge shows what it counts (`Chal. 3/5`, `Chal. 40K/200K`), or `Challenge`, and its name and short text on the right.
+- Duel (`00464b60`, `00463ff0`): the player's window lights up, blinking for the first 80 ticks of a turn. `Last Ball` shows only for the player whose turn it is. Until a player's first shot the window shows the name of that player's Master instead of the balls, unless it is that player's turn.
+- With one life left the challenge window writes `Last Life` on the left, over what the challenge counts, not on the right as with more lives. No challenge in the install gives more than one life.
+- When the Master changes in a Duel, the old frame fades out over the new one in 25 ticks (`004667f0`).
+- The lid over the replay button opens in 10 ticks when there is something to replay, and the button blinks once, or 8 times in Fever.
+- Three counters were never seen to start: the blink of the ball number, the blink of a score window, and a wait of 300 ticks that nothing reads.
+
 ## Extreme Fever
 
 Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
@@ -121,6 +138,8 @@ These were not found, so the values are ours:
 - the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
 - which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
 - the end-of-board message;
+- when the panels' counters start is read from the code (`0046c230`, `00474a60`, `00475b90`, `004701b0`, `00468200`), not compared;
+- in a challenge the light on a score window that fades in while the mouse is over it (`0040f190`) is not started, and the number of shots a player has fired starts again on each board;
 - the height of the first line of the Extreme Fever letters (y = 94);
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.

@@ -2,13 +2,15 @@
 // Positions come from the drawing code listed in docs/nights-spec/screen.md.
 ;(function(scope){
 'use strict'
-const BX=75,BY=40,ROW={1:0,2:1,3:2,4:3}
+const I=Math.trunc,BX=75,BY=40,ROW={1:0,2:1,3:2,4:3}
 // picture, frames and ticks for each frame of the ring that a hit peg gives off (0049e0b0 and resources.xml)
 const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3],4:['pulse_powerup',19,3]}
 // art file behind each picture name of the original, where the two differ
 const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYES:'spookball',SPOOKYTRAIL:'ball_',PYRAMIDBALL:'pyramidpower',LIGHTNING_BACK:'grittyblurry',LIGHTNING_FRONT:'boltstrike3',LIGHTNING_FRONT_SMALL:'boltstrike4',
- STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser'}
-const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm'}
+ STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser',
+ INT_FEVERMETER:'lprogressbar',INT_FEVERMETERTOP:'lptop',INT_FEVERMETERBOTTOM:'lpbottom',INT_FREEBALLMETER:'rightprogressbar',INT_FREEBALLMETERTOP:'rpbtop',INT_BALL:'oldball',INT_BALLGLASS:'rglass'}
+const file=n=>FILE[n]||n.replace(/^INT_/,'').toLowerCase()
+const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls'}
 const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
 // style words with petals round them, and those that can bring Jimmy Lightning, one shot in five (0046f5f0)
 const PETALS=new Set(['Orange Attack','Cool Clear','Multiball Madness','Hat Trick','Hot Stuff','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Kick the Bucket','Lucky Bounce','Double Power'])
@@ -20,7 +22,7 @@ class Brush{
  // the picture in the wanted colour. Light that is added can be dimmed instead, which keeps the number of tinted copies small
  ink(im,[r,g,b,a],add){
   if(im.pic)return [im.pic,a/255]
-  const v=this.v,name=FILE[im]||im.toLowerCase();let k=a/255;if(im==='BACKGROUND')return [v.background,k]
+  const v=this.v,name=file(im);let k=a/255;if(im.startsWith('INT_BALLOMASK'))return [v.corner(name),k];if(im==='BACKGROUND')return [v.background,k]
   if(add){const m=Math.max(r,g,b)/255;if(!m)return [null,0];k*=m;[r,g,b]=[r,g,b].map(q=>Math.round(q/m/8.5)*8.5|0)}
   return [r>250&&g>250&&b>250?v.art(name):v.tint(name,'rgb('+[r,g,b]+')'),k]
  }
@@ -59,8 +61,9 @@ class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.effects=[];this.steps=[]
   for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
+  for(const n of 'rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover replaybutton fblightup fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3'.split(' '))this.art(n)
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
-  this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:this.art(FILE[n]||n.toLowerCase());return [im.naturalWidth||1,im.naturalHeight||1]})
+  this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:this.art(file(n));return [im.naturalWidth||1,im.naturalHeight||1]})
  }
  image(path){return this.images[path]??=Object.assign(new Image(),{src:this.folder+'/'+path})}
  art(n){return this.image('art/'+n+'.png')}
@@ -89,7 +92,7 @@ class View{
   return {at,show,balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),fire:b.fire,spooky:b.spooky,hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.panel.slice(),tube:{rest:g.tube.rest(),y:g.tube.balls.slice(0,25).map(b=>Math.trunc(b[0]))},loading:g.loading,coin:g.coin&&{...g.coin},count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),meters:g.meters.copy(),shots:g.shots.slice(),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
   if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
@@ -317,6 +320,19 @@ class View{
   this.c=keep;if(need)this.frames[theme]=F
   return F
  }
+ // the five parts the original cuts it into (00462a60, 00463290)
+ parts(theme){
+  const F=this.frame(theme);if(F.parts)return F.parts
+  const cut=(x,y,w,h)=>{const pic=document.createElement('canvas');pic.width=w;pic.height=h;pic.getContext('2d').drawImage(F,-x,-y);return {w,h,pic}}
+  return F.parts={left:cut(0,0,88,600),right:cut(712,0,88,600),top:cut(88,0,624,74),gun:cut(345,74,110,70),low:cut(88,586,624,14)}
+ }
+ // the frame's own corners, laid over the free ball meter where it is full
+ corner(name){
+  const F=this.frame(this.theme),im=this.art(name),k=name+this.theme;if(!im.naturalWidth)return im
+  if(F.corners?.[k])return F.corners[k]
+  const [x,y]={bl:[5,499],br:[59,499],tl:[5,155],tr:[59,155]}[name.slice(-2)],t=document.createElement('canvas'),c=t.getContext('2d');t.width=im.naturalWidth;t.height=im.naturalHeight
+  c.drawImage(im,0,0);c.globalCompositeOperation='source-in';c.drawImage(F,-x,-y);if(this.frames[this.theme])(F.corners??={})[k]=t;return t
+ }
  // ---- whole screen -------------------------------------------------------------
  draw(s,info){
   this.fit();const c=this.c,A=n=>this.art(n)
@@ -339,7 +355,7 @@ class View{
   this.layer(1,info)
   for(const i of this.order[3])this.body(s,i)
   this.extras(s,info);c.restore()
-  this.meters(s,info);c.drawImage(this.frame(info.theme),0,0);this.over(s,info)
+  this.panels(s,info)
   this.launcher(s,info)
   c.save();c.translate(BX,BY);this.words(s,0,1);this.layer(2,info);this.words(s,2);this.layer(3,info);this.words(s,3);c.restore()
   if(s.wheel)this.spin(s.wheel)
@@ -381,21 +397,12 @@ class View{
   if(s.fever)for(const i of this.order[1].concat(this.order[2])){const b=this.bodies[i];if(b.id==='fever'&&b.kind==='hole'&&s.show[i]){
    const v=info.full?100000:b.data.score/(s.duel?2:1),im=this.art('bonus'+v);if(im.naturalWidth)this.cell(im,1,2,0,(Math.floor(s.time/15)+b.data.subid)%2,s.at[3*i]-im.naturalWidth/2,s.at[3*i+1]-im.naturalHeight/2-4)}}
  }
- // the tube behind the glass (00465560)
- meters(s){
-  const A=n=>this.art(n),{rest,y}=s.tube
-  this.put(A('ballback'),24,180);this.put(A('plunger'),28,rest+17)
-  for(const at of y)this.put(A('oldball'),30,at)
-  this.put(A('rglass'),3,92)
- }
- over(s){
-  const c=this.c,A=n=>this.art(n),got=Math.max(0,s.started-s.left),full=Math.min(25,Math.round(got*25/Math.max(1,s.started)))
-  for(let i=0;i<full;i++)this.put(A(i===0?'lpbottom':i===24?'lptop':'lprogressbar'),737,509-14*i)
-  ;[[371,10],[301,15],[244,19],[203,22]].forEach(([y,need],i)=>{
-   this.cell(A('feverbars'),1,4,0,i,734,y)
-   const next=[15,19,22,99][i],on=got>=need-(25-s.started)&&(got>=next-(25-s.started)||Math.floor(s.time/15)%2===0);if(on)this.cell(A('feverbarlites'),1,4,0,i,746,y+2)
-  })
-  this.write('balls',String(s.count[s.player]),39,140,{align:'center'})
+ // tube, frame, meters and score windows, drawn by engine/panels.js
+ panels(s,info){
+  const g=this.pen.reset(),p=s.meters;this.theme=p.theme
+  const q={...info.panel,duel:s.duel,player:s.player,state:s.state,ticks:s.ticks,left:s.left,balls:s.count,score:s.score,shots:s.shots,tube:s.tube,frame:n=>this.parts(n),
+   buttons:g=>{if(p.cover<10&&this.art('replaybutton').naturalWidth)g.pic('REPLAYBUTTON',736,540,g.cel('REPLAYBUTTON',I(p.button/30)%2))}}
+  p.draw(g,q);p.ballCount(g,q)
  }
  launcher(s,info){
   const c=this.c,A=n=>this.art(n)
@@ -409,16 +416,6 @@ class View{
    const m=scope.NightsPhysics.muzzle(s.angle);this.ball({x:m.x+BX,y:m.y+BY,fire:s.powers.Fireball>0,spooky:s.powers.SpookyBall>0,hat:s.hat?[m.x+BX,m.y+BY]:null},s.time)
   }
   if(info.portrait?.naturalWidth){c.save();c.beginPath();c.arc(400,70,34,0,7);c.clip();c.drawImage(info.portrait,366,36,68,68);c.restore()}
-  // the left window is 380 further left; long numbers and labels start 5 further out (00463e90, 00463f10)
-  const f=n=>n.toLocaleString('en-GB'),label=(t,left,y)=>this.write('label',t,(this.wide('label',t)>75?502:508)-(left?380:0),y),score=(n,left)=>this.write('score',f(n),(this.wide('score',f(n))>100?675:670)-(left?377:0),28,{align:'right'})
-  if(s.duel){
-   this.put(A('scorehilight'),s.player?492:113,2)
-   label(info.names[0],true,20);score(s.score[0],true);label(info.names[1],false,20);score(s.score[1],false)
-   const left=n=>n===1?'Last Ball':'Balls '+n;label(left(s.count[0]),true,35);label(left(s.count[1]),false,35)
-  }else{
-   label(info.left,true,20);label('Score',true,35);score(s.score[0],true)
-   info.right.forEach(([t,n],i)=>{label(t,false,i?35:20);if(n)this.write('label',n,678,i?35:20,{align:'right'})})
-  }
  }
  // the words of one layer, drawn by engine/texts.js
  words(s,...layers){this.pen.reset();for(const l of layers)for(const w of s.texts)if(w.layer===l)w.draw(this.pen)}

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights: how much of the original game code is rebuilt in the HTML version</title>
-<desc id="desc">19.0% of the needed code by size is rebuilt, 40.0% is partly rebuilt and 41.1% is not. Each tile is one function and its area follows its code size.</desc>
+<desc id="desc">20.2% of the needed code by size is rebuilt, 39.1% is partly rebuilt and 40.8% is not. Each tile is one function and its area follows its code size.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="960" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REBUILT IN HTML</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">each tile is one function of the original game · tile area follows code size · hover for its name</text>
-<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">19.0%</text>
+<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">20.2%</text>
 <text x="1206" y="84" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">fully rebuilt</text>
-<rect x="44.00" y="100" width="220.34" height="30" fill="#43bd84"><title>370 functions rebuilt</title></rect>
-<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">19.0% rebuilt</text>
-<rect x="264.34" y="100" width="464.29" height="30" fill="#a6d98f"><title>745 functions partly rebuilt</title></rect>
-<text x="273.34" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.0% partly rebuilt</text>
-<rect x="728.63" y="100" width="477.37" height="30" fill="#ffc45c"><title>1,071 functions not rebuilt</title></rect>
-<text x="737.63" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">41.1% not rebuilt</text>
+<rect x="44.00" y="100" width="234.33" height="30" fill="#43bd84"><title>394 functions rebuilt</title></rect>
+<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">20.2% rebuilt</text>
+<rect x="278.33" y="100" width="453.83" height="30" fill="#a6d98f"><title>730 functions partly rebuilt</title></rect>
+<text x="287.33" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">39.1% partly rebuilt</text>
+<rect x="732.16" y="100" width="473.84" height="30" fill="#ffc45c"><title>1,062 functions not rebuilt</title></rect>
+<text x="741.16" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.8% not rebuilt</text>
 <rect x="44.0" y="146.0" width="366.5" height="297.1" fill="#171124"/>
 <text x="48.0" y="156.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">No class known</text>
 <rect x="45.0" y="160.0" width="56.7" height="40.3" fill="#a6d98f"><title>00430380 AskContinueGame: partly rebuilt</title></rect>
@@ -340,8 +340,8 @@
 <rect x="273.8" y="337.7" width="11.4" height="8.0" fill="#ffc45c"><title>0044a990 HeapUp: not rebuilt</title></rect>
 <rect x="273.8" y="346.3" width="11.4" height="8.0" fill="#43bd84"><title>0044b0b0 Normalise: rebuilt</title></rect>
 <rect x="285.8" y="337.7" width="11.4" height="8.0" fill="#43bd84"><title>0044f8d0 StepAngle: rebuilt</title></rect>
-<rect x="285.8" y="346.3" width="11.4" height="8.0" fill="#ffc45c"><title>00463e90 DrawScoreRight: not rebuilt</title></rect>
-<rect x="273.8" y="354.9" width="11.4" height="8.0" fill="#ffc45c"><title>00463f10 DrawScoreSmall: not rebuilt</title></rect>
+<rect x="285.8" y="346.3" width="11.4" height="8.0" fill="#43bd84"><title>00463e90 DrawScoreRight: rebuilt</title></rect>
+<rect x="273.8" y="354.9" width="11.4" height="8.0" fill="#43bd84"><title>00463f10 DrawScoreSmall: rebuilt</title></rect>
 <rect x="273.8" y="363.5" width="11.4" height="8.0" fill="#ffc45c"><title>0047dbc0 no name: not rebuilt</title></rect>
 <rect x="285.8" y="354.9" width="11.4" height="8.0" fill="#ffc45c"><title>0047dce0 no name: not rebuilt</title></rect>
 <rect x="285.8" y="363.5" width="11.4" height="8.0" fill="#ffc45c"><title>0047dea0 no name: not rebuilt</title></rect>
@@ -708,13 +708,13 @@
 <rect x="384.5" y="434.4" width="2.3" height="4.6" fill="#ffc45c"><title>00455cb0 no name: not rebuilt</title></rect>
 <rect x="381.7" y="439.6" width="5.1" height="2.0" fill="#43bd84"><title>0045d280 no name: rebuilt</title></rect>
 <rect x="387.4" y="407.4" width="2.6" height="4.1" fill="#ffc45c"><title>00461880 no name: not rebuilt</title></rect>
-<rect x="390.6" y="407.4" width="2.6" height="4.1" fill="#ffc45c"><title>00462990 no name: not rebuilt</title></rect>
+<rect x="390.6" y="407.4" width="2.6" height="4.1" fill="#43bd84"><title>00462990 no name: rebuilt</title></rect>
 <rect x="387.4" y="412.1" width="2.6" height="4.1" fill="#ffc45c"><title>004629b0 no name: not rebuilt</title></rect>
 <rect x="390.6" y="412.1" width="2.6" height="4.1" fill="#ffc45c"><title>00463e80 no name: not rebuilt</title></rect>
-<rect x="393.7" y="407.4" width="4.1" height="2.5" fill="#ffc45c"><title>00463f00 no name: not rebuilt</title></rect>
-<rect x="393.7" y="410.5" width="4.1" height="2.5" fill="#ffc45c"><title>00465550 no name: not rebuilt</title></rect>
-<rect x="393.7" y="413.6" width="4.1" height="2.5" fill="#ffc45c"><title>00465d60 no name: not rebuilt</title></rect>
-<rect x="387.4" y="416.8" width="2.2" height="4.7" fill="#ffc45c"><title>00466740 no name: not rebuilt</title></rect>
+<rect x="393.7" y="407.4" width="4.1" height="2.5" fill="#43bd84"><title>00463f00 no name: rebuilt</title></rect>
+<rect x="393.7" y="410.5" width="4.1" height="2.5" fill="#43bd84"><title>00465550 no name: rebuilt</title></rect>
+<rect x="393.7" y="413.6" width="4.1" height="2.5" fill="#43bd84"><title>00465d60 no name: rebuilt</title></rect>
+<rect x="387.4" y="416.8" width="2.2" height="4.7" fill="#43bd84"><title>00466740 no name: rebuilt</title></rect>
 <rect x="390.2" y="416.8" width="2.2" height="4.7" fill="#ffc45c"><title>00466bb0 no name: not rebuilt</title></rect>
 <rect x="387.4" y="422.1" width="4.9" height="2.1" fill="#ffc45c"><title>00469880 no name: not rebuilt</title></rect>
 <rect x="392.9" y="416.8" width="2.2" height="4.7" fill="#ffc45c"><title>004729e0 MyEdit: not rebuilt</title></rect>
@@ -1203,41 +1203,41 @@
 <text x="408.1" y="619.4" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">InterfaceMgr</text>
 <rect x="405.1" y="623.4" width="35.6" height="33.2" fill="#ffc45c"><title>004634a0 InterfaceMgr.LoadFrame: not rebuilt</title></rect>
 <rect x="405.1" y="657.2" width="35.6" height="29.1" fill="#43bd84"><title>00466090 InterfaceMgr::UpdateTube: rebuilt</title></rect>
-<rect x="441.3" y="623.4" width="27.5" height="32.8" fill="#ffc45c"><title>00464e50 InterfaceMgr.DrawFeverMeter: not rebuilt</title></rect>
-<rect x="441.3" y="656.9" width="27.5" height="29.4" fill="#a6d98f"><title>00465930 InterfaceMgr::DrawBallCount: partly rebuilt</title></rect>
+<rect x="441.3" y="623.4" width="27.5" height="32.8" fill="#43bd84"><title>00464e50 InterfaceMgr.DrawFeverMeter: rebuilt</title></rect>
+<rect x="441.3" y="656.9" width="27.5" height="29.4" fill="#43bd84"><title>00465930 InterfaceMgr::DrawBallCount: rebuilt</title></rect>
 <rect x="469.4" y="623.4" width="23.6" height="33.1" fill="#a6d98f"><title>00462eb0 InterfaceMgr::Sync: partly rebuilt</title></rect>
-<rect x="493.6" y="623.4" width="22.4" height="33.1" fill="#a6d98f"><title>00464280 InterfaceMgr::DrawScores: partly rebuilt</title></rect>
-<rect x="469.4" y="657.2" width="23.7" height="29.1" fill="#a6d98f"><title>00464810 InterfaceMgr::DrawChallengeScores: partly rebuilt</title></rect>
+<rect x="493.6" y="623.4" width="22.4" height="33.1" fill="#43bd84"><title>00464280 InterfaceMgr::DrawScores: rebuilt</title></rect>
+<rect x="469.4" y="657.2" width="23.7" height="29.1" fill="#43bd84"><title>00464810 InterfaceMgr::DrawChallengeScores: rebuilt</title></rect>
 <rect x="493.7" y="657.2" width="22.3" height="29.1" fill="#a6d98f"><title>004667f0 InterfaceMgr::Update: partly rebuilt</title></rect>
-<rect x="405.1" y="686.9" width="34.9" height="17.4" fill="#a6d98f"><title>00464b60 InterfaceMgr::DrawDuelScores: partly rebuilt</title></rect>
-<rect x="405.1" y="704.9" width="34.9" height="17.0" fill="#ffc45c"><title>00465650 InterfaceMgr.Draw: not rebuilt</title></rect>
-<rect x="405.1" y="722.5" width="34.9" height="15.9" fill="#a6d98f"><title>004652a0 InterfaceMgr::DrawFreeBallMeter: partly rebuilt</title></rect>
-<rect x="440.6" y="686.9" width="21.6" height="19.0" fill="#a6d98f"><title>00464610 InterfaceMgr::DrawAdventureScores: partly rebuilt</title></rect>
+<rect x="405.1" y="686.9" width="34.9" height="17.4" fill="#43bd84"><title>00464b60 InterfaceMgr::DrawDuelScores: rebuilt</title></rect>
+<rect x="405.1" y="704.9" width="34.9" height="17.0" fill="#43bd84"><title>00465650 InterfaceMgr.Draw: rebuilt</title></rect>
+<rect x="405.1" y="722.5" width="34.9" height="15.9" fill="#43bd84"><title>004652a0 InterfaceMgr::DrawFreeBallMeter: rebuilt</title></rect>
+<rect x="440.6" y="686.9" width="21.6" height="19.0" fill="#43bd84"><title>00464610 InterfaceMgr::DrawAdventureScores: rebuilt</title></rect>
 <rect x="440.6" y="706.5" width="21.6" height="17.2" fill="#a6d98f"><title>00463290 InterfaceMgr::SplitFrame: partly rebuilt</title></rect>
 <rect x="440.6" y="724.3" width="21.6" height="14.1" fill="#a6d98f"><title>00463a40 InterfaceMgr::Reset: partly rebuilt</title></rect>
-<rect x="462.8" y="686.9" width="20.2" height="15.1" fill="#a6d98f"><title>00465f10 InterfaceMgr::UpdateFreeBallMeter: partly rebuilt</title></rect>
-<rect x="462.8" y="702.6" width="20.2" height="13.1" fill="#a6d98f"><title>00464130 InterfaceMgr::DrawScoreLight: partly rebuilt</title></rect>
-<rect x="483.6" y="686.9" width="8.6" height="28.9" fill="#a6d98f"><title>00463ff0 InterfaceMgr::ShowBallsLeft: partly rebuilt</title></rect>
-<rect x="462.8" y="716.3" width="21.0" height="12.0" fill="#a6d98f"><title>00465d90 InterfaceMgr::LoadTopScore: partly rebuilt</title></rect>
+<rect x="462.8" y="686.9" width="20.2" height="15.1" fill="#43bd84"><title>00465f10 InterfaceMgr::UpdateFreeBallMeter: rebuilt</title></rect>
+<rect x="462.8" y="702.6" width="20.2" height="13.1" fill="#43bd84"><title>00464130 InterfaceMgr::DrawScoreLight: rebuilt</title></rect>
+<rect x="483.6" y="686.9" width="8.6" height="28.9" fill="#43bd84"><title>00463ff0 InterfaceMgr::ShowBallsLeft: rebuilt</title></rect>
+<rect x="462.8" y="716.3" width="21.0" height="12.0" fill="#43bd84"><title>00465d90 InterfaceMgr::LoadTopScore: rebuilt</title></rect>
 <rect x="462.8" y="728.9" width="21.0" height="9.5" fill="#a6d98f"><title>004665d0 InterfaceMgr::CountScores: partly rebuilt</title></rect>
 <rect x="484.4" y="716.3" width="7.8" height="22.1" fill="#43bd84"><title>00463cc0 InterfaceMgr::AddBalls: rebuilt</title></rect>
 <rect x="492.8" y="686.9" width="12.7" height="13.7" fill="#a6d98f"><title>00463da0 InterfaceMgr::UseBall: partly rebuilt</title></rect>
 <rect x="506.1" y="686.9" width="9.9" height="13.7" fill="#43bd84"><title>00463c10 InterfaceMgr::FillBalls: rebuilt</title></rect>
 <rect x="492.8" y="701.2" width="10.3" height="13.1" fill="#43bd84"><title>00465560 InterfaceMgr.DrawBallTube: rebuilt</title></rect>
-<rect x="503.7" y="701.2" width="6.3" height="13.1" fill="#a6d98f"><title>00463f80 InterfaceMgr::DrawPower: partly rebuilt</title></rect>
+<rect x="503.7" y="701.2" width="6.3" height="13.1" fill="#43bd84"><title>00463f80 InterfaceMgr::DrawPower: rebuilt</title></rect>
 <rect x="510.6" y="701.2" width="5.3" height="13.1" fill="#43bd84"><title>004629c0 InterfaceMgr::PickAhead: rebuilt</title></rect>
 <rect x="492.8" y="715.0" width="10.2" height="5.7" fill="#43bd84"><title>00463bc0 InterfaceMgr::CheckBonus: rebuilt</title></rect>
 <rect x="492.8" y="721.2" width="10.2" height="5.7" fill="#a6d98f"><title>00466580 InterfaceMgr::FinishCount: partly rebuilt</title></rect>
 <rect x="503.6" y="715.0" width="3.7" height="12.0" fill="#43bd84"><title>00462950 InterfaceMgr::ShooterX: rebuilt</title></rect>
 <rect x="507.9" y="715.0" width="8.0" height="5.7" fill="#43bd84"><title>00462a20 InterfaceMgr::ItemsLeft: rebuilt</title></rect>
 <rect x="507.9" y="721.2" width="8.0" height="5.7" fill="#a6d98f"><title>00465610 InterfaceMgr::DrawBase: partly rebuilt</title></rect>
-<rect x="492.8" y="727.5" width="8.9" height="5.1" fill="#a6d98f"><title>00465ed0 InterfaceMgr::SetLevel: partly rebuilt</title></rect>
+<rect x="492.8" y="727.5" width="8.9" height="5.1" fill="#43bd84"><title>00465ed0 InterfaceMgr::SetLevel: rebuilt</title></rect>
 <rect x="492.8" y="733.3" width="8.9" height="5.1" fill="#43bd84"><title>004666d0 InterfaceMgr::ScoreShown: rebuilt</title></rect>
-<rect x="502.3" y="727.5" width="3.0" height="10.9" fill="#a6d98f"><title>00465d10 InterfaceMgr::BallCount: partly rebuilt</title></rect>
+<rect x="502.3" y="727.5" width="3.0" height="10.9" fill="#43bd84"><title>00465d10 InterfaceMgr::BallCount: rebuilt</title></rect>
 <rect x="505.9" y="727.5" width="5.8" height="5.8" fill="#a6d98f"><title>00466710 InterfaceMgr::SetScore: partly rebuilt</title></rect>
 <rect x="512.3" y="727.5" width="3.7" height="5.8" fill="#a6d98f"><title>00463480 InterfaceMgr::PreparePicture: partly rebuilt</title></rect>
-<rect x="505.9" y="733.9" width="4.7" height="4.5" fill="#a6d98f"><title>00465d40 InterfaceMgr::ResetTube: partly rebuilt</title></rect>
-<rect x="511.2" y="733.9" width="4.7" height="4.5" fill="#a6d98f"><title>00465d70 InterfaceMgr::KeepTube: partly rebuilt</title></rect>
+<rect x="505.9" y="733.9" width="4.7" height="4.5" fill="#43bd84"><title>00465d40 InterfaceMgr::ResetTube: rebuilt</title></rect>
+<rect x="511.2" y="733.9" width="4.7" height="4.5" fill="#43bd84"><title>00465d70 InterfaceMgr::KeepTube: rebuilt</title></rect>
 <rect x="517.6" y="609.4" width="112.7" height="130.6" fill="#171124"/>
 <text x="521.6" y="619.4" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">HelpScreen</text>
 <rect x="518.6" y="623.4" width="35.2" height="32.4" fill="#ffc45c"><title>004b8260 HelpScreen::Draw: not rebuilt</title></rect>
@@ -2334,11 +2334,11 @@
 <rect x="1202.5" y="734.1" width="1.9" height="4.3" fill="#ffc45c"><title>00403180 Widget::UpdateF: not rebuilt</title></rect>
 <text x="44" y="774" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHAT THE COLOURS MEAN</text>
 <rect x="44" y="786" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">370 rebuilt: the HTML does the whole job of the function</text>
+<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">394 rebuilt: the HTML does the whole job of the function</text>
 <rect x="44" y="810" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">745 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
+<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">730 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
 <rect x="44" y="834" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,071 not rebuilt: not done, or not judged one by one yet</text>
+<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,062 not rebuilt: not done, or not judged one by one yet</text>
 <text x="44" y="878" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,186 functions, 705,984 bytes counted. Left out: 928 for memory, Windows and lists,</text>
 <text x="44" y="896" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">which a browser does itself, and 33 for the shop and copy protection.</text>
 <text x="44" y="926" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12">Most are a judgement by class or name. Those with a row in evidence.tsv were judged one by one.</text>

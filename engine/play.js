@@ -67,7 +67,7 @@ function start(){
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
   sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0];board.panel=board.score.slice()
- view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
+ board.meters.master(theme());view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
  showLesson();if(!resume.hidden)music.board(board.left);sync()
 }
 function sync(){
@@ -152,6 +152,7 @@ function preview(){
 }
 // ---- main loop: 100 ticks a second, less during slow motion ------------------------
 function step(){   // one frame of 10 ms; while the board is slowed, most effects move a part of a step every frame (0040e1e0)
+ board.meters.master(theme());board.shut=replay.disabled
  if(board.clock()){tick();view.effectsTick(board)}else board.panels()
  if(board.slow)view.effectsSlow(board.slow.rate/1000)
 }
@@ -170,12 +171,14 @@ function tick(){
  board.events.length=0
  if(['shot','spin','clear','coin'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push({...view.capture(board),steps:view.takeSteps()})
 }
+// what the score windows say (engine/panels.js)
 function info(s){
- const i=duel&&s.player?opponentId:masterId
- const n=v=>v.toLocaleString('en-GB');let left=mode==='Quick Play'?'Quick':mode,right=[['Top Score',n(player.tops?.[level.value]||0)],['Ace Score',n(nightsAce[level.value]||0)]]
- if(mode==='Adventure'){left='Level '+(level.selectedOptions[0]?.text.split(' ')[0]||'');right=[['Total',n((player.total||0)+(end?0:score))],['Ace Score',n(nightsAce[level.value]||0)]]}
- else if(task.ScoreReq)right=[['To beat',n(Number(task.ScoreReq))],['Total',n(bank+score)]]
- return {theme:i,portrait:portraits[i],names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],left,right,banner:playback===null?banner:null,full:board.cleared&&!duel}
+ const i=duel&&s.player?opponentId:masterId,at=level.selectedIndex,list=k=>(task[k]||'').split(',').filter(Boolean),best=data.scores?.[level.value]?.[0]   // the best score anyone has on this level (00465d90)
+ const wanted=list('StyleShots').length,panel={mode:mode==='Quick Play'?'Quick':mode,names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],titles:[masters[masterId][0],masters[opponentId][0]],
+  top:best?best[1]:player.tops?.[level.value]||0,holder:best?.[0]||player.name,ace:nightsAce[level.value]||0,stage:[Math.floor(at/5)+1,at%5+1],total:player.total||0,
+  task:task.Id?{noFreeballs:flag('NoFreeballs'),styles:wanted,stylesDone:Math.min(wanted,styles.filter(x=>x.includes('Long Shot')).length),kinds:+task.UniqueStyleShotsReq||0,kindsDone:new Set(styles).size,
+   points:+task.StyleScoreReq||0,got:stylePoints,boards:route.length,round,lives:1,life:1,lines:[task.name,task.SmallDesc||'']}:null}
+ return {theme:i,portrait:portraits[i],panel,banner:playback===null?banner:null,full:board.cleared&&!duel}
 }
 let last=0,acc=0
 function render(){
