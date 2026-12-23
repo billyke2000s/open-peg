@@ -378,10 +378,124 @@ index 6b6d346..b279810 100644
    SDL_ShowOpenFileDialog([](void* data, const char* const* files, int) {
      std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
 diff --git a/src/effects.cpp b/src/effects.cpp
-index bc29483..334c4fb 100644
+index bc29483..0c03e48 100644
 --- a/src/effects.cpp
 +++ b/src/effects.cpp
-@@ -533,6 +533,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+@@ -140,7 +140,7 @@ uint32_t rgbaOf(uint32_t rgb, int a) { return (rgb << 8) | (uint32_t)std::clamp(
+ namespace {
+ enum : int {
+   T_FEVERBLAST_ROCKET = 4, T_COIN = 8, T_STREAK = 6, T_TRAIL = 0x13, T_STAR = 0x14, T_CATCHERGLOW = 0x1a, T_CATCHERSPARK = 0x1b, T_LETTER = 0x1d,
+-  T_LEVELBUMP = 0x2d, T_STYLESPARK = 0x2e, T_CHAIN_BOLT = 0x60, T_CHAIN_ARC = 0x61, T_CHAIN_EMBER = 0x62,
++  T_LEVELBUMP = 0x2d, T_STYLESPARK = 0x2e, T_CHAIN_BOLT = 0x60, T_CHAIN_ARC = 0x61, T_CHAIN_EMBER = 0x62, T_LETTERFLAME = 0x70, T_CANNONEMBER = 0x71,
+ };
+ int bucketIndex(const Board& b) {
+   for (size_t i = 0; i < b.objs.size(); i++)
+@@ -342,6 +342,104 @@ void Renderer::fxSpookyBall(float x, float y) {
+   }
+ }
+ 
++void Renderer::fxSmallExplosion(float x, float y) {
++  FxState& S = fx_;
++  S.shake = 0;
++  for (int i = 0; i < 20; i++) {
++    const float th = (float)S.rand(3600) * PI / 1800.0f, rr = (float)S.rand(10);
++    const float spd = 0.75f + 1.25f * (float)S.rand(1000) / 1000.0f;
++    FxEffect& p = fxAdd(T_STREAK, rr * std::sin(th) + x, y + rr * std::cos(th), 0);
++    p.i34 = (int)hslToRgb(S.rand(255), 255, 0x40);
++    p.i38 = 3;
++    p.vx = std::sin(th) * spd;
++    p.vy = std::cos(th) * spd - 1.0f;
++    p.life = 45;
++    p.ay = 0.05f;
++  }
++  for (int i = 0; i < 20; i++) {
++    const float th = (float)S.rand(3600) * PI / 1800.0f, rr = (float)S.rand(20);
++    const float spd = 0.1f + 2.0f * (float)S.rand(1000) / 1000.0f;
++    FxEffect& p = fxAdd(T_STAR, rr * std::cos(th) + x, rr * std::sin(th) + y, 0);
++    p.age = 0;
++    p.vx = spd * std::cos(th);
++    p.vy = spd * std::sin(th) - 1.0f;
++    p.i38 = S.rand(255);
++    p.i3c = 3 + S.rand(45);
++    p.life = 30 + p.i3c;
++    p.ay = 0.05f;
++  }
++}
++
++void Renderer::fxBurnLetter(const FxEffect& letter, bool smoke, int chance) {
++  FxState& S = fx_;
++  if (S.rand(100) >= chance) return;
++  if (!letterMaskTried_) {
++    letterMaskTried_ = true;
++    if (const ImageRes* r = man_.find("IMAGE_XFEVER"))
++      if (auto im = loadGameImage(vfs_, r->path, r->alphaImage)) {
++        letterW_ = (int)((float)im->w / im->scale);
++        letterH_ = (int)((float)im->h / im->scale) / std::max(1, r->rows);
++        letterMask_.assign((size_t)letterW_ * letterH_ * std::max(1, r->rows), 0);
++        for (int y = 0; y < letterH_ * std::max(1, r->rows); y++)
++          for (int x = 0; x < letterW_; x++) {
++            const size_t sx = std::min((size_t)((float)x * im->scale), (size_t)im->w - 1), sy = std::min((size_t)((float)y * im->scale), (size_t)im->h - 1);
++            letterMask_[(size_t)y * letterW_ + x] = im->rgba[(sy * im->w + sx) * 4 + 3] != 0;
++          }
++      }
++  }
++  if (letterMask_.empty()) return;
++  const size_t cells = (size_t)letterW_ * letterH_, first = cells * (size_t)std::clamp(letter.i38, 0, 9);
++  if (first + cells > letterMask_.size()) return;
++  size_t at = (size_t)S.rand(letterH_) * letterW_ + S.rand(letterW_);
++  while (at < cells && !letterMask_[first + at]) at++;
++  if (at >= cells) return;
++  const float ex = letter.x - (float)(letterW_ / 2) + (float)(at % letterW_), ey = letter.y - (float)(letterH_ / 2) + (float)(at / letterW_);
++  float rise = -(float)S.rand(1000) / 1000.0f;
++  if (!smoke) {
++    const float top = letter.y - (float)(letterH_ / 2) - 30.0f;
++    if (top > ey + rise * 60.0f) rise = (top - ey) / 60.0f;
++  }
++  FxEffect p;
++  p.type = smoke ? 0x28 : T_LETTERFLAME;
++  p.prio = letter.prio;
++  p.x = ex;
++  p.y = ey;
++  p.vy = rise;
++  p.life = 60;
++  p.b40 = true;
++  letterFx_.push_back(p);
++}
++
++void Renderer::fxFlameTrail(const FxEffect& e) {
++  if (e.i3c != 2 && e.i3c != 3) return;
++  const int arrive = (int)e.f28;
++  if (e.age >= arrive + 20) return;
++  Tex* t = img("IMAGE_FLAMETRAIL");
++  if (!t || !t->t) return;
++  float x = e.x;
++  if (e.f28 > (float)e.age) x += (e.f28 - (float)e.age) * (float)e.i30 / e.f28;
++  const bool left = e.i3c == 2;
++  float w = t->lw(), gone = 0;
++  if (e.age >= arrive) {
++    gone = (float)((e.age - arrive) * (int)t->lw() / 20);
++    w -= gone;
++  }
++  if (w <= 0) return;
++  x += left ? gone - t->lw() : 0.0f;
++  const SDL_FRect src{gone * t->scale, 0, w * t->scale, (float)t->h};
++  static const uint8_t tint[2][3] = {{0xff, 0xff, 0xa0}, {0xa0, 0x60, 0x30}};
++  for (int i = 0; i < 2; i++) {
++    const float y = e.y - 15.0f + (i ? (float)(fx_.rand(20) - 10) : 0.0f);
++    const SDL_FRect to{px(BX + x), py(BY + y), w * s_, t->lh() * s_};
++    SDL_SetTextureBlendMode(t->t, i ? SDL_BLENDMODE_ADD : SDL_BLENDMODE_BLEND);
++    SDL_SetTextureColorMod(t->t, tint[i][0], tint[i][1], tint[i][2]);
++    SDL_SetTextureAlphaMod(t->t, 255);
++    SDL_RenderTextureRotated(r_, t->t, &src, &to, 0, nullptr, left ? SDL_FLIP_HORIZONTAL : SDL_FLIP_NONE);
++  }
++  SDL_SetTextureColorMod(t->t, 255, 255, 255);
++  SDL_SetTextureBlendMode(t->t, SDL_BLENDMODE_BLEND);
++}
++
+ void Renderer::fxZenPowerup(float x, float y) {
+   FxState& S = fx_;
+   for (int i = 0; i < 120; i++) {
+@@ -533,6 +631,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
    FxState& S = fx_;
    switch (e.type) {
      case Event::ChainStrike: {
@@ -389,7 +503,15 @@ index bc29483..334c4fb 100644
        float ry;
        std::memcpy(&ry, &e.c, sizeof ry);
        strikeRod_ = {(float)e.b, ry};
-@@ -590,6 +591,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+@@ -571,6 +670,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+       if (fever) {
+         t.scales = {{0.2f, 0}, {1.6f, 10}, {1.3f, 12}};
+         t.scale = 0.2f;
++        fxSmallExplosion(c.x, c.y);
+       }
+       break;
+     }
+@@ -590,6 +690,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
        break;
      }
      case Event::FreeBall: {
@@ -397,7 +519,15 @@ index bc29483..334c4fb 100644
        int bi = bucketIndex(b);
        if (bi < 0) break;
        const Obj& h = b.objs[bi];
-@@ -902,6 +904,7 @@ void Renderer::advance(const Board& b, bool seek) {
+@@ -801,6 +902,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+     }
+     case Event::Fever: {
+       float X = S.lastHit.x, Y = S.lastHit.y;
++      S.shake = 20;
+       for (int i = 0; i < 80; i++) {
+         float th = (float)S.rand(3600) * PI / 1800.0f;
+         float rr = (float)S.rand(10);
+@@ -902,6 +1004,7 @@ void Renderer::advance(const Board& b, bool seek) {
    uint32_t base = b.fxTotal - (uint32_t)b.fxlog.size();
    for (uint32_t i = std::max(fx_.seen, base); i < b.fxTotal; i++) fxSpawn(b, b.fxlog[i - base]);
    fx_.seen = b.fxTotal;
@@ -405,7 +535,7 @@ index bc29483..334c4fb 100644
    {
      std::map<int, HatSnap> now;
      for (const Ball& bl : b.balls)
-@@ -928,6 +931,7 @@ void Renderer::advance(const Board& b, bool seek) {
+@@ -928,6 +1031,7 @@ void Renderer::advance(const Board& b, bool seek) {
      if (chPowerBlink_) chPowerBlink_--;
      chTick_++;
      shotMeterTick(b);
@@ -413,7 +543,7 @@ index bc29483..334c4fb 100644
    }
    if (fresh) {
      shotMeter_ = shotMeterTarget_ = 0;
-@@ -981,6 +985,7 @@ void Renderer::advance(const Board& b, bool seek) {
+@@ -981,6 +1085,7 @@ void Renderer::advance(const Board& b, bool seek) {
    }
    for (int f = 0; f < frames; f++) {
      if (fx_.shake > 0) fx_.shake--;
@@ -421,7 +551,7 @@ index bc29483..334c4fb 100644
      for (auto& t : fx_.texts) {
        t.age++;
        if (t.age < 0) continue;
-@@ -1015,6 +1020,7 @@ void Renderer::advance(const Board& b, bool seek) {
+@@ -1015,6 +1120,7 @@ void Renderer::advance(const Board& b, bool seek) {
          t.rot += t.rotSpeed;
          if (t.rotSpeed > 0 && t.rot > 6.2831853f) t.rot = t.age < t.rotUntil ? t.rot - 6.2831853f : 0.0f;
        }
@@ -429,6 +559,79 @@ index bc29483..334c4fb 100644
        t.x += t.vx;
        t.y += t.vy;
      }
+@@ -1027,6 +1133,18 @@ void Renderer::advance(const Board& b, bool seek) {
+ }
+ 
+ void Renderer::fxBallTrails(const Board& b) {
++  for (FxEffect& p : letterFx_) fx_.eff[std::clamp(p.prio, -1, 3) + 1].push_back(p);
++  letterFx_.clear();
++  if (b.phase == Phase::Aim && b.lstate == 1 && !introRunning() && !tubeLoading() && b.pturn[b.cur][Board::P_FIREBALL] > 0) {
++    const float turn = std::fabs(b.gunAngle - lastGun_);
++    if (chTick_ % (turn >= 0.05236f ? 5 : 10) == 0) {
++      const V2 m = b.muzzle(b.gunAngle);
++      FxEffect& f = fxAdd(T_CANNONEMBER, m.x, m.y, 0);
++      f.life = 100;
++      f.ay = 0.025f;
++    }
++  }
++  lastGun_ = b.gunAngle;
+   for (const Ball& bl : b.balls)
+     if (bl.alive && bl.fire && bl.holeOut <= 0) {
+       FxEffect& f = fxAdd(5, bl.pos.x, bl.pos.y, 0);
+@@ -1281,11 +1399,14 @@ void Renderer::fxUpdateOne(const Board& b, FxEffect& e, std::vector<FxEffect>& o
+         for (const Ball& bl : b.balls)
+           if (bl.pos.x >= e.x - 40 && bl.pos.x < e.x + 40 && bl.pos.y >= e.y - 40 && bl.pos.y < e.y + 40) { behind = true; break; }
+       if (e.life - e.age == 20 && e.i3c > 1) S.sound("WOOSH", 0, 1, 1);
++      if (e.life - e.age <= 20) fxBurnLetter(e, true, 100);
+       if (!behind) {
+         if (e.i34 > 0 && e.i34 < 255) {
+           e.i34 += 5;
+           if (e.i34 > 255) e.i34 = 0;
+         }
++        const int left = e.life - e.age;
++        if (left >= 40 && e.age >= 15) fxBurnLetter(e, false, 50);
+       } else {
+         if (e.i34 == 0) e.i34 = 255;
+         e.i34 -= 5;
+@@ -1423,6 +1544,8 @@ void Renderer::fxDrawOne(const Board& b, const FxEffect& e) {
+     }
+     case 0x20: {
+       float f = 1.0f - (float)e.age / (float)std::max(1, e.life), sc = f * 0.9f + 0.1f;
++      if (e.i34)
++        if (Tex* h = img("IMAGE_MAGICHAT")) putCentered(h, X, Y - 41.0f * f, {}, sc, -std::clamp(e.vx / 3.0f, -1.0f, 1.0f) * 0.7853982f);
+       if (e.i30) {
+         if (Tex* t = img("IMAGE_FIREBALL")) putCentered(t, X, Y, {}, sc, 0.05f * (float)b.frames);
+       } else if (Tex* t = img("IMAGE_BALL")) {
+@@ -1707,7 +1830,17 @@ void Renderer::fxDrawOne(const Board& b, const FxEffect& e) {
+       }
+       break;
+     }
++    case T_LETTERFLAME:
++    case T_CANNONEMBER: {
++      Tex* t = img("IMAGE_EMBER");
++      if (!t) break;
++      const int cel = e.type == T_LETTERFLAME ? e.age / std::max(1, t->frameDelay) : (int)((float)e.age * 0.15f);
++      if (cel >= t->cols) break;
++      putCelCentered(t, cel, X, Y, {rgbaOf(0xffffff, e.type == T_LETTERFLAME ? 128 : 255), Blend::Add});
++      break;
++    }
+     case T_LETTER: {
++      fxFlameTrail(e);
+       float sc = 1.0f;
+       if (e.i3c == 1 && e.age < 15) sc += 3.0f * (float)(15 - e.age) / 15.0f;
+       float px = e.x, py = e.y;
+@@ -1997,6 +2130,11 @@ void Renderer::fxDrawTexts(const Board&, int layer) {
+       if (t.shadow) drawText(f, X + 1, Y + 1, ln, sh, TextAlign::Left, s, t.colorCodes);
+       drawText(f, X, Y, ln, col, TextAlign::Left, s, t.colorCodes);
+     }
++    if (t.arrow) {
++      int widest = 0;
++      for (const std::string& ln : t.lines) widest = std::max(widest, t.colorCodes ? f->widthColored(ln) : f->width(ln));
++      drawTipArrow(t, BX + t.x, BY + top, (float)h, (float)widest, alpha);
++    }
+   }
+ }
+ 
 diff --git a/src/effects.h b/src/effects.h
 index f9dc303..b4bf9b5 100644
 --- a/src/effects.h
@@ -515,10 +718,10 @@ index 776dbd9..b37f936 100644
        detail("Score", true, 0);
 diff --git a/src/inlevel.cpp b/src/inlevel.cpp
 new file mode 100644
-index 0000000..1adfaa6
+index 0000000..04eac86
 --- /dev/null
 +++ b/src/inlevel.cpp
-@@ -0,0 +1,370 @@
+@@ -0,0 +1,392 @@
 +// In-level display only: ball tube, level title, pegs popping in, turn messages, shot totals, tips.
 +// Nothing here changes the Board, so saves, replays and online games are unaffected.
 +#include "render.h"
@@ -826,12 +1029,34 @@ index 0000000..1adfaa6
 +    t.x = 20.0f + w / 2.0f;
 +  }
 +  t.vy = 0;
++  t.arrow = id == 0 ? 2 : id == 3 ? 1 : id == 8 ? 3 : 0;
 +  t.life = life;
 +  t.color = 0xffffff;
 +  t.fadeIn = 10;
 +  t.fadeOut = 30;
 +  t.age = -70;
 +  in_.tipText = t.id;
++}
++
++void Renderer::drawBoltSparks(const Board& b, float cx, float cy) {
++  Tex* t = img("IMAGE_LIGHTNING_SPARK");
++  if (!t) return;
++  for (int k = 0, step = 7; step < 25; k += 1371, step += 3) {
++    const int cel = step * b.frames / 50 % 24;
++    if (cel >= t->cols) continue;
++    const float at = (float)(b.frames + k) * -0.00125f, w = t->cw(), h = t->ch();
++    put(t, {(float)cel * w, 0, w, h}, cx + std::cos(at) * 9.0f - w / 2, cy + std::sin(at) * 9.0f - h / 2, {0xffffffffu, Blend::Add}, w, h, at, w / 2, h / 2);
++  }
++}
++
++void Renderer::drawTipArrow(const FxText& t, float cx, float top, float height, float width, int alpha) {
++  const Paint paint{0xffffff00u | (uint32_t)std::clamp(alpha, 0, 255), Blend::Normal};
++  if (t.arrow == 3) {
++    if (Tex* c = img("IMAGE_CURSOR_POINTER"))
++      put(c, {0, 0, c->lw(), c->lh()}, cx + std::sin((float)t.age * 0.015f - 1.570796f) * width * 0.5f, top + height + 14.0f, paint);
++    return;
++  }
++  if (Tex* a = img("IMAGE_TIPARROW")) putCel(a, t.arrow - 1, cx - 30.0f, t.arrow == 1 ? top - 15.0f - a->ch() * 0.5f : top + height + 4.0f, paint);
 +}
 +
 +void Renderer::drawFlipHint(const Board& b, const Hud& hud) {
@@ -1724,9 +1949,62 @@ index 75c8455..e524f05 100644
  
  }
 diff --git a/src/render.cpp b/src/render.cpp
-index 0e84907..f10d299 100644
+index 0e84907..d6cd3eb 100644
 --- a/src/render.cpp
 +++ b/src/render.cpp
+@@ -659,6 +659,16 @@ void Renderer::drawCustomPeg(const Board& b, const Obj& o, const PegTypeDef& d,
+   }
+ }
+ 
++int Renderer::blinkAlpha(const Board& b, const Obj& o, const ObjViz& v) {
++  if (v.blinkStart < 0 || o.lit) return 0;
++  const int age = 50 * v.blinkN - 1 - (b.tick - v.blinkStart);
++  if (age <= 0) return 0;
++  int e = age % 50 - 10;
++  if (e < 0) return 0;
++  if (e > 20) e = 40 - e;
++  return std::clamp((int)(200.0f * (float)e / 20.0f), 0, 255);
++}
++
+ void Renderer::drawPeg(const Board& b, const Obj& o, int idx, Pass pass) {
+   ObjViz& v = viz_[idx];
+   float cx = BX + o.pos.x, cy = BY + o.pos.y;
+@@ -702,22 +712,11 @@ void Renderer::drawPeg(const Board& b, const Obj& o, int idx, Pass pass) {
+   } else {
+     put(t, {1, cel * t->ch() + 1, t->cw() - 2, t->ch() - 2}, (float)(int)x, (float)(int)y);
+   }
+-  if (v.blinkStart >= 0 && !o.lit && r == 10.0f) {
+-    int age = 50 * v.blinkN - 1 - (b.tick - v.blinkStart);
+-    if (age > 0) {
+-      int e = age % 50;
+-      if (e >= 10) {
+-        e -= 10;
+-        if (e > 20) e = 40 - e;
+-        int a = std::clamp((int)(200.0f * (float)e / 20.0f), 0, 255);
+-        int litCel = std::clamp(o.pegType - 1, 0, 3) + 4;
+-        if (a > 0) {
+-          Paint pw{0xffffff00u | (uint32_t)a, Blend::Add};
+-          if (mover) putCelAt(t, 0, litCel, x - 1, y - 1, pw);
+-          else put(t, {1, litCel * t->ch() + 1, t->cw() - 2, t->ch() - 2}, (float)(int)x, (float)(int)y, pw);
+-        }
+-      }
+-    }
++  if (const int a = r == 10.0f ? blinkAlpha(b, o, v) : 0; a > 0) {
++    const int litCel = std::clamp(o.pegType - 1, 0, 3) + 4;
++    Paint pw{0xffffff00u | (uint32_t)a, Blend::Add};
++    if (mover) putCelAt(t, 0, litCel, x - 1, y - 1, pw);
++    else put(t, {1, litCel * t->ch() + 1, t->cw() - 2, t->ch() - 2}, (float)(int)x, (float)(int)y, pw);
+   }
+ }
+ 
+@@ -774,6 +773,7 @@ void Renderer::drawBrickPeg(const Board& b, const Obj& o, int idx, Pass pass) {
+     return;
+   }
+   brickMesh(o, t, cel, 0, 0, brickTint, Blend::Normal);
++  if (const int a = blinkAlpha(b, o, v); a > 0) brickMesh(o, t, std::clamp(o.pegType - 1, 0, 3) + 4, 0, 0, 0xffffff00u | (uint32_t)a, Blend::Add);
+   if (cd && !o.lit) {
+     const int need = std::max(1, cd->hits);
+     const int progress = cd->clears && need > 1 ? 255 * std::min(o.hits, need - 1) / need : 0;
 @@ -784,7 +784,7 @@ void Renderer::drawBrickPeg(const Board& b, const Obj& o, int idx, Pass pass) {
  }
  
@@ -1746,7 +2024,15 @@ index 0e84907..f10d299 100644
    Uint8 a = (Uint8)(255 * popA);
    const bool feverSlot = o.shape == Shape::Hole && o.id == "fever" && o.subId != 0;
    Tex* lightImg = nullptr;
-@@ -1153,6 +1156,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+@@ -872,6 +875,7 @@ void Renderer::drawBall(const Board& b, const Ball& bl, bool inGun) {
+     float x = cx - r, y = cy - r;
+     put(img("IMAGE_BALLSHADOW"), {0, 0, 14, 14}, x - 2, y + 2, {0x00000060u, Blend::Normal});
+     if (Tex* t = img("IMAGE_BALL")) put(t, {0, 0, t->lw(), t->lh()}, x, y);
++    if (bl.chain) drawBoltSparks(b, cx, cy);
+     return;
+   }
+   if (Tex* t = img("IMAGE_BIGBALLSHADOW")) put(t, {0, 0, t->lw(), t->lh()}, cx - r - 2, cy - r + 2, {0x00000090u, Blend::Normal}, r * 2, r * 2);
+@@ -1153,6 +1157,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
    int ow = 0, oh = 0;
    SDL_GetCurrentRenderOutputSize(r_, &ow, &oh);
    observe(b);
@@ -1755,7 +2041,7 @@ index 0e84907..f10d299 100644
    advance(b);
    const bool interp = vis_.interpolate && !b.slowOn && hud.alpha < 1.0f && hud.alpha >= 0.0f;
    SlowMoInterp slowMo(b, interp ? hud.alpha : -1.0f);
-@@ -1213,6 +1218,10 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+@@ -1213,6 +1219,10 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
      ox_ += (float)(fx_.rand(5) - 2) * s_;
      oy_ += (float)(fx_.rand(5) - 2) * s_;
    }
@@ -1766,7 +2052,7 @@ index 0e84907..f10d299 100644
    const float baseS = s_, baseOx = ox_, baseOy = oy_;
    const bool zoomed = b.zoom > 0;
    V2 zp = b.zoomPivot;
-@@ -1343,7 +1352,7 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+@@ -1343,10 +1353,11 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
    fxDrawTexts(b, -1);
    SDL_SetRenderClipRect(r_, &objClip);
    for (auto& bl : b.balls) drawBall(b, bl, false);
@@ -1775,7 +2061,11 @@ index 0e84907..f10d299 100644
      Ball g;
      g.r = b.physics.ballRadius;
      g.pos = b.muzzleArmed(b.gunAngle);
-@@ -1370,6 +1379,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
++    g.chain = b.cfg.nights && b.pturn[b.cur][Board::P_CHAIN] > 0;
+     drawBall(b, g, true);
+     if (hud.showGuide) drawGuide(b);
+   }
+@@ -1370,6 +1381,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
    SDL_SetRenderClipRect(r_, &canvasClip);
    fxDrawTexts(b, 0);
    fxDrawTexts(b, 1);
@@ -1785,7 +2075,7 @@ index 0e84907..f10d299 100644
    if (zenOn_ && !b.balls.empty()) {
      SDL_SetRenderClipRect(r_, &canvasClip);
 diff --git a/src/render.h b/src/render.h
-index 404c382..ef385c6 100644
+index 404c382..9330239 100644
 --- a/src/render.h
 +++ b/src/render.h
 @@ -47,11 +47,27 @@ struct Hud {
@@ -1816,7 +2106,7 @@ index 404c382..ef385c6 100644
    FxState fx_;
    std::shared_ptr<EmitFx> emit_;
    V2 strikeRod_{};
-@@ -99,6 +115,11 @@ class Renderer : private BoardEffects {
+@@ -99,6 +115,12 @@ class Renderer : private BoardEffects {
    V2 toBoard(float px, float py) const;
    void advance(const Board& b, bool seek = false);
    BoardEffects exchangeEffects(BoardEffects next = {}) { return std::exchange(static_cast<BoardEffects&>(*this), std::move(next)); }
@@ -1824,11 +2114,12 @@ index 404c382..ef385c6 100644
 +  void finishIntro();
 +  bool tubeLoading() const { return in_.spring > 0; }
 +  void showTip(const Board& b, int id);
++  bool tipShowing() { return in_.tipText && textById(in_.tipText); }
 +  void dropTip() { if (FxText* t = textById(in_.tipText)) { t->life = std::max(1, t->age); in_.tipText = 0; } }
    std::vector<FxSound> takeSounds() { return std::exchange(fx_.sounds, {}); }
  
    Font* font(const std::string& id) { return fonts_.get(id); }
-@@ -213,6 +234,19 @@ class Renderer : private BoardEffects {
+@@ -213,6 +235,30 @@ class Renderer : private BoardEffects {
    void drawBallColumn(const Board& b, bool console);
    void drawShotMeter();
    void shotMeterTick(const Board& b);
@@ -1843,11 +2134,35 @@ index 404c382..ef385c6 100644
 +  bool pegHidden(int idx) const { return idx >= 0 && idx < (int)in_.hidden.size() && in_.hidden[(size_t)idx]; }
 +  FxText* textById(int id);
 +  std::string turnNames_[2];
++  static int blinkAlpha(const Board& b, const Obj& o, const ObjViz& v);
++  void fxSmallExplosion(float x, float y);
++  void fxBurnLetter(const FxEffect& letter, bool smoke, int chance);
++  void fxFlameTrail(const FxEffect& e);
++  void drawBoltSparks(const Board& b, float cx, float cy);
++  void drawTipArrow(const FxText& t, float cx, float top, float height, float width, int alpha);
++  std::vector<FxEffect> letterFx_;
++  std::vector<uint8_t> letterMask_;
++  int letterW_ = 0, letterH_ = 0;
++  bool letterMaskTried_ = false;
++  float lastGun_ = 0;
 +  std::string titleWords_;
 +  SDL_Texture* titleTex_ = nullptr;
    void drawOrbBack(const Board& b, const Hud& hud, int dw);
    void drawOrangeMeter(const Board& b, int dw);
    float BX = 75;
+diff --git a/src/ui/app.cpp b/src/ui/app.cpp
+index 859ff28..c9e03ed 100644
+--- a/src/ui/app.cpp
++++ b/src/ui/app.cpp
+@@ -175,7 +175,7 @@ bool Panel::input(const Input& in) {
+     case Input::MouseDown: {
+       if (!mouseVisible) return false;
+       Widget* t = topAt(lx, ly);
+-      if (focusW && focusW != t) { focusW->focused = false; focusW = nullptr; }
++      if (focusW && focusW != t && ((t && t->wantsFocus()) || !dynamic_cast<EditBox*>(focusW))) { focusW->focused = false; focusW = nullptr; }
+       if (!t) return false;
+       if (t->wantsFocus()) { focusW = t; t->focused = true; }
+       if (t->mouseDown(lx - t->x, ly - t->y, in.button, in.clicks)) { capture = t; return true; }
 diff --git a/src/ui/dialogs.cpp b/src/ui/dialogs.cpp
 index 4f9af4c..9305c65 100644
 --- a/src/ui/dialogs.cpp
@@ -1881,7 +2196,7 @@ index 4f9af4c..9305c65 100644
  }
  
 diff --git a/src/ui/game_screen.cpp b/src/ui/game_screen.cpp
-index bc4ad81..6874c66 100644
+index bc4ad81..e18d8dc 100644
 --- a/src/ui/game_screen.cpp
 +++ b/src/ui/game_screen.cpp
 @@ -246,6 +246,18 @@ bool GameScreen::startLevel(const std::string& name, SimRules rules) {
@@ -1903,7 +2218,29 @@ index bc4ad81..6874c66 100644
    if (!charChosen_ && ((duel_ && app.gameMode == GameMode::Duel) || ownChoice)) showCharacterDialog();
    return true;
  }
-@@ -373,6 +385,7 @@ void GameScreen::startReplay(bool all) {
+@@ -280,6 +292,21 @@ void GameScreen::masterChosen(bool picked) {
+   keepRoll_ = !picked;
+ }
+ 
++void GameScreen::showDuelRules() {
++  if (!duel_ || replaying_ || !app.curProfile || app.curProfile->tipSet(6) || app.topDialog()) return;
++  if (board_.phase != Phase::Aim || board_.shotIndex != 0) return;
++  if (app.boardRenderer && app.boardRenderer->introRunning()) return;
++  app.curProfile->setTip(6);
++  Dialog* d = app.doDialog(D_Tip, true, "Duel Rules",
++                           "Players ^00FF00^take turns^oldclr^ shooting the ball.\n\n"
++                           "The goal is to ^00FF00^score more points^oldclr^ than your opponent.\n\n"
++                           "You are ^FF4444^penalized^oldclr^ if you ^00FF00^fail to hit an orange peg^oldclr^ on a shot!",
++                           "OK", BUTTONS_FOOTER);
++  d->scrollTarget = 100;
++  pause(true);
++  tipPaused_ = true;
++}
++
+ void GameScreen::showStageDialog() {
+   if (app.gameMode != GameMode::Adventure || !app.curProfile || boardResets_ >= 1 || choosesMaster()) return;
+   const LevelInfo* li = app.curLevelInfo();
+@@ -373,6 +400,7 @@ void GameScreen::startReplay(bool all) {
    watchedReplay_ = true;
    keyUp_ = keyDown_ = false;
    replayAll_ = false;
@@ -1911,7 +2248,7 @@ index bc4ad81..6874c66 100644
    if (all && canSaveReplay()) {
      std::string err;
      Board b;
-@@ -398,6 +411,44 @@ void GameScreen::startReplay(bool all) {
+@@ -398,6 +426,44 @@ void GameScreen::startReplay(bool all) {
    replayRan_ = false;
    replayTicks_ = 0;
  }
@@ -1956,7 +2293,7 @@ index bc4ad81..6874c66 100644
  void GameScreen::stopReplay() {
    replaying_ = false;
    if (pausedEffects_ && app.boardRenderer) app.boardRenderer->exchangeEffects(std::move(*pausedEffects_));
-@@ -427,6 +478,7 @@ void GameScreen::stepReplay() {
+@@ -427,6 +493,7 @@ void GameScreen::stepReplay() {
      replayTicks_++;
      if (replay_.phase != Phase::Aim) replayRan_ = true;
      bool logDone = !(viewer_ || replayAll_) || viewIdx_ >= view_.log.size();
@@ -1964,7 +2301,7 @@ index bc4ad81..6874c66 100644
      if ((logDone && replayRan_ && replay_.phase == Phase::Aim) || replay_.phase == Phase::Over || replayTicks_ > (viewer_ || replayAll_ ? 4000000 : 8000)) {
        stopReplay();
        replayFinished();
-@@ -446,7 +498,7 @@ void GameScreen::replayFinished() {
+@@ -446,7 +513,7 @@ void GameScreen::replayFinished() {
  }
  
  namespace {
@@ -1973,7 +2310,7 @@ index bc4ad81..6874c66 100644
  }
  
  void GameScreen::showReplayPanel() {
-@@ -455,8 +507,11 @@ void GameScreen::showReplayPanel() {
+@@ -455,8 +522,11 @@ void GameScreen::showReplayPanel() {
      rbReplay_ = embeddedButton(kReplayIR, "IMAGE_DLG_INSTANTREPLAY", 0, 0);
      rbSave_ = patchButton(kReplaySave, "Save", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
      rbDone_ = patchButton(kReplayDone, "Done", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
@@ -1985,7 +2322,7 @@ index bc4ad81..6874c66 100644
    layoutReplayPanel();
  }
  
-@@ -484,6 +539,18 @@ void GameScreen::layoutReplayPanel() {
+@@ -484,6 +554,18 @@ void GameScreen::layoutReplayPanel() {
      b[i]->visible = replayPanel_;
      b[i]->enabled = i != 1 || canSaveReplay();
    }
@@ -2004,7 +2341,7 @@ index bc4ad81..6874c66 100644
  }
  
  void GameScreen::drawReplayHousing(Gfx& g) {
-@@ -541,6 +608,13 @@ static void replayPrompt(Gfx& g, const PadGlyphs& pad, float cx, float baseline,
+@@ -541,6 +623,13 @@ static void replayPrompt(Gfx& g, const PadGlyphs& pad, float cx, float baseline,
  
  void GameScreen::drawReplayText(Gfx& g) {
    const float cx = canvasWidth() * 0.5f;
@@ -2018,7 +2355,7 @@ index bc4ad81..6874c66 100644
    if (consoleReplayPanel()) {
      replayBackdrop(g, cx, 142, 384, 108);
      g.drawString("OVERLOAD16OUTLINE", cx, 174, "Instant Replay Finished!", 0xffffff, 1, Align::Center);
-@@ -576,7 +650,12 @@ void GameScreen::onButton(int id) {
+@@ -576,7 +665,12 @@ void GameScreen::onButton(int id) {
    }
    replayPanel_ = false;
    layoutReplayPanel();
@@ -2032,7 +2369,7 @@ index bc4ad81..6874c66 100644
  }
  
  bool GameScreen::saveReplay(bool all, std::filesystem::path* pathOut, const std::string& stem) {
-@@ -727,6 +806,47 @@ void GameScreen::aiTurn() {
+@@ -727,6 +821,47 @@ void GameScreen::aiTurn() {
    }
  }
  
@@ -2080,7 +2417,14 @@ index bc4ad81..6874c66 100644
  void GameScreen::pushMouse() {
    if (ready_ && haveMouse_ && humanTurn() && !viewer_) recMouse(mouseBx_, mouseBy_);
  }
-@@ -843,6 +963,7 @@ void GameScreen::update() {
+@@ -838,11 +973,14 @@ void GameScreen::update() {
+   }
+   if (app.getDialog(D_Slot)) return;
+   if (replaying_) { stepReplay(); return; }
++  showDuelRules();
++  if (pauseCount_ > 0) return;
+   int n = stepsThisTick();
+   if (((duel_ && b.cur == 1 && !human2_) || demo_) && b.phase == Phase::Aim) aiTurn();
    else { aiWait_ = 0; aiState_ = 0; }
    int spinOutcome = -1, spinPower = 0, spinCode = 0;
    for (int k = 0; k < n; k++) {
@@ -2088,7 +2432,7 @@ index bc4ad81..6874c66 100644
      if (keyUp_) recWheel(-5);
      if (keyDown_) recWheel(5);
      b.step();
-@@ -880,12 +1001,42 @@ void GameScreen::update() {
+@@ -880,12 +1018,42 @@ void GameScreen::update() {
      app.audio->onEvents(b.events, b);
    }
    if (app.audio && app.boardRenderer) app.audio->playFx(app.boardRenderer->takeSounds());
@@ -2133,7 +2477,7 @@ index bc4ad81..6874c66 100644
  void GameScreen::finishLevel() {
    done_ = true;
    LevelOutcome o = collectOutcome();
-@@ -1118,6 +1269,16 @@ void GameScreen::drawLayer(Gfx& g) {
+@@ -1118,6 +1286,16 @@ void GameScreen::drawLayer(Gfx& g) {
    if (app.boardRenderer) {
      hud_ = Hud();
      hud_.title = lb_.title;
@@ -2150,7 +2494,16 @@ index bc4ad81..6874c66 100644
      hud_.showGuide = guide;
      switch (app.gameMode) {
        case GameMode::Adventure:
-@@ -1312,6 +1473,7 @@ bool GameScreen::input(const Input& raw) {
+@@ -1212,7 +1390,7 @@ void GameScreen::drawOverlay(Gfx& g) {
+       g.drawString("OVERLOAD16OUTLINE", cx, 191, message, 0xffffff, 1, Align::Center);
+     } else if (board_.shotIndex == 1 && hud_.replayReady && !watchedReplay_) {
+       const bool keys = app.pad.pad == Pad::Keys;
+-      replayPrompt(g, app.pad, cx, 191, keys ? "Press " : "Press the ", 2, "R",
++      replayPrompt(g, app.pad, cx, app.boardRenderer && app.boardRenderer->tipShowing() ? 251 : 191, keys ? "Press " : "Press the ", 2, "R",
+                    keys ? " or click Replay to watch your last shot." : " Button to watch your last shot again.", 0xffffff, 1, true);
+     }
+   }
+@@ -1312,6 +1490,7 @@ bool GameScreen::input(const Input& raw) {
        if (pauseCount_ > 0) { if (!app.anyDialog()) pause(false); break; }
        pushMouse();
        if (board_.phase == Phase::Over) { if (board_.result.cleared && overTicks < 100) overTicks = 100; }
@@ -2158,7 +2511,7 @@ index bc4ad81..6874c66 100644
        else if (humanTurn()) clickBoard();
        break;
      case Input::MouseUp:
-@@ -1357,6 +1519,7 @@ void GameScreen::keyDown(int key, int) {
+@@ -1357,6 +1536,7 @@ void GameScreen::keyDown(int key, int) {
      return;
    }
    if (replayPanel_) {
@@ -2167,7 +2520,7 @@ index bc4ad81..6874c66 100644
        if (key == SDLK_ESCAPE) onButton(kReplayDone);
        else if (key == SDLK_R) onButton(kReplayIR);
 diff --git a/src/ui/game_screen.h b/src/ui/game_screen.h
-index 2b7d09f..dcb3263 100644
+index 2b7d09f..b7e4e74 100644
 --- a/src/ui/game_screen.h
 +++ b/src/ui/game_screen.h
 @@ -168,6 +168,10 @@ class GameScreen : public Screen {
@@ -2181,9 +2534,11 @@ index 2b7d09f..dcb3263 100644
    bool charPaused_ = false, charChosen_ = false, keepRoll_ = false;
    int rolled_ = -1;
    void showCharacterDialog();
-@@ -182,6 +186,11 @@ class GameScreen : public Screen {
+@@ -181,7 +185,13 @@ class GameScreen : public Screen {
+   void beginBarePause();
    bool barePaused_ = false;
    void showStageDialog();
++  void showDuelRules();
    void aiTurn();
 +  void helpTips();
 +  void aiFlippers();
