@@ -2484,7 +2484,7 @@ index c4e4d6a..53ccb14 100644
        doScrollOff();
      } else if (id == 105) {
 diff --git a/src/ui/run.cpp b/src/ui/run.cpp
-index a948135..f725ab9 100644
+index a948135..9196ddf 100644
 --- a/src/ui/run.cpp
 +++ b/src/ui/run.cpp
 @@ -23,6 +23,11 @@
@@ -2509,7 +2509,7 @@ index a948135..f725ab9 100644
      if (L.leftTicks > 0) {
        if (Audio* left = L.window->leftSound()) left->tickMusic();
        if (--L.leftTicks == 0) L.window->dropLeftGame();
-@@ -263,19 +271,68 @@ static void showFrame(Live& L, const Pacer& P) {
+@@ -263,19 +271,105 @@ static void showFrame(Live& L, const Pacer& P) {
    SDL_RenderPresent(L.ren);
  }
  
@@ -2549,6 +2549,42 @@ index a948135..f725ab9 100644
 +  app.settings.fullscreen = on;
 +  if (auto* d = dynamic_cast<OptionsDialog*>(app.getDialog(D_Options))) d->fullscreen->checked = on;
 +}
++
++// Tells the page where the text box on screen is and takes in what a phone's keyboard typed.
++static void followTextBox(App& app) {
++  Panel* on = app.topDialog();
++  if (!on) on = app.screen();
++  EditBox* box = nullptr;
++  if (on)
++    for (auto& w : on->widgets)
++      if (auto* e = dynamic_cast<EditBox*>(w.get()); e && e->visible && e->enabled && (!box || on->focusW == e)) box = e;
++  static bool was = false;
++  if (!box) {
++    if (was) web::noTextBox();
++    was = false;
++    return;
++  }
++  was = true;
++  int ow = 1, oh = 1;
++  const Gfx& g = app.gfx;
++  g.outputSize(ow, oh);
++  std::string text;
++  for (const char c : box->value) {  // the game keeps one byte for each letter
++    const unsigned char u = (unsigned char)c;
++    if (u < 0x80) text += c;
++    else { text += (char)(0xC0 | u >> 6); text += (char)(0x80 | (u & 0x3F)); }
++  }
++  if (!web::textBox((g.offX() + (on->x + box->x) * g.scale()) / (float)ow, (g.offY() + (on->y + box->y) * g.scale()) / (float)oh,
++                    box->w * g.scale() / (float)ow, box->h * g.scale() / (float)oh, text, (int)box->maxChars)) return;
++  if (on->focusW && on->focusW != box) on->focusW->focused = false;
++  on->focusW = box;
++  box->focused = true;
++  box->selectAll = true;  // the new text takes the place of all of the old
++  Input in;
++  if (text.empty()) { in.type = Input::KeyDown; in.key = SDLK_BACKSPACE; }
++  else { in.type = Input::Text; in.text = text; }
++  app.input(in);
++}
 +#endif
 +
  static void paceOnce(Live& L, Pacer& P) {
@@ -2557,6 +2593,7 @@ index a948135..f725ab9 100644
 +  if (!L.app->wantsQuit()) {
 +    keepProgress(*L.app);
 +    followFullscreen(*L.app);
++    followTextBox(*L.app);
 +  }
 +#endif
    pumpEvents(L);
@@ -2578,7 +2615,7 @@ index a948135..f725ab9 100644
  }
  
  static bool redrawWhileResizing(void* userdata, SDL_Event* e) {
-@@ -364,7 +421,12 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+@@ -364,7 +458,12 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
      app.homeHook = [&](Game g) {
        if (o.setHome) o.setHome(g);
      };
@@ -2591,7 +2628,7 @@ index a948135..f725ab9 100644
      customCursor = makeCursor(vfs, "images/cursor_pointer", 0, 0);
      app.showCursorHook = [&](bool custom) { SDL_SetCursor(custom && customCursor ? customCursor : SDL_GetDefaultCursor()); };
      app.showCursorHook(app.settings.customCursors);
-@@ -375,8 +437,10 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+@@ -375,8 +474,10 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
        app.showCursorHook(app.settings.customCursors);
        if (old) SDL_DestroyCursor(old);
      };
@@ -2602,7 +2639,7 @@ index a948135..f725ab9 100644
      bool pictureFillsWindow = false;
      SDL_Surface* picture = window.takePicture(pictureFillsWindow);
      if (o.start.handOver) {
-@@ -398,7 +462,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+@@ -398,7 +499,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
      Pacer P;
      L.pacer = &P;
      L.thread = SDL_GetCurrentThreadID();
@@ -2769,10 +2806,10 @@ index 0000000..09b9fb0
 +}
 diff --git a/src/web/web.cpp b/src/web/web.cpp
 new file mode 100644
-index 0000000..41b3a96
+index 0000000..660ac73
 --- /dev/null
 +++ b/src/web/web.cpp
-@@ -0,0 +1,227 @@
+@@ -0,0 +1,238 @@
 +#include "web/web.h"
 +
 +#include <emscripten.h>
@@ -2969,6 +3006,17 @@ index 0000000..41b3a96
 +void setFullscreen(bool on) { EM_ASM({ Module.ppFullscreen(!!$0); }, on); }
 +bool isFullscreen() { return EM_ASM_INT({ return document.fullscreenElement ? 1 : 0; }) != 0; }
 +void leave() { EM_ASM({ Module.ppLeave(); }); }
++bool textBox(float x, float y, float w, float h, std::string& text, int most) {
++  char* s = (char*)EM_ASM_PTR({
++    const t = Module.ppTextBox ? Module.ppTextBox($0, $1, $2, $3, UTF8ToString($4), $5) : null;
++    return t === null ? 0 : stringToNewUTF8(t);
++  }, x, y, w, h, text.c_str(), most);
++  if (!s) return false;
++  text = s;
++  free(s);
++  return true;
++}
++void noTextBox() { EM_ASM({ if (Module.ppTextBox) Module.ppTextBox(); }); }
 +
 +const char* lobbyAddress() {
 +  static const std::string address = [] {
@@ -3002,10 +3050,10 @@ index 0000000..41b3a96
 +}
 diff --git a/src/web/web.h b/src/web/web.h
 new file mode 100644
-index 0000000..28449d9
+index 0000000..c1854ff
 --- /dev/null
 +++ b/src/web/web.h
-@@ -0,0 +1,68 @@
+@@ -0,0 +1,72 @@
 +#pragma once
 +// Browser support. The browser build has one thread, so background jobs run as fibers: each one runs until it
 +// waits, and gets its next turn between frames.
@@ -3058,6 +3106,10 @@ index 0000000..28449d9
 +void saveSoon();             // the page copies the save files into the browser's storage now
 +void setFullscreen(bool on);
 +bool isFullscreen();
++// Phones only bring up their keyboard for a text box of the page, so the page lays one over the game's own. The place is
++// in parts of the picture's width and height. True when the player typed: `text` is then what the box should hold.
++bool textBox(float x, float y, float w, float h, std::string& text, int most);
++void noTextBox();
 +void leave();                // the player quit: the page saves and goes back to the game list
 +void nextFrame();            // wait for the browser to be ready for another picture
 +const char* lobbyAddress();  // the rooms server of the site the game was opened from

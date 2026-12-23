@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Peggle</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no,interactive-widget=resizes-visual"><title>Peggle</title>
 <style>
 html,body{margin:0;height:100%;background:#0b0618;color:#fff;font:16px/1.45 "Trebuchet MS","Segoe UI",sans-serif;overflow:hidden;overscroll-behavior:none}
 #canvas{position:fixed;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;display:block;outline:0;touch-action:none}
@@ -11,6 +11,7 @@ button.plain{background:#ffffff22;color:#fff}
 input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input:focus-visible+.button,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #note{color:#ffd8d8;white-space:pre-line}#box small{color:#cbbdf0}a{color:#ffdc62}
+#type{position:fixed;margin:0;padding:0;border:0;outline:0;background:none;color:transparent;caret-color:transparent;font-size:16px;text-align:center;-webkit-tap-highlight-color:transparent}#type::selection{background:none}
 #room{position:fixed;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#190d4df2;border:2px solid #ffdc62;border-radius:14px;padding:6px 8px 6px 14px;max-width:94vw;box-shadow:0 6px 24px #0008}
 #room b{user-select:all;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#room button{padding:8px 14px;margin:0;white-space:nowrap}
 #touch{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}
@@ -20,6 +21,7 @@ input:focus-visible+.button,button:focus-visible{outline:3px solid #fff;outline-
 [hidden]{display:none!important}
 </style>
 <canvas id=canvas tabindex=0 aria-label="Peggle game" oncontextmenu="return false"></canvas>
+<input id=type hidden type=text aria-label="Name" autocomplete=off autocorrect=off autocapitalize=words spellcheck=false enterkeyhint=done>
 <div id=touch hidden><button id=fire>FIRE</button></div>
 <div id=room role=status hidden><span>Invite:</span><b id=link></b><button id=copy>Copy</button></div>
 <dialog id=dir aria-labelledby=dirTitle><h2 id=dirTitle></h2><ul id=dirList></ul><button id=dirAdd>Add files</button><button id=dirClose class=plain>Done</button></dialog>
