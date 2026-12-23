@@ -123,14 +123,39 @@ address	state	html_file	html_function	test
 00461a10	yes	engine/texts.js	List.tick	tools/nights/compare_words.mjs
 00461ab0	yes	engine/texts.js	List.draw	tools/nights/compare_words.mjs
 00462950	yes	engine/game.js	Tube.rest	tools/nights/compare_tube.mjs
+00462990	yes	engine/panels.js	Panels.draw	tools/nights/compare_panels.mjs
 004629c0	yes	engine/game.js	countBall	tools/nights/compare_turns.mjs
 00462a20	yes	engine/game.js	Tube.tick	tools/nights/compare_tube.mjs
 00463bc0	yes	engine/game.js	Tube.load	tools/nights/compare_tube.mjs
 00463c10	yes	engine/game.js	Tube.fill	tools/nights/compare_tube.mjs
 00463cc0	yes	engine/game.js	Tube.add	tools/nights/compare_tube.mjs
-00465560	yes	engine/view.js	meters	
+00463e90	yes	engine/panels.js	Panels.scores	tools/nights/compare_panels.mjs
+00463f00	yes	engine/panels.js	Panels.scores	tools/nights/compare_panels.mjs
+00463f10	yes	engine/panels.js	Panels.scores	tools/nights/compare_panels.mjs
+00463f80	yes	engine/panels.js	Panels.scores	tools/nights/compare_panels.mjs
+00463ff0	yes	engine/panels.js	Panels.duel	tools/nights/compare_panels.mjs
+00464130	yes	engine/panels.js	Panels.lights	tools/nights/compare_panels.mjs
+00464280	yes	engine/panels.js	Panels.quick	tools/nights/compare_panels.mjs
+00464610	yes	engine/panels.js	Panels.adventure	tools/nights/compare_panels.mjs
+00464810	yes	engine/panels.js	Panels.challenge	tools/nights/compare_panels.mjs
+00464b60	yes	engine/panels.js	Panels.duel	tools/nights/compare_panels.mjs
+00464e50	yes	engine/panels.js	Panels.feverMeter	tools/nights/compare_panels.mjs
+004652a0	yes	engine/panels.js	Panels.freeBallMeter	tools/nights/compare_panels.mjs
+00465550	yes	engine/panels.js	Panels.draw	tools/nights/compare_panels.mjs
+00465560	yes	engine/panels.js	Panels.draw	tools/nights/compare_panels.mjs
+00465650	yes	engine/panels.js	Panels.draw	tools/nights/compare_panels.mjs
+00465930	yes	engine/panels.js	Panels.ballCount	tools/nights/compare_panels.mjs
+00465d10	yes	engine/panels.js	Panels.shoot	tools/nights/compare_panels.mjs
+00465d40	yes	engine/panels.js	Panels.settle	tools/nights/compare_panels.mjs
+00465d60	yes	engine/panels.js	Panels.won	tools/nights/compare_panels.mjs
+00465d70	yes	engine/panels.js	Panels.count	tools/nights/compare_panels.mjs
+00465d90	yes	engine/play.js	info	
+00465ed0	yes	engine/play.js	info	
+00465f10	yes	engine/panels.js	Panels.meter	tools/nights/compare_panels.mjs
 00466090	yes	engine/game.js	Tube.tick	tools/nights/compare_tube.mjs
 004666d0	yes	engine/game.js	done	
+00466740	yes	engine/panels.js	Panels.multiplied	tools/nights/compare_panels.mjs
+00466750	yes	engine/panels.js	Panels.startFever	tools/nights/compare_panels.mjs
 00466b10	yes	engine/game.js	shuffle	tools/nights/compare_colours.mjs
 00468200	yes	engine/game.js	add	tools/nights/compare_turns.mjs
 00468dd0	yes	engine/texts.js	List.add	tools/nights/compare_words.mjs

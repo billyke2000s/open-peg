@@ -1,7 +1,7 @@
 import fs from 'node:fs';import {createRequire} from 'node:module';import {STYLES,bonuses,wordsDiffer} from './styles.mjs'
 // node tools/nights/compare_rules.mjs OUT_DIR   (rules.json written by record_rules.py)
 // Plays the recorded contacts through engine/game.js and compares the score, balls, streak and style shots after each one.
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','game'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','panels','game'])need('../../engine/'+f+'.js')
 const Board=globalThis.NightsBoard,cases=JSON.parse(fs.readFileSync(process.argv[2]+'/rules.json'))
 // names by the game's own number, and [single, Duel] points from docs/nights-spec/rules.md
 const FIELDS=['shot','sum','hits','stylePoints','balls','streak','orange','other','fever'],T={contacts:0,same:0,words:0,wordsSame:0},odd=[],seen={},bad=[]

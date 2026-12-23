@@ -10,7 +10,7 @@ has been replaced in the Nights engine by the finding beside it. Deluxe and Extr
 | Space Blast, Flower Power, Electrobolt, aim help and limits | `engine/powers.js` | [modes.md](modes.md), [physics.md](physics.md) |
 | Colours, turns, scoring, style shots, bucket, Fever, other powers, Duel | `engine/game.js` | [rules.md](rules.md), [modes.md](modes.md) |
 | CPU and Zen Ball | `engine/cpu.js` | [modes.md](modes.md) |
-| Screen, music | `engine/view.js`, `engine/effects.js`, `engine/texts.js`, `engine/music.js` | [screen.md](screen.md) |
+| Screen, music | `engine/view.js`, `engine/effects.js`, `engine/texts.js`, `engine/panels.js`, `engine/music.js` | [screen.md](screen.md) |
 | Page, input, bonuses, unlocks | `engine/play.js`, `modes.js` | [modes.md](modes.md), [rules.md](rules.md) |
 
 ## Estimates that remain

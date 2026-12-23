@@ -1384,7 +1384,7 @@ address	bytes_to_next	rebuilt	name
 004628f0	48	part	ImageMgr::Put
 00462920	48	part	ImageMgr::Keep
 00462950	64	yes	InterfaceMgr::ShooterX
-00462990	16	no	
+00462990	16	yes	
 004629a0	16	part	ImageMgr::Get
 004629b0	16	no	
 004629c0	96	yes	InterfaceMgr::PickAhead
@@ -1404,36 +1404,36 @@ address	bytes_to_next	rebuilt	name
 00463cc0	224	yes	InterfaceMgr::AddBalls
 00463da0	224	part	InterfaceMgr::UseBall
 00463e80	16	no	
-00463e90	112	no	DrawScoreRight
-00463f00	16	no	
-00463f10	112	no	DrawScoreSmall
-00463f80	112	part	InterfaceMgr::DrawPower
-00463ff0	320	part	InterfaceMgr::ShowBallsLeft
-00464130	336	part	InterfaceMgr::DrawScoreLight
-00464280	912	part	InterfaceMgr::DrawScores
-00464610	512	part	InterfaceMgr::DrawAdventureScores
-00464810	848	part	InterfaceMgr::DrawChallengeScores
-00464b60	752	part	InterfaceMgr::DrawDuelScores
-00464e50	1104	no	InterfaceMgr.DrawFeverMeter
-004652a0	688	part	InterfaceMgr::DrawFreeBallMeter
-00465550	16	no	
+00463e90	112	yes	DrawScoreRight
+00463f00	16	yes	
+00463f10	112	yes	DrawScoreSmall
+00463f80	112	yes	InterfaceMgr::DrawPower
+00463ff0	320	yes	InterfaceMgr::ShowBallsLeft
+00464130	336	yes	InterfaceMgr::DrawScoreLight
+00464280	912	yes	InterfaceMgr::DrawScores
+00464610	512	yes	InterfaceMgr::DrawAdventureScores
+00464810	848	yes	InterfaceMgr::DrawChallengeScores
+00464b60	752	yes	InterfaceMgr::DrawDuelScores
+00464e50	1104	yes	InterfaceMgr.DrawFeverMeter
+004652a0	688	yes	InterfaceMgr::DrawFreeBallMeter
+00465550	16	yes	
 00465560	176	yes	InterfaceMgr.DrawBallTube
 00465610	64	part	InterfaceMgr::DrawBase
-00465650	736	no	InterfaceMgr.Draw
-00465930	992	part	InterfaceMgr::DrawBallCount
-00465d10	48	part	InterfaceMgr::BallCount
-00465d40	32	part	InterfaceMgr::ResetTube
-00465d60	16	no	
-00465d70	32	part	InterfaceMgr::KeepTube
-00465d90	320	part	InterfaceMgr::LoadTopScore
-00465ed0	64	part	InterfaceMgr::SetLevel
-00465f10	384	part	InterfaceMgr::UpdateFreeBallMeter
+00465650	736	yes	InterfaceMgr.Draw
+00465930	992	yes	InterfaceMgr::DrawBallCount
+00465d10	48	yes	InterfaceMgr::BallCount
+00465d40	32	yes	InterfaceMgr::ResetTube
+00465d60	16	yes	
+00465d70	32	yes	InterfaceMgr::KeepTube
+00465d90	320	yes	InterfaceMgr::LoadTopScore
+00465ed0	64	yes	InterfaceMgr::SetLevel
+00465f10	384	yes	InterfaceMgr::UpdateFreeBallMeter
 00466090	1264	yes	InterfaceMgr::UpdateTube
 00466580	80	part	InterfaceMgr::FinishCount
 004665d0	256	part	InterfaceMgr::CountScores
 004666d0	64	yes	InterfaceMgr::ScoreShown
 00466710	48	part	InterfaceMgr::SetScore
-00466740	16	no	
+00466740	16	yes	
 00466750	160	browser	LevelStats::Clear
 004667f0	800	part	InterfaceMgr::Update
 00466b10	160	yes	ShufflePegs

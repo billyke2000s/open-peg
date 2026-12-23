@@ -30,7 +30,8 @@ ART = {
             "spookyghost pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble "
             "blueribbon acedribbon masterbadge hat bubbles ball_",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
-                 "fbfreeball backshadow",
+                 "fbfreeball backshadow rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover fblightup "
+                 "fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
     "mainmenu": "mainmenu mmleft mmright mmtop mmbottom firelight flame1 flame2 flame3 flame4 steam window bicycle "
                 "adventure solo duel challenge trophy_cup_menu_gold trophy_crown_menu_gold trophy_zen_menu_gold "
@@ -38,7 +39,7 @@ ART = {
     "levelselect": "levelscreen levelscreenleft levelscreenright levelselector littlemaster backbutton nextbutton "
                    "mainmenubutton randombutton locked randomlevels tinyribbon tinyaced mastar",
     "trophy": "top topleft topright left right center bottom bottomleft bottomright bottompoint",
-    "dialog": "brownbutton1",
+    "dialog": "brownbutton1 replaybutton",
     "ip": "ballotron fevermeter lwindow rwindow shooterorb shooter",
 }
 # (columns, rows) of sheets whose mask is stored once ("alphagrid" in properties/resources.xml)
@@ -48,7 +49,10 @@ GRID = {"b": (1, 11), "blc": (11, 1), "brc": (11, 1), "l1": (11, 1), "l2": (11, 
 
 
 # pictures that share one mask ("alphaimage" in properties/resources.xml)
-MASK = {"coinheads": "coin_", "cointails": "coin_", "ball_": "ball_"}
+MASK = {"coinheads": "coin_", "cointails": "coin_", "ball_": "ball_", "buttoncover": "button_", "rightprogressbar": "rightprogressbaralpha",
+        "rpbtop": "rpbtopalpha", "replaybutton": "roundbutton_"}
+# (columns, rows) of other sheets whose mask is stored once
+REPEAT = {"rightprogressbar": (3, 1), "rpbtop": (3, 1), "replaybutton": (1, 2)}
 
 
 def find(d, name, suffix=""):
@@ -75,6 +79,7 @@ def picture(d, name, grid=(1, 1)):
         raise SystemExit(f"main.pak has no image {name}")
     if image is None:                      # mask only: a white shape, or a black shadow
         image = Image.new("RGB", mask.size, "black" if name.endswith("shadow") else "white")
+    grid = REPEAT.get(file, grid)
     image = image.convert("RGBA")
     if mask is not None:
         mask = level(mask)
