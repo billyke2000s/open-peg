@@ -24,7 +24,11 @@ class Brush{
  constructor(view){this.v=view}
  // the picture in the wanted colour. Light that is added can be dimmed instead, which keeps the number of tinted copies small
  ink(im,[r,g,b,a],add){
-  if(im.pic)return [im.pic,a/255]
+  if(im.pic){ // made here; coloured copies are kept with it
+   if(r>250&&g>250&&b>250)return [im.pic,a/255]
+   const key=[r,g,b].join();let t=im.inks?.[key];if(!t){t=document.createElement('canvas');t.width=im.pic.width;t.height=im.pic.height;const c=t.getContext('2d');c.drawImage(im.pic,0,0);c.globalCompositeOperation='multiply';c.fillStyle='rgb('+key+')';c.fillRect(0,0,t.width,t.height);c.globalCompositeOperation='destination-in';c.drawImage(im.pic,0,0);(im.inks??={})[key]=t}
+   return [t,a/255]
+  }
   const v=this.v,name=file(im);let k=a/255;if(im.startsWith('INT_BALLOMASK'))return [v.corner(name),k];if(im==='CANNON')return [v.gun(v.theme),k];if(im==='BACKGROUND')return [v.background,k]
   if(add){const m=Math.max(r,g,b)/255;if(!m)return [null,0];k*=m;[r,g,b]=[r,g,b].map(q=>Math.round(q/m/8.5)*8.5|0)}
   return [r>250&&g>250&&b>250?v.art(name):v.tint(name,'rgb('+[r,g,b]+')'),k]
@@ -61,12 +65,27 @@ class Brush{
  }
  // a picture of its own, drawn once: words that grow, shrink or swing
  picture(w,h,go){const v=this.v,k=2,pic=document.createElement('canvas'),keep=v.c;pic.width=w*k;pic.height=h*k;v.c=pic.getContext('2d');v.c.scale(k,k);go(new scope.NightsEffects.Pen(this,v.pen.sizes));v.c=keep;return {w,h,pic,k}}
+ // a brick's picture: its texture drawn on a strip of triangles. Each reaches a little over its neighbours to hide the joints
+ brick(b,row,m){
+  const im=this.v.art(row===8?'brickglow':'brick');if(!im.naturalWidth)return null
+  const k=3,pic=document.createElement('canvas'),c=pic.getContext('2d'),W=im.naturalWidth,H=row===8?im.naturalHeight:im.naturalHeight/8,at=row===8?0:row*H,s=m.strip,n=s.length
+  pic.width=m.w*k;pic.height=m.h*k;c.scale(k,k);if(row===8)c.fillRect(0,0,m.w,m.h)   // black adds no light
+  c.beginPath();for(let i=0;i<n;i+=2)c.lineTo(s[i][0],s[i][1]);for(let i=n-1;i>0;i-=2)c.lineTo(s[i][0],s[i][1]);c.closePath();c.clip()
+  for(let i=0;i<n-2;i++){
+   const [A,B,C]=[s[i],s[i+1],s[i+2]],[u0,v0,u1,v1,u2,v2]=[A,B,C].flatMap(q=>[q[2]*W,at+q[3]*H]),d=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(Math.abs(d)<1e-6)continue
+   const mx=(A[0]+B[0]+C[0])/3,my=(A[1]+B[1]+C[1])/3,f=i=>{const p=(B[i]-A[i])*(v2-v0)-(C[i]-A[i])*(v1-v0),q=(C[i]-A[i])*(u1-u0)-(B[i]-A[i])*(u2-u0);return [p/d,q/d,A[i]-(p*u0+q*v0)/d]},x=f(0),y=f(1)
+   c.save();c.beginPath();for(const [px,py] of [A,B,C]){const l=Math.hypot(px-mx,py-my)||1;c.lineTo(px+(px-mx)/l*.8,py+(py-my)/l*.8)}c.closePath();c.clip()
+   c.transform(x[0],y[0],x[1],y[1],x[2],y[2]);c.drawImage(im,0,at,W,H,0,at,W,H);c.restore()
+  }
+  return {pic,k}
+ }
+ quarter(im){return im}
  text(s,x,y,[r,g,b,a]){const v=this.v,c=v.c;c.save();c.globalAlpha*=a/255;v.write(this.font(v.pen.font),s,x,y,{colour:'#'+[r,g,b].map(q=>q.toString(16).padStart(2,'0')).join(''),letters:v.pen.letters});c.restore()}
 }
 class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.effects=[];this.steps=[]
-  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
+  for(const n of 'ballpeg brick brickglow ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
   for(const n of 'rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover replaybutton fblightup fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3 lightningstrip boltolite yinyangeye ip-orbglow ip-seams'.split(' '))this.art(n)
   for(const n of 'dialogbox connector segment button3 blueframe masterstage masterstageprogbar stageprogress tip playbutton1 playwidget1'.split(' '))this.art('dlg-'+n);for(let i=1;i<12;i++)this.art('chr-character-new'+i)
   ;(window.nightsFaces||[]).forEach((f,i)=>{for(const n of ['face','lids','eye'])this.art(n+i)})
@@ -259,30 +278,8 @@ class View{
   if(!l)return this.say(text,x,y,{label:12,turns:12,small:14,score:18,balls:32,big:27}[font]||19,{colour:o.colour,align:o.align})
   this.c.drawImage(l.pic,x+l.left-(o.align==='center'?l.wide/2:o.align==='right'?l.wide:0),o.from==='top'?y:o.from==='middle'?y-l.high/2:y+l.top)
  }
- // inner points run one way and outer points the other; a flat inner side has only two, so spread them out
- strip(b){
-  if(b.strip)return b.strip
-  const p=b.pts.slice(0,-1),few=[1,2,5].includes(b.data.type)?2:(b.data.subdiv??2)+2,inner=p.slice(0,few).reverse(),outer=p.slice(few),n=Math.max(inner.length,outer.length)
-  const spread=l=>l.length===n?l:Array.from({length:n},(_,i)=>{const t=i/(n-1)*(l.length-1),j=Math.min(l.length-2,Math.floor(t)),f=t-j;return [l[j][0]+(l[j+1][0]-l[j][0])*f,l[j][1]+(l[j+1][1]-l[j][1])*f]})
-  return b.strip=[spread(inner),spread(outer)]
- }
- brick(b,row){ // drawn once for each colour, then reused
-  const im=this.art('brick');if(!im.naturalWidth)return
-  const R=Math.ceil(Math.max(...b.pts.map(p=>Math.hypot(p[0],p[1]))))+2,q=3
-  let pic=(b.pics??={})[row]
-  if(!pic){
-   pic=b.pics[row]=document.createElement('canvas');pic.width=pic.height=2*R*q
-   const c=pic.getContext('2d'),[inner,outer]=this.strip(b),n=inner.length,w=32/(n-1);c.scale(q,q);c.translate(R,R)
-   const area=(...p)=>{c.beginPath();for(const [x,y] of p)c.lineTo(x,y);c.closePath();c.clip()},on=(p,r)=>[r[0]+(r[0]-p[0])*.06,r[1]+(r[1]-p[1])*.06]
-   for(let i=0;i<n-1;i++){
-    const u=i*w,A=outer[i],B=outer[i+1],C=inner[i+1],D=inner[i],more=i<n-2,e=more?w*.06:0,B2=more?on(A,B):B,C2=more?on(D,C):C // reach a little into the next piece to hide the joint
-    c.save();area(A,B2,C2,D)
-    c.save();c.transform((C[0]-D[0])/w,(C[1]-D[1])/w,(C[0]-B[0])/20,(C[1]-B[1])/20,B[0]-(C[0]-D[0]),B[1]-(C[1]-D[1]));c.drawImage(im,u,row*20,w+e,20,0,0,w+e,20);c.restore()
-    area(A,B2,D);c.transform((B[0]-A[0])/w,(B[1]-A[1])/w,(D[0]-A[0])/20,(D[1]-A[1])/20,A[0],A[1]);c.drawImage(im,u,row*20,w+e,20,0,0,w+e,20);c.restore()
-   }
-  }
-  this.c.drawImage(pic,-R,-R,2*R,2*R)
- }
+ // what engine/bricks.js needs to know of a brick
+ look(b,angle){const o=b.data;return Object.assign(b.seen??={pts:b.pts,type:o.type||0,subdiv:o.subdiv,texflip:o.texflip,pictures:{}},{moves:!!b.canmove,angle})}
  body(s,i){
   const v=s.show[i];if(!v)return
   const b=this.bodies[i],c=this.c,o=b.data,x=s.at[3*i],y=s.at[3*i+1],a=s.at[3*i+2]
@@ -293,9 +290,7 @@ class View{
    if(b.peg&&v>4){c.globalCompositeOperation='lighter';c.globalAlpha=.5;if(im.naturalWidth)c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)}
   }else if(b.peg){
    if(b.kind!=='brick'){c.restore();return scope.NightsPieces.peg(this.pen.reset(),this.state(s,i),x,y,!!b.mover)}
-   this.brick(b,v-1);const p=s.lights[i]&&this.state(s,i),k=p?scope.NightsPieces.light(p):null
-   if(k!==null){c.globalCompositeOperation='lighter';c.globalAlpha=k/255;this.brick(b,p.step===10&&p.flash&&v<5?v+3:v-1)}
-   if(p?.sparks){c.restore();return p.sparks.draw(this.pen.reset(),Math.trunc(x),Math.trunc(y))}
+   c.restore();return scope.NightsBricks.brick(this.pen.reset(),this.look(b,a),this.state(s,i),x,y)
   }
   else{c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.fillStyle='#'+(o.solidcolor>>>0&0xffffff).toString(16).padStart(6,'0');c.fill()}
   c.restore()
@@ -304,20 +299,12 @@ class View{
  state(s,i){const row=s.show[i]-1;return {colour:row%4+1,hit:row>3,flash:0,step:0,glow:0,...s.lights[i]}}
  // shadows lie 3 left and 3 down; hit pegs other than blue glow (0049e5d0)
  under(s){
-  const c=this.c,Q=scope.NightsPieces
+  const Q=scope.NightsPieces
   for(const i of this.order[1]){
    const v=s.show[i],b=this.bodies[i];if(!v||!b.peg||b.data.image)continue
    const x=s.at[3*i],y=s.at[3*i+1]
    if(b.kind!=='brick'){const g=this.pen.reset();if(b.data.drawshadow)Q.pegShadow(g,x,y,!!b.mover);Q.pegGlow(g,this.state(s,i),x,y,b.canmove);continue}
-   if(b.data.drawshadow){
-    {c.save();c.globalAlpha=.565;c.translate(x-3,y+3);c.rotate(-s.at[3*i+2]);c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.fillStyle='#000';c.fill();c.restore()}
-   }
-   if(v>5){
-    c.save();c.globalCompositeOperation='lighter'
-    {c.translate(x,y);c.rotate(-s.at[3*i+2]);c.beginPath();for(const [u,w] of b.pts)c.lineTo(u,w);c.closePath();c.strokeStyle=c.fillStyle=['','#ff8800','#ff00ff','#00ff00'][v-5];c.lineJoin='round';for(const w of [14,9,5]){c.globalAlpha=.16;c.lineWidth=w;c.stroke()}}
-    c.restore()
-   }
-   c.globalAlpha=1
+   const g=this.pen.reset(),Q2=scope.NightsBricks,l=this.look(b,s.at[3*i+2]),p=this.state(s,i);if(b.data.drawshadow){Q2.shadow(g,l,p,x,y);Q2.glow(g,l,p,x,y)}
   }
  }
  ball(b,t){const [x,y]=b.at||[b.x,b.y];scope.NightsPieces.ball(this.pen.reset(),{vx:0,...b,x,y},b.x,b.y,t)}

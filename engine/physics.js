@@ -60,13 +60,15 @@ function brick(b){
  const move=(p,q,t)=>{const d=at(q,t);return [p[0]+d[0],p[1]+d[1]]}
  let inner,outer
  if(b.type===5){
-  const c=at(r,mid),h=b.radius/2,s=[Math.sin(mid)*h,Math.cos(mid)*h]
+  const c=at(r,mid),h=r/2,s=[Math.sin(mid)*h,Math.cos(mid)*h]
   const p=[c[0]+s[0],c[1]+s[1]],q=[c[0]-s[0],c[1]-s[1]]
-  inner=[q,p];outer=[move(p,b.thickness,a+(b.leftangle||0)*RAD),move(q,b.thickness,z+(b.rightangle||0)*RAD)]
+  inner=[q,p];outer=[move(p,b.thickness,mid+(b.leftangle||0)*RAD),move(q,b.thickness,mid+(b.rightangle||0)*RAD)]
  }else{
   inner=b.type===1?[at(r,z),at(r,a)]:b.type===2?[move(at(R,z),-b.thickness,mid),move(at(R,a),-b.thickness,mid)]:arc(r,z,a)
   outer=b.type===3?[at(R,a),at(R,z)]:b.type===4?[move(at(r,a),b.thickness,mid),move(at(r,z),b.thickness,mid)]:arc(R,a,z)
  }
+ // a straight side that is upright or level but for a hundredth is made exactly so (00495810)
+ for(const l of [inner,outer])if(l.length===2&&(b.type===5||(l===inner?b.type<3:b.type>2))){const [p,q]=l===inner?[l[1],l[0]]:l;if(Math.abs(p[0]-q[0])<.01)q[0]=p[0];else if(Math.abs(p[1]-q[1])<.01)q[1]=p[1]}
  const half=l=>{const i=l[Math.floor(l.length/2)],j=l[Math.floor((l.length-1)/2)];return [(i[0]+j[0])/2,(i[1]+j[1])/2]}
  const u=half(inner),v=half(outer),c=[(u[0]+v[0])/2+(b.unk160||0),(u[1]+v[1])/2+(b.unk164||0)]
  return [...inner,...outer,inner[0]].map(([x,y])=>[x-c[0],y-c[1]])

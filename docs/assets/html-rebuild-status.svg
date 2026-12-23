@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights: how much of the original game code is rebuilt in the HTML version</title>
-<desc id="desc">23.7% of the needed code by size is rebuilt, 35.7% is partly rebuilt and 40.5% is not. Each tile is one function and its area follows its code size.</desc>
+<desc id="desc">24.3% of the needed code by size is rebuilt, 35.1% is partly rebuilt and 40.5% is not. Each tile is one function and its area follows its code size.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="960" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REBUILT IN HTML</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">each tile is one function of the original game · tile area follows code size · hover for its name</text>
-<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">23.7%</text>
+<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">24.3%</text>
 <text x="1206" y="84" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">fully rebuilt</text>
-<rect x="44.00" y="100" width="275.59" height="30" fill="#43bd84"><title>475 functions rebuilt</title></rect>
-<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">23.7% rebuilt</text>
-<rect x="319.59" y="100" width="415.41" height="30" fill="#a6d98f"><title>667 functions partly rebuilt</title></rect>
-<text x="328.59" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">35.7% partly rebuilt</text>
+<rect x="44.00" y="100" width="282.78" height="30" fill="#43bd84"><title>481 functions rebuilt</title></rect>
+<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">24.3% rebuilt</text>
+<rect x="326.78" y="100" width="408.22" height="30" fill="#a6d98f"><title>661 functions partly rebuilt</title></rect>
+<text x="335.78" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">35.1% partly rebuilt</text>
 <rect x="735.01" y="100" width="470.99" height="30" fill="#ffc45c"><title>1,044 functions not rebuilt</title></rect>
 <text x="744.01" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.5% not rebuilt</text>
 <rect x="44.0" y="146.0" width="366.5" height="297.1" fill="#171124"/>
@@ -1440,7 +1440,7 @@
 <rect x="945.5" y="298.9" width="3.4" height="2.5" fill="#a6d98f"><title>0042dcb0 ThunderballApp::LevelNumber: partly rebuilt</title></rect>
 <rect x="800.6" y="303.0" width="149.9" height="76.5" fill="#171124"/>
 <text x="804.6" y="313.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">Brick</text>
-<rect x="801.6" y="317.0" width="46.8" height="60.9" fill="#a6d98f"><title>00495810 Brick::Build: partly rebuilt</title></rect>
+<rect x="801.6" y="317.0" width="46.8" height="60.9" fill="#43bd84"><title>00495810 Brick::Build: rebuilt</title></rect>
 <rect x="849.0" y="317.0" width="35.7" height="60.9" fill="#a6d98f"><title>00494a00 Brick::Cache: partly rebuilt</title></rect>
 <rect x="885.4" y="317.0" width="16.7" height="31.6" fill="#a6d98f"><title>00496ad0 Brick::DrawGrips: partly rebuilt</title></rect>
 <rect x="902.7" y="317.0" width="15.6" height="31.6" fill="#a6d98f"><title>004973b0 Brick::EditValue: partly rebuilt</title></rect>
@@ -1448,19 +1448,19 @@
 <rect x="902.8" y="349.2" width="15.5" height="28.7" fill="#a6d98f"><title>004967d0 Brick::BendTo: partly rebuilt</title></rect>
 <rect x="918.9" y="317.0" width="11.1" height="21.6" fill="#a6d98f"><title>00497080 Brick::PickEnd: partly rebuilt</title></rect>
 <rect x="930.6" y="317.0" width="10.0" height="21.6" fill="#a6d98f"><title>00496f50 Brick::SnapTo: partly rebuilt</title></rect>
-<rect x="941.2" y="317.0" width="7.8" height="21.6" fill="#a6d98f"><title>00497650 Brick::DrawColour: partly rebuilt</title></rect>
+<rect x="941.2" y="317.0" width="7.8" height="21.6" fill="#43bd84"><title>00497650 Brick::DrawColour: rebuilt</title></rect>
 <rect x="918.9" y="339.2" width="15.3" height="10.3" fill="#a6d98f"><title>00496e30 Brick::Joined: partly rebuilt</title></rect>
-<rect x="934.8" y="339.2" width="14.2" height="10.3" fill="#a6d98f"><title>00497740 Brick::DrawShadow: partly rebuilt</title></rect>
+<rect x="934.8" y="339.2" width="14.2" height="10.3" fill="#43bd84"><title>00497740 Brick::DrawShadow: rebuilt</title></rect>
 <rect x="918.9" y="350.2" width="8.8" height="13.9" fill="#a6d98f"><title>00496720 Brick::Corners: partly rebuilt</title></rect>
 <rect x="928.3" y="350.2" width="8.8" height="13.9" fill="#a6d98f"><title>004971d0 Brick::DragMid: partly rebuilt</title></rect>
 <rect x="918.9" y="364.6" width="9.3" height="13.2" fill="#a6d98f"><title>00497280 Brick::MouseDown: partly rebuilt</title></rect>
 <rect x="928.7" y="364.6" width="8.4" height="13.2" fill="#a6d98f"><title>00496a30 Brick::DropCorner: partly rebuilt</title></rect>
 <rect x="937.7" y="350.2" width="11.2" height="7.8" fill="#a6d98f"><title>00497330 Brick::Flip: partly rebuilt</title></rect>
 <rect x="937.7" y="358.6" width="11.2" height="4.6" fill="#a6d98f"><title>004966d0 Brick::Changed: partly rebuilt</title></rect>
-<rect x="937.7" y="363.8" width="11.2" height="3.6" fill="#a6d98f"><title>00495540 Brick::GetPicture: partly rebuilt</title></rect>
+<rect x="937.7" y="363.8" width="11.2" height="3.6" fill="#43bd84"><title>00495540 Brick::GetPicture: rebuilt</title></rect>
 <rect x="937.7" y="368.0" width="8.9" height="4.6" fill="#a6d98f"><title>00496f10 Brick::Join: partly rebuilt</title></rect>
-<rect x="937.7" y="373.2" width="8.9" height="4.6" fill="#a6d98f"><title>00497810 Brick::DrawTop: partly rebuilt</title></rect>
-<rect x="947.2" y="368.0" width="1.8" height="9.9" fill="#a6d98f"><title>004949e0 Brick::Texture: partly rebuilt</title></rect>
+<rect x="937.7" y="373.2" width="8.9" height="4.6" fill="#43bd84"><title>00497810 Brick::DrawTop: rebuilt</title></rect>
+<rect x="947.2" y="368.0" width="1.8" height="9.9" fill="#43bd84"><title>004949e0 Brick::Texture: rebuilt</title></rect>
 <rect x="800.6" y="379.5" width="149.9" height="75.8" fill="#171124"/>
 <text x="804.6" y="389.5" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">CharacterMgr</text>
 <rect x="801.6" y="393.5" width="51.3" height="60.2" fill="#a6d98f"><title>00450ea0 CharacterMgr::ReadLine: partly rebuilt</title></rect>
@@ -2334,9 +2334,9 @@
 <rect x="1202.5" y="734.1" width="1.9" height="4.3" fill="#ffc45c"><title>00403180 Widget::UpdateF: not rebuilt</title></rect>
 <text x="44" y="774" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHAT THE COLOURS MEAN</text>
 <rect x="44" y="786" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">475 rebuilt: the HTML does the whole job of the function</text>
+<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">481 rebuilt: the HTML does the whole job of the function</text>
 <rect x="44" y="810" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">667 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
+<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">661 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
 <rect x="44" y="834" width="14" height="14" rx="2" fill="#ffc45c"/>
 <text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,044 not rebuilt: not done, or not judged one by one yet</text>
 <text x="44" y="878" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,186 functions, 705,984 bytes counted. Left out: 928 for memory, Windows and lists,</text>

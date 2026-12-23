@@ -1,7 +1,7 @@
 // Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
 // It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
 const test=require('node:test'),assert=require('node:assert/strict')
-for(const f of ['physics','powers','texts','effects','pieces','panels','game','cpu'])require('../engine/'+f+'.js')
+for(const f of ['physics','powers','texts','effects','pieces','bricks','panels','game','cpu'])require('../engine/'+f+'.js')
 const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
 
 // ---- made-up boards ------------------------------------------------------

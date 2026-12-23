@@ -52,6 +52,7 @@ is never started and no Windows API runs.
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
 | Balls and round pegs with made-up values: shadow, light, blinking, hat, fireball, sparks (`record_pieces.py`, `compare_pieces.mjs`) | 2,400 of 2,400 drawings with 8,516 of 8,516 drawing calls; 72,000 of 72,000 ticks of their counters and sparks |
 | The end-of-level window with made-up results, in all four modes: texts, size, buttons, sliding, counting, drawing (`record_endlevel.py`, `compare_endlevel.mjs`) | 1,599 of 1,599 drawings of the window and 3,145 of 3,145 of its buttons, with 188,273 of 188,273 drawing calls; 267,103 of 267,103 ticks of the count, 11 values each; 13,864 of 13,864 places while it slides in and out; 400 of 400 texts. Not compared: which window a mode picks, the choice of tip, what the buttons lead to, and the Duel counting sound |
+| Peg bricks from every level, and the same with other shapes: outline, texture strip, shadow, glow, light (`record_bricks.py`, `compare_bricks.mjs`) | 1,344 of 1,344 outlines; 12,096 of 12,096 texture strips and picture sizes, corners within 0.0003; 2,688 of 2,688 drawings with 2,715 of 2,715 drawing calls. The dots inside a picture are not compared |
 | Which pegs glow while an Electrobolt is aimed, and how brightly, 366 runs on 61 boards | 366 of 366, within 0.0001 |
 | Balls at the two bouncier settings, 224 flights on 14 boards (`NIGHTS_BOUNCY`, `record_shots.py`, `compare_engine.mjs`) | 157,881 of 157,885 ticks within 0.01 units. The largest miss was 0.135 units |
 | Scoring, balls, streak and 21 style shots: 500 made-up games, alone and in Duel (`compare_rules.mjs`) | 22,408 of 22,408 contacts give the same shot score, sum, hits, style points, balls, streak and pegs left |
@@ -69,7 +70,7 @@ The mover, brick and ball rows use the reference model in `physics-model.mjs`. `
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
 **Not compared with native code:** the few lines that decide when to look for the last peg (read only), the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
-Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects, words, panels, Master, balls, round pegs and end-of-level window above. They follow the spec. `npm run nights` checks some of them against it.
+Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects, words, panels, Master, balls, pegs, bricks and end-of-level window above. They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no
