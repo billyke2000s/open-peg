@@ -21,6 +21,7 @@ In the game: **Online → Create Room → Open Room**. The page shows a link mad
 - Sound is played through the browser's audio clock, and tunes are unpacked once when the game starts.
 - Not possible in a browser: native (non-Lua) mods, mods that use the network, converting PS3 artwork, Discord and Steam features, and finding games on the local network without a room code.
 - The level in progress is saved every two seconds, because a closed tab gives no warning. Full screen switches as soon as it is ticked. Vertical Sync and the PS3 pack are not shown.
+- On a touch screen, a real text field lies over the game's own text boxes (player name, room code, replay name), because a phone only opens its keyboard for one.
 - Saves, mods and replays are kept by the browser for that site address. Clearing the site's data deletes them. Mods and replays can be downloaded from their **Open Folder** window.
 
 ## What was checked
