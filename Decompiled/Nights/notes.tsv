@@ -197,7 +197,7 @@ address	name	what_it_does	how
 0040d870	Board::ReplayDone	Resets the replay panel	read
 0040d890	Board::AllWithin100	Slow-motion test for Space Blast: every peg still needed is within 100 units of the green peg	read
 0040da80	Board::FewBalls	Fewer than 3 balls left, or none for each player in a Duel	read
-0040dac0	Board::LastPegAhead	Looks ahead for the slow motion: moves a copy of the ball 4 steps and says whether it comes within 32 of the last orange peg, or of an unlit green peg that would finish it with SpaceBlast or Flower Power	read
+0040dac0	Board::LastPegAhead	Looks ahead for the slow motion: moves a copy of the ball 4 steps and says whether it would touch, if it were 10 bigger, the last orange peg, or of an unlit green peg that would finish it with SpaceBlast or Flower Power	read
 0040de20	Board::StepObjects	One step of every object, the gun, the collisions and the balls. A ball is taken off once it is 10 past an edge. Starts the slow motion when the last orange peg is ahead: orange left within what SpaceBlast (peg count allows) or Flower Power (3) could finish, and fewer than 4 balls	read
 0040e120	Board::NewBall	Makes a ball, puts it in the cannon and gives it the Magic Hat if that is active	read
 0040e1e0	Board::Update	One 10 ms step: CPU, input, rules (4771a0), then cannon, panel, texts, music and effects unless slow motion skips it	read
@@ -1508,8 +1508,8 @@ address	name	what_it_does	how
 0046f1a0	LogicMgr::StopSlide	Stops the slide sound	read
 0046f1d0	LogicMgr.StartFever	Starts Extreme Fever: stops the slow motion sound, counts it for a Duel, shows the words, holds the slow speed at 500, plays the Fever song, raises the prize holes and moves the bucket and its cover away	read
 0046f440	LogicMgr::ShowSuperDuper	Shows a side picture when no pegs crowd it	read
-0046f5a0	LogicMgr::ShotStyle	Style points of the shot	read
-0046f5f0	LogicMgr::StyleShot	Counts a style shot, adds its points and shows its text; repeats in one spot within 20 ticks move 50 lower each time	read
+0046f5a0	LogicMgr::ShotStyle	How many style shots a challenge still asks for, over all 24 kinds	read
+0046f5f0	LogicMgr::StyleShot	Counts a style shot, adds its points and shows its text; repeats in one spot within 20 ticks move 50 up and 50 towards the middle each time	read
 0046fda0	LogicMgr::GunStyle	Style shot text at the gun	read
 0046fde0	LogicMgr::CheckLongShots	Long Shot, Super Long Shot, Double Long Shot and Off the Wall, from the list of hits this shot	read
 004701b0	LogicMgr.HitPeg	A ball touching a peg: bounce count, the long shot check past 60, 12 bounces and 16 or 20 for Jimmy, style shots, score of 10, 100 or 500 times the multiplier (at most 100 for purple in Fever), new multiplier and song part, the number floating up, the peg sound by how many are lit, and the last orange peg starting Fever. A cleared board makes every prize hole 100,000	read
@@ -2256,7 +2256,7 @@ address	name	what_it_does	how
 00492f90	Ball::HitWall	A ball bouncing off a straight edge: keeps 0.82 unless the wall says otherwise, rolls along it below speed 0.00109375 (5 times that on a near upright wall), adds the wall's own movement, and holds to the wall's top speed	read
 00493390	Ball::Move	Moves the ball for one step: finds the first line, shape or ball in the way, bounces, and uses the rest of the step, up to 20 times. A flaming ball goes through pegs	read
 00493700	Ball::WillHit	Whether the ball meets one object within the next tick	read
-004937d0	Ball::StepBack	Returns to the place of the last tick	read
+004937d0	Ball::StepBack	Moves the ball on by its speed. The name is wrong: it does not go back	read
 004937f0	Ball::CanTouch	Whether two things can touch: solid, not already popped, a held ball only meets another ball, and the hat only meets unlit pegs after 10 ticks	read
 00493850	Ball::UpdateSpooky	Turns spooky after a wait	read
 00493870	Ball::UpdateSparks	Electrobolt sparks round a loaded ball	read

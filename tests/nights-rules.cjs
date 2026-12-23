@@ -141,3 +141,23 @@ test('the panel counts up to the score after the words have flown there',()=>{
  const b=make();b.fire(-1.5);b.hit(b.balllist[0],b.world.pegs.find(p=>p.peg.colour===2),true);b.balllist=[]
  run(b,()=>b.score[0]>0);assert.equal(b.panel[0],0);assert.equal(run(b,()=>b.panel[0]===b.score[0]),109+b.score[0]/10)
 })
+test('slow motion moves the board on one frame in ten, holds for 100 frames and ends 45 frames later',()=>{
+ const b=make();b.slowDown();b.slow.hold=100;let frames=0,moved=0
+ while(b.slow){frames++;moved+=b.clock()}
+ assert.equal(frames,145);assert.ok(moved>10&&moved<60,String(moved))
+})
+test('a click in slow motion ends it, and no more comes this turn',()=>{
+ const b=make();b.fire(-1.5);b.slowDown();b.slow.hold=100;b.click();let frames=0
+ while(b.slow){b.clock();frames++}
+ assert.equal(frames,46);assert.equal(b.slowable,false)
+})
+test('the peg note changes at 25,000 and 75,000 points',()=>{
+ for(const [points,name] of [[0,'peghit'],[25000,'peghit_plus4b'],[75000,'peghit_plus_mega9']]){
+  const b=make();b.fire(-1.5);b.shotTotal=points;b.events=[];b.hit(b.balllist[0],b.world.pegs.find(p=>p.peg.colour===1))
+  assert.ok(b.events.some(e=>e.type==='sound'&&e.name===name),name)
+ }
+})
+test('a peg hit after another ball fell in a Fever hole keeps the points of the hole',()=>{
+ const b=make();b.fire(-1.5);const [p,q]=b.world.pegs.filter(p=>p.peg.colour===1),ball=b.balllist[0]
+ b.hit(ball,p);const one=b.shotTotal;b.shotTotal+=100000;b.hit(ball,q);assert.equal(b.shotTotal,100000+4*one)
+})

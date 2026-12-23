@@ -74,6 +74,9 @@ class Tube{
 }
 // ticks until the next peg vanishes, by how many are left; and the steps a score counts up in
 const popGap=n=>Math.max(1,Math.min(5,8-Math.floor(n/10))),countStep=d=>d>100000?5000:d>10000?1000:d>1000?200:d>100?100:10
+// a peg note is a semitone higher for each peg of the shot
+const note=n=>Math.pow(2,(n-12)/12)
+const lost=b=>b.y-b.radius>570||b.x-b.radius>660||b.x+b.radius<-10||b.y+b.radius<-10
 class Board{
  constructor(o){
   this.o=Object.assign({orange:25,greens:true,purple:true,balls:10,duel:false,cpu:[false,false],skill:[0,0],masters:['Guide','Guide'],powerups:{},pool:[],bonuses:{},gravity:1,speed:1},o)
@@ -169,7 +172,7 @@ class Board{
   this.shotStart=this.left
   this.shape();this.emit('turn',{player:this.player})
   if(first||this.duel)this.tube.fill(this.balls[this.player])
-  this.tube.load();this.loading=1   // the cannon is empty until the top ball has gone up the pipe
+  this.slowable=true;this.tube.load();this.loading=1   // the cannon is empty until the top ball has gone up the pipe
   const n=this.balls[this.player]
   if(!this.fever&&n>0&&(this.duel||n<4)){
    const who=this.o.names?.[this.player]||'Player '+(this.player+1),wait=this.shotsFired&&!this.duel?80:0
@@ -211,12 +214,13 @@ class Board{
   return true
  }
  dress(b){Object.assign(b,{age:0,still:0,trail:[],lastBrick:-99,slide:0,slides:0,rimAt:0,rims:0,rimTop:10000,wallAt:0,flip:false,ramp:false,coverHit:false})}
+ place(b,x,y){b.x=b.px=x;b.y=b.py=y}   // put down with no memory of the last place
  // the hat trails: a quarter of the way to the ball each tick, never more than 2 below it
  followHat(b){const h=b.hat;h.y=Math.min(h.y,b.y+2);h.x+=(b.x-h.x)*.25;h.y+=(b.y-h.y)*.25;return h}
- addHat(b){b.hat={x:b.x<=325?b.x+200:b.x-200,y:b.y-200}}
+ addHat(b){b.hatAge=0;b.hat={x:b.x<=325?b.x+200:b.x-200,y:b.y-200}}
  click(){
   if(this.state==='shot'){
-   if(this.slow&&!this.fever)this.slow.hold=Math.min(this.slow.hold,1)
+   if(this.slow){this.slowable=false;if(this.slow.hold)this.slow.hold=1}   // a click ends the slow motion, and there is no more this turn
    if(this.has('Flippers')&&!this.o.cpu[this.player])this.flip(true)
    return true
   }
@@ -252,9 +256,9 @@ class Board{
   case 'done':this.done();break
   case 'spin':this.spin();break
   }
-  this.countPanel();this.tube.tick();if(this.tube.loaded){this.tube.loaded=false;this.loading=2}
-  if(this.coin)this.flipCoin()
+  this.panels();if(this.coin)this.flipCoin()
  }
+ panels(){this.countPanel();this.tube.tick();if(this.tube.loaded){this.tube.loaded=false;this.loading=2}}
  // while aiming, one colour of peg flashes, and later the last few oranges are ringed
  remind(){
   const first=!this.shotsFired,{progress:n=99,newest=false}=this.o
@@ -272,27 +276,25 @@ class Board{
  shot(){
   const found=[]
   for(const b of [...this.balllist]){
-   if(b.wait){if(--b.wait===0){b.x=b.to.x;b.y=b.to.y;b.to=null}continue}
-   this.stuckCheck(b)
+   if(b.wait){b.still=0;if(--b.wait)continue;this.place(b,b.to.x,b.to.y);b.to=null}else this.stuckCheck(b)
    P.tick(b,this.world.solid,o=>found.push([b,o]),P.GRAVITY*this.o.gravity)
    b.age++;if(b.slide&&!--b.slide)b.slides=0
    if(b.rimAt&&b.y<b.rimTop)b.rimTop=Math.trunc(b.y)
    if(b.hat){
     const h=this.followHat(b)
-    for(const o of this.world.pegs)if(o.on&&!o.peg.hit&&touches(h.x,h.y-21,20,o))found.push([b,o,true])
+    if(++b.hatAge>10)for(const o of this.world.pegs)if(o.on&&!o.peg.hit&&touches(h.x,h.y-21,20,o))found.push([b,o,true])
    }
    for(const h of this.world.holes)if(h.on&&!b.wait&&!b.gone&&P.inHole(b,h))found.push([b,h])
   }
   for(let i=0;i<this.balllist.length;i++)for(let j=i+1;j<this.balllist.length;j++)if(!this.balllist[i].wait&&!this.balllist[j].wait)P.collide(this.balllist[i],this.balllist[j])
-  this.predict()
+  this.predict();this.calmDown()
   for(const [b,o,hat] of found)if(!b.gone)this.touch(b,o,hat)
-  for(const b of [...this.balllist])if(!b.wait&&(b.y-b.radius>570||b.x-b.radius>660||b.x+b.radius<-10||b.y+b.radius<-10))this.lose(b)
+  for(const b of [...this.balllist])if(!b.wait){if(b.spooky&&b.y-b.radius>560)this.haunt(b);else if(lost(b))this.lose(b)}
   if(this.state!=='shot')return
   this.stuck++
   if(this.stuck>=1500&&(this.stuck-1500)%700===0){this.stuckNow=true;this.stuck=500}
   this.unstick()
   if(this.o.cpu[this.player]&&this.has('Flippers'))this.cpuFlips()
-  this.pace()
   if(!this.balllist.length)this.endShot()
  }
  // physics.md "Stuck ball": 50 ticks within 2 units of points noted every 10 ticks; a slow creep gets a little longer
@@ -309,9 +311,9 @@ class Board{
  unstick(){
   if(this.fading?.length)this.fading=this.fading.filter(x=>--x[1]||(x[0].on=false)) // a popped peg stays solid for 4 more ticks
   if(this.freeing){if(--this.freeing===0)this.freeOne();return}
-  if(!this.balllist.length||!this.stuckNow&&!this.balllist.every(b=>b.still>=50))return
+  if(!this.balllist.length||!this.stuckNow&&!this.balllist.every(b=>b.wait||b.still>=50))return
   this.stuckNow=false;for(const b of this.balllist)b.still=0
-  if(this.hitQueue.length)this.freeOne();else this.balllist=[]
+  if(this.hitQueue.length)this.freeOne();else this.balllist=this.balllist.filter(b=>b.wait)
  }
  freeOne(){
   this.pop();this.stuck=Math.min(this.stuck,500);for(const b of this.balllist)b.still=0
@@ -325,7 +327,7 @@ class Board{
   case 'flipper':b.still=0;if(!b.flip){b.flip=true;this.sound('flipperbounce')}if(this.stuck>500)this.stuck=500;return
   case 'wall':if(!b.wallAt)b.wallAt=this.ticks;return
   case 'freeballcover':
-   if(b.fire&&!b.coverHit){b.coverHit=true;if(!this.o.covered)for(const c of this.parts.cover)c.on=c.visible=false}
+   if(b.fire)this.sound('fireballbounce');if(b.fire&&!b.coverHit){b.coverHit=true;if(!this.o.covered)for(const c of this.parts.cover)c.on=c.visible=false}
    this.sound('buckethit');return
   case 'bumperhole':b.ramp=true;this.sound('buckethit');return
   case 'freeball':
@@ -338,7 +340,8 @@ class Board{
    return
   }
   if(o.kind==='hole'&&o.data.target){
-   const t=o.data.target.position;b.to={x:t[0],y:t[1]};b.wait=o.data.outdelay||1;this.emit('portal',{x:o.x,y:o.y,tx:t[0],ty:t[1]});this.sound('flip')
+   const t=o.data.target.position,wait=o.data.outdelay||0;if(wait>0){b.to={x:t[0],y:t[1]};b.wait=wait}else this.place(b,t[0],t[1])
+   this.emit('portal',{x:o.x,y:o.y,tx:t[0],ty:t[1]});this.sound('flip')
   }else if(o.data.sound===4&&(!b.bumped||this.ticks-b.bumped>5)){b.bumped=this.ticks;this.sound('xbump_mod2')}
  }
  // ---- pegs --------------------------------------------------------------
@@ -363,15 +366,16 @@ class Board{
   else this.other--
   if(this.cleared&&!this.duel&&this.record.length>1&&this.record.some(r=>r.colour===ORANGE))this.style('Cool Clear',b)
   if(this.fever&&this.cleared&&!this.duel)this.emit('ultra')
-  const value=pegValue(p.colour,mult),before=this.shotTotal
-  this.sum+=value;this.hits++;this.add(this.sum*this.hits-before)
+  const value=pegValue(p.colour,mult)
+  this.sum+=value;this.add(value*this.hits+this.sum);this.hits++   // added on top, so points from a Fever hole stay (004708b4)
   this.emit('peg',{x:o.x,y:o.y,value,colour:p.colour,fever:this.fever})
-  if(!indirect)this.sound(p.colour===ORANGE?'peghit':'peghit',Math.pow(2,Math.min(24,this.hits-1)/12)*.75)
-  if(p.colour===PURPLE)this.text('Point Boost!',o.x,o.y,'boost')
+  if(p.colour===PURPLE){this.text('Point Boost!',o.x,o.y,'boost');this.sound('aah')}
+  // from 25,000 points the note changes, and from 75,000 it is one sound without a tune
+  if(!indirect)this.shotTotal<75000?this.sound(this.shotTotal<25000?'peghit':'peghit_plus4b',note(this.hits)):this.sound('peghit_plus_mega9')
   const last=!this.fever&&this.won&&!this.o.noEndOnWin
   if(last&&this.balllist.length===2)this.style('Multiball Madness',b)
   else if(last&&b.rimAt&&!hat)this.style('Kick the Bucket',b)
-  if(last)this.startFever()
+  if(last){this.sound('cymbal');this.startFever()}
   if(p.colour===GREEN){this.greenHit=true;if(++this.greensHit===2&&this.o.greens)this.style('Double Power',b);this.activate(this.master,b,o)}
   if(b.bolt&&!hat){b.bolt=false;this.zap(b,o)}
  }
@@ -393,7 +397,7 @@ class Board{
    if(before>=t||this.shotTotal<t)return
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:98})
    else if(!this.o.noFreeballs){this.addBall();this.text('Free Ball!',325,110+i*24,'ball')}
-   this.sound(['extraball','extraball2','extraball3'][i])
+   if(!this.o.noFreeballs)this.sound(['extraball','extraball2','extraball3'][i])
   })
  }
  style(name,at){
@@ -401,7 +405,10 @@ class Board{
   let v=value[this.duel?1:0]
   if(name==='Bucket Bonus')v*=++this.bucketAwards
   this.styles.push(name);this.shotStyles.push(name);this.stylePoints+=v;this.styleTotal+=v
-  this.text(name+'!',at.x,at.y,'style');this.text('+'+num(v),at.x,at.y+22,'style',{font:'small',wait:15});this.sound('awardfanfarev2')
+  // words within 20 units and 20 ticks of the last ones move 50 up and 50 towards the middle each time
+  const w=this.styleAt;let {x,y}=at
+  if(w&&this.ticks-w.at<20&&Math.abs(w.x-x)<20&&Math.abs(w.y-y)<20){w.n++;y-=50*w.n;x+=(w.x>325?-50:50)*w.n;w.at=this.ticks}else this.styleAt={x,y,n:0,at:this.ticks}
+  this.text(name+'!',x,y,'style');this.text('+'+num(v),x,y+22,'style',{font:'small',wait:15});this.sound('awardfanfarev2')
  }
  // ---- powers ------------------------------------------------------------
  activate(k,b,o){
@@ -412,11 +419,18 @@ class Board{
   case 'Multiball':{
    const d=o.x-b.x||(this.int(2)?1:-1),n={x:o.x,y:o.y,vx:d<0?-.75:.75,vy:-3.5,radius:P.BALL_RADIUS,first:false,fire:false,bolt:false,spooky:false}
    this.dress(n);if(b.hat)this.addHat(n)
-   if(this.fever&&this.balllist.length===1)this.style('Multiball Madness',o)
-   this.balllist.push(n);this.sound('powerup_multiball');break
+   const second=this.fever&&this.balllist.length===1;this.balllist.push(n)
+   if(second)this.style('Multiball Madness',o);else this.sound('powerup_multiball');break
   }
-  case 'SpaceBlast':this.sound('powerup_spaceblast');this.emit('blast',{x:o.x,y:o.y});this.many(W.spaceBlast(o,this.targets(o)),b);break
-  case 'FlowerPower':this.sound('powerup_flowerpower2');{const list=W.flowerPower(o,this.targets(o));for(const q of list)this.emit('flower',{x:q.x,y:q.y});this.many(list,b)}break
+  case 'SpaceBlast':{
+   // a green lit by the blast goes off too, up to 50 ticks later in the picture; the last of them to finish shakes the board most
+   this.blasts=(this.blasts||0)+1;this.emit('blast',{x:o.x,y:o.y,wait:Math.min(50,this.blasts*30-30)})
+   this.many(W.spaceBlast(o,this.targets(o)),b)
+   const more=this.blasts>1;if(more)this.chained=true
+   this.emit('shake',{ticks:this.chained?50:20});if(more)this.sound('explode',Math.pow(2,-2));else this.sound('powerup_spaceblast')
+   if(--this.blasts===0)this.chained=false
+  }break
+  case 'FlowerPower':for(const q of W.flowerPower(o,this.targets(o))){this.sound('peghit',note(this.hits));this.hit(b,q,true);this.emit('flower',{x:q.x,y:q.y})}this.sound('powerup_flowerpower2');break
   case 'SpookyBall':b.spooky=true;p.SpookyBall=(p.SpookyBall||0)+1;this.shape();this.sound('powerup_spooky1');break
   case 'LuckySpin':this.startSpin(b,o);break
   }
@@ -457,7 +471,7 @@ class Board{
   const at={x:this.parts.bucket.x,y:this.parts.bucket.y-60},r=this.record,free=!this.o.noFreeballs,duelMiss=free&&this.duel&&!this.hits
   this.drop(b)
   if(duelMiss){this.text('Total Miss',at.x,at.y-20,'ball',{rise:0,life:200});this.text('No Free Ball',at.x,at.y,'ball',{rise:0,life:200});return}
-  this.sound('freeball2');this.emit('bucket')
+  this.emit('bucket')
   const skill=b.first&&(this.hits===1||r.length===2&&r[1].at-r[0].at<20&&this.ticks-r[1].at<50)
   const counts=skill||b.first&&this.hits>0;if(counts){this.streak++;this.streaked=true}
   // a ball that flew back above y = 395 after the rim needs less than half the wait
@@ -475,7 +489,7 @@ class Board{
   if(b.ramp)this.style('Pyramid Pickup',at)
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
   if(!free)return
-  this.caught++
+  this.caught++;if(!name&&!this.duel)this.sound('freeball2')   // a style shot has its own sound
   if(!this.duel){this.addBall();if(!name)this.text('Free Ball!',at.x,at.y+60,'ball')}
  }
  feverHole(b,h){
@@ -487,56 +501,82 @@ class Board{
  drop(b){b.gone=true;this.balllist=this.balllist.filter(q=>q!==b)}
  // Spooky Ball: back at the top with the same x and direction, at most 3 a tick
  haunt(b){
-  const p=this.power;p.SpookyBall=Math.max(0,(p.SpookyBall||1)-1);if(!p.SpookyBall)b.spooky=false
-  this.shape();this.sound('powerup_spooky2')
-  const s=Math.hypot(b.vx,b.vy);if(s>3){b.vx=Math.fround(b.vx*3/s);b.vy=Math.fround(b.vy*3/s)}
-  let vx=b.vx
+  const p=this.power;this.sound(b.haunted?'powerup_spooky4':p.SpookyBall===2?'powerup_spooky3':'powerup_spooky2');b.haunted=true
+  p.SpookyBall=Math.max(0,(p.SpookyBall||1)-1);if(!p.SpookyBall)b.spooky=false
+  this.shape()
+  const s=Math.hypot(b.vx,b.vy);if(s>3){b.vx=f32(b.vx*3/s);b.vy=f32(b.vy*3/s)}
+  // three test flights over a still board; the last two bend the speed by up to 1. With no new peg in reach the speed stays
   for(let i=0;i<3;i++){
-   const w=this.world.clone(),q={x:b.x,y:10,vx,vy:b.vy,radius:b.radius,fire:b.fire};let found=false
-   for(let n=0;n<(i?350:400)&&q.y<580&&!found;n++){w.move();P.tick(q,w.solid,o=>{if(o.peg&&!o.peg.hit)found=true})}
-   b.vx=Math.fround(vx);if(found)break
-   vx+=1-this.int(2000)/1000
+   const vx=i?f32(b.vx+1-this.int(2000)/1000):b.vx,q={x:b.x,y:10,vx,vy:b.vy,radius:b.radius,fire:b.fire};let found=false
+   for(let n=0;n<(i?350:400)&&!found;n++){P.tick(q,this.world.solid,o=>{if(o.peg&&!o.peg.hit)found=true});if(q.y>580)break}
+   if(found){b.vx=vx;break}
   }
-  b.y=10;b.rimAt=b.rims=0;b.still=0;b.trail=[]
+  this.place(b,b.x,10);b.rimAt=b.rims=0;b.still=0;b.trail=[]
  }
  // ---- slow motion and Fever ---------------------------------------------
- // `speed` is the share of a tick shown per 10 ms. The physics step itself never changes.
- get speed(){return this.slow?this.slow.rate:1}
- predict(){
-  if(this.slow||this.fever||this.balllist.length>3)return
-  const need=this.o.clearLevel?this.left+this.other:this.left;if(need!==1&&!(need<=(this.master==='SpaceBlast'?9:this.master==='FlowerPower'?2:0)))return
-  const near=this.world.pegs.filter(q=>q.on&&!q.peg.hit&&(need===1&&(this.o.clearLevel||q.peg.colour===ORANGE)||q.peg.colour===GREEN&&this.finishes(q)))
-  if(!near.length)return
-  for(const b of this.balllist){
-   if(b.wait)continue
-   const q={x:b.x,y:b.y,vx:b.vx,vy:b.vy}
-   for(let i=0;i<4;i++){q.vy+=P.GRAVITY;q.x+=q.vx;q.y+=q.vy;for(const o of near)if(touches(q.x,q.y,16,o)){this.slow={rate:.1,hold:100};this.emit('zoom');this.sound('timpaniroll');return}}
+ // The board's clock (0040e2c0) runs once every 10 ms. In slow motion only some of those frames move the board: `rate` of 1,000
+ // is added each time, and a tick happens when 1,000 is reached. The physics step itself never changes.
+ slowDown(){this.slow={rate:100,part:0,hold:0,rising:false,goal:0};this.emit('zoom')}
+ clock(){ // true when this frame moves the board
+  const s=this.slow;if(!s)return true
+  s.part+=s.rate;const whole=s.part>=1000;s.part%=1000
+  if(!s.rising){if(s.hold>0&&--s.hold===0)s.rising=true}
+  else{s.rate+=20;if(s.rate>=900&&s.rate<920&&this.slowable)this.sound('sigh');if(s.rate>=1000){this.slow=null;return true}}
+  if(s.goal){
+   if(s.rate!==s.goal)s.rate+=s.goal<s.rate?-1:1
+   if(s.rate===s.goal)s.goal=0
+   if(s.rate>=1000){this.slow=null;return true}
   }
+  return whole
  }
- finishes(q){
-  if(this.o.clearLevel)return false
-  const set=this.master==='SpaceBlast'?W.spaceBlast(q,this.targets(q)):this.master==='FlowerPower'?W.flowerPower(q,this.targets(q)):[]
-  return this.left>0&&set.filter(o=>o.peg.colour===ORANGE).length===this.left
- }
- pace(){ // called once a tick, but the spec counts these steps in 10 ms frames, so scale by the speed
-  const s=this.slow;if(!s)return
-  const frames=1/s.rate
-  if(this.fever){
-   const calm=s.rate>=.5&&this.balllist.length&&this.balllist.every(b=>b.y>=400&&b.vx*b.vx+b.vy*b.vy<=9);if(calm)s.goal=1
-   s.rate=Math.min(s.goal,s.rate+.001*frames);if(s.rate>=1)this.slow=null
+ // One 10 ms frame. The panel and the tube of balls keep their own time during slow motion.
+ frame(){const whole=this.clock();if(whole)this.tick();else this.panels();return whole}
+ // how far the picture is between two ticks
+ get part(){return this.slow?this.slow.part/1000:1}
+ // Near the last peg the game flies a copy of each ball 4 ticks ahead (0040de20, 0040dac0)
+ predict(){
+  if(!this.slowable||this.balllist.length>3||!this.nearEnd())return
+  const near=this.lastPegs();if(!near.length)return
+  for(const b of this.balllist)if(!b.wait&&!b.gone&&!lost(b)&&this.lastPegAhead(b,near)){
+   if(!this.slow){this.slowDown();this.slow.hold=100;this.sound('timpaniroll')}
    return
   }
-  if(s.hold>0){s.hold-=frames;return}
-  s.rate+=.02*frames;if(s.rate>=1)this.slow=null
+ }
+ // few enough pegs left to look for the end at all (0040dec1)
+ nearEnd(){
+  const all=!!this.o.clearLevel,left=all?this.left+this.other:this.left
+  return left===1||this.master==='FlowerPower'&&left<=(all?3:2)||this.master==='SpaceBlast'&&left<=5
+ }
+ // the pegs that would win the board: the last one, or a green whose Space Blast or Flower Power would light all that are left
+ lastPegs(){
+  const all=!!this.o.clearLevel,left=all?this.left+this.other:this.left,blast=this.master==='SpaceBlast',flower=this.master==='FlowerPower'
+  const open=this.world.pegs.filter(q=>q.on&&!q.peg.hit),orange=open.filter(q=>q.peg.colour===ORANGE),want=all?open:orange
+  const out=left===1?(orange.length?orange:want).slice(0,1):[]
+  if(blast||flower)for(const g of open)if(g.peg.colour===GREEN&&(blast?want.every(q=>(q.x-g.x)**2+(q.y-g.y)**2<=10000):all?this.left+1===left:this.left<3))out.push(g)
+  return out
+ }
+ lastPegAhead(b,near){
+  const q={x:b.x,y:b.y,vx:b.vx,vy:b.vy,radius:b.radius,fire:b.fire}
+  for(let i=0;i<4;i++){
+   P.tick(q,this.world.solid,null,P.GRAVITY*this.o.gravity);if(q.y>580)break
+   if(near.some(o=>P.willHit(q,o,10)))return true
+  }
+  return false
+ }
+ // Fever holds half speed until every ball is slow and near the bottom, then eases back to full speed (00471620)
+ calmDown(){
+  const s=this.slow
+  if(this.fever&&s&&!s.goal&&this.balllist.every(b=>lost(b)||b.y>=400&&b.vx*b.vx+b.vy*b.vy<=9))s.goal=1000
  }
  startFever(){
-  this.fever=true;this.slow={rate:.1,goal:.5,hold:0}
+  this.fever=true
+  if(this.slowable){this.slowDown();this.slow.goal=500;this.slow.hold=10000}
   for(const b of [...this.parts.rims,...this.parts.ramps,...this.parts.cover,this.parts.bucket]){
    b.on=false
    if(b.mover&&b.visible){b.mover={...b.mover,type:-11,anchor:[b.x,b.y],at:[b.x,b.y],radius:100,radius2:100,time:20,phase:0,offset:0};b.ticks=0;b.canmove=true;b.run=10}
   }
   for(const b of this.parts.fever){b.on=b.visible=true;b.playTo(.5)}
-  this.sound('extremefever2');this.emit('extreme',{ultra:this.cleared&&!this.duel});this.emit('zoom')
+  this.sound('extremefever2');this.emit('extreme',{ultra:this.cleared&&!this.duel})
  }
  // ---- after the shot ----------------------------------------------------
  endShot(){

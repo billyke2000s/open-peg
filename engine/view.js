@@ -48,6 +48,7 @@ class View{
   if(e.type==='flash')this.flash={colour:e.colour,left:e.times*50-1}
   else if(e.type==='zoom')this.zoom.grow=true
   if(e.type==='bolt')this.shake=40
+  else if(e.type==='shake')this.shake=Math.max(this.shake,e.ticks)
   else if(e.type==='extreme'){this.shake=20;const b=this.lastPeg||{x:325,y:300};this.burst(b.x,b.y,80,150,2)}
   else if(e.type==='peg'){this.lastPeg=e;if(e.fever)this.burst(e.x,e.y,20,20,1)}
   else if(e.type==='fever')this.firework(e.x,e.y,e.value>50000?2:e.value>10000?1:0)
@@ -66,7 +67,7 @@ class View{
    const at=Math.max(0,t.age)+e.hold-(t.key==='styles'?20:0);t.leaving=true;t.life=at
    if(t.key!=='sum'){t.fly=[e.player?530:170,-60,t.x,t.y,at];t.life=at+10}
   }}
-  else if(['blast','bolt','portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{blast:40,bolt:45,portal:25,flower:100}[e.type]})
+  else if(['blast','bolt','portal','flower'].includes(e.type))this.effects.push({...e,age:-(e.wait||0),life:{blast:40,bolt:45,portal:25,flower:100}[e.type]})
   else if(e.type==='extreme')this.confetti=Array.from({length:70},()=>({x:Math.random()*650,y:-Math.random()*560,vx:Math.random()-.5,vy:1+Math.random()*2,kind:Math.floor(Math.random()*4),size:20+10*Math.floor(Math.random()*3),s:Math.random()*6}))
  }
  tick(){
@@ -105,7 +106,7 @@ class View{
    if(b.wait)continue
    if(b.spooky)for(let i=0;i<2;i++)this.spark({kind:'star',x:b.x+R()*12-6,y:b.y+R()*12-6,vx:R()*.4-.2,vy:R()*.4-.2,g:0,life:50,colour:'#ffffff'})
    if(b.fire&&g.time%3===0)this.spark({kind:'flame',x:b.x,y:b.y,vx:0,vy:-.3,g:0,life:60,turn:R()*7,colour:'#ffffff'})
-   if(g.fever){const v=Math.hypot(b.vx,b.vy);b.run=(b.run||0)+v*(g.slow?.rate||1);if(b.run>4){b.run%=4;const c=COLOURS[Math.floor(g.time/8)%COLOURS.length];this.spark({kind:'star',x:b.x,y:b.y,vx:0,vy:0,g:0,life:75,colour:c});this.spark({kind:'dot',x:b.x,y:b.y,vx:R()-.5,vy:R()-.5,life:50,colour:c})}}
+   if(g.fever){const v=Math.hypot(b.vx,b.vy);b.run=(b.run||0)+v*(g.slow?g.slow.rate/1000:1);if(b.run>4){b.run%=4;const c=COLOURS[Math.floor(g.time/8)%COLOURS.length];this.spark({kind:'star',x:b.x,y:b.y,vx:0,vy:0,g:0,life:75,colour:c});this.spark({kind:'dot',x:b.x,y:b.y,vx:R()-.5,vy:R()-.5,life:50,colour:c})}}
   }
  }
  dust(){
@@ -300,6 +301,7 @@ class View{
  extras(s,info){
   const c=this.c
   for(const e of s.effects){
+   if(e.age<0)continue
    const q=e.age/e.life;c.save()
    if(e.type==='blast'){ // 200 units wide after 10 ticks, then a little more (00457960)
     const im=this.art('spaceburst'),r=200/128,k=e.age<10?1+e.age/10*(r-1):r+(e.age-10)*.01;c.globalAlpha=.8*Math.min(1,(e.life-e.age)/10)

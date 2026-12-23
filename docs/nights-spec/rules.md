@@ -82,9 +82,11 @@ Points are Confirmed (`00428150` single, `004281b0` Duel). Conditions are Confir
 - Holes are centred at x = 65, 197, 325, 452, 578, each 80 x 18, worth 10,000 / 50,000 / 100,000 / 50,000 / 10,000. Between them are round bumpers of radius 37. Confirmed from `_base.dat`.
 - Clearing every peg makes all five worth 100,000. Duel halves the values in the file.
 - Each unused ball pays 10,000, or 5,000 in Duel. The shot score first counts up from 0, in steps of 10, 100, 200, 1,000 or 5,000 a tick that grow with what is left, then the balls follow, one every 10 ticks (`004758b0`).
-- Near the last orange the game looks 4 ticks ahead with a test ball. If it will pass within 10 units it slows time to a tenth (`0040dac0`, `00471b80`). A green peg that would finish the board with Space Blast or Flower Power counts too.
-- That slow motion holds for 100 ticks, then speeds up by 2% a tick and is back to normal 45 ticks later (`0040e2c0`).
-- Fever then restarts at a tenth, climbs by 0.1% a tick to half speed (`0046f1d0`, `00474a60`). It returns to normal speed once every ball is below y = 400 and moving at 3 a tick or less.
+- Near the end the game flies a copy of each ball 4 ticks ahead, bounces included. If a ball 10 units bigger would touch the last peg on the next tick, time slows to a tenth (`0040dac0`, `00493700`, `00471b80`). It looks when one peg is left, or up to 5 for Space Blast and 2 for Flower Power (3 when every peg must go), and then a green that would finish the board counts too (`0040de20`, `0040d890`, `0040da80`).
+- The slow clock adds its speed, 100 at first, every 10 ms frame and moves the board each time it passes 1,000 (`0040e2c0`). It holds for 100 frames, then gains 20 a frame. The panel, the tube and the words keep full speed.
+- In Fever it climbs by 1 a frame to 500 and stays there until every ball is below y = 400 and no faster than 3, then climbs by 1 a frame to full speed (`0046f1d0`, `00471620`).
+- A click in slow motion ends the hold and turns slow motion off until the next turn, Fever's too (`00472240`).
+- A peg adds `value x pegs hit so far + the new sum` to the shot. Points already there, as from a Fever hole, stay (`004701b0`).
 
 ## The ball tube (`00466090`)
 

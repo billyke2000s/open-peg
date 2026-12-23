@@ -60,7 +60,7 @@ def main():
         g.w32(lg+0x1ac,me)
         for i in(0,1):g.w32(lg+0x208+4*i,balls[i]);g.w32(lg+0x200+4*i,score[i]);g.w32(v+0xac+4*i,score[i])
         g.call(0x463c10,eax=balls[me],ebx=v)
-        want=rng.choice([0,0,1,2,3,6,12,25]);kind=rng.choice(['any','any','orange','orange','plain','fever']);ball=g.ball();g.w32(g.b+0x774,1);hit=[];t=0
+        want=rng.choice([0,0,1,2,3,6,12,25]);kind=rng.choice(['any','any','orange','orange','plain','fever']);ball=g.ball();g.w32(g.b+0x774,1);hit=[];t=0;extra=c%4>1;holes=[]
         order=sorted(range(len(g.pegs)),key=lambda j:g.colours[j]!=2) if kind=='fever' else range(len(g.pegs))
         if kind=='fever':want=g.colours.count(2)+rng.choice([0,0,1,4])
         for j in order:
@@ -68,12 +68,13 @@ def main():
             if len(hit)>=want:break
             if kind=='plain' and g.colours[j]==2 or kind=='orange' and not hit and g.colours[j]!=2:continue
             t+=rng.randint(1,60);g.w32(lg+8,t);g.wf(ball+0xec,300.);g.wf(ball+0xf0,300.);g.touch(ball,p);hit.append([j,t])
+            if extra and rng.random()<.3:n_=rng.choice([10000,25000,50000]);g.call(0x468200,eax=lg,ecx=n_);holes.append([len(hit),n_])   # another ball falls in a hole worth this much
         gone=rng.randint(1,len(hit)) if hit and rng.random()<.25 else 0   # pegs taken away during the shot to free a stuck ball
         for _ in range(gone):g.call(0x471ca0,ecx=lg)
         g.w32(lg+0xc,0);g.w32(lg+0x14,0);triple=rng.random()<.3;caught=not hit and rng.random()<.2
         g.w8(lg+0x70,int(triple));g.w8(lg+0x1a,int(caught));roll=rng.randrange(100);g.start=rng.randrange(360);g.w32(lg+0x30,roll)
         g.w32(lg+0x1a0,0);g.w32(lg+0x3c,0);g.w32(g.balls,g.balls);g.w32(g.balls+4,g.balls);g.w32(g.b+0x774,0);g.w32(lg+4,2);g.w32(lg+8,500)
-        fever=g.r8(lg+0x102);case=dict(duel=duel,player=me,balls=balls,score=score,kinds=[o['kind'] for _,_,o in g.pegs],colours=g.colours,hit=hit,gone=gone,triple=triple,caught=caught,roll=roll,start=g.start,fever=fever,sum=g.state(),log=[],over=0)
+        fever=g.r8(lg+0x102);case=dict(duel=duel,player=me,balls=balls,score=score,kinds=[o['kind'] for _,_,o in g.pegs],colours=g.colours,hit=hit,holes=holes,gone=gone,triple=triple,caught=caught,roll=roll,start=g.start,fever=fever,sum=g.state(),log=[],over=0)
         was=None
         end=6000
         for tick in range(6000):

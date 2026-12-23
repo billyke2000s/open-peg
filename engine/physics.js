@@ -215,6 +215,8 @@ function tick(b,world,onHit,g=GRAVITY){
   store(b);onHit?.(who);left=f(left-best)
  }
 }
+// Will the ball, made `extra` bigger, touch this object within the next tick? (00493700)
+const willHit=(b,s,extra)=>{const q={...b,radius:f(b.radius+extra)};return !!(s.edges?hitShape(q,s,1,{graze:true}):hitCircle(q,s,1))}
 // Two balls: 0.95 of the closing speed is exchanged (physics.md, "Balls against balls").
 function collide(a,b){
  const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy),gap=a.radius+b.radius-l
@@ -316,5 +318,5 @@ function inHole(b,h){
 const GUN={x:325,y:30,length:92}
 function muzzle(a){const c=Math.cos(a),s=Math.sin(a);return {x:f(GUN.x+GUN.length*c+s),y:f(GUN.y+c-GUN.length*s)}}
 function launch(a,speed=LAUNCH){const m=muzzle(a);return {x:m.x,y:m.y,vx:f(speed*Math.cos(a)),vy:f(-speed*Math.sin(a)),radius:BALL_RADIUS}}
-scope.NightsPhysics={GRAVITY,CAP,LAUNCH,BALL_RADIUS,FIRE_RADIUS,GUN,mover,brick,edges,tick,collide,Body,World,inHole,muzzle,launch}
+scope.NightsPhysics={willHit,GRAVITY,CAP,LAUNCH,BALL_RADIUS,FIRE_RADIUS,GUN,mover,brick,edges,tick,collide,Body,World,inHole,muzzle,launch}
 })(globalThis)
