@@ -428,6 +428,7 @@ class Board{
  }
  // ---- powers ------------------------------------------------------------
  activate(k,b,o,spun=false){
+  this.emit('power',{power:k})
   const p=this.power
   if(k==='Pyramid'&&!this.fever)this.emit('pyramid',{x:o.x,y:o.y})
   const had=p[k]||0,next=(had||1)+(k==='Guide'?2:0),title=k==='Flippers'||k==='Pyramid'?turnsText(TITLES[k],had+TURNS[k][1]):TURNS[k]?turnsText(TITLES[k],next,'Next'):k==='SpookyBall'||spun?TITLES[k]:null

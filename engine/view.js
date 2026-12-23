@@ -8,9 +8,10 @@ const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3
 // art file behind each picture name of the original, where the two differ
 const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYES:'spookball',SPOOKYTRAIL:'ball_',PYRAMIDBALL:'pyramidpower',LIGHTNING_BACK:'grittyblurry',LIGHTNING_FRONT:'boltstrike3',LIGHTNING_FRONT_SMALL:'boltstrike4',
  STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser',
- INT_FEVERMETER:'lprogressbar',INT_FEVERMETERTOP:'lptop',INT_FEVERMETERBOTTOM:'lpbottom',INT_FREEBALLMETER:'rightprogressbar',INT_FREEBALLMETERTOP:'rpbtop',INT_BALL:'oldball',INT_BALLGLASS:'rglass'}
+ INT_FEVERMETER:'lprogressbar',INT_FEVERMETERTOP:'lptop',INT_FEVERMETERBOTTOM:'lpbottom',INT_FREEBALLMETER:'rightprogressbar',INT_FREEBALLMETERTOP:'rpbtop',INT_BALL:'oldball',INT_BALLGLASS:'rglass',
+ IP_SHOOTERBACK:'ip-shooterbacks',IP_ORBGLOW:'ip-orbglow',IP_POWERUPBANNER:'ip-banners',CHR_YINYANGEYE:'yinyangeye'}
 const file=n=>FILE[n]||n.replace(/^INT_/,'').toLowerCase()
-const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls'}
+const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls',OVERLOAD10OUTLINE:'turns'}
 const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
 // style words with petals round them, and those that can bring Jimmy Lightning, one shot in five (0046f5f0)
 const PETALS=new Set(['Orange Attack','Cool Clear','Multiball Madness','Hat Trick','Hot Stuff','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Kick the Bucket','Lucky Bounce','Double Power'])
@@ -22,7 +23,7 @@ class Brush{
  // the picture in the wanted colour. Light that is added can be dimmed instead, which keeps the number of tinted copies small
  ink(im,[r,g,b,a],add){
   if(im.pic)return [im.pic,a/255]
-  const v=this.v,name=file(im);let k=a/255;if(im.startsWith('INT_BALLOMASK'))return [v.corner(name),k];if(im==='BACKGROUND')return [v.background,k]
+  const v=this.v,name=file(im);let k=a/255;if(im.startsWith('INT_BALLOMASK'))return [v.corner(name),k];if(im==='CANNON')return [v.gun(v.theme),k];if(im==='BACKGROUND')return [v.background,k]
   if(add){const m=Math.max(r,g,b)/255;if(!m)return [null,0];k*=m;[r,g,b]=[r,g,b].map(q=>Math.round(q/m/8.5)*8.5|0)}
   return [r>250&&g>250&&b>250?v.art(name):v.tint(name,'rgb('+[r,g,b]+')'),k]
  }
@@ -61,9 +62,10 @@ class View{
  constructor(canvas,folder){
   this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.effects=[];this.steps=[]
   for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
-  for(const n of 'rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover replaybutton fblightup fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3'.split(' '))this.art(n)
+  for(const n of 'rightprogressbar rpbtop ballomaskbl ballomaskbr ballomasktl ballomasktr buttoncover replaybutton fblightup fbpoints fbglow feverglow feverglow1 feverglow2 feverglow3 yinyangeye ip-orbglow ip-seams'.split(' '))this.art(n)
+  ;(window.nightsFaces||[]).forEach((f,i)=>{for(const n of ['face','lids','eye'])this.art(n+i)})
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
-  this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:this.art(file(n));return [im.naturalWidth||1,im.naturalHeight||1]})
+  this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:n==='CANNON'?{naturalWidth:82,naturalHeight:192}:this.art(file(n));return [im.naturalWidth||1,im.naturalHeight||1]})
  }
  image(path){return this.images[path]??=Object.assign(new Image(),{src:this.folder+'/'+path})}
  art(n){return this.image('art/'+n+'.png')}
@@ -77,6 +79,7 @@ class View{
  load(board,name){
   this.background=this.image(name+'.jpg');this.effects=[];this.steps=[];this.live=this.effectsFor(true);this.again=null;this.luck=0;this.lastAngle=board.angle;this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
   for(const b of this.bodies)if(b.data.image)this.art('level-'+b.data.image)
+  this.host=new scope.NightsMaster(window.nightsFaces);this.host.mouse=[325,300];this.host.peg=[0,0]
   // drawing order: background, everything else, then the two foreground layers over the ball
   const layer=b=>b.data.background?0:b.data.foreground2?3:b.data.foreground?2:1
   this.order=[0,1,2,3].map(l=>this.bodies.map((b,i)=>i).filter(i=>layer(this.bodies[i])===l&&(this.bodies[i].peg||this.bodies[i].data.image||this.bodies[i].data.solidcolor!==undefined&&this.bodies[i].pts)))
@@ -92,7 +95,7 @@ class View{
   return {at,show,balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),fire:b.fire,spooky:b.spooky,hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.panel.slice(),tube:{rest:g.tube.rest(),y:g.tube.balls.slice(0,25).map(b=>Math.trunc(b[0]))},loading:g.loading,coin:g.coin&&{...g.coin},count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),meters:g.meters.copy(),shots:g.shots.slice(),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),meters:g.meters.copy(),host:this.host.copy(),launching:g.launching,shots:g.shots.slice(),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
   if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
@@ -100,6 +103,8 @@ class View{
   else if(e.type==='zoom')this.zoom.grow=true
   if(e.type==='bolt')this.shake=40
   else if(e.type==='shake')this.shake=Math.max(this.shake,e.ticks)
+  if(e.type==='pop')this.host.peg=[e.x,e.y]
+  if(e.type==='power')this.host.blink(e.power==='Multiball'||e.power==='SpookyBall'?4:2)   // 0046eb4d
   this.start(e)
   if(['portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{portal:25,flower:100}[e.type]})
  }
@@ -176,6 +181,14 @@ class View{
   if(g.state==='aim'&&g.has('Fireball')&&!g.loading&&g.balls[g.player]>0&&g.angle!==this.lastAngle&&g.ticks%(Math.abs(g.angle-this.lastAngle)>=.05235988?5:10)===0){const m=scope.NightsPhysics.muzzle(g.angle);this.run('ember',m.x,m.y)}
   this.lastAngle=g.angle
   const h=g.parts.bucket;this.run('tick',!!g.slow,g.balllist.filter(b=>!b.wait).map(b=>({x:b.x,y:b.y,vx:b.vx,vy:b.vy,spooky:b.spooky,used:b.haunted})),[h.x,h.y],g.time)
+ }
+ // the Master looks round and the power banner blinks: once a tick (0040e1e0)
+ hostTick(g,who){
+  const h=this.host,b=g.state==='shot'?g.balllist.find(b=>!b.wait):null;h.select(who)
+  if(g.state==='over')return h.finish()
+  h.zen=g.has('ZenBall')&&(g.state==='aim'||g.state==='zen'&&g.ticks<180)
+  h.watch({mouse:h.mouse,ball:b&&[b.x,b.y],peg:g.state!=='aim'&&g.state!=='zen'?h.peg:null,cpu:!!g.o.cpu[g.player]&&g.state==='aim'});h.tick()
+  h.count(g.player,{power:g.master,aiming:g.state==='aim'||g.state==='zen',turns:g.power,lit:g.greenHit})
  }
  effectsSlow(k){this.run('slowly',k)}
  replayTo(n,frames){
@@ -355,8 +368,7 @@ class View{
   this.layer(1,info)
   for(const i of this.order[3])this.body(s,i)
   this.extras(s,info);c.restore()
-  this.panels(s,info)
-  this.launcher(s,info)
+  this.launcher(s,info);this.panels(s,info);s.host.banner(this.pen.reset(),s.player,s.master,info.theme)
   c.save();c.translate(BX,BY);this.words(s,0,1);this.layer(2,info);this.words(s,2);this.layer(3,info);this.words(s,3);c.restore()
   if(s.wheel)this.spin(s.wheel)
   if(info.banner)this.message(info.banner)
@@ -404,18 +416,21 @@ class View{
    buttons:g=>{if(p.cover<10&&this.art('replaybutton').naturalWidth)g.pic('REPLAYBUTTON',736,540,g.cel('REPLAYBUTTON',I(p.button/30)%2))}}
   p.draw(g,q);p.ballCount(g,q)
  }
+ // the cannon and the Master, drawn by engine/master.js. They lie behind the frame
  launcher(s,info){
-  const c=this.c,A=n=>this.art(n)
-  this.cell(A('ip-shooterbacks'),1,11,0,info.theme,333,25)
-  const turns=s.powers[s.master]||0
-  this.cell(A('ip-banners'),2,11,!s.fever&&turns>0&&Math.floor(s.time/20)%2===0?1:0,info.theme,343,1)
-  if(turns>0&&turns<100){this.put(A('counter'),382,17);this.write('turns',String(turns),400,32,{align:'center'})}
-  const frame=s.state==='zen'?1:s.state==='shot'&&s.ticks<4?2:0,im=A('shooter')
-  c.save();c.translate(400,70);c.rotate(-s.angle-Math.PI/2);c.translate(0,72);if(im.naturalWidth)this.cell(im,1,3,0,frame,-im.naturalWidth/2,-im.naturalHeight/6);c.restore()
-  if((s.state==='aim'&&s.loading!==1||s.state==='zen')&&s.count[s.player]>0){
-   const m=scope.NightsPhysics.muzzle(s.angle);this.ball({x:m.x+BX,y:m.y+BY,fire:s.powers.Fireball>0,spooky:s.powers.SpookyBall>0,hat:s.hat?[m.x+BX,m.y+BY]:null},s.time)
-  }
-  if(info.portrait?.naturalWidth){c.save();c.beginPath();c.arc(400,70,34,0,7);c.clip();c.drawImage(info.portrait,366,36,68,68);c.restore()}
+  const g=this.pen.reset(),h=s.host;this.theme=s.meters.theme
+  const ball=(x,y)=>{const m=scope.NightsPhysics.muzzle(s.angle);x+=m.x+BX;y+=m.y+BY;this.ball({x,y,fire:s.powers.Fireball>0,spooky:s.powers.SpookyBall>0,hat:s.hat?[x,y]:null},s.time)}
+  h.cannon(g,{theme:info.theme,heavy:s.launching>0||s.state==='zen',fired:s.state==='shot'&&s.ticks<4,angle:s.angle,gun:[BX+325,BY+30],loading:s.loading,radius:s.powers.Fireball>0?scope.NightsPhysics.FIRE_RADIUS:scope.NightsPhysics.BALL_RADIUS,
+   ball:(s.state==='aim'||s.state==='zen')&&s.count[s.player]>0?ball:null})
+  h.window(g.reset(),s.time)
+ }
+ // the cannon with the Master's ring round it (00450b10)
+ gun(theme){
+  const k=theme??0;if(this.guns?.[k])return this.guns[k]
+  const F=document.createElement('canvas'),c=F.getContext('2d'),ring=this.art('ip-seams'),im=this.art('shooter');F.width=82;F.height=192
+  if(!ring.naturalWidth||!im.naturalWidth)return F
+  for(const i of [0,1,2]){c.drawImage(ring,0,14*k,82,14,0,64*i+1,82,14);c.drawImage(im,0,64*i,63,64,10,64*i+3,63,64)}
+  (this.guns??={})[k]=F;return F
  }
  // the words of one layer, drawn by engine/texts.js
  words(s,...layers){this.pen.reset();for(const l of layers)for(const w of s.texts)if(w.layer===l)w.draw(this.pen)}
