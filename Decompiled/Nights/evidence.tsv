@@ -301,3 +301,50 @@ address	state	html_file	html_function	test
 004949e0	yes	engine/bricks.js	picture	tools/nights/compare_bricks.mjs
 0049e5d0	yes	engine/bricks.js	glow	tools/nights/compare_bricks.mjs
 0049e450	yes	engine/bricks.js	brick	tools/nights/compare_bricks.mjs
+00403590	yes	engine/curves.js	smooth	tools/nights/compare_curves.mjs
+00403730	yes	engine/curves.js	reset	tools/nights/compare_curves.mjs
+004038e0	yes	engine/curves.js	reset	tools/nights/compare_curves.mjs
+004063b0	yes	engine/game.js	goalsMet	tools/nights/compare_start.mjs
+00407f70	part	engine/game.js	open	tools/nights/compare_start.mjs
+00409ed0	yes	engine/game.js	goalsMet	tools/nights/compare_start.mjs
+0040c0a0	yes	engine/view.js	levelName	
+0040ef90	yes	engine/game.js	opening	tools/nights/compare_start.mjs
+0040fac0	part	engine/view.js	levelName	tools/nights/compare_start.mjs
+0041b5c0	yes	engine/play.js	seen	
+00429ea0	part	engine/dialog.js	open	tools/nights/compare_start.mjs
+00434630	part	engine/curves.js	reset	tools/nights/compare_curves.mjs
+00434cf0	yes	engine/curves.js	reset	tools/nights/compare_curves.mjs
+00434e10	part	engine/curves.js	settle	tools/nights/compare_curves.mjs
+00434ee0	part	engine/curves.js	at	tools/nights/compare_curves.mjs
+00435250	yes	engine/curves.js	value	tools/nights/compare_curves.mjs
+00435330	yes	engine/curves.js	to	tools/nights/compare_curves.mjs
+00435380	yes	engine/curves.js	step	tools/nights/compare_curves.mjs
+00435410	yes	engine/curves.js	share	tools/nights/compare_curves.mjs
+00435470	yes	engine/curves.js	share	tools/nights/compare_curves.mjs
+0044dda0	part	engine/cpu.js	cpuShots	tools/nights/compare_cpu.mjs
+0044f320	part	engine/cpu.js	step	
+0044f940	part	engine/cpu.js	choose	tools/nights/compare_cpu.mjs
+0045d2b0	yes	engine/effects.js	hurry	tools/nights/compare_start.mjs
+0045fa50	yes	engine/effects.js	hurry	tools/nights/compare_start.mjs
+004665d0	yes	engine/game.js	countPanel	tools/nights/compare_turns.mjs
+004681b0	yes	engine/game.js	settle	tools/nights/compare_turns.mjs
+004689d0	yes	engine/powers.js	aim	tools/nights/compare_powers.mjs
+00468d00	yes	engine/powers.js	clampAim	tools/nights/check_rules.py
+0046a0f0	yes	engine/game.js	inGap	tools/nights/compare_start.mjs
+0046a190	yes	engine/game.js	clearGaps	tools/nights/compare_start.mjs
+0046b100	yes	engine/game.js	tip	tools/nights/compare_start.mjs
+0046b6f0	yes	engine/game.js	turn	tools/nights/compare_turns.mjs
+0046ba90	yes	engine/play.js	goals	tools/nights/compare_start.mjs
+0046bae0	yes	engine/game.js	finished	tools/nights/compare_start.mjs
+0046be60	yes	engine/game.js	finish	tools/nights/compare_start.mjs
+0046bf50	yes	engine/play.js	goals	
+0046bfa0	yes	engine/game.js	prizeText	tools/nights/compare_start.mjs
+004728f0	part	engine/play.js	AIM_STEP	
+004732a0	yes	engine/game.js	calmTexts	tools/nights/compare_start.mjs
+00473350	yes	engine/game.js	ready	
+00473490	yes	engine/game.js	opening	tools/nights/compare_start.mjs
+00474a60	yes	engine/game.js	endShot	tools/nights/compare_turns.mjs
+004751a0	yes	engine/game.js	skipStart	tools/nights/compare_start.mjs
+004758b0	yes	engine/game.js	counting	tools/nights/compare_turns.mjs
+004763d0	yes	engine/game.js	tally	tools/nights/compare_turns.mjs
+00476ca0	yes	engine/game.js	helpBalls	

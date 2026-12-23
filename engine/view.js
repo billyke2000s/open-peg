@@ -11,7 +11,7 @@ const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYE
  INT_FEVERMETER:'lprogressbar',INT_FEVERMETERTOP:'lptop',INT_FEVERMETERBOTTOM:'lpbottom',INT_FREEBALLMETER:'rightprogressbar',INT_FREEBALLMETERTOP:'rpbtop',INT_BALL:'oldball',INT_BALLGLASS:'rglass',
  IP_SHOOTERBACK:'ip-shooterbacks',IP_ORBGLOW:'ip-orbglow',IP_POWERUPBANNER:'ip-banners',CHR_YINYANGEYE:'yinyangeye'}
 const file=n=>FILE[n]||(/^(DLG|CHR_CHARACTER)_/.test(n)?n.toLowerCase().replaceAll('_','-'):n.replace(/^INT_/,'').toLowerCase())
-const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls',OVERLOAD10OUTLINE:'turns',39:'plainb',61:'title',63:'plain',OVERLOAD12OUTLINE:'small',OVERLOAD16OUTLINE:'text',OVERLOADMONO12:'mono12',BUTTON:'button'}
+const FONT={14:'text',15:'name',47:'new',50:'bonk',59:'small',60:'big',62:'warm',SMALL_DISP:'label',SCORE_DISP:'score',BALLSLEFT:'balls',OVERLOAD10OUTLINE:'turns',39:'plainb',61:'title',63:'plain',OVERLOAD12OUTLINE:'small',OVERLOAD16OUTLINE:'text',OVERLOADMONO12:'mono12',BUTTON:'button',LEVEL_TITLE:'level'}
 // 00428e60: edge, letters and light of the text on a button, each rrggbbaa: a kind of button has three, for resting, under the mouse and pressed
 const LETTERS='00264ccce7fff3ff19b24c5a 003366ccffff00ff33d8665a 003f7fccffff00ff4cff7f5a 000056ccdfa0ffff9966ff5a 00007fccefb0ffffbf99ff5a 0000c4ccffd0ffffe5ccff5a 560700ccffba02fffc5e005a 4c000cccfac841ffffaf005a c41400ccf6fd42fff4b2145a 821c01fffff3a3ffffcc005a b32702fffffadaffffe4005a e55e04fffffffffffffeac5a 0f5e14ccd3f65cff0add285a 0f5e14ccd3f65cff0add285a 510c72ccf3b1fdffdd54ff5a 540f51ccf5b3ffffd151ea5a 5b1e54fffb54eaffcc2bb75a 600256fffe94e7ffe08cef5a e533ccfffdb6f7ffff99ff5a 1333d8ff65f3f8ff4cc4f75a 1a3bd6ffffffffffd2f7ff5a 0a5dccffc2f6ffff7ffaff5a 006a29fffffde4fff6ff005a'.split(' ').map(s=>{const [e,m,l]=[0,8,16].map(i=>[0,2,4,6].map(j=>parseInt(s.slice(i+j,i+j+2),16)/255));return [[e],[m],[[0,0,0,0],l]]})
 const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
@@ -121,7 +121,7 @@ class View{
   return {at,show,lights,loaded:{sparks:g.loaded.sparks?.copy()},balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),vx:b.vx,at:[b.x,b.y],radius:b.radius,fire:b.fire,bolt:b.bolt,sparks:b.sparks?.copy(),hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.panel.slice(),tube:{rest:g.tube.rest(),y:g.tube.balls.slice(0,25).map(b=>Math.trunc(b[0]))},loading:g.loading,coin:g.coin&&{...g.coin},count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),meters:g.meters.copy(),host:this.host.copy(),launching:g.launching,flipTip:g.flipTip,shots:g.shots.slice(),effects:this.effects.map(e=>({...e})),zoom:{...this.zoom},shake:this.shake}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:g.texts.copy(),meters:g.meters.copy(),host:this.host.copy(),launching:g.launching,flipTip:g.flipTip,title:g.titleLight,shots:g.shots.slice(),effects:this.effects.map(e=>({...e})),zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
   if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
@@ -143,7 +143,7 @@ class View{
   let seed=Math.random()*2**31|0;const view=this,rand=()=>{seed=Math.imul(seed^seed>>>15,0x2c1b3c6d)+0x6d2b79f5|0;return (seed^seed>>>13)&0x7fffffff}
   return new scope.NightsEffects.Effects({rand,rand15:()=>rand()&0x7fff,share:()=>(rand()%1000-500)/500,balls:[],hole:{x:325,y:530},gun:{x:325,y:512},frame:0,time:0,wide:650,high:560,left:BX,top:BY,quiet:false,crowded:false,plain:false,
    get shaking(){return true},get back(){return view.background?.naturalWidth?[800,600]:null},get jimmy(){const im=view.art('cornerjimmy');return [im.naturalWidth||118,im.naturalHeight||129]},get zoom(){return view.zoom},get letter(){return view.letter()},
-   shake(n){if(loud)view.shake=n},sound(n){if(loud)view.sound?.(NOISE[n],1,1)},told(){},done(){return null}})
+   shake(n){if(loud)view.shake=n},sound(n){if(loud)view.sound?.(NOISE[n],1,1)},told(){},done(){const e=view.live&&loud?view.live.ribbon(465,280,0):view.again?.fx.ribbon(465,280,0)??null;if(loud)view.second?.();return e}})
  }
  letter(){ // which dots of the EXTREME FEVER letters are solid; the sparks start there
   if(this.dots)return this.dots
@@ -172,7 +172,7 @@ class View{
   else if(e.type==='extreme'){const b=this.lastPeg||{x:325,y:300};this.run('burst',b.x,b.y,true);this.run('hunters',b.x,b.y);this.run('words',!!e.ultra,10)}
   else if(e.type==='ultra')this.run('words',true,30)
   else if(e.type==='fever')this.run('firework',e.x,e.y,e.value>50000?2:e.value>10000?1:0)
-  else if(e.type==='fire'){this.luck=Math.floor(Math.random()*100);this.run('dirt',e.x,e.y,e.angle)}
+  else if(e.type==='fire'){this.greeted=false;this.luck=Math.floor(Math.random()*100);this.run('dirt',e.x,e.y,e.angle)}
   else if(e.type==='gather')this.run('gather',e.x,e.y)
   else if(e.type==='blast')this.run('blast',e.x,e.y,e.wait)
   else if(e.type==='flower')this.run('fountain',e.x,e.y)
@@ -187,14 +187,17 @@ class View{
   else if(e.type==='count')this.run('rainbow')
   else if(e.type==='centre')this.run('centre')
   else if(e.type==='fly'&&this.inFever)this.run('finish')
+  else if(e.type==='finale')this.run('finale',e.kind)
+  else if(e.type==='hurry')this.run('hurry')
  }
- greet(){ // 0046f440: Jimmy comes from the side without balls, one at a time
+ greet(){ // 0046f440: Jimmy comes from the side without balls, one at a time, once a shot, and never in Fever or with Flippers
   const x=this.live.w.balls.map(b=>b.x),low=Math.min(100000,...x),high=Math.max(-100000,...x)
-  if(this.zoom.size>0||low<200&&high>400||this.live.find(33))return
+  if(this.inFever||this.flippers||this.greeted||this.zoom.size>0||low<200&&high>400||this.live.find(33))return
+  this.greeted=true
   this.run('jimmy',low<325)
  }
  effectsTick(g){
-  this.inFever=g.fever;this.pyramid=g.has('Pyramid')
+  this.inFever=g.fever;this.pyramid=g.has('Pyramid');this.flippers=g.has('Flippers')
   if(g.state==='shot')for(const b of g.balllist){ // 004742c0
    if(b.wait)continue
    const q={x:b.x,y:b.y,vx:b.vx,vy:b.vy}
@@ -354,6 +357,7 @@ class View{
   for(const i of this.order[2])this.body(s,i)
   this.layer(1,info)
   for(const i of this.order[3])this.body(s,i)
+  if(s.title&&info.title)this.levelName(info.title,s.title)
   this.extras(s,info);c.restore()
   this.launcher(s,info);this.panels(s,info);s.host.banner(this.pen.reset(),s.player,s.master,info.theme)
   c.save();c.translate(BX,BY);this.words(s,0,1);c.restore()
@@ -380,6 +384,12 @@ class View{
    if(end)break
   }
   c.restore()
+ }
+ // the name of the level is a picture of its own, with light from the start of the board (0040c0a0, 0040fac0)
+ levelName(name,light){
+  const f='LEVEL_TITLE',m=this.brush.metrics(f);if(this.name?.text!==name||this.name.wide!==this.brush.width(name,f)){const wide=this.brush.width(name,f);if(!this.line('level',name,'#ffffff'))return
+   this.name={text:name,wide,pic:this.brush.picture(wide+20,m.height+6,g=>{g.font=f;g.colour(0xffffff).text(name,10,m.height-16)})}}
+  const p=this.name.pic,[,x,y]=scope.NightsRules.titleAt(p.w,p.h),g=this.pen.reset();if(light<1)g.tint(1).colour(0xffffff,I(light*255));g.pic(p,x,y,[0,0,p.w,p.h]);g.tint(0)
  }
  extras(s,info){
   const c=this.c

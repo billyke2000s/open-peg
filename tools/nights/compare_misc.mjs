@@ -1,6 +1,6 @@
 import fs from 'node:fs';import {createRequire} from 'node:module'
 // node tools/nights/compare_misc.mjs OUT_DIR   (misc.json written by record_misc.py)
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','game','cpu'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','curves','game','cpu'])need('../../engine/'+f+'.js')
 const P=globalThis.NightsPhysics,Board=globalThis.NightsBoard,N=JSON.parse(fs.readFileSync(process.argv[2]+'/misc.json')),bad=[]
 const ball=([x,y,vx,vy])=>({x,y,vx,vy,radius:6}),flat=b=>[b.x,b.y,b.vx,b.vy]
 let same=0,worst=0

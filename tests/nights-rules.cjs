@@ -1,7 +1,7 @@
 // Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
 // It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
 const test=require('node:test'),assert=require('node:assert/strict')
-for(const f of ['physics','powers','texts','effects','pieces','bricks','panels','game','cpu'])require('../engine/'+f+'.js')
+for(const f of ['physics','powers','texts','effects','pieces','bricks','panels','curves','game','cpu'])require('../engine/'+f+'.js')
 const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
 
 // ---- made-up boards ------------------------------------------------------
@@ -236,4 +236,31 @@ test('an aimed Electrobolt lights the first peg on its way, and the light goes w
  const o=b.aimed.peg;assert.ok(o.peg&&o.peg.want===2&&o.peg.glow>.9);assert.ok(b.loaded.bolt)
  b.fire(b.angle);let first=null;const hit=b.hit;b.hit=function(ball,q,...a){first??=q;return hit.call(this,ball,q,...a)};run(b,()=>first)
  assert.equal(first,o);assert.equal(o.peg.want,0);assert.ok(b.world.pegs.every(p=>!p.peg.want))
+})
+// ---- the start and the end of a board; tools/nights/compare_start.mjs compares them with the original ----
+test('pegs come up one a tick, the name comes and goes, and the first turn waits for the balls to rest',()=>{
+ const b=make(grid(),{intro:true,wait:true}),up=()=>b.world.pegs.filter(p=>p.visible).length
+ for(let i=0;i<13;i++)b.tick();assert.equal(b.ticks,0);while(b.ticks<30)b.tick();assert.equal(up(),1);for(let i=0;i<9;i++)b.tick();assert.equal(up(),10);assert.ok(!b.shoot())
+ run(b,()=>b.state==='aim');assert.equal(up(),60);assert.ok(b.tube.balls.length===10&&b.title);run(b,()=>!b.title);assert.equal(b.balls[0],10)
+ const c=make(grid(),{intro:true,wait:false});for(let i=0;i<20;i++)c.tick();c.click();assert.ok(c.world.pegs.every(p=>p.visible));assert.ok(run(c,()=>c.state==='aim')<9)
+})
+test('a tip is shown once, and not in a Duel',()=>{
+ const seen=new Set(),one=n=>!seen.has(n)&&!!seen.add(n),b=make(grid(),{seen:one,progress:0,balls:4});assert.match(b.word('turn').text,/4 balls left/);assert.equal(b.word('turn').age,-70)
+ assert.ok(!/4 balls left/.test(make(grid(),{seen:one,progress:0,balls:4}).word('turn')?.text||''));assert.equal(make(grid(),{seen:()=>true,duel:true,balls:4}).texts.all.some(w=>w.arrow),false)
+})
+test('a challenge ends when its goal is met, and clearing the oranges always ends it',()=>{
+ const goal={anyway:true,last:true,ceil:0,points:50000,kinds:0,style:0};assert.ok(!R.goalsMet({...goal,score:50000}));assert.ok(R.goalsMet({...goal,score:50010}))
+ assert.ok(!R.goalsMet({...goal,score:90000,now:true,playOn:true}));assert.ok(R.goalsMet({...goal,score:0,last:false}))
+ const b=make(grid(),{passed:q=>q.score[0]>50});b.fire(-1.5);b.hit(b.balllist[0],b.world.pegs.find(p=>p.peg.colour===2),true);b.balllist=[];run(b,()=>b.state==='over');assert.ok(b.left>0&&b.balls[0]===9&&b.balls[1]===0)
+})
+test('the pegs behind the flippers go, and their orange moves to others',()=>{
+ const b=make([...grid(),peg(50,480,2,false),peg(600,480,2,false)],{orange:27});assert.equal(b.left,27);b.fire(-1.5);const n=b.world.pegs.length
+ b.activate('Flippers',b.balllist[0],b.world.pegs[0]);assert.deepEqual(b.world.pegs.slice(-2).map(p=>p.on),[false,false]);assert.equal(b.left,27);assert.equal(b.world.pegs.filter(p=>p.on).length,n-2)
+})
+test('a ribbon stays until a click',()=>{
+ const b=make([peg(300,200,2,false),peg(400,200)],{orange:0,greens:false,purple:false,prize:()=>1});b.fire(-1.5);b.hit(b.balllist[0],b.world.pegs[0],true);b.balllist=[]
+ run(b,()=>b.finale);for(let i=0;i<999;i++)b.tick();assert.equal(b.state,'done');assert.ok(b.word('turn'));b.click();run(b,()=>b.state==='over');assert.ok(!b.words.turn)
+})
+test('a movement written as text',()=>{
+ const c=new NightsCurve('b+0,1,0.01,0.7,####         ~~###');assert.equal(c.value,0);let n=1;while(c.step())n++;assert.equal(n,71);assert.equal(c.value,1);assert.ok(Math.abs(c.at(.35)-.5)<1e-6)
 })

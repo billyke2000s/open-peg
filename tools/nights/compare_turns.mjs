@@ -2,7 +2,7 @@ import fs from 'node:fs';import {createRequire} from 'node:module';import {bonus
 // node tools/nights/compare_turns.mjs OUT_DIR   (turns.json written by record_turns.py)
 // Ends the same shots in engine/game.js and compares, tick by tick: the stage, pegs still lit, the shot's points, both scores,
 // the scores on the panel, balls, the tube, the coin, the loaded cannon, and every word on screen with its place, size, age and looks.
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','game'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','curves','game'])need('../../engine/'+f+'.js')
 const Board=globalThis.NightsBoard,cases=JSON.parse(fs.readFileSync(process.argv[2]+'/turns.json')),STAGE={clear:3,coin:4,tally:6,aim:1,done:'over'},bad=[],T={ticks:0,same:0,words:0,wordsSame:0},kinds={},odd=[]
 const hole=x=>({kind:'hole',id:'freeball',position:[x,556],width:130,height:20,visible:true,collidable:true,canmove:true,mover:{type:2,anchor:[326,556],time:600,radius:260,phase:.25,position:[326,556]}})
 for(const [n,c] of cases.entries()){

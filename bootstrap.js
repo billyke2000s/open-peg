@@ -2,7 +2,7 @@
 // Loads one edition. Scripts run in order because later ones use names from earlier ones.
 const game=new URLSearchParams(location.search).get('game')
 const SCRIPTS={
- Nights:['Nights/boards.js','Nights/fonts.js','Nights/catalog.js','Nights/bonuses.js','Nights/story.js','engine/physics.js','engine/powers.js','engine/texts.js','engine/effects.js','engine/pieces.js','engine/bricks.js','engine/panels.js','engine/dialog.js','engine/game.js','engine/cpu.js','engine/master.js','engine/view.js','engine/music.js','engine/screens.js','engine/play.js','modes.js'],
+ Nights:['Nights/boards.js','Nights/fonts.js','Nights/catalog.js','Nights/bonuses.js','Nights/story.js','engine/physics.js','engine/powers.js','engine/texts.js','engine/effects.js','engine/pieces.js','engine/bricks.js','engine/panels.js','engine/dialog.js','engine/curves.js','engine/game.js','engine/cpu.js','engine/master.js','engine/view.js','engine/music.js','engine/screens.js','engine/play.js','modes.js'],
  older:g=>['portals.js','motion.js',g+'/boards.js',g+'/catalog.js',g+'/bonuses.js',g+'/geometry.js','play.js',g+'/story.js','modes.js']
 }
 function loadScript(src){

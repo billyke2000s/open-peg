@@ -4,7 +4,7 @@ edition.textContent=document.title='Peggle Nights'
 catalog.stages.forEach(([n,t],i)=>level.add(new Option((Math.floor(i/5)+1)+'-'+(i%5+1)+' · '+t,n)))
 if(boards.tilt){const o=new Option('Pinball Wizard','tilt');o.hidden=true;level.add(o)}
 document.querySelector('#hud').hidden=true
-let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,over=null,leaving=null,starter=-1   // over: the window at the end of a level; leaving: the last one, on its way out
+let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,over=null,leaving=null,notice=null,starter=-1   // over: the window at the end of a level; leaving: the last one, on its way out; notice: the rules before the first Duel
 // modes.js reads these when a board ends
 let score=0,left=0,balls=0,items=[],styles=[],stylePoints=0
 const view=new NightsView(canvas,'Nights')
@@ -54,17 +54,20 @@ function firstPlayer(){ // 00469c40: random for the first Duel board after the g
  starter=starter<0?Math.floor(Math.random()*2):1-starter;return starter
 }
 function start(){
- if(screens.open)screens.close();clearReplay();fever?.pause();fever=null;end=null;aiming=false;if(over&&!over.gone){over.slideOut();leaving=over}over=null
+ if(screens.open)screens.close();clearReplay();fever?.pause();fever=null;end=null;aiming=false;if(over&&!over.gone){over.slideOut();leaving=over}over=null;notice=null
  if(mode==='Adventure'&&player.anew)Object.assign(player,{anew:false,total:0,retries:0,tries:0})   // a new Adventure counts from nothing
  const progress=mode==='Adventure'&&!player.completed?level.selectedIndex:99,powerups={}
  for(const pair of (task.Powerups||'').split(',')){const [k,v]=pair.trim().split('=');if(k)powerups[k]=+v||1}
  const power=i=>masters[i][1],reached=Math.min(11,1+Math.floor((player.completed||!player.classic?names.length:player.stage)/5))
  board=new NightsBoard({ruler:view.brush,names:['Player 1',cpu?masters[opponentId][0].split(' ').at(-1):'Player 2'],level:boards[level.value],base:nightsBase,orange:+task.NumOrange||25,clearLevel:flag('ClearLevel'),greens:progress>0&&!flag('NoGreens'),purple:progress>1,
-  covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),shared:sharedSupply(),noEndOnWin:flag('NoEndOnWin'),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
+  covered:flag('FreeballCovered'),noFreeballs:flag('NoFreeballs'),shared:sharedSupply(),passed:()=>mode==='Challenge'&&!duel&&goals(true),balls:carriedBalls??(+task.Balls||(duel?6:10)),duel,cpu:[false,!!cpu],skill:[0,difficulty],
   masters:[power(masterId),power(duel?opponentId:masterId)],powerups,pool:Array.from({length:mode==='Adventure'?reached:11},(_,i)=>power(stageMaster(i*5))),bonuses,first:duel?firstPlayer():0,
   gravity:+task.GravityMod||1,speed:+task.ProjSpeedMod||1,penalty:+task.ScorePenaltyForNoOrange||0,
   progress:mode==='Adventure'?level.selectedIndex:player.completed?99:player.stage||0,newest:mode==='Adventure'&&!player.completed&&level.selectedIndex===(player.stage||0),
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
+  intro:!start.plain,wait:()=>boards[level.value].some(o=>{const im=o.background&&o.image&&view.art('level-'+o.image);return im&&im.naturalWidth>400&&im.naturalHeight>400}),adventure:mode==='Adventure',
+  seen(n){const was=player.seen>>>n&1;if(!was){player.seen|=1<<n;save()}return !was},rules:()=>!player.ruled,busy:()=>!!notice,
+  prize(){sync();items=board.world.pegs.filter(b=>b.on&&!b.peg.hit);const won=wins();return NightsRules.prizeFor({kind:windowKind(won),mode:mode==='Quick Play'?'Quick':mode,full:board.cleared&&!duel,ahead:duel?scores[0]>scores[1]:board.won,ace:nightsAce[level.value]||0,score})},
   flips:player.flips,sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0];board.panel=board.score.slice()
  board.meters.master(theme());view.load(board,level.value);view.host.select(theme());view.host.frame(true)
@@ -112,16 +115,22 @@ function finishBoard(){
  if(!duel&&board.cleared)player.clears={...player.clears,[level.value]:true}
  let highs=null
  if(!duel&&score>0){const list=(data.scores??={})[level.value]??=[],mine=[player.name,score];list.push(mine);list.sort((a,b)=>b[1]-a[1]);list.length=Math.min(10,list.length);highs=list.map(q=>({name:q[0],score:q[1],fresh:q===mine,row:q}))}
- if(duel)countDuel(scores)
+ if(duel){countDuel(scores);player.ruled=true}
  result();if(end==='win'&&task.Id&&!duel){player.marks={...player.marks,[task.Id]:Math.max(bank+score,player.marks?.[task.Id]||0)};save()}
- if(end==='win')fx('applause')
- // which window: 004064c0
+ if(end==='win'&&!board.finale)fx('applause')
  const won=end==='win',more=route.length-1-round,together=cumulativeDuel()||!!task.ScoreReq&&!flag('ScoreReset')
- const kind=adventure?won?0:2:mode==='Challenge'?!won?2:more>0?together?4:5:6:1
+ const kind=windowKind(won)
  over=new NightsDialogs.EndLevel({kind,mode:mode==='Quick Play'?'Quick':mode,stage:Math.floor(player.stage/5),level:player.stage%5,last,finished:player.finished||0,duel:duel&&!(task.Id&&together),counted:!task.Id,cleared:board.cleared,ahead:duel?scores[0]>scores[1]:board.won,
   ace:duel&&!level.value?0:nightsAce[level.value]||0,score,sum:bank+score,total:player.total||0,bonus:adventure&&board.won?bonus:0,tries,efficiency,retries,shots:board.shots[0],free:board.freed[0],share:Math.floor((pegs-items.length)*100/pegs),fever:board.feverPoints[0],style:stylePoints,styled:stylePoints,scores,names:board.o.names,record:duels,
   task:task.Id?{points:+task.ScoreReq||0,under:+task.ScoreCeil||0,all:flag('ClearLevel'),lives:1,style:+task.StyleScoreReq||0,any:flag('NoForceWin')}:null,more,lives:1,tip:adventure||mode==='Quick Play'?nextTip():'',highs,fevered:!!board.fever},(n,rate)=>fx(n,rate)).open(view.pen.reset());save()
 }
+// the goals of a challenge, asked while a board is played (now) or after it
+function goals(now){
+ const more=task.StyleShots?task.StyleShots.split(',').length-board.styles.filter(s=>s.includes('Long Shot')).length:0
+ return NightsRules.goalsMet({ahead:duel?board.score[0]>board.score[1]:board.won,anyway:flag('NoForceWin'),playOn:flag('NoEndOnWin'),now,last:round+1>=route.length,score:board.score[0]+bank,ceil:+task.ScoreCeil||0,points:+task.ScoreReq||0,
+  shots:more,kinds:new Set(board.styles).size,wantKinds:+task.UniqueStyleShotsReq||0,style:board.stylePoints,wantStyle:+task.StyleScoreReq||0})
+}
+const windowKind=won=>NightsRules.endKind({mode,won,last:round+1>=route.length,together:cumulativeDuel()||!!(+task.ScoreReq||+task.ScoreCeil),lives:1})
 // 004b49c0, 004b2c00: another name for a new high score
 function rename(line){const n=prompt('Name for the high score',line.name)?.trim().slice(0,24);if(!n)return;line.name=n;line.row[0]=n;save()}
 // a button of that window (004b2710). The original asks again before it restarts a challenge
@@ -132,12 +141,14 @@ function choose(id){
  if(k===1||k===2&&mode==='Adventure')return start()
  return advance()
 }
+const AIM_STEP=Math.PI/1800   // a tenth of a degree for each step of the wheel or press of an arrow key (004728f0)
+function closeNotice(){canvas.style.cursor='';notice.slideOut();leaving=notice;notice=null}
 // ---- input ----------------------------------------------------------------------
 const spot=e=>{const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=canvas.clientHeight;return [(e.clientX-r.left-canvas.clientLeft)*800/w,(e.clientY-r.top-canvas.clientTop)*600/h]}
 const mine=()=>board.state==='aim'&&!board.o.cpu[board.player]
 function aimAt([x,y]){if(mine())board.aim(NightsPowers.aim(x-75,y-40,{speed:NightsPhysics.LAUNCH*board.o.speed,gravity:NightsPhysics.GRAVITY*board.o.gravity}))}
-function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.shoot()}}
-canvas.onpointermove=e=>{if(screens.open)return screens.move(spot(e));if(over&&playback===null){over.move(spot(e));canvas.style.cursor=over.buttons.some(b=>b.over)||over.naming(spot(e))?'pointer':''}if(e.isPrimary&&view.host){const p=spot(e);view.host.mouse=[p[0]-75,p[1]-40]}if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
+function shoot(at){if(mine()&&board.balls[board.player]>0){clearReplay();board.shoot(at&&[at[0]-75,at[1]-40])}}
+canvas.onpointermove=e=>{if(screens.open)return screens.move(spot(e));if(notice){canvas.style.cursor=notice.move(spot(e))?'pointer':'';return}if(over&&playback===null){over.move(spot(e));canvas.style.cursor=over.buttons.some(b=>b.over)||over.naming(spot(e))?'pointer':''}if(e.isPrimary&&view.host){const p=spot(e);view.host.mouse=[p[0]-75,p[1]-40]}if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return
  const at=spot(e);if(screens.open)return screens.down(at)
@@ -145,22 +156,23 @@ canvas.onpointerdown=e=>{
  if(Math.hypot(at[0]-761,at[1]-565)<30&&(playback!==null||mine()||end))return replay.click()
  if(playback!==null)return replay.click()
  if(over){const line=over.naming(at);if(line){fx('button');return rename(line)}return over.press(at)}
+ if(notice)return notice.press(at)
  if(board.click())return
  aimAt(at)
  if(e.pointerType==='touch'){aiming=true;canvas.setPointerCapture?.(e.pointerId)} // touch: drag to aim, let go to fire
- else shoot()
+ else shoot(at)
 }
-canvas.onpointerup=e=>{if(!e.isPrimary)return;if(screens.open)return screens.up(spot(e));if(over&&playback===null){const id=over.release(spot(e));if(e.pointerType==='touch')over?.move([-1,-1]);if(id){canvas.style.cursor='';choose(id)}return}if(aiming){aiming=false;if(playback===null&&!end){aimAt(spot(e));shoot()}}else board.release()}
+canvas.onpointerup=e=>{if(!e.isPrimary)return;if(screens.open)return screens.up(spot(e));if(notice&&playback===null){const ok=notice.release(spot(e));if(ok)closeNotice();return}if(over&&playback===null){const id=over.release(spot(e));if(e.pointerType==='touch')over?.move([-1,-1]);if(id){canvas.style.cursor='';choose(id)}return}if(aiming){aiming=false;if(playback===null&&!end){aimAt(spot(e));shoot(spot(e))}}else board.release()}
 canvas.onpointercancel=()=>{aiming=false;board.release()}
-canvas.addEventListener('wheel',e=>{if(mine()&&playback===null){e.preventDefault();board.aim(board.angle+Math.sign(e.deltaY)*.0025)}},{passive:false})
+canvas.addEventListener('wheel',e=>{if(mine()&&playback===null){e.preventDefault();board.aim(board.angle-Math.sign(e.deltaY)*AIM_STEP)}},{passive:false})
 document.addEventListener('keydown',e=>{
  if(lobby.open||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return
  if(screens.open)return screens.key(e.key)
  if(e.key==='Escape')return menu.click()
  if(e.target.closest?.('button,select,input,textarea,a,summary'))return
  if(playback!==null){if(e.code==='Space'){e.preventDefault();if(!e.repeat)replay.click()}return}
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(mine())board.aim(board.angle+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.02:.0025))}
- if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(over){if(!over.moving){fx('button');choose(over.buttons[2].shown?'go':'menu')}}else if(!board.click())shoot()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(mine())board.aim(board.angle+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.02:AIM_STEP))}
+ if(e.code==='Space'){e.preventDefault();if(e.repeat)return;if(notice){if(!notice.moving){fx('button');closeNotice()}}else if(over){if(!over.moving){fx('button');choose(over.buttons[2].shown?'go':'menu')}}else if(!board.click())shoot()}
 })
 document.addEventListener('keyup',e=>{if(e.code==='Space'&&board&&!lobby.open)board.release()})
 level.onchange=()=>{if(mode==='Challenge')route[0]=level.value;restartRun();level.blur()}
@@ -208,11 +220,14 @@ function tick(){
   else if(e.type==='flip'){player.flips=Math.min(100,(player.flips||0)+1);save()}
   else if(e.type==='peg')music.oranges(board.left)
   else if(e.type==='over')finishBoard()
+  else if(e.type==='rules')notice=new NightsDialogs.Notice('Duel Rules',DUEL_RULES,'Continue',(n,rate)=>fx(n,rate)).open(view.pen.reset(),e.still)
   else if(e.type==='turn')replay.disabled=!recording.length
  }
  board.events.length=0
  if(['shot','spin','clear','coin'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push({...view.capture(board),steps:view.takeSteps()})
 }
+const DUEL_RULES='Players ^00FF00^take turns^oldclr^ shooting the ball.\n\nThe goal is to ^00FF00^score more points^oldclr^ than your opponent.\n\nYou are ^FF4444^penalized^oldclr^ if you ^00FF00^fail to hit an orange peg^oldclr^ on a shot!'
+view.second=()=>{fx('ting');fx('applause');board.prizeText()}
 // what the score windows say (engine/panels.js)
 function info(s){
  const i=duel&&s.player?opponentId:masterId,at=level.selectedIndex,list=k=>(task[k]||'').split(',').filter(Boolean),best=data.scores?.[level.value]?.[0]   // the best score anyone has on this level (00465d90)
@@ -220,7 +235,7 @@ function info(s){
   top:best?best[1]:player.tops?.[level.value]||0,holder:best?.[0]||player.name,ace:nightsAce[level.value]||0,stage:[Math.floor(at/5)+1,at%5+1],total:over?over.total:player.total||0,   // counts up with the window
   task:task.Id?{noFreeballs:flag('NoFreeballs'),styles:wanted,stylesDone:Math.min(wanted,styles.filter(x=>x.includes('Long Shot')).length),kinds:+task.UniqueStyleShotsReq||0,kindsDone:new Set(styles).size,
    points:+task.StyleScoreReq||0,got:stylePoints,boards:route.length,round,lives:1,life:1,lines:[task.name,task.SmallDesc||'']}:null}
- return {theme:i,panel,windows:playback===null?[leaving,over].filter(Boolean):[],full:board.cleared&&!duel}
+ return {theme:i,panel,title:mode==='Challenge'?task.name:catalog.stages.find(q=>q[0]===level.value)?.[1]||'',windows:playback===null?[leaving,notice,over].filter(Boolean):[],full:board.cleared&&!duel}
 }
 let last=0,acc=0
 function render(){
@@ -237,7 +252,7 @@ function frame(now){
  if(lobby.open)return
  if(playback!==null){playback+=dt*50;if(playback>=recording.length)replay.click()}
  else{
-  acc+=dt*100;while(acc>=1){acc--;view.tick();view.follow(board);step();over?.tick();if(leaving){leaving.tick();if(leaving.gone)leaving=null}}
+  acc+=dt*100;while(acc>=1){acc--;view.tick();view.follow(board);step();over?.tick();notice?.tick();if(leaving){leaving.tick();if(leaving.gone)leaving=null}}
   sync()
  }
  render()
