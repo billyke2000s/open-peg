@@ -1,0 +1,3241 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 6498e78..b56f41c 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -199,7 +199,7 @@ target_compile_definitions(pp_ui PUBLIC PP_UI_HAVE_FONT)
+ target_link_libraries(pp_ui PUBLIC pp_core pp_audio pp_mods SDL3::SDL3)
+ 
+ add_executable(peggleport WIN32
+-  src/main.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  src/main.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+   src/mods/overlay.cpp src/editor/screen.cpp)
+ target_link_libraries(peggleport PRIVATE pp_ui pp_core pp_audio pp_mods pp_editor_core SDL3::SDL3)
+ set(PP_PS3_IMPORT_FILES
+@@ -212,7 +212,7 @@ foreach(file IN LISTS PP_PS3_IMPORT_FILES)
+   endforeach()
+ endforeach()
+ add_executable(pp_edition_test EXCLUDE_FROM_ALL
+-  tests/edition_test.cpp tests/launcher_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  tests/edition_test.cpp tests/launcher_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+   src/mods/overlay.cpp src/editor/screen.cpp)
+ target_link_libraries(pp_edition_test PRIVATE pp_ui pp_editor_core)
+ add_executable(pp_wow_pack EXCLUDE_FROM_ALL examples/mods/build_wow_pack.cpp)
+@@ -226,22 +226,22 @@ if(PP_HD_TOOLS)
+   enable_testing()
+   add_executable(pp_build_hd_mod tools/build_hd_mod.cpp)
+   target_link_libraries(pp_build_hd_mod PRIVATE pp_core)
+-  add_executable(pp_hd_art_test tests/hd_art_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp src/ui/sparkle.cpp)
++  add_executable(pp_hd_art_test tests/hd_art_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp src/ui/sparkle.cpp)
+   target_link_libraries(pp_hd_art_test PRIVATE pp_core SDL3::SDL3)
+   set_target_properties(pp_build_hd_mod PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
+   add_test(NAME hd_art COMMAND pp_hd_art_test "${CMAKE_CURRENT_BINARY_DIR}/hd-art-fixtures")
+   foreach(_test title_launch dialog_position online_invite_controls shot_meter claude_board_render instant_replay_input fever_cam_render super_guide_composition custom_picker how_to_play_input)
+-    add_executable(pp_${_test}_test tests/${_test}_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    add_executable(pp_${_test}_test tests/${_test}_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+       src/mods/overlay.cpp src/editor/screen.cpp)
+     target_link_libraries(pp_${_test}_test PRIVATE pp_ui pp_editor_core)
+   endforeach()
+-  add_executable(pp_console_menu_test tests/console_menu_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_console_menu_test tests/console_menu_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_console_menu_test PRIVATE pp_ui pp_editor_core)
+-  add_executable(pp_gameplay_render_test tests/gameplay_render_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_gameplay_render_test tests/gameplay_render_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_gameplay_render_test PRIVATE pp_ui pp_editor_core)
+-  add_executable(pp_online_ui_review_test tests/online_ui_review_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_online_ui_review_test tests/online_ui_review_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_online_ui_review_test PRIVATE pp_ui pp_editor_core)
+   set(PP_CONSOLE_TEST_DELUXE "" CACHE PATH "Peggle Deluxe game files for the console menu test")
+@@ -253,7 +253,7 @@ if(PP_HD_TOOLS)
+         "${PP_CONSOLE_TEST_ART}" "${CMAKE_CURRENT_BINARY_DIR}/${_test}-fixtures")
+     endforeach()
+     if(NOT PP_STEAM)
+-      add_executable(pp_online_navigation_test tests/online_navigation_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++      add_executable(pp_online_navigation_test tests/online_navigation_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+         src/mods/overlay.cpp src/editor/screen.cpp)
+       target_link_libraries(pp_online_navigation_test PRIVATE pp_ui pp_editor_core)
+       add_test(NAME online_navigation COMMAND pp_online_navigation_test "${PP_CONSOLE_TEST_DELUXE}" "${PP_CONSOLE_TEST_NIGHTS}"
+@@ -349,7 +349,7 @@ if(PP_BUILD_TESTS)
+   target_link_libraries(pp_collision_regression_test PRIVATE pp_core)
+   add_executable(pp_claude_flippers_test tests/claude_flippers_test.cpp)
+   target_link_libraries(pp_claude_flippers_test PRIVATE pp_core)
+-  add_executable(pp_miss_coin_toss_test tests/miss_coin_toss_test.cpp src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++  add_executable(pp_miss_coin_toss_test tests/miss_coin_toss_test.cpp src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_miss_coin_toss_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_sweep_regression_test tests/sweep_regression_test.cpp)
+@@ -381,34 +381,34 @@ if(PP_BUILD_TESTS)
+   add_test(NAME editor_stage COMMAND pp_editor_stage_test "${CMAKE_CURRENT_BINARY_DIR}")
+   add_executable(pp_ui_controls_test
+     tests/ui_controls_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_ui_controls_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_mod_scan_test
+     tests/mod_scan_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_mod_scan_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_mcp_control_test
+     tests/mcp_control_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_mcp_control_test PRIVATE pp_ui pp_editor_core)
+   add_executable(pp_authored_render_test
+     tests/authored_render_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_authored_render_test PRIVATE pp_ui)
+   add_executable(pp_wide_background_test
+     tests/wide_background_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_wide_background_test PRIVATE pp_ui)
+   add_executable(pp_guide_regression_test
+     tests/guide_regression_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp)
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp)
+   target_link_libraries(pp_guide_regression_test PRIVATE pp_ui)
+   add_executable(pp_authored_session_test
+     tests/authored_session_test.cpp
+-    src/render.cpp src/hud.cpp src/effects.cpp src/emitfx.cpp
++    src/render.cpp src/hud.cpp src/inlevel.cpp src/effects.cpp src/emitfx.cpp
+     src/mods/overlay.cpp src/editor/screen.cpp)
+   target_link_libraries(pp_authored_session_test PRIVATE pp_ui pp_editor_core)
+   set(PP_TEST_DELUXE_DIR "" CACHE PATH "Peggle Deluxe game files for regression tests")
+diff --git a/src/audio.cpp b/src/audio.cpp
+index 9284be7..135dbf4 100644
+--- a/src/audio.cpp
++++ b/src/audio.cpp
+@@ -17,6 +17,9 @@
+ #include <regex>
+ 
+ #include "image.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ #include "log.h"
+ 
+ #ifdef PP_HAVE_OPENMPT
+@@ -163,11 +166,48 @@ float volumeCurve(float v) {
+   return (float)std::pow(10.0, db / 2000.0);
+ }
+ 
++#if defined(__EMSCRIPTEN__) && defined(PP_HAVE_OPENMPT)
++#define PP_KEEP_TUNES
++// Unpacking a tune takes long enough in a browser to freeze the game, so each one is unpacked once, while the game
++// starts, and used again. A tune is found by its bytes, so a mod's music is never mixed up with the original.
++struct Tune {
++  std::vector<uint8_t> file;
++  openmpt_module* mod = nullptr;
++};
++static std::vector<Tune> gTunes;
++static openmpt_module* takeTune(std::vector<uint8_t>& file) {
++  for (size_t i = 0; i < gTunes.size(); i++)
++    if (gTunes[i].file == file) {
++      openmpt_module* mod = gTunes[i].mod;
++      file = std::move(gTunes[i].file);
++      gTunes.erase(gTunes.begin() + (long)i);
++      openmpt_module_set_position_seconds(mod, 0);
++      return mod;
++    }
++  return nullptr;
++}
++static void keepTune(std::vector<uint8_t>& file, openmpt_module* mod) {
++  if (gTunes.size() >= 12) {
++    openmpt_module_destroy(gTunes.front().mod);
++    gTunes.erase(gTunes.begin());
++  }
++  gTunes.push_back({std::move(file), mod});
++}
++static openmpt_module* openTune(std::vector<uint8_t>& file) {
++  int err = 0;
++  return openmpt_module_create_from_memory2(file.data(), file.size(), nullptr, nullptr, nullptr, nullptr, &err, nullptr, nullptr);
++}
++#endif
++
+ struct Audio::Music {
+ #ifdef PP_HAVE_OPENMPT
+   openmpt_module* mod = nullptr;
+   int lockOrder = -1;
++#ifdef PP_KEEP_TUNES
++  ~Music() { if (mod) keepTune(file, mod); }
++#else
+   ~Music() { if (mod) openmpt_module_destroy(mod); }
++#endif
+ #endif
+   std::vector<uint8_t> file;
+   Sample ogg;
+@@ -185,6 +225,9 @@ struct Audio::Music {
+ Audio::Audio(const Vfs& v) : vfs_(v) { loadManifest(); }
+ 
+ Audio::~Audio() {
++#ifdef __EMSCRIPTEN__
++  web::closeSound(this);
++#endif
+   if (stream_) SDL_DestroyAudioStream(stream_);
+ }
+ 
+@@ -579,7 +622,19 @@ void Audio::playMusic(const std::string& path, bool loop, int startOrder, float
+ #ifdef PP_HAVE_OPENMPT
+     m->file = std::move(h->bytes);
+     int err = 0;
++#ifdef PP_KEEP_TUNES
++    m->mod = takeTune(m->file);
++    if (!m->mod) {
++      // The tune that is playing now is asked for again, and is about to be replaced: use it instead of a second copy.
++      std::lock_guard<std::mutex> lk(mu_);
++      if (music_ && music_->path == path) music_.reset();
++      m->mod = takeTune(m->file);
++    }
++    if (!m->mod) m->mod = openTune(m->file);
++    (void)err;
++#else
+     m->mod = openmpt_module_create_from_memory2(m->file.data(), m->file.size(), nullptr, nullptr, nullptr, nullptr, &err, nullptr, nullptr);
++#endif
+     if (!m->mod) {
+       pp::log::writeOnce(pp::log::Level::Warn, "game", "cannot load music " + path);
+       return;
+@@ -702,6 +757,20 @@ void Audio::callback(void* user, SDL_AudioStream* s, int additional, int) {
+ }
+ 
+ bool Audio::openDevice() {
++#ifdef __EMSCRIPTEN__
++  // SDL's browser sound repeats its last buffer for as long as the page is busy, which is a loud buzz.
++  web::openSound([](void* self, float* out, int frames) { static_cast<Audio*>(self)->render(out, frames); }, this);
++#ifdef PP_KEEP_TUNES
++  for (int i = 0; i <= 10; i++) {
++    char name[32];
++    std::snprintf(name, sizeof name, i ? "music/%02d.mo3" : "music/PeggleBeats.mo3", i);
++    auto h = vfs_.read(name);
++    if (!h || std::any_of(gTunes.begin(), gTunes.end(), [&](const Tune& t) { return t.file == h->bytes; })) continue;
++    if (openmpt_module* mod = openTune(h->bytes)) keepTune(h->bytes, mod);
++  }
++#endif
++  return true;
++#endif
+   if (!SDL_InitSubSystem(SDL_INIT_AUDIO)) {
+     pp::log::error("game", std::string("cannot open the audio device: ") + SDL_GetError());
+     return false;
+diff --git a/src/editor/screen.cpp b/src/editor/screen.cpp
+index 6b6d346..b279810 100644
+--- a/src/editor/screen.cpp
++++ b/src/editor/screen.cpp
+@@ -24,6 +24,9 @@
+ #include "render.h"
+ #include "ui/app.h"
+ #include "ui/hooks.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ using namespace pp::ed;
+@@ -106,6 +109,10 @@ class EditorScreen : public Screen {
+   void chooseBackground();
+   void restoreBackground();
+   std::future<std::optional<std::string>> chosenBackground_;
++#ifdef __EMSCRIPTEN__
++  std::future<std::optional<std::string>> chosenLevel_;
++  void chooseLevel();
++#endif
+   std::string artCurrent() const;
+   std::string openFilter_;
+   std::vector<std::pair<std::string, std::string>> levelList_;
+@@ -189,6 +196,10 @@ class EditorScreen : public Screen {
+   fs::path thumbDir_;
+   bool writeThumbnail(const fs::path& modDir);
+   void quickSave();
++  void autosave();
++  void openAutosave();
++  int autoTicks_ = 0, autoNext_ = -1;
++  size_t autoLast_ = 0;
+   void startPlay();
+   void stopPlay();
+   void stepPlay();
+@@ -285,8 +296,66 @@ void EditorScreen::centerOn(V2 p) {
+   panY_ += cv_.y + cv_.h * 0.5f - c.y;
+ }
+ 
++void EditorScreen::autosave() {
++  if (!ed.dirty() || ed.objects().empty()) return;
++  const size_t now = std::hash<std::string>{}(levelToJson(*ed.level, ed.meta).dump(0));
++  if (now == autoLast_) return;
++  const fs::path dir = app.userDir / "LevelEditor";
++  std::error_code ec;
++  fs::create_directories(dir, ec);
++  int best = 1;
++  fs::file_time_type oldest = fs::file_time_type::max();
++  for (int i = 1; i <= 25; i++) {
++    const fs::path p = dir / ("autosave" + std::to_string(i) + ".json");
++    if (!fs::exists(p, ec)) { best = i; break; }
++    const auto at = fs::last_write_time(p, ec);
++    if (at < oldest) { oldest = at; best = i; }
++  }
++  const fs::path p = dir / ("autosave" + std::to_string(best) + ".json");
++  std::string err;
++  const std::string kept = ed.status;
++  const bool ok = ed.saveJson(p, &err);
++  ed.status = kept;
++  if (ok) { say("autosaved (" + std::to_string(best) + " of 25)"); autoNext_ = -1; autoLast_ = now; }
++  else say("autosave failed: " + err);
++}
++
++void EditorScreen::openAutosave() {
++  if (autoNext_ < 0 && ed.dirty() && !ed.objects().empty()) {
++    autosave();
++    if (ed.dirty()) autoNext_ = 0;
++  }
++  std::vector<std::pair<fs::file_time_type, fs::path>> all;
++  std::error_code ec;
++  for (int i = 1; i <= 25; i++) {
++    const fs::path p = app.userDir / "LevelEditor" / ("autosave" + std::to_string(i) + ".json");
++    if (fs::exists(p, ec)) all.push_back({fs::last_write_time(p, ec), p});
++  }
++  if (all.empty()) { say("no autosaves yet"); return; }
++  std::sort(all.begin(), all.end(), [](const auto& a, const auto& b) { return a.first > b.first; });
++  autoNext_ = (autoNext_ + 1) % (int)all.size();
++  std::string err;
++  if (ed.loadJson(all[(size_t)autoNext_].second, &err)) {
++    say("opened autosave " + std::to_string(autoNext_ + 1) + " of " + std::to_string(all.size()) + ", newest first. Press again for an older one");
++    restoreBackground();
++    fitView();
++  } else say(err);
++}
++
+ void EditorScreen::update() {
+   Panel::update();
++  if (++autoTicks_ >= 6000) { autoTicks_ = 0; autosave(); }
++#ifdef __EMSCRIPTEN__
++  if (chosenLevel_.valid() && chosenLevel_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
++    auto path = chosenLevel_.get();
++    std::string err;
++    if (path && !path->empty()) {
++      if (ed.loadJson(pathFromUtf8(*path), &err)) { say(ed.status); restoreBackground(); fitView(); }
++      else say(err);
++    }
++    dirtyLayout();
++  }
++#endif
+   if (chosenBackground_.valid() && chosenBackground_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
+     auto path = chosenBackground_.get();
+     if (!path) say("Cannot open the image chooser.");
+@@ -772,9 +841,19 @@ void EditorScreen::drawToolbar() {
+   add("New", 48, [&] { newLevel(); });
+   add("Open", 48, [&] { collectLevels(); openDlg_ = true; openFilter_.clear(); openScroll_ = 0; dirtyLayout(); });
+   add("Save", 48, [&] { quickSave(); });
++  add("Autosaves", 74, [&] { openAutosave(); });
+   add("To mod", 58, [&] { saveMod(); });
+-  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) say(ed.status); else say(e); });
++  add("Export", 56, [&] { std::string e; if (ed.saveJson(exportPath(".json"), &e)) {
++    say(ed.status);
++#ifdef __EMSCRIPTEN__
++    web::download(pathToUtf8(exportPath(".json")));
++#endif
++  } else say(e); });
++#ifdef __EMSCRIPTEN__
++  add("Import", 56, [&] { chooseLevel(); });
++#else
+   add("Import", 56, [&] { std::string e; if (ed.loadJson(exportPath(".json"), &e)) { say(ed.status); restoreBackground(); fitView(); } else say(e); });
++#endif
+   button({CW - 202, y, 118, h}, "Test play", [&] { startPlay(); }, false, true, 0, true);
+   button({CW - 76, y, 64, h}, exitArmed_ ? "Sure?" : "Exit", [&] { exitEditor(); }, exitArmed_);
+   x = 12;
+@@ -1353,11 +1432,30 @@ void EditorScreen::openArtDialog(Editor::ArtSlot s) {
+   artDlg_ = true;
+   dirtyLayout();
+ }
++#ifdef __EMSCRIPTEN__
++void EditorScreen::chooseLevel() {
++  if (chosenLevel_.valid()) return;
++  using Choice = std::promise<std::optional<std::string>>;
++  auto pending = std::make_unique<Choice>();
++  chosenLevel_ = pending->get_future();
++  web::chooseFile([](void* data, const char* const* files, int) {
++    std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
++    choice->set_value(files[0] ? files[0] : "");
++  }, pending.release(), ".json", false);
++}
++#endif
+ void EditorScreen::chooseBackground() {
+   if (chosenBackground_.valid()) return;
+   using Choice = std::promise<std::optional<std::string>>;
+   auto pending = std::make_unique<Choice>();
+   chosenBackground_ = pending->get_future();
++#ifdef __EMSCRIPTEN__
++  web::chooseFile([](void* data, const char* const* files, int) {
++    std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
++    choice->set_value(files[0] ? files[0] : "");
++  }, pending.release(), ".png,.jpg,.jpeg,.gif,.tga,.jp2,.j2k", false);
++  return;
++#endif
+   static const SDL_DialogFileFilter filters[] = {{"Background images", "png;jpg;jpeg;gif;tga;jp2;j2k"}};
+   SDL_ShowOpenFileDialog([](void* data, const char* const* files, int) {
+     std::unique_ptr<Choice> choice(static_cast<Choice*>(data));
+diff --git a/src/effects.cpp b/src/effects.cpp
+index bc29483..334c4fb 100644
+--- a/src/effects.cpp
++++ b/src/effects.cpp
+@@ -533,6 +533,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+   FxState& S = fx_;
+   switch (e.type) {
+     case Event::ChainStrike: {
++      S.shakeWeak = 40;
+       float ry;
+       std::memcpy(&ry, &e.c, sizeof ry);
+       strikeRod_ = {(float)e.b, ry};
+@@ -590,6 +591,7 @@ void Renderer::fxSpawn(const Board& b, const Board::FxRec& r) {
+       break;
+     }
+     case Event::FreeBall: {
++      in_.bottomAdds++;
+       int bi = bucketIndex(b);
+       if (bi < 0) break;
+       const Obj& h = b.objs[bi];
+@@ -902,6 +904,7 @@ void Renderer::advance(const Board& b, bool seek) {
+   uint32_t base = b.fxTotal - (uint32_t)b.fxlog.size();
+   for (uint32_t i = std::max(fx_.seen, base); i < b.fxTotal; i++) fxSpawn(b, b.fxlog[i - base]);
+   fx_.seen = b.fxTotal;
++  if (fresh) inLevelReset(b, seek);
+   {
+     std::map<int, HatSnap> now;
+     for (const Ball& bl : b.balls)
+@@ -928,6 +931,7 @@ void Renderer::advance(const Board& b, bool seek) {
+     if (chPowerBlink_) chPowerBlink_--;
+     chTick_++;
+     shotMeterTick(b);
++    inLevelTick(b);
+   }
+   if (fresh) {
+     shotMeter_ = shotMeterTarget_ = 0;
+@@ -981,6 +985,7 @@ void Renderer::advance(const Board& b, bool seek) {
+   }
+   for (int f = 0; f < frames; f++) {
+     if (fx_.shake > 0) fx_.shake--;
++    if (fx_.shakeWeak > 0) fx_.shakeWeak--;
+     for (auto& t : fx_.texts) {
+       t.age++;
+       if (t.age < 0) continue;
+@@ -1015,6 +1020,7 @@ void Renderer::advance(const Board& b, bool seek) {
+         t.rot += t.rotSpeed;
+         if (t.rotSpeed > 0 && t.rot > 6.2831853f) t.rot = t.age < t.rotUntil ? t.rot - 6.2831853f : 0.0f;
+       }
++      if (t.moveTo > t.moveFrom && t.age >= t.moveFrom && t.age <= t.moveTo) t.y += (t.moveY - t.y) / (float)(t.moveTo - t.age + 1);
+       t.x += t.vx;
+       t.y += t.vy;
+     }
+diff --git a/src/effects.h b/src/effects.h
+index f9dc303..b4bf9b5 100644
+--- a/src/effects.h
++++ b/src/effects.h
+@@ -23,6 +23,8 @@ struct FxText {
+   int arrow = 0;
+   int rotUntil = 0;
+   int refObj = -1;
++  int moveFrom = 0, moveTo = 0;
++  float moveY = 0;
+   float refX = 0, refY = 0;
+   std::vector<std::pair<float, int>> scales;
+   bool colorCodes = false;
+@@ -64,6 +66,7 @@ struct FxState {
+   bool rainbowWait = false;
+   bool badge = false;
+   int rainbowAge = -1;
++  int shakeWeak = 0;
+   int hintText = 0;
+   int countText = 0, countCur = 0;
+   uint32_t rng = 0x2545f491u;
+diff --git a/src/hud.cpp b/src/hud.cpp
+index 776dbd9..b37f936 100644
+--- a/src/hud.cpp
++++ b/src/hud.cpp
+@@ -108,15 +108,10 @@ void Renderer::drawBallColumn(const Board& b, bool console) {
+     SDL_SetRenderClipRect(r_, &tube);
+   }
+   if (back) put(back, {0, 0, back->lw(), back->lh()}, 24, 180);
+-  int n = b.ballsLeft[b.cur];
+-  if (b.fever && b.feverBallsPaid > 0) n = std::max(0, n - b.feverBallsPaid);
+-  if (b.phase == Phase::Aim) n = std::max(0, n - 1);
+-  int shown = std::min(n, 15);
+-  int spacing = ball ? (int)ball->lh() : 20;
+-  int bottom = 410 + drop + 3 * shown;
+-  if (Tex* plunger = img("IMAGE_INT_PLUNGER")) put(plunger, {0, 0, plunger->lw(), plunger->lh()}, 28, (float)(17 + bottom));
+-  int vis = std::min(n, 25);
+-  for (int i = 0; i < vis; i++) put(ball, {0, 0, ball->lw(), ball->lh()}, 30, (float)(bottom - i * spacing));
++  const float bottom = (float)(tubeRest() + drop);
++  if (Tex* plunger = img("IMAGE_INT_PLUNGER")) put(plunger, {0, 0, plunger->lw(), plunger->lh()}, 28, 17 + bottom);
++  if (ball)
++    for (size_t i = 0; i < in_.tube.size() && i < 25; i++) put(ball, {0, 0, ball->lw(), ball->lh()}, 30, (float)((int)in_.tube[i].y + drop));
+   if (glass) put(glass, {0, 0, glass->lw(), glass->lh()}, 3, 92);
+   if (drop && trimClip_) SDL_SetRenderClipRect(r_, &*trimClip_);
+ }
+@@ -481,12 +476,17 @@ void Renderer::drawHud(const Board& b, const Hud& hud) {
+     if (Tex* t = img("IMAGE_TINYBLUERIBBON")) put(t, {0, 0, t->lw(), t->lh()}, 740.0f + dw, 4.0f);
+ 
+   int p = b.cur;
++  const bool fixedDuel = hud.mode == Hud::ModeDuel && p < 2 && !hud.turnName[0].empty();
++  if (fixedDuel && !trimClip_) {
++    const bool blinkOff = b.phase == Phase::Aim && aimTicks_ <= 79 && ((aimTicks_ / 15) & 1);
++    if (Tex* lit = img("IMAGE_INT_SCOREHILIGHT"); lit && !blinkOff) put(lit, {0, 0, lit->lw(), lit->lh()}, p == 0 ? 113.0f : 492.0f + dw / 2.0f, 2);
++  }
+   Font* score = font("FONT_SCORE_DISP");
+   Font* small = trimClip_ ? font("FONT_OVERLOAD12") : nullptr;
+   if (!small) small = font("FONT_SMALL_DISP");
+   Font* left = font("FONT_BALLSLEFT");
+-  const std::string ownScore = commaSep(b.dispScore[p < 2 ? p : 0]);
+-  const int otherValue = hud.mode == Hud::ModeStage ? hud.totalScore : hud.topScore;
++  const std::string ownScore = commaSep(b.dispScore[fixedDuel ? 0 : p < 2 ? p : 0]);
++  const int otherValue = hud.mode == Hud::ModeStage ? hud.totalScore : fixedDuel ? b.dispScore[1] : hud.topScore;
+   const std::string otherScore = (otherValue > 0 || hud.mode == Hud::ModeDuel) && hud.mode != Hud::ModeChallenge ? commaSep(otherValue) : "";
+   const auto scoreEnd = [&](bool own, int width) { return (own ? 295.0f + dw / 2.0f : 670.0f + dw) + (width > 100 ? 5 : 0); };
+   if (small) {
+@@ -509,10 +509,14 @@ void Renderer::drawHud(const Board& b, const Hud& hud) {
+       detail(buf, true, trimClip_ ? 0 : 12);
+       if (hud.totalScore > 0) detail("Total", false, 0);
+     } else if (hud.mode == Hud::ModeDuel) {
+-      mode(hud.challengeText, true);
+-      detail("Score", true, 0);
+-      mode(hud.topName, false);
+-      detail("Score", false, 0);
++      auto balls = [&](int i) {
++        if (!fixedDuel) return std::string("Score");
++        return i == p && b.phase == Phase::Aim && b.ballsLeft[i] == 1 ? std::string("Last Ball") : "Balls " + std::to_string(b.ballsLeft[i]);
++      };
++      mode(fixedDuel ? hud.turnName[0] : hud.challengeText, true);
++      detail(balls(0), true, 0);
++      mode(fixedDuel ? hud.turnName[1] : hud.topName, false);
++      detail(balls(1), false, 0);
+     } else if (hud.mode == Hud::ModeQuick || hud.mode == Hud::ModeDemo) {
+       mode(hud.mode == Hud::ModeQuick ? "Quick" : "Demo", true);
+       detail("Score", true, 0);
+diff --git a/src/inlevel.cpp b/src/inlevel.cpp
+new file mode 100644
+index 0000000..1adfaa6
+--- /dev/null
++++ b/src/inlevel.cpp
+@@ -0,0 +1,370 @@
++// In-level display only: ball tube, level title, pegs popping in, turn messages, shot totals, tips.
++// Nothing here changes the Board, so saves, replays and online games are unaffected.
++#include "render.h"
++
++#include <algorithm>
++#include <cmath>
++#include <cstdlib>
++
++#include "ui/sparkle.h"
++
++namespace pp {
++
++namespace {
++
++std::string commaSep(long long v) {
++  std::string s = std::to_string(v);
++  for (int i = (int)s.size() - 3; i > (v < 0 ? 1 : 0); i -= 3) s.insert((size_t)i, ",");
++  return s;
++}
++
++constexpr int kSpacing = 20;
++constexpr int kFontTotal = 46, kFontPegs = 14, kFontTurn = 48, kFontDefault = 45;
++
++struct TitleCurves {
++  ui::SparkCurve scaleIn, yIn, alphaIn, scaleOut, xOut, yOut, alphaOut;
++  TitleCurves() {
++    scaleIn.parse("b+0,1,0.01,0.7,#*(Z#~###         ~~P##");
++    yIn.parse("b+-0.1,0.1,0.01,0.7,P###         ~PP[Q");
++    alphaIn.parse("b+0,1,0.01,0.7,####         ~~###");
++    scaleOut.parse("b+0,1,0.01,0.9,~###         ~~P##");
++    xOut.parse("b+0,1,0.01,0.9,####         ~#P##");
++    yOut.parse("b+0,1,0.01,0.9,####         ~#P##");
++    alphaOut.parse("b+0,1,0.01,0.9,~###         ~####");
++  }
++};
++
++const TitleCurves& curves() {
++  static const TitleCurves c;
++  return c;
++}
++
++int tubeTarget(const Board& b) {
++  int n = b.ballsLeft[b.cur];
++  if (b.fever && b.feverBallsPaid > 0) n -= b.feverBallsPaid;
++  if (b.phase == Phase::Aim) n--;
++  return std::max(0, n);
++}
++
++}
++
++FxText* Renderer::textById(int id) {
++  if (id)
++    for (auto& t : fx_.texts)
++      if (t.id == id) return &t;
++  return nullptr;
++}
++
++int Renderer::tubeRest() const {
++  int y = in_.landed * 3 + 410 + in_.plunge;
++  if (in_.spring != 0) {
++    if (in_.spring < 21) return y + in_.spring * 2;
++    if (in_.spring < 30) y += (30 - in_.spring) * 2;
++  }
++  return y;
++}
++
++void Renderer::inLevelReset(const Board& b, bool seek) {
++  in_ = InLevel();
++  tubeTick(b);
++  in_.lstate = b.lstate;
++  if (seek || b.shotIndex != 0 || b.tick > 100 || b.phase != Phase::Aim) return;
++  in_.intro = 0;
++  in_.hidden.assign(b.objs.size(), false);
++  for (int i = 0; i < (int)b.objs.size(); i++)
++    if (b.objs[(size_t)i].pegType && b.objs[(size_t)i].visible) {
++      in_.pegOrder.push_back(i);
++      in_.hidden[(size_t)i] = true;
++    }
++}
++
++void Renderer::finishIntro() {
++  if (in_.intro < 0) return;
++  in_.hidden.clear();
++  in_.intro = -1;
++  if (in_.titleOut < 0) in_.titleOut = 0;
++}
++
++void Renderer::inLevelTick(const Board& b) {
++  if (in_.titleIn < 70) in_.titleIn++;
++  else if (in_.titleOut >= 0 && in_.titleOut <= 90) in_.titleOut++;
++  if (in_.intro >= 0) {
++    if (b.phase != Phase::Aim) finishIntro();
++    else if (++in_.intro > 29) {
++      if (in_.introPegs < (int)in_.pegOrder.size()) {
++        const int i = in_.pegOrder[(size_t)in_.introPegs++];
++        in_.hidden[(size_t)i] = false;
++        if (i < (int)viz_.size() && b.objs[(size_t)i].pegType != 1) {
++          viz_[(size_t)i].pulseStart = b.tick;
++          viz_[(size_t)i].pulseKind = 1;
++        }
++      } else {
++        finishIntro();
++      }
++    }
++  }
++  tubeTick(b);
++  if (b.phase == Phase::Aim && in_.intro < 0 && in_.turnShot != b.shotIndex && b.lstate == 1) {
++    in_.turnShot = b.shotIndex;
++    turnMessage(b);
++  }
++  if (b.phase == Phase::Aim && aimTicks_ > 199 && b.lstate == 1)
++    if (FxText* t = textById(in_.turnText)) {
++      t->life = std::min(t->life, t->age + 30);
++      in_.turnText = 0;
++    }
++  shotTotals(b);
++  in_.lstate = b.lstate;
++}
++
++void Renderer::tubeTick(const Board& b) {
++  InLevel& S = in_;
++  auto& v = S.tube;
++  const int want = tubeTarget(b);
++  if (S.cur != b.cur || S.lstate == 0) {
++    const bool loading = b.phase == Phase::Aim && b.ballsLeft[b.cur] > 0;
++    S.cur = b.cur;
++    S.plunge = 0;
++    S.spring = 0;
++    S.landed = std::min(want + (loading ? 1 : 0), 15);
++    v.clear();
++    for (int i = 0, y = tubeRest(); i < want + (loading ? 1 : 0); i++, y -= kSpacing) v.push_back({(float)y, 0});
++    if (loading) S.spring = 1;
++    S.bottomAdds = 0;
++  } else if (b.phase == Phase::Aim && S.lstate != 1 && S.lstate != 10 && S.lstate != 0 && b.lstate == 1 && b.ballsLeft[b.cur] > 0) {
++    S.spring = 1;
++  } else if (b.phase != Phase::Aim && S.spring) {
++    S.spring = 0;
++  }
++  const int need = want + (S.spring > 0 ? 1 : 0);
++  while ((int)v.size() > need) v.pop_back();
++  int added = 0;
++  while ((int)v.size() < need) {
++    if (S.bottomAdds > 0) {
++      S.bottomAdds--;
++      S.plunge += kSpacing;
++      v.insert(v.begin(), {(float)tubeRest(), 0});
++      for (auto& q : v) q.vy = -1.0f;
++    } else {
++      v.push_back({(float)(100 - kSpacing * added++), 0});
++    }
++  }
++  if (S.lstate != 2 && b.lstate == 1) S.bottomAdds = 0;
++  if (v.empty()) {
++    S.spring = 0;
++    S.landed = 0;
++    return;
++  }
++  if (S.plunge) S.plunge = std::max(0, S.plunge - 3);
++  if (S.spring && ++S.spring == 20) {
++    float up = -15.0f;
++    for (int i = (int)v.size() - 1; i >= 0; i--) {
++      v[(size_t)i].vy = up;
++      up = -1.5f;
++    }
++  }
++  const float floorY = (float)tubeRest();
++  v[0].y += v[0].vy;
++  if (v[0].y < floorY) v[0].vy += 0.15f;
++  else if (v[0].y > floorY) {
++    v[0].y = floorY;
++    v[0].vy = std::fabs(v[0].vy) >= 1.0f ? v[0].vy * -0.35f : 0.0f;
++  }
++  int resting = v[0].y >= floorY - 1 ? 1 : 0;
++  for (size_t i = 1; i < v.size(); i++) {
++    auto& lo = v[i - 1];
++    auto& q = v[i];
++    const float gap = lo.y - (q.vy + q.y) - (float)kSpacing;
++    if (gap >= 0) {
++      q.vy += 0.15f;
++      q.y += q.vy;
++      continue;
++    }
++    q.y = lo.y - (float)kSpacing;
++    float k = (std::fabs(q.vy) + std::fabs(lo.vy)) * 0.375f;
++    if (k < 1.0f) k = 0;
++    if (q.vy > 0) q.vy = 0;
++    if (lo.vy < 0) lo.vy = 0;
++    q.vy -= k;
++    lo.vy += k;
++    if (resting == (int)i) resting = (int)i + 1;
++  }
++  const int landed = std::min({resting, 15, (int)v.size() - (S.spring > 19 ? 1 : 0)});
++  if (S.landed < landed) S.landed++;
++  else if (S.landed > landed && S.spring == 0 && resting == (int)std::min<size_t>(v.size(), 15)) S.landed--;
++  else if (S.landed > landed && S.spring > 19) S.landed--;
++  if ((S.spring > 20 && v.back().y < 130.0f) || S.spring > 60) {
++    S.spring = 0;
++    v.pop_back();
++  }
++}
++
++void Renderer::turnMessage(const Board& b) {
++  const int left = b.ballsLeft[b.cur];
++  const bool duel = b.cfg.duel && b.players > 1;
++  std::string s;
++  if (duel) {
++    if (b.cur > 1 || turnNames_[b.cur].empty()) return;
++    s = turnNames_[b.cur];
++    if (s.ends_with(" (you)")) s.resize(s.size() - 6);
++    s += (left == 1 ? "'s Last Ball!" : "'s Turn");
++  } else {
++    if (left < 1 || left > 3 || b.players > 1) return;
++    s = left == 1 ? "Last Ball!" : std::to_string(left) + " Balls Left";
++  }
++  FxText& t = fxText(s, (float)b.W / 2.0f, 120.0f, kFontTurn);
++  t.alignY = -1;
++  t.life = 360;
++  t.fadeOut = 30;
++  t.scale = 5.0f;
++  if (duel) {
++    t.x += b.cur == 0 ? -190.0f : 190.0f;
++    t.vy = 0;
++    t.scales = {{5.0f, 0}, {4.0f, 5}, {3.0f, 12}, {2.0f, 21}, {1.0f, 35}};
++    t.moveFrom = 15;
++    t.moveTo = 35;
++    t.moveY = 10.0f;
++  } else {
++    t.scales = {{5.0f, 0}, {1.0f, 50}};
++    if (b.shotIndex > 0) t.age = -80;
++  }
++  in_.turnText = t.id;
++}
++
++void Renderer::shotTotals(const Board& b) {
++  const bool duel = b.cfg.duel && b.players > 1;
++  auto line = [&](const std::string& s, float y, int font, int wait) {
++    FxText& t = fxText(s, (float)b.W / 2.0f + 5.0f, y, font);
++    t.vy = 0;
++    t.alignY = -1;
++    t.life = 100000;
++    t.fadeIn = 20;
++    t.age = -wait;
++    return t.id;
++  };
++  if (b.lstate == 3 && in_.lstate != 3 && !b.fever) {
++    if (duel) {
++      if (!b.orangeHit) {
++        const int wait = b.pegsHitShot > 0 ? 30 + b.pegsHitShot * 3 : 0;
++        in_.shotSum = line("No Orange", 150, kFontPegs, wait);
++        in_.shotTotal = line("-25%", 170, kFontTotal, wait);
++      }
++    } else if (b.pegSum != 0) {
++      in_.shotSum = line(commaSep(b.pegSum) + " x Pegs", 150, kFontPegs, 0);
++      in_.shotTotal = line("", 170, kFontTotal, 0);
++    }
++  }
++  if (!in_.shotSum) return;
++  if (b.lstate == 1 || b.lstate == 5) {
++    for (int id : {in_.shotSum, in_.shotTotal})
++      if (FxText* t = textById(id)) {
++        t->fadeIn = 0;
++        t->fadeOut = 20;
++        t->life = std::max(1, t->age + (t->age < 0 ? 0 : 20));
++        if (t->age < 0) t->id = -1;
++      }
++    in_.shotSum = in_.shotTotal = 0;
++    return;
++  }
++  if (duel) return;
++  const int pegs = b.pegsHitShot, n = std::clamp(b.popCount, 0, pegs);
++  if (n < 1 && b.lstate == 3) return;
++  const int shown = b.lstate == 3 ? n : pegs;
++  if (FxText* t = textById(in_.shotSum))
++    t->lines = {commaSep(b.pegSum) + " x " + std::to_string(shown) + (shown == 1 ? " Peg" : " Pegs")};
++  if (FxText* t = textById(in_.shotTotal)) t->lines = {commaSep(shown >= pegs ? (long long)b.shotScore : (long long)b.pegSum * shown)};
++}
++
++void Renderer::showTip(const Board& b, int id) {
++  std::string s;
++  bool corner = false;
++  int life = 800;
++  switch (id) {
++    case 0: s = "You got the ^00FF00^ball in the bucket!^oldclr^\nThis ^00FF00^returns the ball^oldclr^ to the Ball-O-Tron!"; corner = true; break;
++    case 1: s = "You got over ^FF00FF^25,000 points^oldclr^ on your last shot!\nThat earns you a ^00FF00^free ball!^oldclr^"; break;
++    case 2: s = "If you ^00FF00^don't hit any pegs on a shot^oldclr^ then you can\nget your ball back by ^00FF00^winning a coin flip!^oldclr^"; break;
++    case 3: s = "You have ^00FF00^4 balls left!^oldclr^"; corner = true; break;
++    case 4:
++      s = "You have ^FF8800^" + std::to_string(b.orangeLeft) + " ORANGE " + (b.orangeLeft == 1 ? "PEG" : "PEGS") +
++          "^oldclr^ to go!\nClear all of the ^FF8800^orange pegs^oldclr^ to win!";
++      break;
++    case 5: s = "Super Guide Tip: ^00FF00^Fine-tune^oldclr^ your shot with the ^00FF00^mouse wheel.^oldclr^"; break;
++    case 8: s = "Use the ^00ff00^mouse cursor^oldclr^ to help aim!\nThe ball heads to ^00FF00^exactly^oldclr^ where you click."; life = 1500; break;
++    default: return;
++  }
++  if (FxText* old = textById(in_.tipText)) old->id = -1;
++  const V2 p = b.pivot();
++  FxText& t = fxText(s, p.x, p.y + 110.0f, kFontDefault);
++  if (corner) {
++    Font* f = font("FONT_OVERLOAD12OUTLINE");
++    float w = 0;
++    if (f) {
++      for (const auto& l : t.lines) w = std::max(w, (float)f->widthColored(l));
++      t.y = 110.0f + (float)(f->height() + ((int)t.lines.size() - 1) * f->lineSpacing()) / 2.0f;
++    }
++    t.x = 20.0f + w / 2.0f;
++  }
++  t.vy = 0;
++  t.life = life;
++  t.color = 0xffffff;
++  t.fadeIn = 10;
++  t.fadeOut = 30;
++  t.age = -70;
++  in_.tipText = t.id;
++}
++
++void Renderer::drawFlipHint(const Board& b, const Hud& hud) {
++  if (!hud.flipHint || b.lstate != 2 || b.fever || b.pturn[b.cur][Board::P_FLIPPERS] <= 0) return;
++  Font* f = font("FONT_OVERLOAD12OUTLINE");
++  if (!f) return;
++  drawText(f, BX - 75.0f + 80.0f, 510, "Click to Flip", 0xffff00ff);
++  drawText(f, BX - 75.0f + 630.0f + (float)(b.W - 650), 510, "Click to Flip", 0xffff00ff);
++}
++
++void Renderer::drawLevelTitle(const Board& b, const Hud& hud) {
++  if (hud.introName.empty() || in_.lstate == 0 || in_.titleOut > 90 || b.fever) return;
++  if (in_.intro < 0 && in_.titleOut < 0) return;
++  Font* f = font("FONT_LEVEL_TITLE");
++  if (!f) return;
++  const TitleCurves& c = curves();
++  const bool out = in_.titleOut > 0 && in_.titleIn >= 70;
++  const float t = (out ? in_.titleOut : in_.titleIn) * 0.01f;
++  const float k = out ? c.scaleOut.eval(t) : c.scaleIn.eval(t);
++  const float a = out ? c.alphaOut.eval(t) : c.alphaIn.eval(t);
++  const float dx = out ? c.xOut.eval(t) * 1000.0f : 0.0f;
++  const float dy = (out ? c.yOut.eval(t) : c.yIn.eval(t)) * 120.0f;
++  if (k <= 0.01f || a <= 0.004f) return;
++  const int lines = hud.introTop.empty() ? 1 : 2;
++  const int lineH = f->lineSpacing();
++  const float cx = BX + (float)b.W / 2.0f + dx, cy = 300.0f - 140.0f + (float)(lineH * lines) / 2.0f + dy;
++  const std::string words = hud.introTop + "\n" + hud.introName + "\n" + std::to_string(s_);
++  int width = f->width(hud.introName);
++  if (lines == 2) width = std::max(width, f->width(hud.introTop));
++  const float w = (float)width + 40.0f, h = (float)(lineH * lines) + 40.0f;
++  if (words != titleWords_ || !titleTex_) {
++    if (titleTex_) SDL_DestroyTexture(titleTex_);
++    titleWords_ = words;
++    titleTex_ = SDL_CreateTexture(r_, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_TARGET, std::max(1, (int)std::ceil(w * s_)), std::max(1, (int)std::ceil(h * s_)));
++    if (!titleTex_) return;
++    SDL_SetTextureBlendMode(titleTex_, SDL_BLENDMODE_BLEND_PREMULTIPLIED);
++    SDL_Texture* before = SDL_GetRenderTarget(r_);
++    const float keepX = ox_, keepY = oy_;
++    ox_ = oy_ = 0;
++    SDL_SetRenderTarget(r_, titleTex_);
++    SDL_SetRenderDrawColor(r_, 0, 0, 0, 0);
++    SDL_RenderClear(r_);
++    for (int i = 0; i < lines; i++) {
++      const std::string& line = lines == 2 && i == 0 ? hud.introTop : hud.introName;
++      drawText(f, w / 2.0f - (float)f->width(line) / 2.0f, 20.0f + (float)(i * lineH + f->ascent()), line, 0xffffffff, TextAlign::Left, 1, false);
++    }
++    SDL_SetRenderTarget(r_, before);
++    ox_ = keepX;
++    oy_ = keepY;
++  }
++  const SDL_FRect to{px(cx - w / 2.0f * k), py(cy - h / 2.0f * k), w * k * s_, h * k * s_};
++  SDL_SetTextureColorModFloat(titleTex_, a, a, a);
++  SDL_SetTextureAlphaModFloat(titleTex_, a);
++  SDL_RenderTexture(r_, titleTex_, nullptr, &to);
++}
++
++}
+diff --git a/src/jobs.h b/src/jobs.h
+new file mode 100644
+index 0000000..98612df
+--- /dev/null
++++ b/src/jobs.h
+@@ -0,0 +1,16 @@
++#pragma once
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++namespace pp::jobs {
++using thread = web::thread;
++using web::sleepFor;
++}
++#else
++#include <chrono>
++#include <thread>
++namespace pp::jobs {
++using std::thread;
++template <class R, class P>
++void sleepFor(std::chrono::duration<R, P> d) { std::this_thread::sleep_for(d); }
++}
++#endif
+diff --git a/src/main.cpp b/src/main.cpp
+index 2a65184..7add0d7 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -18,10 +18,17 @@
+ #include "ui/run.h"
+ #include "ui/start.h"
+ #include "vfs.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace {
+ 
++#ifdef __EMSCRIPTEN__
++void showProblem(const std::string& text) { pp::web::message(text); }
++#else
+ void showProblem(const std::string& text) { SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "PegglePort", text.c_str(), nullptr); }
++#endif
+ 
+ pp::ui::RunResult playGame(const pp::ui::GameRequest& request, pp::Vfs& vfs, pp::ui::GameFolders& folders, pp::ui::GameWindow& window, pp::ui::GameRequest& next, std::string& error) {
+   pp::mods::ModManager mods;
+@@ -132,5 +139,8 @@ int main(int argc, char** argv) {
+     }
+   }
+   SDL_Quit();
++#ifdef __EMSCRIPTEN__
++  if (exitCode == 0) pp::web::leave();
++#endif
+   return exitCode;
+ }
+diff --git a/src/match.cpp b/src/match.cpp
+index f40c008..9381b1f 100644
+--- a/src/match.cpp
++++ b/src/match.cpp
+@@ -1,4 +1,5 @@
+ #include "match.h"
++#include "gun.h"
+ #include <algorithm>
+ #include <utility>
+ #include <memory>
+@@ -26,12 +27,21 @@ bool Match::init(std::shared_ptr<const Level> base, std::shared_ptr<const Level>
+   return true;
+ }
+ 
++// The same as a click in a game for one: the launcher points where the shot goes, and Zen Shot looks for its own angle.
++static void shoot(Board& b, float angle) {
++  b.lmAim = Board::clampAngle(angle);
++  gun::setAngle(b.gunState, b.gunAngle, b.gunTarget, b.lmAim, true);
++  if (b.phase == Phase::Aim && b.ballsLeft[b.cur] > 0 && b.pturn[b.cur][Board::P_ZEN] > 0) b.beginZen();
++  else b.fire(angle);
++}
++static bool ready(const Board& b) { return b.phase == Phase::Aim && b.lstate != 10; }
++
+ bool Match::canFire(int player) const {
+   int bi = boardOf(player);
+   if (bi < 0 || bi >= (int)boards.size()) return false;
+   const Board& b = boards[bi];
+   int slot = playerSlot(player);
+-  return b.phase == Phase::Aim && b.cur == slot && b.ballsLeft[slot] > 0 && bs_[bi].pending.empty();
++  return ready(b) && b.cur == slot && b.ballsLeft[slot] > 0 && bs_[bi].pending.empty();
+ }
+ 
+ void Match::submit(const ShotCmd& c) {
+@@ -44,7 +54,7 @@ void Match::tryApply(int bi) {
+   Board& B = boards[bi];
+   BS& S = bs_[bi];
+   while (!S.pending.empty()) {
+-    if (B.phase != Phase::Aim) return;
++    if (!ready(B)) return;
+     ShotCmd c = S.pending.front();
+     int slot = playerSlot(c.player);
+     if (B.cur != slot || B.ballsLeft[slot] <= 0) {
+@@ -61,14 +71,14 @@ void Match::tryApply(int bi) {
+       B.emit = false;
+       rollbacks++;
+       while (B.tick < c.tick) B.step();
+-      B.fire(c.angle);
++      shoot(B, c.angle);
+       S.pending.pop_front();
+       while (B.tick < now) stepBoard(bi);
+       B.emit = true;
+       (void)ga;
+       continue;
+     }
+-    B.fire(c.angle);
++    shoot(B, c.angle);
+     S.pending.pop_front();
+   }
+ }
+diff --git a/src/mods/netapi.cpp b/src/mods/netapi.cpp
+index af3dc17..a47932b 100644
+--- a/src/mods/netapi.cpp
++++ b/src/mods/netapi.cpp
+@@ -16,6 +16,7 @@
+ #include <cstdlib>
+ #include <filesystem>
+ 
++#include "jobs.h"
+ #include "gamepaths.h"
+ #include "lauxlib.h"
+ #include "log.h"
+@@ -428,7 +429,7 @@ int startHttp(lua_State* L, const char* method, int urlIdx, const std::string& b
+   auto hdr = headersArg(L, optIdx);
+   ns->sh->threads++;
+   try {
+-    std::thread(httpWorker, ns->sh, ref, std::string(method), url, body.substr(0, kMaxBody), hdr).detach();
++    pp::jobs::thread(httpWorker, ns->sh, ref, std::string(method), url, body.substr(0, kMaxBody), hdr).detach();
+   } catch (...) {
+     ns->sh->threads--;
+     luaL_unref(L, LUA_REGISTRYINDEX, ref);
+@@ -493,7 +494,7 @@ int n_tcp(lua_State* L) {
+   ns->conns[h.conn->id] = h;
+   ns->sh->threads++;
+   try {
+-    std::thread(tcpWorker, ns->sh, h.conn, host, port, secure).detach();
++    pp::jobs::thread(tcpWorker, ns->sh, h.conn, host, port, secure).detach();
+   } catch (...) {
+     ns->sh->threads--;
+     luaL_error(L, "cannot start a network thread");
+diff --git a/src/net.cpp b/src/net.cpp
+index 444098a..c3b734f 100644
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -1,3 +1,4 @@
++#include "jobs.h"
+ #include "net.h"
+ 
+ #include <algorithm>
+@@ -114,7 +115,7 @@ struct Session::Peer {
+ };
+ 
+ struct Session::Attach {
+-  std::thread thread;
++  pp::jobs::thread thread;
+   std::atomic<bool> stop{false}, done{false};
+   std::unique_ptr<Peer> peer;
+   std::string error;
+@@ -198,6 +199,11 @@ std::unique_ptr<Session::Peer> Session::connectLobby(const std::string& host, in
+   const std::string address = online::endpointAddress(host, port);
+   if (!online::parseEndpoint(address, &ep)) { *err = "invalid lobby address"; return nullptr; }
+   auto peer = std::make_unique<Peer>();
++#ifdef __EMSCRIPTEN__
++  peer->ws = online::WebSocket::connect(BAD_SOCK, ep, stop, err);
++  if (!peer->ws) return nullptr;
++  return peer;
++#else
+   peer->s = connectTo(ep.host, ep.port, err, stop);
+   if (peer->s == BAD_SOCK) return nullptr;
+   if (ep.secure) {
+@@ -205,6 +211,7 @@ std::unique_ptr<Session::Peer> Session::connectLobby(const std::string& host, in
+     if (!peer->ws) return nullptr;
+   }
+   return peer;
++#endif
+ }
+ 
+ template<class P>
+@@ -217,7 +224,7 @@ static bool sendAllBlocking(P& peer, const std::string& data, const std::atomic<
+     if (peer.ws && !peer.ws->poll()) return false;
+     if (n > 0) off += (size_t)n;
+     else if (n == 0 || n == -2) return false;
+-    else std::this_thread::sleep_for(std::chrono::milliseconds(2));
++    else pp::jobs::sleepFor(std::chrono::milliseconds(2));
+   }
+   return true;
+ }
+@@ -297,7 +304,7 @@ static bool readLineBlocking(P& peer, std::string& buf, std::string& line, int t
+ #ifdef _WIN32
+       Sleep(2);
+ #else
+-      usleep(2000);
++      jobs::sleepFor(std::chrono::milliseconds(2));
+ #endif
+     }
+   }
+@@ -485,7 +492,7 @@ void Session::poll() {
+       const int port = lobbyPort_;
+       const std::string request = "ATTACH " + roomCode_ + " " + l.substr(9) + " " + lobbyToken_;
+       const bool udp = udpEnabled;
+-      job->thread = std::thread([job, endpoint, port, request, udp] {
++      job->thread = pp::jobs::thread([job, endpoint, port, request, udp] {
+         job->peer = connectLobby(endpoint, port, &job->stop, &job->error);
+         if (job->peer && !sendAllBlocking(*job->peer, request + (udp && !job->peer->ws ? " U" : "") + "\n", &job->stop)) job->peer.reset();
+         job->done = true;
+@@ -775,9 +782,9 @@ void Session::leave() {
+   left_ = true;
+   for (auto& attach : attaches_) attach->stop = true;
+   pp::log::info("net", "left the session");
+-  if (lobbyCtl_ && lobbyCtl_->s != BAD_SOCK) {
++  if (lobbyCtl_ && (lobbyCtl_->s != BAD_SOCK || lobbyCtl_->ws)) {
+     if (lobbyCtl_->ws) { lobbyCtl_->ws->close(); lobbyCtl_->ws.reset(); }
+-    closeSock(lobbyCtl_->s);
++    if (lobbyCtl_->s != BAD_SOCK) closeSock(lobbyCtl_->s);
+     lobbyCtl_->s = BAD_SOCK;
+     lobbyCtl_->dead = true;
+   }
+@@ -806,7 +813,7 @@ void Session::drain(std::vector<std::unique_ptr<Peer>> peers, std::vector<std::u
+   auto attaching = std::make_shared<std::vector<std::unique_ptr<Attach>>>(std::move(attaches));
+   const uint64_t deadline = online::nowMs() + 2500;
+   try {
+-    std::thread([ending, attaching, deadline] {
++    pp::jobs::thread([ending, attaching, deadline] {
+       do {
+         for (auto it = ending->begin(); it != ending->end();) {
+           Peer& p = **it;
+@@ -842,8 +849,12 @@ void Session::drain(std::vector<std::unique_ptr<Peer>> peers, std::vector<std::u
+           else ++it;
+         }
+         if (ending->empty() || online::nowMs() >= deadline) break;
+-        std::this_thread::sleep_for(std::chrono::milliseconds(5));
++        pp::jobs::sleepFor(std::chrono::milliseconds(5));
+       } while (true);
++#ifdef __EMSCRIPTEN__
++      for (const auto& a : *attaching)
++        while (!a->done) jobs::sleepFor(std::chrono::milliseconds(5));
++#endif
+       attaching->clear();
+     }).detach();
+   } catch (const std::system_error&) {
+diff --git a/src/online/direct.cpp b/src/online/direct.cpp
+index 3d932b8..109cfc0 100644
+--- a/src/online/direct.cpp
++++ b/src/online/direct.cpp
+@@ -1,3 +1,4 @@
++#include "jobs.h"
+ #include "online/direct.h"
+ 
+ #include <algorithm>
+@@ -278,7 +279,7 @@ std::string probeLobbyUdp(const std::string& host, int port, bool* reachable, Lo
+       if (buf[2] == rdv::kCookie && n >= 29 && from == main) { readEp(buf + 11, &seenMain); gotMain = true; }
+       if (buf[2] == rdv::kObsr && from == aux) { readEp(buf + 3, &seenAux); gotAux = true; }
+     } else if (n <= 0) {
+-      std::this_thread::sleep_for(std::chrono::milliseconds(5));
++      pp::jobs::sleepFor(std::chrono::milliseconds(5));
+     }
+   }
+   out += "UDP " + std::to_string(port) + ": " + (gotMain ? "answered, the lobby sees you as " + seenMain.str() : std::string("no answer (firewall / router not open for UDP, or an old pp_lobbyd)")) + "\n";
+diff --git a/src/online/discovery.cpp b/src/online/discovery.cpp
+index 42367cb..34dfb34 100644
+--- a/src/online/discovery.cpp
++++ b/src/online/discovery.cpp
+@@ -1,3 +1,5 @@
++#include "jobs.h"
++#include "net.h"
+ #include "online/discovery.h"
+ #include "online/rendezvous.h"
+ 
+@@ -13,12 +15,17 @@
+ namespace pp::online {
+ 
+ void retireOnlineWork(std::shared_ptr<void> work) {
++#ifdef __EMSCRIPTEN__
++  if (!work) return;
++  auto held = std::make_shared<std::shared_ptr<void>>(std::move(work));
++  web::afterJobs([held] { held->reset(); });
++#else
+   struct Reaper {
+     std::mutex mutex;
+     std::condition_variable ready;
+     std::deque<std::shared_ptr<void>> pending;
+     bool stop = false;
+-    std::thread thread{[this] {
++    pp::jobs::thread thread{[this] {
+       std::unique_lock<std::mutex> lock(mutex);
+       for (;;) {
+         ready.wait(lock, [this] { return stop || !pending.empty(); });
+@@ -40,6 +47,7 @@ void retireOnlineWork(std::shared_ptr<void> work) {
+   if (!work) return;
+   { std::lock_guard<std::mutex> lock(reaper.mutex); reaper.pending.push_back(std::move(work)); }
+   reaper.ready.notify_one();
++#endif
+ }
+ 
+ bool BrowseSnapshot::busy() const {
+@@ -84,7 +92,7 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+     std::mutex mutex;
+     bool found = false;
+     LobbyEndpoint result;
+-    std::vector<std::thread> workers;
++    std::vector<pp::jobs::thread> workers;
+     ~Lookup() { cancel = true; for (auto& worker : workers) if (worker.joinable()) worker.join(); }
+   };
+   auto lookup = std::make_shared<Lookup>();
+@@ -96,7 +104,11 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+         std::vector<std::string> lines;
+         std::string ignored;
+         try {
++#ifdef __EMSCRIPTEN__
++          if (Session::listRooms(target.address(), target.port, &lines, &ignored, &work->cancel)) {
++#else
+           if (work->list(target.secure ? target.address() : target.host, target.port, &lines, &ignored, &work->cancel)) {
++#endif
+             for (const auto& line : lines) if (listedRoomCode(line) == work->code) {
+               std::lock_guard<std::mutex> lock(work->mutex);
+               if (!work->found && !work->cancel) { work->result = target; work->found = true; }
+@@ -109,7 +121,7 @@ bool findRoomEndpoint(const RoomLister& list, const std::vector<LobbyEndpoint>&
+     }
+     while (lookup->finished < lookup->workers.size() && !(stop && *stop)) {
+       { std::lock_guard<std::mutex> lock(lookup->mutex); if (lookup->found) break; }
+-      std::this_thread::sleep_for(std::chrono::milliseconds(2));
++      pp::jobs::sleepFor(std::chrono::milliseconds(2));
+     }
+   } catch (const std::exception&) {}
+   lookup->cancel = true;
+@@ -129,13 +141,17 @@ struct RoomBrowser::Impl {
+   std::atomic<bool> stop{false};
+   mutable std::mutex mutex;
+   BrowseSnapshot snapshot;
+-  std::vector<std::thread> workers;
+-  std::thread discovery;
++  std::vector<pp::jobs::thread> workers;
++  pp::jobs::thread discovery;
+ 
+   explicit Impl(RoomLister lister) : list(std::move(lister)) {}
+ 
+   void discover(const BrowseOptions& options) {
++#ifdef __EMSCRIPTEN__
++    std::unique_ptr<DatagramPort> port;  // a page cannot search the local network
++#else
+     auto port = openUdpPort(0, nullptr, true);
++#endif
+     if (port) {
+       std::vector<uint8_t> request(rdv::kMinRequest, 0);
+       request[0] = rdv::kMagic0; request[1] = rdv::kMagic1; request[2] = rdv::kDiscover;
+@@ -156,7 +172,7 @@ struct RoomBrowser::Impl {
+               !std::equal(request.begin() + 3, request.begin() + 11, response + 3)) continue;
+           from.port = (uint16_t)((unsigned)response[11] * 256 + response[12]);
+           if (from.valid()) launch(from.str(), LobbySource::Local, std::string((const char*)response + 13, 8));
+-        } else std::this_thread::sleep_for(std::chrono::milliseconds(2));
++        } else pp::jobs::sleepFor(std::chrono::milliseconds(2));
+       }
+     }
+     std::lock_guard<std::mutex> lock(mutex);
+@@ -183,7 +199,11 @@ struct RoomBrowser::Impl {
+         std::string error;
+         bool ok = false;
+         try {
++#ifdef __EMSCRIPTEN__
++          ok = Session::listRooms(endpoint.address(), endpoint.port, &lines, &error, &stop);
++#else
+           ok = list(endpoint.secure ? endpoint.address() : endpoint.host, endpoint.port, &lines, &error, &stop);
++#endif
+         } catch (const std::exception& failure) { error = failure.what(); }
+         std::lock_guard<std::mutex> lock(mutex);
+         auto& entry = snapshot.listings[index];
+@@ -211,13 +231,15 @@ bool RoomBrowser::start(const BrowseOptions& options) {
+   if (snapshot().busy()) return false;
+   cancel();
+   impl_ = std::make_unique<Impl>(list_);
++#ifndef __EMSCRIPTEN__
+   impl_->launch("127.0.0.1:" + std::to_string(options.localPort), LobbySource::Local);
++#endif
+   impl_->launch(options.global, LobbySource::Global);
+   impl_->launch(options.configured, LobbySource::Custom);
+   impl_->launch(options.invited, LobbySource::Invite);
+   impl_->snapshot.discovering = true;
+   try {
+-    impl_->discovery = std::thread([impl = impl_.get(), options] {
++    impl_->discovery = pp::jobs::thread([impl = impl_.get(), options] {
+       try { impl->discover(options); }
+       catch (const std::exception&) {
+         std::lock_guard<std::mutex> lock(impl->mutex);
+diff --git a/src/online/endpoint.h b/src/online/endpoint.h
+index 58a1d96..6d69963 100644
+--- a/src/online/endpoint.h
++++ b/src/online/endpoint.h
+@@ -1,9 +1,16 @@
+ #pragma once
+ #include <string>
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::online {
+ 
++#ifdef __EMSCRIPTEN__
++inline const char* const publicLobby = web::lobbyAddress();
++#else
+ inline constexpr const char* publicLobby = "wss://peggleport-lobby.konekurosawa.org/lobby";
++#endif
+ 
+ struct LobbyEndpoint {
+   std::string host, path;
+diff --git a/src/online/invite.cpp b/src/online/invite.cpp
+index 32d25c4..63fbc5e 100644
+--- a/src/online/invite.cpp
++++ b/src/online/invite.cpp
+@@ -17,6 +17,8 @@
+ #include <shlwapi.h>
+ #elif defined(__APPLE__)
+ #include <mach-o/dyld.h>
++#elif defined(__EMSCRIPTEN__)
++#include "web/web.h"
+ #else
+ #include "online/invite_desktop.h"
+ #include <cerrno>
+@@ -68,7 +70,32 @@ static const std::string kDiscordScheme = "discord-1571022918392225882://";
+ 
+ static bool discordInvite(const std::string& url, Invite* out);
+ 
++#ifdef __EMSCRIPTEN__
++// A room's link in the browser game is the site's own address with the room code after it.
++static bool pageInvite(const std::string& text, Invite* out) {
++  const std::string value = lower(text);
++  const size_t scheme = value.rfind("https://", 0) == 0 ? 8 : value.rfind("http://", 0) == 0 ? 7 : 0;
++  if (!scheme) return false;
++  size_t end = text.find_first_of("?#", scheme);
++  std::string body = text.substr(scheme, end == std::string::npos ? std::string::npos : end - scheme);
++  while (!body.empty() && body.back() == '/') body.pop_back();
++  const size_t slash = body.rfind('/');
++  if (slash == std::string::npos) return false;
++  std::string code = body.substr(slash + 1);
++  for (auto& c : code) c = (char)std::toupper((unsigned char)c);
++  if (code.size() != 5 || code.find_first_not_of(kAlphabet) != std::string::npos) return false;
++  std::string host = body.substr(0, body.find('/'));
++  LobbyEndpoint ep;
++  if (!parseEndpoint("wss://" + host + body.substr(body.find('/'), slash - body.find('/')) + "/lobby", &ep)) return false;
++  if (out) *out = {ep.address(), ep.port, code};
++  return true;
++}
++#endif
++
+ bool isInviteLike(const std::string& s) {
++#ifdef __EMSCRIPTEN__
++  if (pageInvite(s, nullptr)) return true;
++#endif
+   const std::string value = lower(s);
+   return value.rfind("peggleport://", 0) == 0 || (value.rfind(kDiscordScheme, 0) == 0 && discordInvite(s, nullptr));
+ }
+@@ -111,6 +138,9 @@ bool parseInvite(const std::string& url0, Invite* out) {
+   if (b == std::string::npos) return false;
+   std::string url = url0.substr(b, e - b + 1);
+   if (!isInviteLike(url)) return false;
++#ifdef __EMSCRIPTEN__
++  if (pageInvite(url, out)) return true;
++#endif
+   std::string rest = url.substr(13);
+   size_t q = rest.find('?');
+   if (q == std::string::npos) return false;
+@@ -149,6 +179,9 @@ bool parseInvite(const std::string& url0, Invite* out) {
+ std::string makeInvite(const std::string& host, int port, const std::string& code) {
+   const std::string address = endpointAddress(host, port);
+   if (address.empty()) return {};
++#ifdef __EMSCRIPTEN__
++  if (address == publicLobby) return web::roomLink(code);
++#endif
+   const bool escaped = address.rfind("wss://", 0) == 0 || address.find('%') != std::string::npos;
+   return "peggleport://join?lobby=" + (escaped ? pctEncode(address) : address) + "&code=" + code;
+ }
+@@ -160,6 +193,12 @@ bool findInviteArg(const std::vector<std::string>& args, Invite* out) {
+ }
+ 
+ bool extractInvite(const std::string& text, Invite* out) {
++#ifdef __EMSCRIPTEN__
++  for (size_t at = text.find("http"); at != std::string::npos; at = text.find("http", at + 1)) {
++    const size_t end = text.find_first_of(" \t\r\n\"'<>", at);
++    if (pageInvite(text.substr(at, end == std::string::npos ? end : end - at), out)) return true;
++  }
++#endif
+   std::string low = lower(text);
+   if (low.rfind(kDiscordScheme, 0) == 0) return discordInvite(text, out);
+   size_t from = 0;
+@@ -204,8 +243,10 @@ std::string selfExePath(const char* argv0) {
+   uint32_t n = sizeof b;
+   if (_NSGetExecutablePath(b, &n) == 0) return fs::weakly_canonical(b, ec).string();
+ #else
++#ifndef __EMSCRIPTEN__
+   fs::path p = fs::read_symlink("/proc/self/exe", ec);
+   if (!ec) return p.string();
++#endif
+ #endif
+   return argv0 && *argv0 ? fs::absolute(argv0, ec).string() : std::string();
+ }
+@@ -271,7 +312,7 @@ bool unregisterUrlHandler(std::string* report) {
+   if (report) *report = r == ERROR_SUCCESS ? "removed the invite link registrations" : "nothing to remove";
+   return r == ERROR_SUCCESS;
+ }
+-#elif defined(__APPLE__)
++#elif defined(__APPLE__) || defined(__EMSCRIPTEN__)
+ bool urlHandlerRegistered(const std::string&, const std::atomic<bool>*) { return false; }
+ bool registerUrlHandler(const std::string&, std::string* report, const std::atomic<bool>*) {
+   if (report) *report = macInfoPlistSnippet();
+diff --git a/src/online/online_match.cpp b/src/online/online_match.cpp
+index 54212ca..fd0f21d 100644
+--- a/src/online/online_match.cpp
++++ b/src/online/online_match.cpp
+@@ -189,7 +189,7 @@ class OnlineGameScreen : public Screen {
+       if (state_ == Playing) {
+         float aim = Board::clampAngle(vb.aimAt(V2{mx_, my_}) + wheelNudge_);
+         if (match_.canFire(local_)) {
+-          vb.gunTarget = aim;
++          vb.lmAim = aim;  // the launcher turns towards this on every step; gunTarget alone is overwritten
+           if (wantFire_) {
+             ShotCmd c{0, local_, match_.boardOf(local_), aim, vb.tick};
+             match_.submit(c);
+@@ -265,13 +265,15 @@ class OnlineGameScreen : public Screen {
+     if (app.boardRenderer) {
+       const Board& vb = match_.boards[match_.boardOf(local_)];
+       Hud hud;
+-      hud.title = lb_.title;
++      hud.title = hud.introName = lb_.title;
+       hud.showGuide = true;
+       if (!info_.party && info_.players == 2) {
+         hud.mode = Hud::ModeDuel;
+         hud.challengeText = nameOf(vb.cur);
+         hud.topName = nameOf(1 - vb.cur);
+         hud.topScore = vb.score[1 - vb.cur];
++        hud.turnName[0] = nameOf(0);
++        hud.turnName[1] = nameOf(1);
+       } else {
+         hud.mode = Hud::ModeParty;
+         hud.party.push_back({rawName(local_), scoreOf(local_)});
+diff --git a/src/online/online_ui.cpp b/src/online/online_ui.cpp
+index 5a02221..587ce83 100644
+--- a/src/online/online_ui.cpp
++++ b/src/online/online_ui.cpp
+@@ -21,6 +21,7 @@
+ #include <thread>
+ #include <system_error>
+ 
++#include "jobs.h"
+ #include "log.h"
+ #include "online/content_hash.h"
+ #include "online/direct.h"
+@@ -135,7 +136,7 @@ class ArrowButton : public Button {
+ };
+ 
+ struct Job {
+-  std::thread th;
++  pp::jobs::thread th;
+   std::atomic<bool> done{false}, stop{false};
+   bool ok = false;
+   std::string err;
+@@ -146,9 +147,23 @@ struct Job {
+   ~Job() { stop = true; if (th.joinable()) th.join(); }
+ };
+ 
++#ifdef __EMSCRIPTEN__
++constexpr const char* kSearching = "Looking for rooms. You can create a room or return to the menu.";
++constexpr const char* kRoomsTitle = "Open Rooms";
++constexpr const char* kGlobalName = "Site";
++constexpr const char* kLobbyDown = " The rooms server is not answering.";
++constexpr const char* kLobbies = "this site";
++#else
++constexpr const char* kSearching = "Searching LAN/local and global rooms. You can create a room or return to the menu.";
++constexpr const char* kRoomsTitle = "LAN / Local and Global Rooms";
++constexpr const char* kGlobalName = "Global";
++constexpr const char* kLobbyDown = " Global lobby unavailable; LAN/local rooms still work.";
++constexpr const char* kLobbies = "LAN/local and global lobbies";
++#endif
++
+ enum Ids { B_Refresh = 1, B_Join, B_Paste, B_Create, B_Back, B_Copy, B_Ready, B_Start, B_Leave, B_Go, B_Cancel, B_Mode, B_LvlPrev, B_LvlNext, B_MasPrev, B_MasNext, B_Test, B_Register, C_Discord, B_Destination, E_Code = 100 };
+ 
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(__EMSCRIPTEN__)
+ constexpr bool kUrlRegistration = false;
+ #else
+ constexpr bool kUrlRegistration = true;
+@@ -164,6 +179,9 @@ class OnlineScreen : public Screen {
+     configuredLobby_ = prefs_.lobby.empty() ? pp::online::publicLobby : prefs_.lobby;
+     if (const char* overrideLobby = std::getenv("PP_LOBBY"); overrideLobby && pp::online::parseEndpoint(overrideLobby, nullptr)) configuredLobby_ = overrideLobby;
+     if (!pp::online::parseEndpoint(configuredLobby_, nullptr)) configuredLobby_ = pp::online::publicLobby;
++#ifdef __EMSCRIPTEN__
++    configuredLobby_ = pp::online::publicLobby;  // always the site the page came from
++#endif
+     levels_ = levelChoices(a);
+     for (size_t i = 0; i < levels_.size(); i++)
+       if (levels_[i].file == prefs_.level) { levelIdx_ = (int)i; break; }
+@@ -263,6 +281,9 @@ class OnlineScreen : public Screen {
+     if (!invite.empty()) {
+       if (fromDiscord) applyDiscordInvite(invite);
+       else applyInvite(invite, false);
++#ifdef __EMSCRIPTEN__
++      if (!selectedCode_.empty()) startJoin(selectedCode_);  // the link was the answer already
++#endif
+     }
+     else startList();
+     if (flow_ == Flow::Host) onButton(B_Create);
+@@ -276,6 +297,9 @@ class OnlineScreen : public Screen {
+ 
+   void onLeave() override {
+     leaving_ = true;
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom("");
++#endif
+     if (job_) {
+       job_->stop = true;
+       job_->session = std::move(sess_);
+@@ -496,7 +520,7 @@ class OnlineScreen : public Screen {
+     jobKind_ = Probe;
+     jobAddr_ = addrShown(host, port);
+     Job* j = job_.get();
+-    j->th = std::thread([j, host, port] {
++    j->th = pp::jobs::thread([j, host, port] {
+       if (host.rfind("wss://", 0) == 0) {
+         j->ok = Session::listRooms(host, port, &j->lines, &j->err, &j->stop);
+         j->text = j->ok ? "Secure lobby connection is working." : troubleText(j->err, Where::List, false, host, "");
+@@ -525,7 +549,7 @@ class OnlineScreen : public Screen {
+     ownerCheck_ = std::make_shared<Job>();
+     Job* j = ownerCheck_.get();
+     try {
+-      j->th = std::thread([j] {
++      j->th = pp::jobs::thread([j] {
+         j->ok = pp::online::urlHandlerRegistered(pp::online::selfExePath(nullptr), &j->stop);
+         j->done = true;
+       });
+@@ -538,7 +562,7 @@ class OnlineScreen : public Screen {
+     job_ = std::make_unique<Job>();
+     jobKind_ = Register;
+     Job* j = job_.get();
+-    j->th = std::thread([j] {
++    j->th = pp::jobs::thread([j] {
+       std::string report;
+       const std::string exe = pp::online::selfExePath(nullptr);
+       if (exe.empty()) report = "could not identify the running executable";
+@@ -606,12 +630,15 @@ class OnlineScreen : public Screen {
+     rowOffset_ = std::clamp(rowOffset_, 0, std::max(0, (int)rooms_.size() - visibleRows()));
+     sourceLine_ = "LAN/local: " + std::to_string(localRooms) + (browse_.discovering ? " (searching)" : "") + "   Global: " +
+                   (!globalDone ? std::string("checking...") : !globalOk ? std::string("unavailable") : std::to_string(globalRooms));
+-    listLine_ = rooms_.empty() ? (browse_.busy() ? "Searching LAN/local and global rooms. You can create a room or return to the menu." : "No open rooms. Create one and send your friends the invite.") :
++#ifdef __EMSCRIPTEN__
++    sourceLine_ = !globalDone ? "Rooms: checking..." : !globalOk ? "The rooms server is not answering" : "Rooms on this site: " + std::to_string(globalRooms);
++#endif
++    listLine_ = rooms_.empty() ? (browse_.busy() ? kSearching : "No open rooms. Create one and send your friends the invite.") :
+                 std::to_string(rooms_.size()) + " open room(s). Click to select, double-click to join.";
+     if (flow_ != Flow::Browse)
+       listLine_ = rooms_.empty() ? (browse_.busy() ? "Searching for games..." : "No games were found.")
+                                  : std::to_string(rooms_.size()) + (rooms_.size() == 1 ? " game" : " games") + " found. Pick one and press Join Game.";
+-    if (globalDone && !globalOk) listLine_ += " Global lobby unavailable; LAN/local rooms still work.";
++    if (globalDone && !globalOk) listLine_ += kLobbyDown;
+     listKind_ = 0;
+     if (show) say(listLine_, listKind_);
+   }
+@@ -684,7 +711,7 @@ class OnlineScreen : public Screen {
+     Job* j = job_.get();
+     Session* sp = sess_.get();
+     std::string roomName = playerName() + "'s " + (mi.party ? "party" : "duel");
+-    j->th = std::thread([j, sp, host, port, roomName, mi] {
++    j->th = pp::jobs::thread([j, sp, host, port, roomName, mi] {
+       j->ok = sp->hostViaLobby(host, port, roomName, mi, &j->err, &j->stop);
+       j->done = true;
+     });
+@@ -710,10 +737,10 @@ class OnlineScreen : public Screen {
+     roomCode_ = code;
+     job_ = std::make_unique<Job>();
+     jobKind_ = Join;
+-    jobAddr_ = explicitTarget ? addrShown(selected.secure ? selected.address() : selected.host, selected.port) : "LAN/local and global lobbies";
++    jobAddr_ = explicitTarget ? addrShown(selected.secure ? selected.address() : selected.host, selected.port) : kLobbies;
+     Job* j = job_.get();
+     Session* sp = sess_.get();
+-    j->th = std::thread([j, sp, targets, explicitTarget, selected, code] {
++    j->th = pp::jobs::thread([j, sp, targets, explicitTarget, selected, code] {
+       j->endpoint = selected;
+       if (!explicitTarget && !pp::online::findRoomEndpoint(Session::listRooms, targets, code, &j->endpoint, &j->err, &j->stop)) { j->done = true; return; }
+       const auto& endpoint = j->endpoint;
+@@ -732,9 +759,15 @@ class OnlineScreen : public Screen {
+     guestChecked_ = readySent_ = false;
+     if (isHost_) roomCode_ = sess_->roomCode();
+     layout();
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom(roomCode_);
++#endif
+   }
+ 
+   void leaveRoom(const std::string& msg, int kind = 0) {
++#ifdef __EMSCRIPTEN__
++    pp::web::showRoom("");
++#endif
+     app.clearDiscord();
+     discardDiscordInvite();
+     pp::online::steam::clearPresence();
+@@ -760,9 +793,15 @@ class OnlineScreen : public Screen {
+     if (codeEdit_->visible && !linksRegistered_.has_value()) startOwnerCheck();
+     bRegister_->visible = codeEdit_->visible && kUrlRegistration && !linksRegistered_.value_or(false);
+     discordCheck_->visible = !console || join;
++#ifdef __EMSCRIPTEN__
++    discordCheck_->visible = false;
++#endif
+     for (Button* b : {bMode_, bLvlPrev_, bLvlNext_, bMasPrev_, bMasNext_, bGo_, bDestination_}) b->visible = create_;
+     if (console) bMode_->visible = create_ && party_;
+     if (create_) bMode_->label = console ? (mode_ == 1 ? "3 Players" : "4 Players") : mode_ == 0 ? "Duel (2 players)" : mode_ == 1 ? "Peg Party (3 players)" : "Peg Party (4 players)";
++#ifdef __EMSCRIPTEN__
++    bDestination_->visible = bTest_->visible = false;
++#endif
+     if (create_) bDestination_->label = hostTarget_ ? "Destination: LAN " + std::to_string(hostTarget_) : configuredLobby_ == pp::online::publicLobby ? "Destination: Global" : "Destination: Custom";
+     if (codeEdit_->visible) focusW = codeEdit_, codeEdit_->focused = true;
+     else if (focusW == codeEdit_) focusW = nullptr, codeEdit_->focused = false;
+@@ -778,9 +817,15 @@ class OnlineScreen : public Screen {
+       case B_Register: startRegister(); break;
+       case B_Join: startJoin(codeEdit_->value); break;
+       case B_Paste: {
++#ifdef __EMSCRIPTEN__
++        std::string text = pp::web::askInvite();
++        if (text.empty()) break;
++        if (text.size() == 5) text = pp::web::roomLink(text);
++#else
+         char* t = SDL_GetClipboardText();
+         std::string text = t ? t : "";
+         SDL_free(t);
++#endif
+         applyInvite(text, true);
+         break;
+       }
+@@ -799,7 +844,11 @@ class OnlineScreen : public Screen {
+       case B_MasNext: master_ = (master_ + 1) % nMasters_; break;
+       case B_Copy: {
+         std::string url = makeInvite(lobbyHost_, lobbyPort_, roomCode_);
++#ifdef __EMSCRIPTEN__
++        pp::web::copyText(url);
++#else
+         SDL_SetClipboardText(url.c_str());
++#endif
+         copiedAt_ = app.updateCount();
+         break;
+       }
+@@ -1140,7 +1189,7 @@ class OnlineScreen : public Screen {
+       if (extra > 0) panel(g, 544 + extra, 72, 228, 383, "");
+       const char* listFont = extra > 0 ? "PLAINOUTLINE" : "PLAIN";
+       g.drawString(listFont, 40, 101, fitText(g, listFont, sourceLine_, 500 + extra), 0xffffff, 1);
+-      panel(g, 40, 120, 500 + extra, 340, "LAN / Local and Global Rooms");
++      panel(g, 40, 120, 500 + extra, 340, kRoomsTitle);
+       g.drawString("PLAIN", kColSource, 160, "Source", 0xaaaaff, 1);
+       g.drawString("PLAIN", kColCode, 160, "Code", 0xaaaaff, 1);
+       g.drawString("PLAIN", kColGame, 160, "Game", 0xaaaaff, 1);
+@@ -1155,7 +1204,7 @@ class OnlineScreen : public Screen {
+         uint32_t col = r.haveLevel && r.joined < r.players ? 0xffffff : 0x888888;
+         char seats[16];
+         std::snprintf(seats, sizeof seats, "%d/%d", r.joined, r.players);
+-        const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? "Global" : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
++        const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? kGlobalName : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
+         g.drawString("PLAIN", kColSource, y + 17, source, col);
+         g.drawString("PLAIN", kColCode, y + 17, r.code, col);
+         g.drawString("PLAIN", kColGame, y + 17, r.party ? "Peg Party" : "Duel", col);
+@@ -1306,7 +1355,7 @@ class OnlineScreen : public Screen {
+       const bool sel = rowOffset_ + v == selected, open = r.haveLevel && r.joined < r.players;
+       if (sel) g.fill(left + 4, y + 1, right - left - 8, kListRow - 2, 0xd0600e, 0.92f);
+       const uint32_t col = sel ? 0xffffff : open ? 0xffe48a : 0x8f8fb0;
+-      const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? "Global" : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
++      const char* source = r.source == pp::online::LobbySource::Local ? "LAN" : r.source == pp::online::LobbySource::Global ? kGlobalName : r.source == pp::online::LobbySource::Custom ? "Custom" : "Invite";
+       const float base = y + 21;
+       g.drawString("PLAINOUTLINE", cols[0], base, fitText(g, "PLAINOUTLINE", r.haveLevel ? cleanText(r.name, 40) : "level not installed", cols[1] - cols[0] - 12), col);
+       g.drawString("PLAINOUTLINE", cols[1], base, fitText(g, "PLAINOUTLINE", r.haveLevel ? levelTitle(app, r.level) : cleanText(r.level, 64), cols[2] - cols[1] - 12), col);
+@@ -1426,7 +1475,9 @@ class OnlineScreen : public Screen {
+       }
+       g.drawString("PLAIN", kPickMid, 311, fitText(g, "PLAIN", line, kPickR - kPickL), col, 1, Align::Center);
+     }
++#ifndef __EMSCRIPTEN__
+     g.drawString("PLAIN", labelX, 344, "Lobby", 0xffffff, 1);
++#endif
+     g.drawWrapped("PLAIN", {labelX, 365, kDlgW - 2 * kDlgPad, 22}, "Friends join with a room code or invite. Start when everybody is ready.", 0xcccccc);
+     g.popOrigin();
+     g.popOrigin();
+@@ -1653,6 +1704,13 @@ bool handleMenuButton(App& app, int id) {
+   return true;
+ }
+ 
++void tickInvite(App& app) {
++  // A new player who came by a link goes to the room, not into the welcome and the first level.
++  if (g_pendingInvite.empty() || !app.curProfile || app.moving() || app.anyDialog() || !app.screen()) return;
++  if (dynamic_cast<LoadingScreen*>(app.screen()) || dynamic_cast<MainMenu*>(app.screen())) return;
++  app.showMainMenu();
++}
++
+ void tickMainMenu(App& app) {
+   if (app.moving() || app.anyDialog()) return;
+   if (!g_pendingInvite.empty()) {
+diff --git a/src/online/online_ui.h b/src/online/online_ui.h
+index a18471f..1a97723 100644
+--- a/src/online/online_ui.h
++++ b/src/online/online_ui.h
+@@ -20,6 +20,7 @@ bool handleMenuButton(App& app, int id);
+ void tickMainMenu(App& app);
+ SDL_Keycode onlinePadKey(App& app, SDL_GamepadButton button);
+ void setPendingInvite(const std::string& url);
++void tickInvite(App& app);
+ void showOnline(App& app);
+ void showOnline(App& app, Flow flow, bool party);
+ const char* masterDisplayName(int i);
+diff --git a/src/online/websocket.h b/src/online/websocket.h
+index 75c8455..e524f05 100644
+--- a/src/online/websocket.h
++++ b/src/online/websocket.h
+@@ -20,10 +20,20 @@ class WebSocket {
+   int write(const char* data, size_t len);
+   bool poll();
+   bool close();
++#ifdef __EMSCRIPTEN__
++  bool drained() const;
++  ~WebSocket();
++#else
+   bool drained() const { return outgoing_.empty(); }
++#endif
+   const std::string& error() const { return error_; }
+ 
+  private:
++#ifdef __EMSCRIPTEN__
++  int id_ = -1;
++  bool closing_ = false;
++  std::string error_;
++#else
+   std::unique_ptr<mods::TlsStream> tls_;
+   std::vector<uint8_t> wire_, message_;
+   std::deque<std::vector<uint8_t>> outgoing_;
+@@ -33,6 +43,7 @@ class WebSocket {
+   bool frame(uint8_t opcode, const char* data, size_t len);
+   bool parse();
+   bool fail(const std::string& error, uint16_t code = 1002);
++#endif
+ };
+ 
+ }
+diff --git a/src/render.cpp b/src/render.cpp
+index 0e84907..f10d299 100644
+--- a/src/render.cpp
++++ b/src/render.cpp
+@@ -784,7 +784,7 @@ void Renderer::drawBrickPeg(const Board& b, const Obj& o, int idx, Pass pass) {
+ }
+ 
+ void Renderer::drawObj(const Board& b, const Obj& o, int idx, Pass pass) {
+-  if (idx >= (int)viz_.size()) return;
++  if (idx >= (int)viz_.size() || pegHidden(idx)) return;
+   if (o.shape == Shape::Circle && o.pegType) {
+     drawPeg(b, o, idx, pass);
+     return;
+@@ -795,6 +795,9 @@ void Renderer::drawObj(const Board& b, const Obj& o, int idx, Pass pass) {
+   }
+   if (pass != Pass::Main || !o.visible || o.gone) return;
+   float popA = o.popTimer > 0 ? o.popTimer / 4.0f : 1.0f;
++  if (o.shape == Shape::Poly && o.fadeT > 0) popA *= std::clamp((o.fadeOut ? o.fadeT : 20 - o.fadeT) / 20.0f, 0.0f, 1.0f);
++  if (b.fever && o.shape == Shape::Poly && o.id.find("flipper") != std::string::npos)
++    if (Tex* ft = objImage(o.image); ft && o.pos.y + ft->lh() >= 530.0f) popA *= 100.0f / 255.0f;
+   Uint8 a = (Uint8)(255 * popA);
+   const bool feverSlot = o.shape == Shape::Hole && o.id == "fever" && o.subId != 0;
+   Tex* lightImg = nullptr;
+@@ -1153,6 +1156,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   int ow = 0, oh = 0;
+   SDL_GetCurrentRenderOutputSize(r_, &ow, &oh);
+   observe(b);
++  turnNames_[0] = hud.turnName[0];
++  turnNames_[1] = hud.turnName[1];
+   advance(b);
+   const bool interp = vis_.interpolate && !b.slowOn && hud.alpha < 1.0f && hud.alpha >= 0.0f;
+   SlowMoInterp slowMo(b, interp ? hud.alpha : -1.0f);
+@@ -1213,6 +1218,10 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+     ox_ += (float)(fx_.rand(5) - 2) * s_;
+     oy_ += (float)(fx_.rand(5) - 2) * s_;
+   }
++  if (fx_.shakeWeak > 0) {
++    ox_ += (float)(fx_.rand(3) - 1) * s_;
++    oy_ += (float)(fx_.rand(3) - 1) * s_;
++  }
+   const float baseS = s_, baseOx = ox_, baseOy = oy_;
+   const bool zoomed = b.zoom > 0;
+   V2 zp = b.zoomPivot;
+@@ -1343,7 +1352,7 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   fxDrawTexts(b, -1);
+   SDL_SetRenderClipRect(r_, &objClip);
+   for (auto& bl : b.balls) drawBall(b, bl, false);
+-  if (b.phase == Phase::Aim) {
++  if (b.phase == Phase::Aim && !tubeLoading() && !introRunning()) {
+     Ball g;
+     g.r = b.physics.ballRadius;
+     g.pos = b.muzzleArmed(b.gunAngle);
+@@ -1370,6 +1379,8 @@ void Renderer::draw(const Board& b, const LevelBundle& lb, const Hud& hud) {
+   SDL_SetRenderClipRect(r_, &canvasClip);
+   fxDrawTexts(b, 0);
+   fxDrawTexts(b, 1);
++  drawFlipHint(b, hud);
++  drawLevelTitle(b, hud);
+   if (b.phase == Phase::Aim) zenOn_ = b.turns[b.cur] > 0 && b.master[b.cur] == Board::P_ZEN;
+   if (zenOn_ && !b.balls.empty()) {
+     SDL_SetRenderClipRect(r_, &canvasClip);
+diff --git a/src/render.h b/src/render.h
+index 404c382..ef385c6 100644
+--- a/src/render.h
++++ b/src/render.h
+@@ -47,11 +47,27 @@ struct Hud {
+     int score = 0;
+   };
+   std::vector<Seat> party;
++  std::string introTop, introName;
++  std::string turnName[2];
++  bool flipHint = false;
+ };
+ 
+ struct EmitFx;
+ 
++struct InLevel {
++  struct TubeBall { float y = 0, vy = 0; };
++  std::vector<TubeBall> tube;
++  int plunge = 0, spring = 0, rest = 0, landed = 0, cur = -1, bottomAdds = 0;
++  bool ready = false;
++  int lstate = 0;
++  int intro = -1, introPegs = 0, titleIn = 0, titleOut = -1;
++  std::vector<int> pegOrder;
++  std::vector<bool> hidden;
++  int turnText = 0, turnShot = -1, shotSum = 0, shotTotal = 0, tipText = 0;
++};
++
+ struct BoardEffects {
++  InLevel in_;
+   FxState fx_;
+   std::shared_ptr<EmitFx> emit_;
+   V2 strikeRod_{};
+@@ -99,6 +115,11 @@ class Renderer : private BoardEffects {
+   V2 toBoard(float px, float py) const;
+   void advance(const Board& b, bool seek = false);
+   BoardEffects exchangeEffects(BoardEffects next = {}) { return std::exchange(static_cast<BoardEffects&>(*this), std::move(next)); }
++  bool introRunning() const { return in_.intro >= 0; }
++  void finishIntro();
++  bool tubeLoading() const { return in_.spring > 0; }
++  void showTip(const Board& b, int id);
++  void dropTip() { if (FxText* t = textById(in_.tipText)) { t->life = std::max(1, t->age); in_.tipText = 0; } }
+   std::vector<FxSound> takeSounds() { return std::exchange(fx_.sounds, {}); }
+ 
+   Font* font(const std::string& id) { return fonts_.get(id); }
+@@ -213,6 +234,19 @@ class Renderer : private BoardEffects {
+   void drawBallColumn(const Board& b, bool console);
+   void drawShotMeter();
+   void shotMeterTick(const Board& b);
++  void inLevelReset(const Board& b, bool seek);
++  void inLevelTick(const Board& b);
++  void tubeTick(const Board& b);
++  int tubeRest() const;
++  void turnMessage(const Board& b);
++  void shotTotals(const Board& b);
++  void drawLevelTitle(const Board& b, const Hud& hud);
++  void drawFlipHint(const Board& b, const Hud& hud);
++  bool pegHidden(int idx) const { return idx >= 0 && idx < (int)in_.hidden.size() && in_.hidden[(size_t)idx]; }
++  FxText* textById(int id);
++  std::string turnNames_[2];
++  std::string titleWords_;
++  SDL_Texture* titleTex_ = nullptr;
+   void drawOrbBack(const Board& b, const Hud& hud, int dw);
+   void drawOrangeMeter(const Board& b, int dw);
+   float BX = 75;
+diff --git a/src/ui/dialogs.cpp b/src/ui/dialogs.cpp
+index 4f9af4c..9305c65 100644
+--- a/src/ui/dialogs.cpp
++++ b/src/ui/dialogs.cpp
+@@ -316,6 +316,9 @@ OptionsDialog::OptionsDialog(App& a, bool fg)
+   fullscreen = mkCheck(3, "Fullscreen", a.settings.fullscreen);
+   cursors = mkCheck(4, "Custom Cursors", a.settings.customCursors);
+   vsync = mkCheck(5, "Vertical Sync", a.settings.vsync);
++#ifdef __EMSCRIPTEN__
++  vsync->visible = false;  // a browser is always in step with the screen
++#endif
+   colorblind = mkCheck(6, "Colorblind Mode", a.curProfile ? a.curProfile->colorblind : false);
+   help = patchButton(7, "Help", "IMAGE_DLG_BUTTON3", 0, 0);
+   if (!fg) {
+@@ -411,6 +414,7 @@ void OptionsDialog::layoutConsole() {
+   }
+   rowY = 230;
+   for (Checkbox* box : {fullscreen, vsync, cursors, colorblind}) {
++    if (!box->visible) continue;
+     box->x = insL;
+     box->y = rowY;
+     box->w = 237;
+@@ -545,6 +549,9 @@ void OptionsDialog::sliderChanged(int id, double v) {
+ void OptionsDialog::checkboxChanged(int id, bool on) {
+   if (id == 4) app.settings.customCursors = on;
+   if (id == 5) app.settings.vsync = on;
++#ifdef __EMSCRIPTEN__
++  if (id == 3 && app.setFullscreenHook) app.setFullscreenHook(on);  // straight away, not only when the menu closes
++#endif
+   app.applySettings();
+ }
+ 
+diff --git a/src/ui/game_screen.cpp b/src/ui/game_screen.cpp
+index bc4ad81..6874c66 100644
+--- a/src/ui/game_screen.cpp
++++ b/src/ui/game_screen.cpp
+@@ -246,6 +246,18 @@ bool GameScreen::startLevel(const std::string& name, SimRules rules) {
+   pushMouse();
+   app.playMusic("level");
+   stageDialogDelay_ = 15;
++  introTop_.clear();
++  if (app.gameMode == GameMode::Adventure) introTop_ = "Stage " + std::to_string(app.curStage + 1) + "-" + std::to_string(app.curLevel + 1);
++  else {
++    int k = 0, last = -1;
++    for (const auto& s : listStageLevels(app.vfs)) {
++      if (s.stage != last) { last = s.stage; k = 0; }
++      if (s.name == levelFile_) { introTop_ = "Stage " + std::to_string(s.stage + 1) + "-" + std::to_string(k + 1); break; }
++      k++;
++    }
++  }
++  tipFlags_ = 0;
++  tipShot_ = board_.shotIndex;
+   if (!charChosen_ && ((duel_ && app.gameMode == GameMode::Duel) || ownChoice)) showCharacterDialog();
+   return true;
+ }
+@@ -373,6 +385,7 @@ void GameScreen::startReplay(bool all) {
+   watchedReplay_ = true;
+   keyUp_ = keyDown_ = false;
+   replayAll_ = false;
++  stepShot_ = -1;
+   if (all && canSaveReplay()) {
+     std::string err;
+     Board b;
+@@ -398,6 +411,44 @@ void GameScreen::startReplay(bool all) {
+   replayRan_ = false;
+   replayTicks_ = 0;
+ }
++int GameScreen::replayShots() const { return canSaveReplay() ? board_.shotIndex : 0; }
++
++void GameScreen::replayShot(int shot) {
++  const int count = replayShots();
++  if (count < 1) return;
++  shot = (shot % count + count) % count;
++  std::string err;
++  Board b;
++  if (!b.load(lb_.base, lb_.level, cfg_, &err)) return;
++  if (pausedEffects_) stopReplay();
++  view_.log = log_;
++  auto runTo = [&](auto done) {
++    replay_ = b;
++    viewIdx_ = 0;
++    replayAll_ = true;
++    for (int guard = 0; guard < 4000000 && replay_.phase != Phase::Over && !done(); guard++) {
++      applyViewEvents();
++      replay_.step();
++      replay_.events.clear();
++    }
++  };
++  runTo([&] { return replay_.shotIndex == shot && replay_.phase == Phase::Shot; });
++  const int from = replay_.frames - 40;
++  runTo([&] { return replay_.shotIndex == shot && replay_.phase == Phase::Aim && replay_.frames >= from; });
++  watchedReplay_ = true;
++  keyUp_ = keyDown_ = false;
++  replayPanel_ = false;
++  layoutReplayPanel();
++  stepShot_ = shot;
++  if (app.boardRenderer) {
++    pausedEffects_ = app.boardRenderer->exchangeEffects();
++    app.boardRenderer->advance(replay_, true);
++  }
++  replaying_ = true;
++  replayRan_ = false;
++  replayTicks_ = 0;
++}
++
+ void GameScreen::stopReplay() {
+   replaying_ = false;
+   if (pausedEffects_ && app.boardRenderer) app.boardRenderer->exchangeEffects(std::move(*pausedEffects_));
+@@ -427,6 +478,7 @@ void GameScreen::stepReplay() {
+     replayTicks_++;
+     if (replay_.phase != Phase::Aim) replayRan_ = true;
+     bool logDone = !(viewer_ || replayAll_) || viewIdx_ >= view_.log.size();
++    if (stepShot_ >= 0) logDone = true;
+     if ((logDone && replayRan_ && replay_.phase == Phase::Aim) || replay_.phase == Phase::Over || replayTicks_ > (viewer_ || replayAll_ ? 4000000 : 8000)) {
+       stopReplay();
+       replayFinished();
+@@ -446,7 +498,7 @@ void GameScreen::replayFinished() {
+ }
+ 
+ namespace {
+-constexpr int kReplayIR = 9101, kReplaySave = 9102, kReplayDone = 9103;
++constexpr int kReplayIR = 9101, kReplaySave = 9102, kReplayDone = 9103, kReplayPrev = 9104, kReplayNext = 9105;
+ }
+ 
+ void GameScreen::showReplayPanel() {
+@@ -455,8 +507,11 @@ void GameScreen::showReplayPanel() {
+     rbReplay_ = embeddedButton(kReplayIR, "IMAGE_DLG_INSTANTREPLAY", 0, 0);
+     rbSave_ = patchButton(kReplaySave, "Save", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
+     rbDone_ = patchButton(kReplayDone, "Done", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
++    rbPrev_ = patchButton(kReplayPrev, "<", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
++    rbNext_ = patchButton(kReplayNext, ">", "IMAGE_DLG_PURPLEBUTTON", 0, 0);
+   }
+   replayPanel_ = true;
++  if (app.boardRenderer) app.boardRenderer->dropTip();
+   layoutReplayPanel();
+ }
+ 
+@@ -484,6 +539,18 @@ void GameScreen::layoutReplayPanel() {
+     b[i]->visible = replayPanel_;
+     b[i]->enabled = i != 1 || canSaveReplay();
+   }
++  Button* const step[2] = {rbPrev_, rbNext_};
++  for (int i = 0; i < 2; i++) {
++    if (!step[i]) continue;
++    const float cx = canvasWidth() * 0.5f;
++    step[i]->w = 76;
++    step[i]->h = 34;
++    step[i]->x = i == 0 ? cx - 170 : cx + 94;
++    step[i]->y = 264;
++    step[i]->alpha = 0;
++    step[i]->visible = replayPanel_ && replayShots() > 1;
++    step[i]->enabled = true;
++  }
+ }
+ 
+ void GameScreen::drawReplayHousing(Gfx& g) {
+@@ -541,6 +608,13 @@ static void replayPrompt(Gfx& g, const PadGlyphs& pad, float cx, float baseline,
+ 
+ void GameScreen::drawReplayText(Gfx& g) {
+   const float cx = canvasWidth() * 0.5f;
++  if (replayShots() > 1) {
++    const int shown = stepShot_ >= 0 ? stepShot_ : replayShots() - 1;
++    replayBackdrop(g, cx, 260, 384, 44);
++    g.drawString("OVERLOAD16OUTLINE", cx - 132, 288, "Prev", rbPrev_ && rbPrev_->over ? 0xffff88 : 0xffffff, 1, Align::Center);
++    g.drawString("OVERLOAD16OUTLINE", cx + 132, 288, "Next", rbNext_ && rbNext_->over ? 0xffff88 : 0xffffff, 1, Align::Center);
++    g.drawString("OVERLOAD16OUTLINE", cx, 288, "Shot " + std::to_string(shown + 1) + " of " + std::to_string(replayShots()), 0xffff00, 1, Align::Center);
++  }
+   if (consoleReplayPanel()) {
+     replayBackdrop(g, cx, 142, 384, 108);
+     g.drawString("OVERLOAD16OUTLINE", cx, 174, "Instant Replay Finished!", 0xffffff, 1, Align::Center);
+@@ -576,7 +650,12 @@ void GameScreen::onButton(int id) {
+   }
+   replayPanel_ = false;
+   layoutReplayPanel();
+-  if (id == kReplayIR) startReplay();
++  const int shown = stepShot_ >= 0 ? stepShot_ : replayShots() - 1;
++  if (id == kReplayPrev) replayShot(shown - 1);
++  else if (id == kReplayNext) replayShot(shown + 1);
++  else if (id == kReplayIR && stepShot_ >= 0) replayShot(stepShot_);
++  else if (id == kReplayIR) startReplay();
++  else stepShot_ = -1;
+ }
+ 
+ bool GameScreen::saveReplay(bool all, std::filesystem::path* pathOut, const std::string& stem) {
+@@ -727,6 +806,47 @@ void GameScreen::aiTurn() {
+   }
+ }
+ 
++void GameScreen::aiFlippers() {
++  Board& b = board_;
++  const bool cpu = ((duel_ && b.cur == 1 && !human2_) || demo_) && b.phase == Phase::Shot && !b.fever && b.pturn[b.cur][Board::P_FLIPPERS] > 0;
++  if (!cpu) {
++    flipShotAi_ = -1;
++    return;
++  }
++  if (flipShotAi_ != b.shotIndex) {
++    flipShotAi_ = b.shotIndex;
++    flipLast_ = -1;
++    flipUntil_ = b.flipHeld ? b.stateTick : -1;
++  }
++  if (flipUntil_ >= 0) {
++    if (b.stateTick < flipUntil_) return;
++    recRelease();
++    flipUntil_ = -1;
++    flipLast_ = b.stateTick;
++    return;
++  }
++  if (b.stateTick - flipLast_ < 50) return;
++  const float edge = (float)(b.W - 650);
++  auto roll = [&] { return (int)(app.rand() % 100u); };
++  for (const Ball& q : b.balls) {
++    const float x = q.pos.x > (float)b.W / 2.0f ? q.pos.x - edge : q.pos.x;
++    if (!q.alive || q.pos.y <= 360.0f || q.pos.y >= 510.0f || (x <= 565.0f && x >= 95.0f)) continue;
++    const int speed = (int)(q.vel.x * q.vel.x + q.vel.y * q.vel.y);
++    const bool first = flipLast_ < 0;
++    const int chance = speed > 10 ? (first ? 40 : 10) : speed > 5 ? (first ? 20 : 5) : (first ? 10 : 2);
++    if (roll() > chance) continue;
++    const bool inward = (x < 95.0f && x >= 55.0f && q.vel.x > 0.2f) || (x > 565.0f && x <= 605.0f && q.vel.x < -0.2f);
++    recClick();
++    flipLast_ = b.stateTick;
++    flipUntil_ = b.stateTick + 5;
++    if (!inward) {
++      const int r = roll();
++      flipUntil_ += r < 10 ? 100 : r < 40 ? 50 : 0;
++    }
++    return;
++  }
++}
++
+ void GameScreen::pushMouse() {
+   if (ready_ && haveMouse_ && humanTurn() && !viewer_) recMouse(mouseBx_, mouseBy_);
+ }
+@@ -843,6 +963,7 @@ void GameScreen::update() {
+   else { aiWait_ = 0; aiState_ = 0; }
+   int spinOutcome = -1, spinPower = 0, spinCode = 0;
+   for (int k = 0; k < n; k++) {
++    aiFlippers();
+     if (keyUp_) recWheel(-5);
+     if (keyDown_) recWheel(5);
+     b.step();
+@@ -880,12 +1001,42 @@ void GameScreen::update() {
+     app.audio->onEvents(b.events, b);
+   }
+   if (app.audio && app.boardRenderer) app.audio->playFx(app.boardRenderer->takeSounds());
+-  for (const auto& e : b.events)
+-    if (e.type == Event::CoinFlip && app.curProfile && !app.curProfile->tipSet(2)) app.curProfile->setTip(2);
++  bool firstCoin = false;
++  for (const auto& e : b.events) {
++    if (e.type == Event::CoinFlip && app.curProfile && !app.curProfile->tipSet(2)) { app.curProfile->setTip(2); firstCoin = true; }
++    if (e.type == Event::FreeBall) tipFlags_ |= 1;
++    if (e.type == Event::ExtraBall) tipFlags_ |= 2;
++    if (e.type == Event::CoinFlip) tipFlags_ |= 8;
++  }
++  if (firstCoin) tipFlags_ |= 4;
++  if (b.phase == Phase::Shot && b.pturn[b.cur][Board::P_FLIPPERS] > 0 && flipShot_ != b.shotIndex) { flipShot_ = b.shotIndex; flipTurns_++; }
++  helpTips();
+   b.events.clear();
+   if (spinOutcome >= 0) app.addDialog(D_Slot, std::make_unique<SlotMachineDialog>(app, spinOutcome, spinPower, spinCode));
+ }
+ 
++void GameScreen::helpTips() {
++  Board& b = board_;
++  if (b.phase != Phase::Aim || b.lstate != 1 || tipShot_ == b.shotIndex) return;
++  tipShot_ = b.shotIndex;
++  const int seen = std::exchange(tipFlags_, 0);
++  if (!app.boardRenderer || !app.curProfile || duel_ || demo_ || viewer_) return;
++  auto& p = *app.curProfile;
++  auto fresh = [&](int id) { return !p.tipSet(id); };
++  const int lvl = app.gameMode == GameMode::Adventure ? app.curStage * 5 + app.curLevel : 99;
++  int id = -1;
++  if ((seen & 1) && fresh(0)) id = 0;
++  else if ((seen & 2) && fresh(1)) id = 1;
++  else if (seen & 4) id = 2;
++  else if (b.ballsLeft[0] == 4 && fresh(3)) id = 3;
++  else if (lvl == 0 && b.orangeLeft < 11 && fresh(4)) id = 4;
++  else if (b.pturn[0][Board::P_GUIDE] > 1 && fresh(5)) id = 5;
++  else if (lvl < 10 && (seen & 8) && fresh(8)) id = 8;
++  if (id < 0) return;
++  p.setTip(id);
++  app.boardRenderer->showTip(b, id);
++}
++
+ void GameScreen::finishLevel() {
+   done_ = true;
+   LevelOutcome o = collectOutcome();
+@@ -1118,6 +1269,16 @@ void GameScreen::drawLayer(Gfx& g) {
+   if (app.boardRenderer) {
+     hud_ = Hud();
+     hud_.title = lb_.title;
++    if (!viewer_ && !replaying_) {
++      const TrophyInfo* ct = app.gameMode == GameMode::Challenge ? app.trophies.byId(app.curChallenge) : nullptr;
++      hud_.introTop = ct ? "Master Challenge" : introTop_;
++      hud_.introName = ct ? ct->name : lb_.title;
++    }
++    if (duel_) {
++      hud_.turnName[0] = app.curProfile ? app.curProfile->name : "Player 1";
++      hud_.turnName[1] = oppName();
++    }
++    hud_.flipHint = humanTurn() && !replaying_ && flipTurns_ < 2;
+     hud_.showGuide = guide;
+     switch (app.gameMode) {
+       case GameMode::Adventure:
+@@ -1312,6 +1473,7 @@ bool GameScreen::input(const Input& raw) {
+       if (pauseCount_ > 0) { if (!app.anyDialog()) pause(false); break; }
+       pushMouse();
+       if (board_.phase == Phase::Over) { if (board_.result.cleared && overTicks < 100) overTicks = 100; }
++      else if (app.boardRenderer && app.boardRenderer->introRunning() && !charPaused_) app.boardRenderer->finishIntro();
+       else if (humanTurn()) clickBoard();
+       break;
+     case Input::MouseUp:
+@@ -1357,6 +1519,7 @@ void GameScreen::keyDown(int key, int) {
+     return;
+   }
+   if (replayPanel_) {
++    if (replayShots() > 1 && (key == SDLK_LEFT || key == SDLK_RIGHT)) { onButton(key == SDLK_LEFT ? kReplayPrev : kReplayNext); return; }
+     if (consoleReplayPanel()) {
+       if (key == SDLK_ESCAPE) onButton(kReplayDone);
+       else if (key == SDLK_R) onButton(kReplayIR);
+diff --git a/src/ui/game_screen.h b/src/ui/game_screen.h
+index 2b7d09f..dcb3263 100644
+--- a/src/ui/game_screen.h
++++ b/src/ui/game_screen.h
+@@ -168,6 +168,10 @@ class GameScreen : public Screen {
+   void startReplay(bool all = false);
+   void stopReplay();
+   void stepReplay();
++  int replayShots() const;
++  void replayShot(int shot);
++  int stepShot_ = -1;
++  Button *rbPrev_ = nullptr, *rbNext_ = nullptr;
+   bool charPaused_ = false, charChosen_ = false, keepRoll_ = false;
+   int rolled_ = -1;
+   void showCharacterDialog();
+@@ -182,6 +186,11 @@ class GameScreen : public Screen {
+   bool barePaused_ = false;
+   void showStageDialog();
+   void aiTurn();
++  void helpTips();
++  void aiFlippers();
++  int flipShotAi_ = -1, flipLast_ = -1, flipUntil_ = -1;
++  std::string introTop_;
++  int tipFlags_ = 0, tipShot_ = -1, flipTurns_ = 0, flipShot_ = -1;
+   std::string cornerText() const;
+   Board board_;
+   LevelBundle lb_;
+diff --git a/src/ui/import_dialog.cpp b/src/ui/import_dialog.cpp
+index 91da386..067fbac 100644
+--- a/src/ui/import_dialog.cpp
++++ b/src/ui/import_dialog.cpp
+@@ -9,6 +9,9 @@
+ 
+ #include "gamepaths.h"
+ #include "mods/text.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -151,6 +154,9 @@ void ImportDialog::choose(bool folder) {
+   ticket = ++g_ticket;
+   waiting = true;
+   status = folder ? "Choose the userdata folder of the original game." : "Choose a player file such as user1.dat.";
++#ifdef __EMSCRIPTEN__
++  web::chooseFile([](void* u, const char* const* f, int n) { onChosen(u, f, n); }, (void*)(intptr_t)ticket, folder ? "" : ".dat", folder);
++#else
+   SDL_Window* win = SDL_GetKeyboardFocus();
+   const char* loc = start.empty() ? nullptr : start.c_str();
+   if (folder) {
+@@ -159,6 +165,7 @@ void ImportDialog::choose(bool folder) {
+     static const SDL_DialogFileFilter filters[] = {{"Player files", "dat"}, {"All files", "*"}};
+     SDL_ShowOpenFileDialog(onChosen, (void*)(intptr_t)ticket, win, filters, 2, loc, false);
+   }
++#endif
+ }
+ 
+ void ImportDialog::refreshList() {
+diff --git a/src/ui/mods_screen.cpp b/src/ui/mods_screen.cpp
+index 500c54d..b8c9d05 100644
+--- a/src/ui/mods_screen.cpp
++++ b/src/ui/mods_screen.cpp
+@@ -1,4 +1,7 @@
+ #include "ui/mods_screen.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ #include "gamepaths.h"
+ 
+ #include <SDL3/SDL.h>
+@@ -127,6 +130,10 @@ class Ps3PackDialog : public Dialog {
+       return;
+     }
+     if ((id != 101 && id != 102) || app.cfg.noSave) return;
++#ifdef __EMSCRIPTEN__
++    status_ = "PS3 artwork can only be converted by the desktop PegglePort.";
++    return;
++#endif
+     auto pending = std::make_unique<Choice>();
+     choosing_ = pending->get_future();
+     static const SDL_DialogFileFilter filters[] = {{"PS3 packages", "pkg"}};
+@@ -257,6 +264,9 @@ void ModsScreen::followApply() {
+   auto* mm = mods::g_mods;
+   const bool focused = app.windowFocused;
+   if (focused && !wasFocused_ && mm && mm->folderChanged()) app.requestModApply();
++#ifdef __EMSCRIPTEN__
++  if (web::folderClosed() && mm && mm->folderChanged()) app.requestModApply();
++#endif
+   wasFocused_ = focused;
+   std::string why;
+   if (app.modApplyPending() && app.modApplyBlocked(&why)) {
+@@ -297,7 +307,11 @@ void ModsScreen::rebuild() {
+   auto labelled = [&](const std::string& label) { return g.textWidth("BUTTON", label) + kButtonPad; };
+   patchButton(0, "Done", "IMAGE_DLG_BUTTON3", 296, 545)->w = 208;
+   const Button* open = sized(patchButton(6000, "Open Folder", "IMAGE_DLG_BUTTON3", 24, 10), labelled("Open Folder"));
++#ifndef __EMSCRIPTEN__
+   sized(patchButton(6002, "PS3 Resource Pack", "IMAGE_DLG_BUTTON3", open->x + open->w + 8, 10), labelled("PS3 Resource Pack"));
++#else
++  (void)open;
++#endif
+   Button* logBtn = sized(patchButton(6001, "Log", "IMAGE_DLG_BUTTON3", 0, 10), labelled("Log"));
+   logBtn->x = 776 - logBtn->w;
+ 
+@@ -374,6 +388,10 @@ void ModsScreen::openFolder() {
+   fs::path dir = mods::g_mods ? mods::g_mods->modsDir() : app.userDir / "mods";
+   std::error_code ec;
+   fs::create_directories(dir, ec);
++#ifdef __EMSCRIPTEN__
++  web::showFolder(pathToUtf8(dir), "Mods", ".zip");
++  return;
++#endif
+   if (SDL_OpenURL(fileUrl(dir).c_str())) {
+     status_ = "Opened " + mods::gameText(pathToUtf8(dir));
+     log::info("ui", "opened the mods folder " + pathToUtf8(dir));
+@@ -477,7 +495,11 @@ void ModsScreen::drawLayer(Gfx& g) {
+   g.drawString(kText, 400, 74, "F10 shows the log anywhere", 0xa0b8d8, 1, Align::Center);
+   auto* mm = mods::g_mods;
+   if (!mm || mm->mods().empty()) {
++#ifdef __EMSCRIPTEN__
++    const std::string text = "No mods yet. Click Open Folder to add a mod .zip from this device.";
++#else
+     const std::string text = mm ? "No mods found. Put a mod folder or .zip into:\n" + mods::gameText(pathToUtf8(mm->modsDir())) + "\n\nIt shows up here when you come back to the game." : "No mod manager.";
++#endif
+     const auto lines = wrapPlain(g, kText, 680, text);
+     float y = 280 - (float)lines.size() * g.fontLineSpacing(kText) / 2 + g.fontAscent(kText);
+     for (const auto& l : lines) {
+diff --git a/src/ui/nights.cpp b/src/ui/nights.cpp
+index e578ca2..52722a4 100644
+--- a/src/ui/nights.cpp
++++ b/src/ui/nights.cpp
+@@ -303,6 +303,7 @@ int ProgressScreen::canvasWidth() const { return app.consoleCanvasWidth(); }
+ void ProgressScreen::update() {
+   Panel::update();
+   t++;
++  updateGlints();
+   if (mode == 4) {
+     if (t == drumEnd + 2) app.playSample("TROPHY_WIN_INTRO");
+     else if (t == drumEnd + 270) app.playSample("AWARD");
+@@ -335,6 +336,42 @@ void ProgressScreen::update() {
+   prevHovered = hovered;
+ }
+ 
++struct RoomTrophy { const char* image; int x, y; int glint[13][2]; };
++static const RoomTrophy kRoomTrophy[4] = {
++    {"IMAGE_TROPHY_ADV", 330, 224, {{4, 28}, {13, 2}, {140, 29}, {134, 10}, {107, 23}, {90, 66}, {59, 68}, {93, 100}, {99, 41}, {57, 60}, {45, 41}, {86, 24}, {45, 103}}},
++    {"IMAGE_TROPHY_MASTER3", 458, 23, {{21, 2}, {63, 22}, {2, 28}, {51, 58}, {8, 105}, {10, 60}, {28, 34}, {51, 27}, {21, 14}, {22, 82}, {40, 54}, {21, 2}, {63, 22}}},
++    {"IMAGE_TROPHY_MASTER2", 343, 8, {{1, 6}, {42, 13}, {71, 57}, {30, 85}, {111, 23}, {76, 28}, {66, 87}, {33, 52}, {70, 57}, {1, 6}, {42, 13}, {71, 57}, {30, 85}}},
++    {"IMAGE_TROPHY_MASTER1", 288, 46, {{4, 17}, {54, 27}, {31, 7}, {21, 0}, {52, 42}, {18, 87}, {33, 37}, {35, 61}, {15, 14}, {48, 27}, {4, 17}, {54, 27}, {31, 7}}}};
++
++void ProgressScreen::updateGlints() {
++  for (Glint& q : glints) q.age++;
++  std::erase_if(glints, [](const Glint& q) { return q.age > 60; });
++  int have = 0;
++  for (int i = 0; i < 4; i++) have += MainMenu::mantelEarned(app, i) ? 1 : 0;
++  if (!have || glints.size() > 9 || std::rand() % 150 >= have) return;
++  int id = std::rand() % 4;
++  while (!MainMenu::mantelEarned(app, id)) id = (id + 1) % 4;
++  const int first = std::rand() % 13;
++  for (int i = 0; i < 13; i++) {
++    const int* at = kRoomTrophy[id].glint[(first + i) % 13];
++    const float gx = (float)(kRoomTrophy[id].x + at[0]), gy = (float)(kRoomTrophy[id].y + at[1]);
++    if (std::any_of(glints.begin(), glints.end(), [&](const Glint& q) { return q.x == gx && q.y == gy; })) continue;
++    glints.push_back({gx, gy, 0});
++    return;
++  }
++}
++
++void ProgressScreen::drawGlints(Gfx& g, float inset) {
++  static const SparkCurve fade = [] { SparkCurve c; c.parse("b+0,1,0.01,1,####    iz###     8####"); return c; }();
++  static const SparkCurve size = [] { SparkCurve c; c.parse("b+0,1,0.01,1,####y~###        %~### &####"); return c; }();
++  Tex* s = g.img("IMAGE_TROPHY_SPARKLE");
++  if (!s) return;
++  for (const Glint& q : glints) {
++    const float at = (float)q.age / 60.0f, k = size.eval(at);
++    if (k > 0.01f) g.drawRot(s, inset + q.x, q.y, 0, k, k, Mode(std::clamp(fade.eval(at), 0.0f, 1.0f), 0xffffff, true));
++  }
++}
++
+ void drawTrophyRoom(Gfx& g, App& app, int newest, int t) {
+   const TrophyRoomLayout room(g);
+   const bool wide = room.inset > 0;
+@@ -402,9 +439,14 @@ void drawTrophyRoom(Gfx& g, App& app, int newest, int t) {
+   }
+   if (p && p->advCompletions > 0) {
+     const float center = room.width / 2, table = room.image ? 408.0f : 380.0f;
+-    if (Tex* hole = g.img("IMAGE_TROPHY_HOLE")) g.draw(hole, center - hole->lw() / 2, table, Mode(0.6f, 0xffffff, true));
++    if (room.image)
++      if (Tex* hole = g.img("IMAGE_TROPHY_HOLE")) g.draw(hole, center - hole->lw() / 2, table, Mode(0.6f, 0xffffff, true));
+     if (Tex* adv = g.img("IMAGE_TROPHY_ADV")) g.draw(adv, center - adv->lw() / 2, table + 22 - adv->lh());
+   }
++  if (!room.image)
++    for (int id = 1; id < 4; id++)
++      if (MainMenu::mantelEarned(app, id))
++        if (Tex* tr = g.img(kRoomTrophy[id].image)) g.draw(tr, room.inset + (float)kRoomTrophy[id].x, (float)kRoomTrophy[id].y);
+ }
+ 
+ void ProgressScreen::drawLayer(Gfx& g) {
+@@ -423,6 +465,7 @@ void ProgressScreen::drawLayer(Gfx& g) {
+   }
+   if (newest < 0 || t > 185) bContinue->x = !wide && newest < 0 ? 400.0f - static_cast<int>(bContinue->w) / 2 : (room.width - bContinue->w) / 2;
+   drawTrophyRoom(g, app, newest, t);
++  if (!room.image) drawGlints(g, room.inset);
+   const PlayerInfo* p = app.curProfile;
+   int cleared = p ? std::min(p->maxStage, 11) : 0;
+   if (p && p->advCompletions > 0) cleared = 11;
+@@ -523,11 +566,49 @@ CreditsScreen::CreditsScreen(App& a) : Screen(a) {
+     else if (p.start != 500) shown = -1;
+     p.shown = shown;
+   }
++  sway.parse("b+-0.05,0.5,0.01,10,+###84eNIL6524?<kHo81}&&L:+<j7C7UX;R3y6<P###4R###>I###FL@:JPT###?P###NX###MH###YO###kA###]S###WM###DT###]D###7H###9;###?J###S+###");
+   a.playMusic("credits");
+ }
+ 
++void CreditsScreen::updatePapers() {
++  const int before = (int)paperDue;
++  paperDue += 0.08;
++  auto unit = [] { return (float)(std::rand() & 0x7fff) / 32767.0f; };
++  for (int i = before; i < (int)paperDue; i++) {
++    Paper q;
++    q.x = (float)(std::rand() % 900 - 100);
++    q.life = std::rand() % 300 + 500;
++    const float r = unit();
++    q.scale = r * 0.3f + 0.4f;
++    q.behind = r < 0.5f;
++    q.rot = unit() * 6.2831853f;
++    const uint32_t v = (uint32_t)(std::rand() % 55 + 200);
++    static const int mix[6][3] = {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}, {0, 1, 1}, {1, 1, 0}, {1, 0, 1}};
++    const int* m = mix[std::rand() % 6];
++    q.tint = (m[0] ? v << 16 : 0) | (m[1] ? v << 8 : 0) | (m[2] ? v : 0);
++    papers.push_back(q);
++  }
++  for (Paper& q : papers) {
++    q.x += sway.eval(std::fmod((float)(total * 0.01) + 3.0f * (float)q.age / (float)q.life, 10.0f));
++    q.age++;
++  }
++  std::erase_if(papers, [](const Paper& q) { return q.age >= q.life; });
++}
++
++void CreditsScreen::drawPapers(Gfx& g, bool behind) {
++  Tex* a = g.img("IMAGE_CREDITS_TICKER1");
++  Tex* b = g.img("IMAGE_CREDITS_TICKER2");
++  for (const Paper& q : papers) {
++    if (q.behind != behind) continue;
++    Tex* t = behind ? (b ? b : a) : (a ? a : b);
++    if (!t) return;
++    g.drawRotCel(t, q.x, (float)((int)(670.0f * (float)q.age / (float)q.life) - 50), (q.age / 10) % std::max(1, t->cols), 0, q.rot, q.scale, q.scale, Mode(1.0f, q.tint));
++  }
++}
++
+ void CreditsScreen::update() {
+   Panel::update();
++  if (total >= 570) updatePapers();
+   if (total == 80) app.playSample("TROPHY_CURTAINS");
+   else if (total == 332) app.playSample("CREDITS_SPOTLIGHT_ON");
+   else if (total == 410) app.playSample("FANFARE");
+@@ -544,17 +625,19 @@ void CreditsScreen::drawLayer(Gfx& g) {
+   g.fill(0, 0, 800, 600, 0x000000);
+   if (Tex* room = g.img("IMAGE_CREDITS_ROOM")) g.draw(room, 0, 0);
+   if (Tex* ped = g.img("IMAGE_CREDITS_PEDISTAL")) g.draw(ped, 84, 528);
++  drawPapers(g, true);
+   const int sh = page < pages.size() ? pages[page].shown : -1;
+   static const char* kTrophy[4] = {"IMAGE_CREDITS_TROPHY_ADV", "IMAGE_CREDITS_TROPHY_ALLCLEAR", "IMAGE_CREDITS_TROPHY_CHAL", "IMAGE_CREDITS_TROPHY_ACE"};
+   static const int kTx[4] = {100, 99, 91, 133}, kTy[4] = {405, 378, 388, 423};
+   if (sh >= 0 && sh < 4) {
+     if (Tex* tr = g.img(kTrophy[sh])) g.draw(tr, (float)kTx[sh], (float)kTy[sh]);
+   } else if (Tex* bust = g.img("IMAGE_CREDITS_BUST")) g.draw(bust, 106, 333);
+-  if (page >= pages.size()) return;
++  if (page >= pages.size()) { drawPapers(g, false); return; }
+   const Page& pg = pages[page];
+   float a = std::min({1.0f, t / 30.0f, (pg.hold - t) / 30.0f});
+   a = std::clamp(a, 0.0f, 1.0f);
+   for (const Line& l : pg.lines) g.drawString(l.font, l.x, l.y, l.text, l.color, a, Align::Center);
++  drawPapers(g, false);
+ }
+ 
+ void CreditsScreen::finish() { app.showMainMenu(); }
+diff --git a/src/ui/replay_ui.cpp b/src/ui/replay_ui.cpp
+index c4e4d6a..53ccb14 100644
+--- a/src/ui/replay_ui.cpp
++++ b/src/ui/replay_ui.cpp
+@@ -13,6 +13,9 @@
+ #include "ui/game_screen.h"
+ #include "ui/replay.h"
+ #include "ui/screens.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -128,6 +131,12 @@ class SaveReplayDialog : public Dialog {
+       b[i]->h = buttonH;
+     }
+   }
++#ifdef __EMSCRIPTEN__
++  void update() override {
++    Dialog::update();
++    if (web::folderClosed()) refresh();
++  }
++#endif
+   void drawLayer(Gfx& g) override {
+     layout();
+     Dialog::drawLayer(g);
+@@ -158,8 +167,12 @@ class SaveReplayDialog : public Dialog {
+     } else if (id == 103) {
+       std::error_code ec;
+       std::filesystem::create_directories(dir(), ec);
++#ifdef __EMSCRIPTEN__
++      web::showFolder(pathToUtf8(dir()), "Replays", replayExt(app.game == Game::Nights ? 1 : 0));
++#else
+       std::string url = "file://" + pathToUtf8(dir());
+       SDL_OpenURL(url.c_str());
++#endif
+     } else if (id == 104) {
+       doScrollOff();
+     } else if (id == 105) {
+diff --git a/src/ui/run.cpp b/src/ui/run.cpp
+index a948135..f725ab9 100644
+--- a/src/ui/run.cpp
++++ b/src/ui/run.cpp
+@@ -23,6 +23,11 @@
+ #include "render.h"
+ #include "ui/screens.h"
+ #include "ui/game_screen.h"
++#ifdef __EMSCRIPTEN__
++#include "ui/dialogs.h"
++#include "ui/session.h"
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -250,6 +255,9 @@ static void advance(Live& L, Pacer& P, uint64_t now) {
+   while (P.acc >= 10.0 && !L.app->wantsQuit()) {
+     P.acc -= 10.0;
+     L.app->tick();
++#ifdef __EMSCRIPTEN__
++    online::tickInvite(*L.app);
++#endif
+     if (L.leftTicks > 0) {
+       if (Audio* left = L.window->leftSound()) left->tickMusic();
+       if (--L.leftTicks == 0) L.window->dropLeftGame();
+@@ -263,19 +271,68 @@ static void showFrame(Live& L, const Pacer& P) {
+   SDL_RenderPresent(L.ren);
+ }
+ 
++#ifdef __EMSCRIPTEN__
++// A browser tab can be closed at any moment without telling the game, so what the desktop game writes when a level is
++// left is written every two seconds here.
++static void keepProgress(App& app) {
++  static uint64_t next = 0;
++  static Screen* seen = nullptr;
++  static int keptMode = -1;
++  const bool moved = app.screen() != seen;
++  if (!moved && SDL_GetTicks() < next) return;
++  next = SDL_GetTicks() + 2000;
++  seen = app.screen();
++  if (moved) {
++    keptMode = -1;
++    app.saveAll();
++  }
++  if (auto* gs = dynamic_cast<GameScreen*>(seen)) {
++    const GameMode mode = app.gameMode;
++    if (sessionsOf(app).keep(*gs)) keptMode = (int)mode;
++    else if (keptMode == (int)mode) {
++      sessionsOf(app).drop(mode);  // the level is over or was started again
++      keptMode = -1;
++    }
++    app.saveProfile();
++  }
++  web::saveSoon();
++}
++
++// Escape and F11 leave full screen without the game's doing.
++static void followFullscreen(App& app) {
++  const bool on = web::isFullscreen();
++  static bool was = false;
++  if (on == was) return;
++  was = on;
++  app.settings.fullscreen = on;
++  if (auto* d = dynamic_cast<OptionsDialog*>(app.getDialog(D_Options))) d->fullscreen->checked = on;
++}
++#endif
++
+ static void paceOnce(Live& L, Pacer& P) {
++#ifdef __EMSCRIPTEN__
++  web::nextFrame();
++  if (!L.app->wantsQuit()) {
++    keepProgress(*L.app);
++    followFullscreen(*L.app);
++  }
++#endif
+   pumpEvents(L);
+   Busy busy(L);
+   L.hidden = (SDL_GetWindowFlags(L.win) & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)) != 0;
+   uint64_t now = SDL_GetTicksNS();
+   advance(L, P, now);
+   if (L.hidden) {
++#ifndef __EMSCRIPTEN__
+     SDL_Delay(16);
++#endif
+     return;
+   }
+   showFrame(L, P);
++#ifndef __EMSCRIPTEN__
+   double ms = (double)(SDL_GetTicksNS() - now) / 1e6;
+   if (ms < 2.0) SDL_DelayNS((uint64_t)((2.0 - ms) * 1e6));
++#endif
+ }
+ 
+ static bool redrawWhileResizing(void* userdata, SDL_Event* e) {
+@@ -364,7 +421,12 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+     app.homeHook = [&](Game g) {
+       if (o.setHome) o.setHome(g);
+     };
++#ifdef __EMSCRIPTEN__
++    app.setFullscreenHook = [](bool on) { web::setFullscreen(on); };
++    app.settings.fullscreen = web::isFullscreen();
++#else
+     app.setFullscreenHook = [&](bool on) { SDL_SetWindowFullscreen(win, on); };
++#endif
+     customCursor = makeCursor(vfs, "images/cursor_pointer", 0, 0);
+     app.showCursorHook = [&](bool custom) { SDL_SetCursor(custom && customCursor ? customCursor : SDL_GetDefaultCursor()); };
+     app.showCursorHook(app.settings.customCursors);
+@@ -375,8 +437,10 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+       app.showCursorHook(app.settings.customCursors);
+       if (old) SDL_DestroyCursor(old);
+     };
++#ifndef __EMSCRIPTEN__
+     if (!freshWindow) app.settings.fullscreen = (SDL_GetWindowFlags(win) & SDL_WINDOW_FULLSCREEN) != 0;
+     else if (app.settings.fullscreen) SDL_SetWindowFullscreen(win, true);
++#endif
+     bool pictureFillsWindow = false;
+     SDL_Surface* picture = window.takePicture(pictureFillsWindow);
+     if (o.start.handOver) {
+@@ -398,7 +462,9 @@ static RunResult playWindow(const RunOptions& o, Vfs& vfs, GameWindow& window, b
+     Pacer P;
+     L.pacer = &P;
+     L.thread = SDL_GetCurrentThreadID();
++#ifndef __EMSCRIPTEN__
+     SDL_AddEventWatch(redrawWhileResizing, &L);
++#endif
+     if (o.setGame) {
+       o.setGame(&app, [&](const std::function<bool()>& done) {
+         P.last = 0;
+diff --git a/src/ui/screens.h b/src/ui/screens.h
+index 40be9b5..60522ff 100644
+--- a/src/ui/screens.h
++++ b/src/ui/screens.h
+@@ -15,7 +15,7 @@ class LoadingScreen : public Screen {
+  public:
+   explicit LoadingScreen(App& a);
+   const char* name() const override { return "loading"; }
+-  int canvasWidth() const override { return app.consoleCanvasWidth(); }
++  int canvasWidth() const override { return nights && !app.vfs.exists("console/menu/home.png") ? 800 : app.consoleCanvasWidth(); }
+   void update() override;
+   void drawLayer(Gfx& g) override;
+   void drawOverlay(Gfx& g) override;
+@@ -240,6 +240,10 @@ class ProgressScreen : public Screen {
+   void finish();
+   int mode, t = 0, newest = -1, hovered = -1, prevHovered = -1, drumEnd = 0, closing = 0;
+   Button* bContinue;
++  struct Glint { float x = 0, y = 0; int age = 0; };
++  std::vector<Glint> glints;
++  void updateGlints();
++  void drawGlints(Gfx& g, float inset);
+  private:
+   bool fromNightsHub_;
+ };
+@@ -256,6 +260,12 @@ class CreditsScreen : public Screen {
+   struct Line { std::string text, font; uint32_t color = 0xffffff; float x = 0, y = 0; bool centred = true; };
+   struct Page { std::vector<Line> lines; int hold = 200, start = 0, trophy = 0, shown = -1; };
+   std::vector<Page> pages;
++  struct Paper { float x = 0, rot = 0, scale = 1; int age = 0, life = 600; uint32_t tint = 0xffffff; bool behind = false; };
++  std::vector<Paper> papers;
++  double paperDue = 0;
++  SparkCurve sway;
++  void updatePapers();
++  void drawPapers(Gfx& g, bool behind);
+   size_t page = 0;
+   int t = 0, total = 0;
+ };
+diff --git a/src/ui/start.cpp b/src/ui/start.cpp
+index df6340b..7fb38e2 100644
+--- a/src/ui/start.cpp
++++ b/src/ui/start.cpp
+@@ -15,6 +15,9 @@
+ #include "mods/text.h"
+ #include "ui/app.h"
+ #include "ui/dialog.h"
++#ifdef __EMSCRIPTEN__
++#include "web/web.h"
++#endif
+ 
+ namespace pp::ui {
+ 
+@@ -51,6 +54,13 @@ bool quitWaiting() {
+   return SDL_PeepEvents(&e, 1, SDL_PEEKEVENT, SDL_EVENT_QUIT, SDL_EVENT_QUIT) > 0;
+ }
+ 
++#ifdef __EMSCRIPTEN__
++FolderAnswer systemFolder(SDL_Window*, const std::string&, const fs::path&) { return {FolderAnswer::Status::Unavailable, {}}; }
++int systemMessage(SDL_Window*, const std::string&, const std::string& text, const std::vector<std::string>& buttons, bool) {
++  web::message(text);
++  return (int)buttons.size() - 1;
++}
++#else
+ FolderAnswer systemFolder(SDL_Window* parent, const std::string& title, const fs::path& startAt) {
+   auto wait = std::make_shared<FolderWait>();
+   auto* held = new std::shared_ptr<FolderWait>(wait);
+@@ -97,6 +107,7 @@ int systemMessage(SDL_Window* parent, const std::string& title, const std::strin
+   }
+   return hit;
+ }
++#endif
+ 
+ FoundGames lookInside(const fs::path& chosen) {
+   FindSources s;
+@@ -240,6 +251,14 @@ fs::path GameFolders::programDir() {
+ fs::path GameFolders::copyFolder(Game g) const { return storeFile_.empty() ? fs::path() : gameCopyFolder(storeFile_.parent_path(), g, store_.alternate[gameIndex(g)]); }
+ 
+ void GameFolders::detect() {
++#ifdef __EMSCRIPTEN__
++  store_.load(storeFile_);
++  for (int i = 0; i < kGameCount; i++) {
++    const fs::path dir = fs::path("/games") / gameKey(gameAt(i));
++    dir_[i] = install_[i] = hasMainPak(dir) ? dir : fs::path();
++  }
++  return;
++#endif
+   GameFolderStore saved;
+   selectionUnavailable_ = !saved.load(storeFile_) && !storeFile_.empty() && pathKind(storeFile_) != PathKind::Missing;
+   if (selectionUnavailable_) {
+@@ -525,6 +544,10 @@ bool GameFolders::askForGame(Game g) {
+ }
+ 
+ std::optional<Game> GameFolders::chooseFolders(Game running) {
++#ifdef __EMSCRIPTEN__
++  web::chooseGames();
++  return {};
++#endif
+   if (!dialogs_.message) return {};
+   const int group = ask("Game Folders", "Choose a game to open or change its folder.", {"Deluxe / Nights", "Extreme", "Close"}, false);
+   if (group != 0 && group != 1) return {};
+@@ -552,6 +575,11 @@ std::optional<Game> GameFolders::chooseFolders(Game running) {
+ }
+ 
+ bool GameFolders::readyFor(Game g) {
++#ifdef __EMSCRIPTEN__
++  detect();
++  if (!has(g)) web::chooseGames();
++  return has(g);
++#endif
+   if (has(g) && !resolveGameDir(dir(g)).empty()) return true;
+   detect();
+   if (has(g)) return true;
+diff --git a/src/web/stubs.cpp b/src/web/stubs.cpp
+new file mode 100644
+index 0000000..09b9fb0
+--- /dev/null
++++ b/src/web/stubs.cpp
+@@ -0,0 +1,38 @@
++// Parts of the desktop game that a browser page has no way to do.
++#include "mods/hostproc.h"
++#include "mods/tls.h"
++#include "online/invite.h"
++#include "online/udp.h"
++
++extern "C" void pp_no_sleep(unsigned int) {}
++
++namespace pp::mods {
++
++struct HostProcess::Impl {};
++std::unique_ptr<HostProcess> HostProcess::start(const std::filesystem::path&, std::string* err) {
++  if (err) *err = "native mods cannot run in a browser";
++  return nullptr;
++}
++HostProcess::~HostProcess() = default;
++IoResult HostProcess::send(const std::vector<uint8_t>&, int) { return IoResult::Closed; }
++IoResult HostProcess::receive(std::vector<uint8_t>&, int) { return IoResult::Closed; }
++void HostProcess::stop(bool) {}
++bool HostProcess::running() const { return false; }
++std::string HostProcess::exitText() { return {}; }
++std::string HostProcess::problem() const { return "native mods cannot run in a browser"; }
++std::filesystem::path findModHost() { return {}; }
++
++struct TlsStream::Impl {};
++TlsStream::TlsStream(std::unique_ptr<Impl> p) : p_(std::move(p)) {}
++TlsStream::~TlsStream() = default;
++std::unique_ptr<TlsStream> TlsStream::connect(sock_t, const std::string&, int, const std::atomic<bool>*, std::string* err) {
++  if (err) *err = "mods cannot open network connections in a browser";
++  return nullptr;
++}
++TlsStream::Status TlsStream::writeSome(const char*, size_t, size_t*, std::string*) { return Status::Failed; }
++void TlsStream::clearCancellation() {}
++TlsStream::Status TlsStream::read(char*, size_t, size_t*, int, std::string*) { return Status::Failed; }
++bool TlsStream::writeAll(const char*, size_t, int, std::string*) { return false; }
++void TlsStream::shutdown() {}
++
++}
+diff --git a/src/web/web.cpp b/src/web/web.cpp
+new file mode 100644
+index 0000000..41b3a96
+--- /dev/null
++++ b/src/web/web.cpp
+@@ -0,0 +1,227 @@
++#include "web/web.h"
++
++#include <emscripten.h>
++#include <emscripten/fiber.h>
++
++#include <algorithm>
++#include <cstdlib>
++#include <exception>
++#include <vector>
++
++#include "log.h"
++
++namespace pp::web {
++
++struct Fiber {
++  static constexpr size_t kStack = 256 * 1024, kAsync = 64 * 1024;
++  emscripten_fiber_t ctx{};
++  void* stack = nullptr;
++  void* async = nullptr;
++  std::function<void()> fn;
++  double wake = 0;
++  bool done = false, reaper = false;
++  Fiber() : stack(std::aligned_alloc(16, kStack)), async(std::malloc(kAsync)) {}
++  ~Fiber() { std::free(stack); std::free(async); }
++};
++
++namespace {
++emscripten_fiber_t gMain{};
++alignas(16) char gMainAsync[256 * 1024];
++bool gReady = false;
++Fiber* gNow = nullptr;
++std::vector<std::shared_ptr<Fiber>> gJobs;
++
++// The build may not pause inside a catch block, so nothing that looks like it could is called there directly.
++__attribute__((noinline)) void failed() {
++  try {
++    throw;
++  } catch (const std::exception& e) {
++    pp::log::error("web", std::string("a background job failed: ") + e.what());
++  } catch (...) {
++    pp::log::error("web", "a background job failed");
++  }
++}
++__attribute__((noinline)) void clear(Fiber* f) { f->fn = nullptr; }
++
++void entry(void* arg) {
++  auto* f = static_cast<Fiber*>(arg);
++  try {
++    f->fn();
++  } catch (...) {
++    failed();
++  }
++  clear(f);
++  f->done = true;
++  emscripten_fiber_swap(&f->ctx, &gMain);
++}
++}
++
++EM_ASYNC_JS(void, ppFrame, (), {
++  await new Promise(r => {
++    let done = false;
++    const go = () => { if (!done) { done = true; clearTimeout(t); r(); } };
++    // A hidden tab gets no animation frames; the timer keeps an online match alive there.
++    const t = setTimeout(go, 250);
++    requestAnimationFrame(go);
++  });
++});
++
++void thread::start(std::function<void()> fn) {
++  if (!gReady) {
++    emscripten_fiber_init_from_current_context(&gMain, gMainAsync, sizeof gMainAsync);
++    gReady = true;
++  }
++  f_ = std::make_shared<Fiber>();
++  f_->fn = std::move(fn);
++  emscripten_fiber_init(&f_->ctx, entry, f_.get(), f_->stack, Fiber::kStack, f_->async, Fiber::kAsync);
++  gJobs.push_back(f_);
++}
++
++void thread::join() {
++  auto f = f_;
++  if (f && !f->done) pp::log::error("web", "a background job was dropped before it ended");
++  f_.reset();
++}
++
++void afterJobs(std::function<void()> fn) {
++  std::vector<std::shared_ptr<Fiber>> others;
++  for (const auto& f : gJobs)
++    if (!f->reaper && !f->done) others.push_back(f);
++  thread([others = std::move(others), fn = std::move(fn)] {
++    for (const auto& f : others)
++      while (!f->done) pause(5);
++    fn();
++  }).detach();
++  gJobs.back()->reaper = true;
++}
++
++void pause(int ms) {
++  if (!gNow) return;
++  Fiber* f = gNow;
++  f->wake = emscripten_get_now() + ms;
++  emscripten_fiber_swap(&f->ctx, &gMain);
++}
++
++void runJobs() {
++  if (gNow) return;
++  const double now = emscripten_get_now();
++  for (size_t i = 0; i < gJobs.size(); i++) {
++    auto f = gJobs[i];
++    if (f->done || f->wake > now) continue;
++    gNow = f.get();
++    emscripten_fiber_swap(&gMain, &f->ctx);
++    gNow = nullptr;
++  }
++  gJobs.erase(std::remove_if(gJobs.begin(), gJobs.end(), [](const auto& f) { return f->done; }), gJobs.end());
++}
++
++namespace {
++struct Choice {
++  void (*done)(void*, const char* const*, int) = nullptr;
++  void* data = nullptr;
++} gChoice;
++
++void takeChoice() {
++  if (!gChoice.done) return;
++  char* s = (char*)EM_ASM_PTR({
++    const p = Module.ppChosen;
++    if (p === undefined) return 0;
++    Module.ppChosen = undefined;
++    return stringToNewUTF8(p);
++  });
++  if (!s) return;
++  const Choice c = gChoice;
++  gChoice = {};
++  const char* files[2] = {*s ? s : nullptr, nullptr};
++  c.done(c.data, files, -1);
++  std::free(s);
++}
++}
++
++void chooseFile(void (*done)(void*, const char* const*, int), void* data, const char* accept, bool folder) {
++  if (const Choice old = gChoice; old.done) {
++    gChoice = {};
++    const char* none[1] = {nullptr};
++    old.done(old.data, none, -1);
++  }
++  gChoice = {done, data};
++  EM_ASM({ Module.ppChoose(UTF8ToString($0), !!$1); }, accept, folder);
++}
++
++void download(const std::string& path) { EM_ASM({ Module.ppDownload(UTF8ToString($0)); }, path.c_str()); }
++void showFolder(const std::string& path, const std::string& title, const std::string& accept) {
++  EM_ASM({ Module.ppFolder(UTF8ToString($0), UTF8ToString($1), UTF8ToString($2)); }, path.c_str(), title.c_str(), accept.c_str());
++}
++bool folderClosed() {
++  return EM_ASM_INT({ const c = Module.ppFolderClosed; Module.ppFolderClosed = false; return c ? 1 : 0; }) != 0;
++}
++
++namespace {
++struct Sound {
++  void (*render)(void*, float*, int) = nullptr;
++  void* user = nullptr;
++};
++std::vector<Sound> gSounds;  // two while one game hands over to another
++
++// Keeps a little sound queued up. How much is decided by how late frames have been.
++void feedSound() {
++  if (gSounds.empty()) return;
++  constexpr int kFrames = 1024;
++  static std::vector<float> buf(kFrames * 2), one(kFrames * 2);
++  for (int i = 0; i < 100; i++) {
++    if (!EM_ASM_INT({ return Module.ppSoundWants() ? 1 : 0; })) return;
++    std::fill(buf.begin(), buf.end(), 0.0f);
++    for (const Sound& s : gSounds) {
++      s.render(s.user, one.data(), kFrames);
++      for (size_t k = 0; k < buf.size(); k++) buf[k] = std::clamp(buf[k] + one[k], -1.0f, 1.0f);
++    }
++    EM_ASM({ Module.ppSound(HEAPF32.subarray($0 >> 2, ($0 >> 2) + $1 * 2), $1); }, buf.data(), kFrames);
++  }
++}
++}
++
++void openSound(void (*render)(void*, float*, int), void* user) { gSounds.push_back({render, user}); }
++void closeSound(void* user) { std::erase_if(gSounds, [&](const Sound& s) { return s.user == user; }); }
++
++void nextFrame() {
++  feedSound();
++  takeChoice();
++  runJobs();
++  ppFrame();
++}
++
++void saveSoon() { EM_ASM({ Module.ppSave(); }); }
++void setFullscreen(bool on) { EM_ASM({ Module.ppFullscreen(!!$0); }, on); }
++bool isFullscreen() { return EM_ASM_INT({ return document.fullscreenElement ? 1 : 0; }) != 0; }
++void leave() { EM_ASM({ Module.ppLeave(); }); }
++
++const char* lobbyAddress() {
++  static const std::string address = [] {
++    char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8(Module.ppLobby || 'wss://localhost/lobby'); });
++    std::string r = s;
++    std::free(s);
++    return r;
++  }();
++  return address.c_str();
++}
++
++std::string roomLink(const std::string& code) {
++  char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8(Module.ppRoomLink(UTF8ToString($0))); }, code.c_str());
++  std::string r = s;
++  std::free(s);
++  return r;
++}
++
++void message(const std::string& text) { EM_ASM({ alert(UTF8ToString($0)); }, text.c_str()); }
++void copyText(const std::string& text) { EM_ASM({ Module.ppCopy(UTF8ToString($0)); }, text.c_str()); }
++std::string askInvite() {
++  char* s = (char*)EM_ASM_PTR({ return stringToNewUTF8((prompt('Paste the invite link, or type the 5-character room code') || '').trim().toUpperCase().replace(/^HTTP(S?):/, (m, x) => 'http' + x.toLowerCase() + ':')); });
++  std::string r = s;
++  std::free(s);
++  return r;
++}
++void chooseGames() { EM_ASM({ if (Module.ppChooseGames) Module.ppChooseGames(); }); }
++
++void showRoom(const std::string& code) { EM_ASM({ if (Module.ppShowRoom) Module.ppShowRoom(UTF8ToString($0)); }, code.c_str()); }
++
++}
+diff --git a/src/web/web.h b/src/web/web.h
+new file mode 100644
+index 0000000..28449d9
+--- /dev/null
++++ b/src/web/web.h
+@@ -0,0 +1,68 @@
++#pragma once
++// Browser support. The browser build has one thread, so background jobs run as fibers: each one runs until it
++// waits, and gets its next turn between frames.
++#include <chrono>
++#include <functional>
++#include <memory>
++#include <string>
++#include <system_error>
++#include <utility>
++
++namespace pp::web {
++
++struct Fiber;
++
++class thread {
++ public:
++  thread() = default;
++  template <class F, class... A>
++  explicit thread(F&& f, A&&... a) {
++    start(wrap(std::forward<F>(f), std::forward<A>(a)...));
++  }
++  thread(thread&& o) noexcept : f_(std::move(o.f_)) {}
++  thread& operator=(thread&& o) noexcept { f_ = std::move(o.f_); return *this; }
++  bool joinable() const { return f_ != nullptr; }
++  void join();
++  void detach() { f_.reset(); }
++
++ private:
++  template <class F>
++  static std::function<void()> wrap(F&& f) {
++    auto held = std::make_shared<std::decay_t<F>>(std::forward<F>(f));
++    return [held] { (*held)(); };
++  }
++  template <class F, class... A>
++  static std::function<void()> wrap(F&& f, A&&... a) {
++    return wrap(std::bind(std::forward<F>(f), std::forward<A>(a)...));
++  }
++  void start(std::function<void()> fn);
++  std::shared_ptr<Fiber> f_;
++};
++
++void pause(int ms);          // let the game go on for a while; only for background jobs
++template <class R, class P>
++void sleepFor(std::chrono::duration<R, P> d) { pause((int)std::chrono::duration_cast<std::chrono::milliseconds>(d).count()); }
++void afterJobs(std::function<void()> fn);  // run this once the jobs that exist now have ended
++void runJobs();              // one turn for each job
++// Sound. The page's own clock plays what was rendered ahead, so a slow moment is a short silence and never a buzz.
++void openSound(void (*render)(void*, float*, int), void* user);
++void closeSound(void* user);
++void saveSoon();             // the page copies the save files into the browser's storage now
++void setFullscreen(bool on);
++bool isFullscreen();
++void leave();                // the player quit: the page saves and goes back to the game list
++void nextFrame();            // wait for the browser to be ready for another picture
++const char* lobbyAddress();  // the rooms server of the site the game was opened from
++std::string roomLink(const std::string& code);
++void message(const std::string& text);
++void copyText(const std::string& text);
++std::string askInvite();     // a link or a room code typed or pasted by the player
++void chooseGames();          // the page asks for game folders
++// The page's file chooser. The callback has the same shape as SDL's and is called between frames.
++void chooseFile(void (*done)(void*, const char* const*, int), void* data, const char* accept, bool folder);
++void download(const std::string& path);
++void showFolder(const std::string& path, const std::string& title, const std::string& accept);  // add, download and delete files
++bool folderClosed();         // true once after the folder window was closed
++void showRoom(const std::string& code);  // tell the page which room is open; empty when none is
++
++}
+diff --git a/src/web/websocket.cpp b/src/web/websocket.cpp
+new file mode 100644
+index 0000000..b292676
+--- /dev/null
++++ b/src/web/websocket.cpp
+@@ -0,0 +1,87 @@
++// The browser's own WebSocket behind the same interface as online/websocket.cpp.
++#include "online/websocket.h"
++
++#include <emscripten.h>
++
++#include <algorithm>
++#include <chrono>
++#include <cstdlib>
++
++#include "web/web.h"
++
++EM_JS(int, ppWsOpen, (const char* url), {
++  const all = Module.ppSockets || (Module.ppSockets = []);
++  const s = {q: [], state: 0, error: ''};
++  try {
++    let u = new URL(UTF8ToString(url));
++    // The game only knows secure addresses. On a plain http page the same server is reached without encryption.
++    const mine = u.host === location.host;
++    if (mine && location.protocol === 'http:') u = new URL('ws://' + u.host + u.pathname);
++    if (mine && Module.ppGame) u.search = '?game=' + Module.ppGame;
++    s.ws = new WebSocket(u);
++    s.ws.binaryType = 'arraybuffer';
++    s.ws.onopen = () => { s.state = 1; };
++    s.ws.onmessage = e => { if (typeof e.data !== 'string') s.q.push(new Uint8Array(e.data)); };
++    s.ws.onclose = () => { s.state = 2; };
++  } catch (e) { s.state = 2; }
++  all.push(s);
++  return all.length - 1;
++});
++EM_JS(int, ppWsState, (int id), { return Module.ppSockets[id].state; });
++EM_JS(int, ppWsWaiting, (int id), { const w = Module.ppSockets[id].ws; return w ? w.bufferedAmount : 0; });
++EM_JS(int, ppWsSend, (int id, const char* data, int len), {
++  const s = Module.ppSockets[id];
++  if (s.state !== 1) return 0;
++  try { s.ws.send(HEAPU8.slice(data, data + len)); return 1; } catch (e) { return 0; }
++});
++EM_JS(int, ppWsRead, (int id, char* out, int cap), {
++  const s = Module.ppSockets[id];
++  if (!s.q.length) return s.state === 2 ? 0 : -1;
++  const m = s.q[0], n = Math.min(cap, m.length);
++  HEAPU8.set(m.subarray(0, n), out);
++  if (n === m.length) s.q.shift(); else s.q[0] = m.subarray(n);
++  return n;
++});
++EM_JS(void, ppWsClose, (int id), { const s = Module.ppSockets[id]; if (s && s.ws && s.state < 2) s.ws.close(1000); });
++EM_JS(void, ppWsDrop, (int id), { const s = Module.ppSockets[id]; if (s) { if (s.ws && s.state < 2) s.ws.close(1000); Module.ppSockets[id] = null; } });
++
++namespace pp::online {
++
++WebSocket::~WebSocket() { if (id_ >= 0) ppWsDrop(id_); }
++
++std::unique_ptr<WebSocket> WebSocket::connect(sock_t, const LobbyEndpoint& ep, const std::atomic<bool>* stop, std::string* err) {
++  if (!ep.secure) { *err = "a browser can only reach wss:// lobbies"; return nullptr; }
++  auto ws = std::unique_ptr<WebSocket>(new WebSocket);
++  ws->id_ = ppWsOpen(ep.address().c_str());
++  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(6);
++  for (;;) {
++    const int state = ppWsState(ws->id_);
++    if (state == 1) return ws;
++    if (state == 2) { *err = "cannot connect to " + ep.host; return nullptr; }
++    if (stop && stop->load()) { *err = "WebSocket: connection cancelled"; return nullptr; }
++    if (std::chrono::steady_clock::now() >= deadline) { *err = "WebSocket: upgrade timed out"; return nullptr; }
++    web::pause(5);
++  }
++}
++
++int WebSocket::read(char* data, size_t cap) {
++  if (!cap) return -1;
++  return ppWsRead(id_, data, (int)cap);
++}
++
++int WebSocket::write(const char* data, size_t len) {
++  if (closing_ || ppWsState(id_) != 1) return -2;
++  if (len == 0) return 0;
++  const size_t n = std::min<size_t>(len, 16384);
++  if (ppWsWaiting(id_) + n > 262144) return -1;
++  return ppWsSend(id_, data, (int)n) ? (int)n : -2;
++}
++
++bool WebSocket::poll() { return ppWsState(id_) != 2; }
++bool WebSocket::drained() const { return ppWsWaiting(id_) == 0; }
++bool WebSocket::close() {
++  if (!closing_) { closing_ = true; ppWsClose(id_); }
++  return true;
++}
++
++}
+diff --git a/web/CMakeLists.txt b/web/CMakeLists.txt
+new file mode 100644
+index 0000000..c55a520
+--- /dev/null
++++ b/web/CMakeLists.txt
+@@ -0,0 +1,66 @@
++# Browser build of PegglePort. Used through web/build.sh.
++cmake_minimum_required(VERSION 3.22)
++project(PegglePortWeb C CXX)
++set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
++set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
++set(ROOT ${CMAKE_CURRENT_LIST_DIR}/..)
++set(DEPS "" CACHE PATH "Folder with sdl, openjpeg, ogg, vorbis, lua and openmpt")
++
++add_compile_options(-fwasm-exceptions -ffp-contract=off -fno-fast-math -Wno-unused-command-line-argument)
++add_link_options(-fwasm-exceptions)
++
++set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
++set(SDL_SHARED OFF CACHE BOOL "" FORCE)
++set(SDL_STATIC ON CACHE BOOL "" FORCE)
++set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
++set(SDL_CAMERA OFF CACHE BOOL "" FORCE)
++set(SDL_GPU OFF CACHE BOOL "" FORCE)
++set(SDL_HAPTIC OFF CACHE BOOL "" FORCE)
++set(BUILD_CODEC OFF CACHE BOOL "" FORCE)
++set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
++set(BUILD_DOC OFF CACHE BOOL "" FORCE)
++add_subdirectory(${DEPS}/sdl sdl EXCLUDE_FROM_ALL)
++# Only web::nextFrame may pause the game, so SDL gets a sleep that returns at once.
++target_compile_definitions(SDL3-static PRIVATE emscripten_sleep=pp_no_sleep)
++add_subdirectory(${DEPS}/openjpeg openjpeg EXCLUDE_FROM_ALL)
++add_subdirectory(${DEPS}/ogg ogg EXCLUDE_FROM_ALL)
++file(GLOB VORBIS_SRC ${DEPS}/vorbis/lib/*.c)
++list(FILTER VORBIS_SRC EXCLUDE REGEX "(psytune|tone|barkmel|vorbisenc)\\.c$")
++add_library(webvorbis STATIC ${VORBIS_SRC})
++target_include_directories(webvorbis PUBLIC ${DEPS}/vorbis/include PRIVATE ${DEPS}/vorbis/lib)
++target_compile_options(webvorbis PRIVATE -w)
++target_link_libraries(webvorbis PUBLIC ogg)
++
++# openmpt.cmake lists the module files; its download is replaced by the copy in DEPS.
++file(READ ${ROOT}/cmake/openmpt.cmake MPT)
++string(REGEX REPLACE "FetchContent_Declare\\(openmpt.*FetchContent_MakeAvailable\\(openmpt\\)" "set(openmpt_SOURCE_DIR ${DEPS}/openmpt)" MPT "${MPT}")
++file(WRITE ${CMAKE_BINARY_DIR}/openmpt.cmake "${MPT}")
++include(${CMAKE_BINARY_DIR}/openmpt.cmake)
++
++set(LUA_SRC)
++foreach(n lapi lauxlib lctype ldebug ldo ldump lfunc lgc llex lmathlib lmem lopcodes lparser ltable lundump lzio)
++  list(APPEND LUA_SRC ${DEPS}/lua/${n}.c)
++endforeach()
++set_source_files_properties(${LUA_SRC} PROPERTIES LANGUAGE CXX)
++file(GLOB LUA_MOD ${ROOT}/src/mods/lua_l*.cpp)
++add_library(weblua STATIC ${LUA_SRC} ${LUA_MOD})
++target_include_directories(weblua PUBLIC ${DEPS}/lua ${ROOT}/src)
++set_target_properties(weblua PROPERTIES CXX_STANDARD 17)
++target_compile_options(weblua PRIVATE -w)
++
++file(GLOB SRC ${ROOT}/src/*.cpp ${ROOT}/src/mods/*.cpp ${ROOT}/src/online/*.cpp ${ROOT}/src/ui/*.cpp ${ROOT}/src/editor/*.cpp ${ROOT}/src/web/*.cpp)
++list(FILTER SRC EXCLUDE REGEX "/src/(lobbyd|lobby)\\.cpp$|/mods/(lua_l.*|hostproc_.*|tls)\\.cpp$|/online/websocket\\.cpp$")
++add_library(webgame STATIC ${SRC})
++target_include_directories(webgame PUBLIC ${ROOT}/src ${ROOT}/third_party ${ROOT}/include ${DEPS}/openjpeg/src/lib/openjp2 ${CMAKE_BINARY_DIR}/openjpeg/src/lib/openjp2)
++target_compile_definitions(webgame PUBLIC PP_HAVE_OPENMPT PP_UI_HAVE_FONT)
++target_link_libraries(webgame PUBLIC SDL3::SDL3-static openjp2 webvorbis pp_openmpt weblua)
++
++add_executable(peggle ${ROOT}/src/main.cpp)
++target_link_libraries(peggle PRIVATE webgame)
++set_target_properties(peggle PROPERTIES SUFFIX ".js")
++target_link_options(peggle PRIVATE
++  -O2 ${WEB_LINK} -sASYNCIFY=1 -sASYNCIFY_IGNORE_INDIRECT=1 "-sASYNCIFY_ADD=['*web*entry*','dynCall_vi']" -Wno-emcc -sASYNCIFY_STACK_SIZE=262144 -sSTACK_SIZE=2MB -sINITIAL_MEMORY=134217728 -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=2147483648
++  -sMODULARIZE=1 -sEXPORT_NAME=createPeggle -sENVIRONMENT=web -sFORCE_FILESYSTEM=1 -lidbfs.js -sEXIT_RUNTIME=0 -sINVOKE_RUN=0
++  -sEXPORTED_RUNTIME_METHODS=FS,IDBFS,callMain,stringToNewUTF8,UTF8ToString,HEAPU8 -sMIN_WEBGL_VERSION=1 -sMAX_WEBGL_VERSION=2)

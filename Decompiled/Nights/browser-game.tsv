@@ -1,0 +1,2187 @@
+address	bytes_to_next	name	in_browser_game	where	area	remark
+00401000	176	SameId	plumbing		Menus, story and windows	
+00401290	16	ThunderballApp	plumbing		Menus, story and windows	
+004012a0	16	ThunderballApp	plumbing		Menus, story and windows	
+004012b0	16	ThunderballApp	plumbing		Menus, story and windows	
+004012c0	32	ThunderballApp	plumbing		Menus, story and windows	
+004012e0	32	ThunderballApp	plumbing		Menus, story and windows	
+00401300	32	ThunderballApp	plumbing		Menus, story and windows	
+00401b70	16		plumbing		Menus, story and windows	
+00402190	32		plumbing		Menus, story and windows	
+00402330	48	MoveWide	plumbing		Menus, story and windows	
+00402360	64	FillWide	plumbing		Menus, story and windows	
+004023a0	144	CompareBytes	plumbing		Menus, story and windows	
+00402570	80	LessNoCase	plumbing		Menus, story and windows	
+004025c0	496	FadeEdgeAcross	no		Menus, story and windows	
+004027b0	560	FadeEdgeDown	no		Menus, story and windows	
+004029e0	480	SmoothTop	no		Menus, story and windows	
+00402bc0	448	SmoothBottom	no		Menus, story and windows	
+00402d80	496	SmoothLeft	no		Menus, story and windows	
+00402f70	496	SmoothRight	no		Menus, story and windows	
+00403160	32	SmoothEdges	no		Menus, story and windows	
+00403180	32	Widget::UpdateF	unsure		Menus, story and windows	
+004031a0	32		plumbing		Menus, story and windows	
+004031c0	32	FloorF	unsure		Ball, pegs and physics	
+004031e0	32	SinF	yes	gun.cpp:sinf_	Ball, pegs and physics	
+00403200	32	CosF	yes	gun.cpp:cosf_	Ball, pegs and physics	
+004032a0	48		plumbing		Menus, story and windows	
+004032d0	48	BlendedImage::Set	yes	render.cpp:put	Effects and score display	
+00403300	256	BlendedImage::Make	yes	render.cpp:put	Effects and score display	
+00403450	160	BlendedImage::Draw	yes	render.cpp:put	Effects and score display	
+00403530	96	FloatMod	unsure		Ball, pegs and physics	
+00403590	416	Curve::At	yes	ui/sparkle.cpp:eval	Ball, pegs and physics	
+00403730	432	Curve::Segment	yes	ui/sparkle.cpp:parse	Ball, pegs and physics	
+004038e0	272	Curve::Build	yes	ui/sparkle.cpp:parse	Ball, pegs and physics	
+004039f0	32	BlendedImage::Get	yes	render.cpp:put	Effects and score display	
+00403a40	832	StyleShotName	yes	rules.cpp:kMasterStyle	Rules, powers and computer player	
+00403e70	16	SexyFileDialog	no		Menus, story and windows	
+00403f90	32	HasReplay	yes	ui/replay_ui.cpp:haveReplays	Menus, story and windows	
+00403fb0	2208		unsure		Ball, pegs and physics	
+00404f50	16	Board	plumbing		Menus, story and windows	
+00404f60	128	Board::ClearReplays	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
+00404fe0	2288	Board::Sync	yes	ui/session.cpp:rebuildWith	Rules, powers and computer player	
+00405940	256	Board::SaveGame	yes	ui/session.cpp:keep	Rules, powers and computer player	
+00405a40	302	Board::LoadGame	yes	ui/session.cpp:resume	Rules, powers and computer player	
+00405ba0	208	Board::CanSave	yes	ui/session.cpp:keepsSession	Rules, powers and computer player	
+00405c70	96	Board::CountUsed	unsure		Rules, powers and computer player	
+00405cd0	16	Board::KeepsLevelLog	no		Rules, powers and computer player	
+00405ce0	32	Board::HasShot	yes	sim.cpp:fire	Rules, powers and computer player	
+00405d00	176	Board::MakeSnapshot	yes	ui/game_screen.cpp:clickBoard	Rules, powers and computer player	
+00405db0	302	Board::LoadSnapshot	part	ui/game_screen.cpp:startReplay	Rules, powers and computer player	one shot back or the whole game, not any stored turn
+00405f10	128	Board::AddSnapshot	part	ui/game_screen.cpp:startReplay	Rules, powers and computer player	one shot back or the whole game, not any stored turn
+00405f90	128	Board::PlaceReplayPanel	part	ui/game_screen.cpp:layoutReplayPanel	Rules, powers and computer player	panel is there, it does not slide in
+00406010	112	Board::StartReplayPanel	yes	ui/game_screen.cpp:showReplayPanel	Rules, powers and computer player	
+00406080	224	Board::StopReplay	yes	ui/game_screen.cpp:stopReplay	Rules, powers and computer player	
+00406160	368	Board::PlayReplay	yes	ui/replay_ui.cpp:playReplayFile	Rules, powers and computer player	
+004062d0	128	Board::ShowAllPegs	unsure		Rules, powers and computer player	
+00406350	96	Board::CountChallenge	part	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	wins are kept, tries are not counted
+004063b0	272	Board	yes	ui/game_screen.cpp:finishLevel	Menus, story and windows	
+004064c0	336	Board::PickEndDialog	yes	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	
+00406610	208	Board::ShowEndLevel	yes	ui/app2.cpp:showEndLevel	Rules, powers and computer player	
+004066e0	112	Board::PlaceEndDialog	yes	ui/app2.cpp:showEndLevel	Rules, powers and computer player	
+00406750	112	Board::ReturnToEndDialog	unsure		Rules, powers and computer player	
+004067c0	224	Board::ShowCharacterDialog	yes	ui/game_screen.cpp:showCharacterDialog	Rules, powers and computer player	
+004068a0	400	Board::ShowStageDialogs	yes	ui/game_screen.cpp:showStageDialog	Rules, powers and computer player	
+00406a30	112	Board::ShowSpin	yes	ui/game_screen.cpp:update	Rules, powers and computer player	
+00406aa0	80	Board::CloseZen	yes	ui/app.cpp:killDialog	Rules, powers and computer player	
+00406af0	176	Board::ShowPause	part	ui/app2.cpp:doOptionsDialog	Rules, powers and computer player	no screen saver
+00406ba0	208	Board::ShowReplayDialog	yes	ui/replay_ui.cpp:doSaveReplayDialog	Rules, powers and computer player	
+00406c70	160	Board::LoadReplayFile	no		Rules, powers and computer player	
+00406d10	459	Board::ReadReplay	part	ui/replay.cpp:load	Rules, powers and computer player	
+00406f10	16	Board::EditorOpen	unsure		Rules, powers and computer player	
+00406f20	16	LevelEditor	plumbing		Menus, story and windows	
+00406f30	32	Board::Removed	unsure		Rules, powers and computer player	
+00406f50	160	Board::RemoveChildren	unsure		Rules, powers and computer player	
+00406ff0	16	Board	plumbing		Menus, story and windows	
+00407000	16	Board	plumbing		Menus, story and windows	
+00407010	304	Board::Pause	part	ui/game_screen.cpp:pause	Rules, powers and computer player	counting is there, stopping flippers and sound was not found
+00407140	64	Board::CountDuel	part	ui/game_screen.cpp:finishLevel	Rules, powers and computer player	wins, streak, points; best streaks were not found
+00407320	1680	Board	yes	ui/game_screen.cpp:startLevel	Menus, story and windows	
+004079b0	1072	Board::StartLevel	part	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
+00407de0	400	Board::NewGame	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
+00407f70	832	Board::SetupBonusTexts	part	effects.cpp:fxStyleText	Rules, powers and computer player	
+004082b0	432	Board	yes	audio.cpp:playLevelMusic	Effects and score display	
+00408460	688	Board	yes	rules.cpp:applyChallenge	Rules, powers and computer player	
+00408710	96	Board::PauseReplay	unsure		Rules, powers and computer player	
+00408770	315	Board	yes	level.cpp:parseLevel	Ball, pegs and physics	
+004088ab	245	Board::LoadLevelFailed	yes	ui/game_screen.cpp:drawLayer	Rules, powers and computer player	
+004089a0	256	Board::BakeBackground	yes	hud.cpp:drawOrbBack	Rules, powers and computer player	
+00408aa0	128	Board::BakeCannonHole	yes	hud.cpp:drawOrbBack	Rules, powers and computer player	
+00408b20	304	Board::DrawCannonSurround	yes	hud.cpp:drawFrame	Rules, powers and computer player	
+00408c50	3360	Board::LoadLevel	part	content.cpp:loadLevelBundle	Rules, powers and computer player	no plain colour gradient, no Load Level box
+00409980	32	Board::LoadLevelQuiet	yes	editor/editor.cpp:loadFromVfs	Rules, powers and computer player	
+004099a0	128	Board::InitObjects	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
+00409a20	320	Board::AskName	no		Rules, powers and computer player	
+00409b60	880	Board::CheckHighScore	yes	profile.cpp:submit	Rules, powers and computer player	
+00409ed0	240	Board::BeatsChallenge	yes	ui/game_screen.cpp:keepChallengeBest	Rules, powers and computer player	
+00409fc0	112	Board::SaveChallengeWin	yes	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	
+0040a030	608	Board::SaveLevelRecords	yes	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	
+0040a290	432	Board::CheckAce	yes	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	
+0040a440	400	Board::EndLevel	yes	ui/game_screen.cpp:finishLevel	Rules, powers and computer player	
+0040a5d0	288	Board::CountDuel	part	ui/game_screen.cpp:finishLevel	Rules, powers and computer player	wins, streak, points; best streaks were not found
+0040a720	464	Board::AddObject	yes	sim.cpp:addLevel	Rules, powers and computer player	
+0040a8f0	656	Board::RemoveObject	part	effects.cpp:advance	Rules, powers and computer player	hat effect yes, linked ball not found
+0040ab80	352	Board::MoveObjectInList	unsure		Rules, powers and computer player	
+0040ace0	208	Board::FindObject	unsure		Rules, powers and computer player	
+0040adb0	128	Board	yes	rules.cpp:checkBallStop	Ball, pegs and physics	
+0040ae30	48	Board::KeyF	no		Rules, powers and computer player	
+0040ae60	48	Board::MouseLeave	yes	ui/game_screen.cpp:input	Rules, powers and computer player	
+0040ae90	48	Board::MouseMove	yes	gunctl.cpp:gunMouse	Rules, powers and computer player	
+0040aec0	432	Board::MouseDown	part	ui/game_screen.cpp:input	Rules, powers and computer player	no debug buttons
+0040b070	352	Board::MouseUp	yes	ui/game_screen.cpp:input	Rules, powers and computer player	
+0040b1d0	16	Board	plumbing		Menus, story and windows	
+0040b1e0	16	Board	plumbing		Menus, story and windows	
+0040b1f0	48	Board::KeyDown	yes	ui/game_screen.cpp:keyDown	Rules, powers and computer player	
+0040b240	208	Board::KeyChar	part	ui/game_screen.cpp:keyDown	Rules, powers and computer player	
+0040b310	128	Board::KeyDown	yes	ui/game_screen.cpp:keyDown	Rules, powers and computer player	
+0040b390	64	Board::KeyChar	yes	ui/game_screen.cpp:keyDown	Rules, powers and computer player	
+0040b3d0	848	Board::SortObjects	yes	render.cpp:draw	Rules, powers and computer player	
+0040b720	1856	Board::MakeThumbnail	part	editor/screen.cpp:writeThumbnail	Rules, powers and computer player	
+0040be60	368	Board::DrawSaverCountdown	no		Rules, powers and computer player	
+0040bfd0	208	Board::ApplyZoom	yes	render.cpp:draw	Rules, powers and computer player	
+0040c0a0	1168	Board::MakeTitle	yes	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	
+0040c530	3360	Board::Draw	part	render.cpp:draw	Rules, powers and computer player	no debug text, end-of-level fade not found
+0040d250	1040	Board::DrawTop	yes	render.cpp:drawZoomFrame	Rules, powers and computer player	
+0040d660	528	Board::UpdateZoom	yes	sim.cpp:updateZoom	Rules, powers and computer player	
+0040d870	32	Board::ReplayDone	yes	ui/game_screen.cpp:onButton	Rules, powers and computer player	
+0040d890	496	Board::AllWithin100	yes	rules.cpp:blastCovers	Rules, powers and computer player	
+0040da80	64	Board::FewBalls	no		Rules, powers and computer player	
+0040dac0	864	Board	yes	rules.cpp:checkForFever	Rules, powers and computer player	
+0040de20	768	Board	yes	sim.cpp:stepBalls	Ball, pegs and physics	
+0040e120	192	Board::NewBall	yes	sim.cpp:fire	Rules, powers and computer player	
+0040e1e0	224	Board::Update	yes	sim.cpp:step	Rules, powers and computer player	
+0040e2c0	288	Board	yes	rules.cpp:updateSlow	Rules, powers and computer player	
+0040e3e0	128	Board::ResetTexts	unsure		Rules, powers and computer player	
+0040e460	1744	Board	yes	sim.cpp:stepCore	Ball, pegs and physics	
+0040eb50	880	Board::ShowHint	no		Rules, powers and computer player	
+0040eec0	208	Board::HideHint	no		Rules, powers and computer player	
+0040ef90	32	Board::ReplayBefore	no		Rules, powers and computer player	
+0040efb0	32	Board::CanPause	yes	ui/game_screen.cpp:update	Rules, powers and computer player	
+0040efd0	144	Board::ButtonPressed	yes	ui/game_screen.cpp:input	Rules, powers and computer player	
+0040f060	128	Board::AnyBallHatted	unsure		Rules, powers and computer player	
+0040f0e0	112	Board::FindBucket	yes	rules_powers.cpp:bucketIndex	Rules, powers and computer player	
+0040f150	48	Board::CheatKey	no		Rules, powers and computer player	
+0040f180	16		plumbing		Menus, story and windows	
+0040f190	2352	Board::ShowChallengeProgress	part	ui/screens2.cpp:drawTrophyInfo	Rules, powers and computer player	
+0040fac0	1056	Board::DrawTitle	part	inlevel.cpp:drawLevelTitle	Rules, powers and computer player	title shows and fades; no trailing copies
+0040fee0	272	Board::CollectEmitters	yes	sim.cpp:addLevel	Rules, powers and computer player	
+0040fff0	32	Board::CheatSound	no		Rules, powers and computer player	
+00410060	112	EditVal::FromText	yes	editor/model.cpp:setPropText	Level editor	
+004100d0	64	EditVal::GetFloat	yes	editor/model.cpp:getNum	Level editor	
+00410110	128	EditVal::ToText	yes	editor/model.cpp:propText	Level editor	
+004101e0	176	EditVal::Int	yes	editor/model.cpp:setNum	Level editor	
+00410290	224	EditVal::IntRange	yes	editor/model.cpp:holdValue	Level editor	
+00410370	224	EditVal::Rounded	unsure		Level editor	
+00410450	176	EditVal::Float	yes	editor/model.cpp:setNum	Level editor	
+00410500	272	EditVal::FloatRange	yes	editor/model.cpp:holdValue	Level editor	
+00410610	224	EditVal::Bool	yes	editor/model.cpp:setNum	Level editor	
+004106f0	176	EditVal::Text	yes	editor/model.cpp:setStr	Level editor	
+004107a0	32	EditValObj::ReadFloat	yes	editor/model.cpp:getNum	Level editor	
+004107c0	176	EditVal::SetInt	yes	editor/model.cpp:setPropText	Level editor	
+00410870	80	StartsWith	unsure		Menus, story and windows	
+004108e0	48	EditValObj::List	yes	editor/model.cpp:propsFor	Level editor	
+00410910	32	EditValObj::ReadText	yes	editor/model.cpp:propText	Level editor	
+00410930	16	EditValObj	plumbing		Menus, story and windows	
+00410940	16		plumbing		Menus, story and windows	
+004109b0	176	DuelStats::Sync	yes	ui/session.cpp:syncDuel	Menus, story and windows	
+00410a60	16		plumbing		Menus, story and windows	
+00410a70	128	DuelStats::Add	part	ui/game_screen.cpp:finishLevel	Menus, story and windows	
+00410af0	16	Stats::PegCount	unsure		Menus, story and windows	
+00410b00	48	Stats::StylePoints	yes	rules.cpp:awardStyle	Menus, story and windows	
+00410b30	48	Stats::StyleCount	yes	profile.cpp:totalStyleShots	Menus, story and windows	
+00410bc0	1328	GlobalEditVal::Get	part	editor/screen.cpp:tabLevel	Level editor	
+00411580	1968	LevelEditor::Save	yes	editor/screen.cpp:quickSave	Level editor	
+00411d30	80	LevelEditor::Load	yes	editor/screen.cpp:openLevel	Level editor	
+00411d80	320	LevelEditor::NextFile	no		Level editor	
+00411ec0	464	LevelEditor::AutoSave	yes	editor/screen.cpp:autosave	Level editor	
+00412090	1184	LevelEditor::ShowAutoSaves	part	editor/screen.cpp:openAutosave	Level editor	one button steps through them; no list
+00412540	512	LevelEditor::SyncSettings	no		Level editor	
+00412740	352	LevelEditor::Removed	no		Level editor	
+004128a0	48	LevelEditor::RefreshPanels	unsure		Level editor	
+004128d0	160	LevelEditor::SetPanels	unsure		Level editor	
+00412970	416	LevelEditor::TestPlay	yes	editor/screen.cpp:startPlay	Level editor	
+00412b10	224	LevelEditor::SelectNone	yes	editor/screen.cpp:keyDown	Level editor	
+00412bf0	32	LevelEditor::DropGhost	yes	editor/editor.cpp:cancelGesture	Level editor	
+00412c10	32	LevelEditor::BeforeChange	yes	editor/editor.cpp:cancelGesture	Level editor	
+00412c30	224	LevelEditor::Select	yes	editor/editor.cpp:mouseDown	Level editor	
+00412d10	192	LevelEditor::Unselect	yes	editor/editor.cpp:mouseDown	Level editor	
+00412dd0	272	LevelEditor::FindAt	yes	editor/editor.cpp:hitObject	Level editor	
+00412ee0	192	LevelEditor::SnapToGrid	yes	editor/editor.h:snapPt	Level editor	
+00412fa0	1152	LevelEditor::Copy	part	editor/editor.cpp:copySelection	Level editor	one buffer, not numbered ones
+00413430	112	LevelEditor::MouseX	yes	editor/screen.cpp:toLevel	Level editor	
+004134a0	112	LevelEditor::MouseY	yes	editor/screen.cpp:toLevel	Level editor	
+00413510	80	LevelEditor::AddToLevel	yes	editor/editor.cpp:addNodes	Level editor	
+00413560	1308	LevelEditor::Paste	yes	editor/editor.cpp:paste	Level editor	
+00413ac0	176	LevelEditor::Cut	yes	editor/editor.cpp:cutSelection	Level editor	
+00413b70	336	LevelEditor::AskClear	no		Level editor	
+00413cc0	352	LevelEditor::AskCopyValues	no		Level editor	
+00413e20	160	LevelEditor::PlaceMovers	unsure		Level editor	
+00413ec0	192	LevelEditor::DeletePart	part	editor/editor.cpp:removeCorner	Level editor	
+00413f80	160	LevelEditor::SetPreview	yes	editor/screen.cpp:keyDown	Level editor	
+00414020	736	LevelEditor::ChangeOrder	no		Level editor	
+00414300	336	LevelEditor::MoveSelection	yes	editor/editor.cpp:moveSelection	Level editor	
+00414450	176	LevelEditor::MoveMover	yes	editor/editor.cpp:keepFollowers	Level editor	
+00414500	176	LevelEditor::ShowOrHide	no		Level editor	
+004145b0	48	LevelEditor::KeepReplay	unsure		Level editor	
+004145e0	400	LevelEditor::SaveUndo	yes	editor/editor.cpp:begin	Level editor	
+00414770	704	LevelEditor::StartDrag	yes	editor/editor.cpp:mouseDown	Level editor	
+00414a30	64	LevelEditor::FinishAll	unsure		Level editor	
+00414a70	192	LevelEditor::SetTool	part	editor/screen.cpp:keyDown	Level editor	
+00414b30	560	LevelEditor::AddLine	yes	editor/editor.cpp:mouseUp	Level editor	
+00414d60	288	LevelEditor::AddTeleport	part	editor/editor.cpp:setHoleExit	Level editor	
+00414e80	512	LevelEditor::AddPolyPoint	yes	editor/editor.cpp:mouseDown	Level editor	
+00415080	432	LevelEditor::AddBrick	no		Level editor	
+00415230	64	LevelEditor::ShowGrips	unsure		Level editor	
+00415270	352	LevelEditor::SnapBrick	unsure		Level editor	
+004153d0	864	LevelEditor::AddBrickRing	no		Level editor	
+00415730	128	LevelEditor::FlipPolys	unsure		Level editor	
+004157b0	448	LevelEditor::AskPhases	no		Level editor	
+00415970	64	LevelEditor::WidestPanel	unsure		Level editor	
+004159b0	416	LevelEditor::AutoScroll	no		Level editor	
+00415b50	336	LevelEditor::NextObject	no		Level editor	
+00415ca0	384	LevelEditor::Cycle	no		Level editor	
+00415e20	112	LevelEditor::StepPlace	no		Level editor	
+00415e90	848	LevelEditor::AddObject	yes	editor/editor.cpp:place	Level editor	
+004161e0	96	LevelEditor::MouseDrag	yes	editor/editor.cpp:mouseMove	Level editor	
+00416240	1696	LevelEditor::MouseDown	yes	editor/editor.cpp:mouseDown	Level editor	
+004168e0	416	LevelEditor::MouseUp	yes	editor/editor.cpp:mouseUp	Level editor	
+00416a80	208	LevelEditor::ShowKeys	no		Level editor	
+00416b50	32	LevelEditor::SetCycling	no		Level editor	
+00416b70	48	LevelEditor::Step	no		Level editor	
+00416ba0	144	LevelEditor::PasteBuffer	no		Level editor	
+00416c30	240	LevelEditor::BrickWheel	no		Level editor	
+00416d20	16	LevelEditor	plumbing		Menus, story and windows	
+00416d30	2304	LevelEditor::KeyChar	part	editor/screen.cpp:keyDown	Level editor	
+00417630	1056	LevelEditor::KeyDown	part	editor/screen.cpp:keyDown	Level editor	
+00417a50	1328	LevelEditor::Update	part	editor/screen.cpp:update	Level editor	
+00417f80	352	LevelEditor::MakeGrid	yes	editor/screen.cpp:drawOverlay2	Level editor	
+004180e0	208	LevelEditor::NewBrick	yes	editor/editor.cpp:place	Level editor	
+004181b0	112	LevelEditor::NewEmitter	yes	editor/editor.cpp:place	Level editor	
+00418220	112	LevelEditor::TakeBrick	unsure		Level editor	
+00418290	1632	LevelEditor::PickImage	yes	editor/screen.cpp:openArtDialog	Level editor	
+004188f0	336	LevelEditor::SetFilter	no		Level editor	
+00418a40	80	LevelEditor::SetFilter2	no		Level editor	
+00418a90	176	LevelEditor::PlayMovers	yes	editor/screen.cpp:keyDown	Level editor	
+00418b40	304	LevelEditor::ShowFeverParts	unsure		Level editor	
+00418c70	112	LevelEditor::SetPreviewMode	unsure		Level editor	
+00418ce0	272	LevelEditor::Turn	part	editor/editor.cpp:rotateSelection	Level editor	
+00418df0	288	LevelEditor::DrawGrid	yes	editor/screen.cpp:drawOverlay2	Level editor	
+00418f10	256	LevelEditor::DrawObject	yes	editor/screen.cpp:drawOverlay2	Level editor	
+00419010	2624	LevelEditor::Draw	yes	editor/screen.cpp:drawLayer	Level editor	
+00419a70	32	LoadTimer::Start	no		Developer, trial and statistics code	
+00419a90	64	LoadTimer::Mark	no		Developer, trial and statistics code	
+00419ad0	320	LoadTimer::Write	no		Developer, trial and statistics code	
+0041a0e0	656	PlayerInfo::Reset	yes	profile.cpp:reset	Menus, story and windows	
+0041a370	64	PlayerInfo::ResetAdventure	part	profile.cpp:restartAdventure	Menus, story and windows	no extra statistics record
+0041a3b0	48	SyncScoreLine	unsure		Menus, story and windows	
+0041a3e0	1248	PlayerInfo::SyncOld	part	profile.cpp:deserialize	Menus, story and windows	
+0041a8c0	378	Profile::Load	yes	profile.cpp:loadDetails	Menus, story and windows	
+0041aa3a	22	PlayerInfo::LoadFailed	yes	profile.cpp:loadDetails	Menus, story and windows	
+0041aa50	432	Profile::Save	yes	profile.cpp:saveDetails	Menus, story and windows	
+0041ac00	32	PlayerInfo::SaveIfChanged	yes	ui/app.cpp:saveAll	Menus, story and windows	
+0041ac20	432	Profile::SaveName	yes	profile.cpp:savedGamePath	Menus, story and windows	
+0041add0	96	PlayerInfo::TrophyCount	part	ui/screens2.cpp:drawLayer	Menus, story and windows	
+0041ae30	240	Profile::Delete	yes	profile.cpp:remove	Menus, story and windows	
+0041af20	96	PlayerInfo::DeleteSave	yes	ui/session.cpp:drop	Menus, story and windows	
+0041af80	48	PlayerInfo::DeleteSaves	yes	profile.cpp:remove	Menus, story and windows	
+0041afb0	48		yes	profile.cpp:isLevelUnlocked	Menus, story and windows	
+0041afe0	16	PlayerInfo::SetDuelLevel	unsure		Menus, story and windows	
+0041aff0	32	PlayerInfo::SetMaster	yes	ui/character_dialog.cpp:accept	Menus, story and windows	
+0041b010	32	PlayerInfo::SetDuelMaster	yes	ui/character_dialog.cpp:accept	Menus, story and windows	
+0041b030	16	PlayerInfo::SetHardware	no		Menus, story and windows	
+0041b040	16	PlayerInfo::SetNumber	unsure		Menus, story and windows	
+0041b050	16	PlayerInfo::SetOption	unsure		Menus, story and windows	
+0041b060	144	Profile::BestStyle	yes	profile.cpp:checkTrophyTopScore	Menus, story and windows	
+0041b0f0	96	PlayerInfo::ChallengeWins	unsure		Menus, story and windows	
+0041b150	48	PlayerInfo::CountRetry	part	profile.cpp:countFailedTry	Menus, story and windows	in all, not by stage
+0041b180	16		yes	ui/game_screen.cpp:setRuleInputs	Menus, story and windows	
+0041b190	32		yes	profile.cpp:efficiencyBonus	Menus, story and windows	
+0041b1b0	96	PlayerInfo::SetHint	part	profile.h:setTip	Menus, story and windows	
+0041b210	48	PlayerInfo::CountDuel	unsure		Menus, story and windows	
+0041b240	48	PlayerInfo::LastLevel	yes	ui/app.cpp:incLevel	Menus, story and windows	
+0041b270	480	Profile::CheckTrophies	yes	ui/nights.cpp:mantelEarned	Menus, story and windows	
+0041b450	128	TrophyPicture	yes	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	
+0041b4d0	128	PlayerInfo::NewStage	part	ui/nights.cpp:ProgressScreen	Menus, story and windows	
+0041b550	112	PlayerInfo::AddDone	unsure		Menus, story and windows	
+0041b5c0	32	PlayerInfo::FirstTime	part	profile.h:setTip	Menus, story and windows	
+0041b5e0	16	PlayerInfo::SeenHint2	yes	profile.h:tipSet	Menus, story and windows	
+0041b5f0	48	PlayerInfo::FinishAdventure	yes	ui/app.cpp:incLevel	Menus, story and windows	
+0041b620	496	LoadResourceGroup	part	ui/screens.cpp:LoadingScreen	Menus, story and windows	
+00422580	7045	Resources::Fonts	yes	ui/app.cpp:fontById	Menus, story and windows	
+004268e0	192	Resources::GetPicture	yes	ui/gfx.cpp:img	Menus, story and windows	
+004269a0	192	Resources::SetPicture	no		Menus, story and windows	
+00426a60	16	Resources::Picture	yes	ui/gfx.cpp:img	Menus, story and windows	
+00426a70	5664	Resources::Name	yes	ui/res.cpp:load	Menus, story and windows	
+00428090	48	RandomShare	unsure		Menus, story and windows	
+00428100	272	StyleShotPointsTable	yes	rules.cpp:awardStyle	Rules, powers and computer player	
+00428210	16		plumbing		Menus, story and windows	
+00428220	32	ShakeX	yes	render.cpp:draw	Effects and score display	
+00428240	32	ShakeY	yes	render.cpp:draw	Effects and score display	
+00428260	16		plumbing		Menus, story and windows	
+00428270	32		plumbing		Menus, story and windows	
+00428290	32		plumbing		Menus, story and windows	
+004282b0	192	SetWindowTitle	yes	ui/run.cpp:open	Menus, story and windows	
+00428370	16		plumbing		Menus, story and windows	
+00428380	640		yes	level.cpp:entity	Ball, pegs and physics	
+00428600	256	Image::SolidRect	unsure		Effects and score display	
+00428700	336	Image::Multiply	unsure		Effects and score display	
+004288e0	224	DrawThickEllipse	unsure		Menus, story and windows	
+004289c0	256	DrawEllipse5	unsure		Menus, story and windows	
+00428ac0	272	DrawCircleCrop	yes	render.cpp:putCentered	Menus, story and windows	
+00428bd0	160	DrawCircle	yes	render.cpp:putCentered	Menus, story and windows	
+00428c70	112	DrawFrame	yes	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	
+00428ce0	304	MakeEditBox	yes	ui/widgets.h:EditBox	Menus, story and windows	
+00428e10	80	MixColours	unsure		Menus, story and windows	
+00428e60	2448	SetupFeverColours	yes	effects.cpp:fxDrawOne	Effects and score display	
+004297f0	224	SetupTripleButton	yes	ui/app.cpp:patchButton	Menus, story and windows	
+004298d0	208	MakeDialogButton	yes	ui/app.cpp:patchButton	Menus, story and windows	
+004299a0	64	MakePlayButton	yes	ui/app.cpp:patchButton	Menus, story and windows	
+004299e0	352	MakeArrowButton	yes	ui/app.cpp:embeddedButton	Menus, story and windows	
+00429b40	112	MakePictureButton	yes	ui/app.cpp:embeddedButton	Menus, story and windows	
+00429bb0	176	MakePlayButton	yes	ui/app.cpp:patchButton	Menus, story and windows	
+00429c60	480	MakeDialogFrameButton	yes	ui/app.cpp:patchButton	Menus, story and windows	
+00429e40	80	MakeTextButton	unsure		Menus, story and windows	
+00429e90	16	MakeSmallButton	unsure		Menus, story and windows	
+00429ea0	352	CentreDialog	yes	ui/app.cpp:positionDialog	Menus, story and windows	
+0042a000	32	MakeScrollBar	unsure		Menus, story and windows	
+0042a160	96	DrawEditBox	yes	ui/dialogs.cpp:drawLayer	Menus, story and windows	
+0042a1c0	336	Image::Grey	yes	render.cpp:grayImg	Effects and score display	
+0042a310	96	Main	yes	ui/run.cpp:runApp	Menus, story and windows	
+0042a440	1472		part	ui/game_screen.cpp:update	Menus, story and windows	
+0042adc0	128	ThunderballApp::MakeButton	yes	ui/app.cpp:addButton	Menus, story and windows	
+0042ae40	528	WriteRegistryText	no		Menus, story and windows	
+0042b050	2160	ThunderballApp::Init	part	ui/run.cpp:playWindow	Menus, story and windows	does not register replay files with Windows
+0042b8c0	32	ThunderballApp::MusicLoadStarts	unsure		Menus, story and windows	
+0042b8e0	544	ThunderballApp::InitTrial	no		Menus, story and windows	
+0042bb00	272	ThunderballApp::Shutdown	part	ui/app.cpp:shutdown	Menus, story and windows	
+0042bc10	96	ThunderballApp::StopSounds	yes	audio.cpp:stopSounds	Menus, story and windows	
+0042bc70	128	ThunderballApp::HandleParam	no		Menus, story and windows	
+0042bcf0	784	ThunderballApp::WindowMessage	no		Menus, story and windows	
+0042c000	208	ThunderballApp::GotReplay	no		Menus, story and windows	
+0042c0d0	304	ThunderballApp::PassReplayOn	no		Menus, story and windows	
+0042c200	32	ThunderballApp::LoadSong	yes	audio.cpp:playMusic	Menus, story and windows	
+0042c220	176	LoadMusic	yes	audio.cpp:playMusic	Effects and score display	
+0042c2d0	176	NoteMusicSpeed	no		Effects and score display	
+0042c380	96	ThunderballApp::MakeWindow	part	ui/run.cpp:open	Menus, story and windows	
+0042c3e0	32	ThunderballApp::IsBought	no		Menus, story and windows	
+0042c400	80	ThunderballApp::TrialOver	no		Menus, story and windows	
+0042c450	48	ThunderballApp::IsTrialKind	no		Menus, story and windows	
+0042c480	32	ThunderballApp::KeyHeld	unsure		Menus, story and windows	
+0042c4a0	64	ThunderballApp::SetSongVolume	yes	ui/app.cpp:applySettings	Menus, story and windows	
+0042c4e0	32	ThunderballApp::SetVolume	yes	ui/app.cpp:applySettings	Menus, story and windows	
+0042c500	32	ThunderballApp	plumbing		Menus, story and windows	
+0042c520	32	ThunderballApp::SetMusicVolume	yes	ui/app.cpp:applySettings	Menus, story and windows	
+0042c540	16	ThunderballApp::MusicVolume	yes	ui/app.cpp:applySettings	Menus, story and windows	
+0042c550	128	ThunderballApp::StopSongs	yes	audio.cpp:stopMusic	Menus, story and windows	
+0042c5d0	144	ThunderballApp	yes	audio.cpp:onEvents	Effects and score display	
+0042c660	96	ThunderballApp::MusicPlace	unsure		Menus, story and windows	
+0042c6c0	80	ThunderballApp	yes	audio.cpp:tickMusic	Effects and score display	
+0042c710	160	ThunderballApp::StopOtherSongs	yes	audio.cpp:stopMusic	Menus, story and windows	
+0042c870	1008	PlaySong	yes	audio.cpp:playMusic	Effects and score display	
+0042cc60	192	LoadMusicFromMemory	yes	audio.cpp:playMusic	Effects and score display	
+0042cd20	192	SetMusicSpeed	no		Effects and score display	
+0042cde0	48	ThunderballApp::IsReady	unsure		Menus, story and windows	
+0042ce10	96	ThunderballApp::CheckTrial	no		Menus, story and windows	
+0042ce70	80	ThunderballApp::TrialEnded	no		Menus, story and windows	
+0042cec0	80	ThunderballApp::Update	no		Menus, story and windows	
+0042cf10	496	ThunderballApp::ReadSettings	part	profile.cpp:load	Menus, story and windows	
+0042d100	496	ThunderballApp::WriteSettings	part	profile.cpp:save	Menus, story and windows	
+0042d2f0	64	ThunderballApp::UnlockLevel	yes	ui/app.cpp:checkMaxStage	Menus, story and windows	
+0042d330	16	ThunderballApp	plumbing		Menus, story and windows	
+0042d530	160	ThunderballApp::MakeGlow	yes	render.cpp:drawPegGlow	Menus, story and windows	
+0042d5d0	400	MakeStarPictures	yes	effects.cpp:fxDrawOne	Menus, story and windows	
+0042d760	48	ThunderballApp::SetColourblind	yes	ui/app.cpp:applyColorblind	Menus, story and windows	
+0042d790	944	LoadingThread	part	ui/screens.cpp:LoadingScreen	Menus, story and windows	
+0042db40	64	ThunderballApp::DebugKey	no		Menus, story and windows	
+0042db80	96	ThunderballApp::LeaveTrialScreen	no		Menus, story and windows	
+0042dbe0	48	ThunderballApp::HideBoard	yes	ui/app.cpp:pauseBoard	Menus, story and windows	
+0042dc10	80	ThunderballApp::ClearGameStats	unsure		Menus, story and windows	
+0042dc60	48	ThunderballApp::CurrentLevel	yes	ui/app.cpp:curLevelInfo	Menus, story and windows	
+0042dc90	32	ThunderballApp::Progress	yes	ui/game_screen.cpp:setRuleInputs	Menus, story and windows	
+0042dcb0	16	ThunderballApp::LevelNumber	yes	ui/game_screen.cpp:setRuleInputs	Menus, story and windows	
+0042dcc0	48	ThunderballApp::OnNewest	yes	effects.cpp:advance	Menus, story and windows	
+0042dcf0	496	NextAdventureLevel	yes	ui/app.cpp:incLevel	Rules, powers and computer player	
+0042dee0	160	ThunderballApp::ShowDialog	yes	ui/app.cpp:doDialog	Menus, story and windows	
+0042df80	48	ThunderballApp::PauseBoard	yes	ui/app.cpp:pauseBoard	Menus, story and windows	
+0042dfb0	48	ThunderballApp::SlideOut	yes	ui/app.cpp:setScreen	Menus, story and windows	
+0042dfe0	32	ThunderballApp::ShowNext	yes	ui/app.cpp:setScreen	Menus, story and windows	
+0042e000	48	ThunderballApp::SlideInNext	yes	ui/app.cpp:setScreen	Menus, story and windows	
+0042e030	64	ThunderballApp::RemoveScreen	yes	ui/app.cpp:updateMovers	Menus, story and windows	
+0042e070	352	CloseScreens	part	ui/session.cpp:keep	Menus, story and windows	
+0042e1d0	496	StartBoard	yes	ui/app.cpp:showBoard	Menus, story and windows	
+0042e3c0	96	ThunderballApp::CloseBoard	yes	ui/app.cpp:doToMenu	Menus, story and windows	
+0042e420	272	StartArcade	no		Menus, story and windows	
+0042e530	304	StartReplaySaver	no		Menus, story and windows	
+0042e660	976	OpenReplayFile	part	ui/replay_ui.cpp:playReplayFile	Menus, story and windows	
+0042ea30	240	ShowEditor	yes	ui/app2.cpp:showEditor	Menus, story and windows	
+0042eb20	128	ThunderballApp::ReturnToBoard	unsure		Menus, story and windows	
+0042eba0	80	ThunderballApp::TrialStage	no		Menus, story and windows	
+0042ebf0	64	ThunderballApp::TrialLevel	no		Menus, story and windows	
+0042ec30	80	ThunderballApp::TrialBlocked	no		Menus, story and windows	
+0042ec80	128	ThunderballApp::LevelBlocked	no		Menus, story and windows	
+0042ed00	48	ThunderballApp::MastersInTrial	no		Menus, story and windows	
+0042ed30	48	ThunderballApp::BlockTrial	no		Menus, story and windows	
+0042ed60	464	ShowDemo	no		Menus, story and windows	
+0042ef30	48	ThunderballApp::CloseUpsell	no		Menus, story and windows	
+0042ef60	64	ThunderballApp::UpsellToIntro	no		Menus, story and windows	
+0042efa0	288	ShowLevelScreen	yes	ui/app.cpp:showLevelScreen	Menus, story and windows	
+0042f0c0	192	ShowLoading	yes	ui/app.cpp:showLoadingScreen	Menus, story and windows	
+0042f180	592	ShowMainMenu	yes	ui/app.cpp:showMainMenu	Menus, story and windows	
+0042f3d0	288	ShowTrophyRoom	yes	ui/app.cpp:showTrophyScreen	Menus, story and windows	
+0042f4f0	336	ShowProgress	yes	ui/nights.cpp:showProgressScreen	Menus, story and windows	
+0042f640	272	ShowStory	yes	ui/app.cpp:showStoryScreen	Menus, story and windows	
+0042f750	64	ThunderballApp::CloseIntro	yes	ui/screens.cpp:onButton	Menus, story and windows	
+0042f790	304	ShowIntro	yes	ui/nights.cpp:showIntroScreen	Menus, story and windows	
+0042f8c0	256	ShowCredits	yes	ui/nights.cpp:showCreditsScreen	Menus, story and windows	
+0042f9c0	192	PlayAdventure	yes	ui/app.cpp:startAdventureGame	Menus, story and windows	
+0042fa80	288	ShowAdventureMap	yes	ui/app.cpp:showAdventureScreen	Menus, story and windows	
+0042fba0	192	FindOptions	yes	ui/app.cpp:getDialog	Menus, story and windows	
+0042fc60	192	ShowOptions	yes	ui/app2.cpp:doOptionsDialog	Menus, story and windows	
+0042fdd0	256	CloseOptions	part	ui/app2.cpp:finishOptionsDialog	Menus, story and windows	
+0042fed0	176	SwitchFullScreen	yes	ui/run.cpp:followFullscreen	Menus, story and windows	
+0042ff80	304	AskQuit	yes	ui/app.cpp:doConfirmQuitDialog	Menus, story and windows	
+004300b0	64	ThunderballApp::OptionsDone	yes	ui/app2.cpp:finishOptionsDialog	Menus, story and windows	
+004300f0	208	OpenDownloadPage	no		Menus, story and windows	
+004301c0	112	ThunderballApp::PlayQuick	yes	ui/screens.cpp:onButton	Menus, story and windows	
+00430230	304	OpenBuyPage	no		Menus, story and windows	
+00430360	32	ThunderballApp::OptionsToMenu	yes	ui/app.cpp:doToMenu	Menus, story and windows	
+00430380	2535	AskContinueGame	yes	ui/session.cpp:askToContinue	Menus, story and windows	
+00430d80	48	ThunderballApp::Message	yes	ui/app.cpp:doDialog	Menus, story and windows	
+00430db0	432	ContinueGame	part	ui/session.cpp:resume	Menus, story and windows	a damaged save is put aside without telling the player
+00430f60	448	AskLeaveGame	yes	ui/session.cpp:askToLeave	Menus, story and windows	
+00431120	80	ThunderballApp::RestartDone	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+00431170	608	AskRestart	yes	ui/app2.cpp:doConfirmRestartLevelDialog	Menus, story and windows	
+004313d0	208	RestartAnswer	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+004314a0	336	AskNewChallenge	yes	ui/app.cpp:doConfirmNewChallengeDialog	Menus, story and windows	
+004315f0	64	ThunderballApp::ChallengeQuitDone	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+00431630	352	AskRestartAdventure	yes	ui/app.cpp:doConfirmRestartAdventureDialog	Menus, story and windows	
+00431790	80	ThunderballApp::NewAdventureDone	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+004319a0	224	AnyReplays	yes	ui/replay_ui.cpp:haveReplays	Menus, story and windows	
+00431a80	816	ShowModeTip	no		Menus, story and windows	
+00431db0	32	ThunderballApp::CloseTrialMessage	no		Menus, story and windows	
+00431dd0	272	ShowNewUser	yes	ui/app2.cpp:doCreateUserDialog	Menus, story and windows	
+00431ee0	880	NewUserDone	yes	ui/app2.cpp:finishCreateUserDialog	Menus, story and windows	
+00432250	368	AskDeleteUser	yes	ui/app2.cpp:doConfirmDeleteUserDialog	Menus, story and windows	
+004323c0	608	DeleteUserDone	yes	ui/dialogs.cpp:confirmDelete	Menus, story and windows	
+00432620	192	ShowRename	yes	ui/app2.cpp:doRenameUserDialog	Menus, story and windows	
+004326e0	528	RenameDone	yes	ui/app2.cpp:finishRenameUserDialog	Menus, story and windows	
+004328f0	64	ThunderballApp::UserEditDone	unsure		Menus, story and windows	
+00432930	208	NameLevelDone	unsure		Menus, story and windows	
+00432a00	32	ThunderballApp::CloseDialog	yes	ui/dialog.cpp:doScrollOff	Menus, story and windows	
+00432a20	592	ThunderballApp::DialogButton	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+00432c70	96	ThunderballApp::BuyMessage	no		Menus, story and windows	
+00432cd0	32	ThunderballApp::DropFormat	no		Menus, story and windows	
+00432cf0	112	ThunderballApp::DragPlace	no		Menus, story and windows	
+00432f20	16	ThunderballApp	plumbing		Menus, story and windows	
+00433160	32	CheatCode::Set	no		Developer, trial and statistics code	
+00433180	112	CheatCode::Type	no		Developer, trial and statistics code	
+00433220	304	WidgetMover::Step	yes	ui/app.cpp:updateMovers	Menus, story and windows	
+004333d0	176	WidgetMover::Find	yes	ui/app.cpp:mover	Menus, story and windows	
+00433480	352	SlideIn	yes	ui/app.cpp:scrollOn	Menus, story and windows	
+004335e0	336	SlideOut	yes	ui/app.cpp:scrollOff	Menus, story and windows	
+00433730	224	WidgetMover::Update	yes	ui/app.cpp:updateMovers	Menus, story and windows	
+00433810	160	WidgetMover::FreeOld	yes	ui/app.cpp:updateMovers	Menus, story and windows	
+004338b0	16	WidgetMover::IsBusy	yes	ui/app.h:moving	Menus, story and windows	
+004338c0	96	WidgetMover::HasOld	unsure		Menus, story and windows	
+00433920	48	WidgetMover::IsLeaving	unsure		Menus, story and windows	
+00433950	128	WidgetMover::DropJobs	unsure		Menus, story and windows	
+004339d0	80	WidgetMover::Mark	unsure		Menus, story and windows	
+00433ac0	176	ResetSparks	unsure		Effects and score display	
+00433bd0	352	Sparks::Update	yes	rules_powers.cpp:rodUpdate	Effects and score display	
+00433d30	480	Sparks::Draw	yes	effects.cpp:drawRodSparks	Effects and score display	
+00433f10	48	CurveChar	yes	ui/sparkle.cpp:unit	Menus, story and windows	
+00433f40	16	CurveLetter	yes	ui/sparkle.cpp:digit	Menus, story and windows	
+00433f50	144	CurveNumber	yes	ui/sparkle.cpp:degrees	Menus, story and windows	
+00434050	1360	Curve::Bake	no		Ball, pegs and physics	
+00434630	1488	CurvedVal::Parse	yes	ui/sparkle.cpp:parse	Ball, pegs and physics	
+00434cf0	80	Curve::Reset	yes	ui/sparkle.cpp:parse	Ball, pegs and physics	
+00434d40	48	Curve::SetConstant	yes	ui/sparkle.cpp:parse	Ball, pegs and physics	
+00434d70	16	Curve::Repeats	unsure		Ball, pegs and physics	
+00434d80	144	Curve::Reload	unsure		Ball, pegs and physics	
+00434e10	160	Curve::Limit	unsure		Ball, pegs and physics	
+00434eb0	16		plumbing		Menus, story and windows	
+00434ec0	32		plumbing		Menus, story and windows	
+00434ee0	880	CurvedVal::At	yes	ui/sparkle.cpp:eval	Ball, pegs and physics	
+00435250	48	Curve::Value	yes	ui/sparkle.cpp:eval	Ball, pegs and physics	
+00435280	176	CurvedVal::Time	part	emitfx.cpp:advance	Ball, pegs and physics	
+00435330	80	Curve::SetTime	unsure		Ball, pegs and physics	
+00435380	80	Curve::Step	part	emitfx.cpp:advance	Ball, pegs and physics	
+004353d0	64	Curve::IsSet	unsure		Ball, pegs and physics	
+00435410	96	Curve::Share	unsure		Ball, pegs and physics	
+00435470	32	Curve::IsDone	unsure		Ball, pegs and physics	
+00435490	48	Curve::JustDone	unsure		Ball, pegs and physics	
+00435550	416	SmoothCurve::Prepare	unsure		Menus, story and windows	
+00435780	64	BandMatrix::Set	unsure		Menus, story and windows	
+004357c0	64	BandMatrix::SetEnd	unsure		Menus, story and windows	
+00435800	1104	BandMatrix::Solve	unsure		Menus, story and windows	
+00435c50	672	SmoothCurve::Solve	unsure		Menus, story and windows	
+00435f30	48	SmoothCurve::PrepareBoth	unsure		Menus, story and windows	
+00435f60	320	SmoothCurve::At	unsure		Menus, story and windows	
+004360a0	32		plumbing		Menus, story and windows	
+004360c0	32		plumbing		Menus, story and windows	
+004360e0	608	DrawStretched	unsure		Menus, story and windows	
+004369d0	32	SpeechBubble::SetTail	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+004369f0	112	SpeechBubble::MinSize	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00436a60	1088	SpeechBubble::Measure	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00436ea0	256	SpeechBubble::Box	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00436fa0	64	SpeechBubble::MoveTo	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00436fe0	496	SpeechBubble::Draw	yes	ui/screens.cpp:drawSpeechBubble	Menus, story and windows	
+004371d0	2160	SpeechBubble::Build	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00437a40	80	SpeechBubble::SetText	yes	ui/screens.cpp:drawSpeechBubble	Menus, story and windows	
+00437a90	16	SpeechBubble::SetWidth	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00437aa0	32	SpeechBubble::SetGap	part	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+00437ac0	192	SpeechBubble::Wrap	yes	ui/gfx.cpp:wrap	Menus, story and windows	
+00437b80	32	SpeechBubble::Open	yes	ui/screens.cpp:setBubble	Menus, story and windows	
+00437ba0	32	SpeechBubble::Close	yes	ui/screens.cpp:setBubble	Menus, story and windows	
+00437bc0	224	SpeechBubble::SetState	yes	ui/screens.cpp:setBubble	Menus, story and windows	
+00437ca0	32		plumbing		Menus, story and windows	
+00437cc0	256	SpeechBubble::Update	yes	ui/screens.cpp:update	Menus, story and windows	
+00437fa0	448	SmokeMaker::Reset	unsure		Effects and score display	
+00438160	1392	SmokeMaker::Update	unsure		Effects and score display	
+004386d0	32	SmokeMaker::Share	unsure		Effects and score display	
+004386f0	336	SmokeMaker::Draw	unsure		Effects and score display	
+004388e0	48	LightningRod::Reset	yes	sim.h:Rod	Rules, powers and computer player	
+00438910	1808		yes	rules_powers.cpp:rodUpdate	Rules, powers and computer player	
+00439020	352	LightningRod::Draw	yes	effects.cpp:drawRod	Rules, powers and computer player	
+00439180	432	LightningRod::DrawRings	yes	effects.cpp:drawRodRings	Rules, powers and computer player	
+00439330	416		yes	effects.cpp:drawRod	Effects and score display	
+004394d0	64	BucketTop	unsure		Effects and score display	
+00439510	32	LightningRod::Follow	yes	rules_powers.cpp:rodMoveX	Rules, powers and computer player	
+004399d0	32	InstituteLounge	plumbing		Menus, story and windows	
+004399f0	2352	InstituteLounge::Draw	part	ui/nights.cpp:drawNights	Menus, story and windows	no blinking Masters
+0043a320	320	InstituteLounge::DrawTop	part	ui/nights.cpp:drawNights	Menus, story and windows	
+0043a460	16	InstituteLounge	plumbing		Menus, story and windows	
+0043a470	2368	InstituteLounge::Update	part	ui/screens.cpp:update	Menus, story and windows	
+0043adb0	3888	InstituteLounge::MakeDecals	yes	ui/nights.cpp:buildSparkles	Menus, story and windows	
+0043bce0	32	InstituteLounge::DrawOrder	unsure		Menus, story and windows	
+0043bd00	80	InstituteLounge::HideBubbles	yes	ui/screens.cpp:updateBubbles	Menus, story and windows	
+0043bd50	3776	InstituteLounge::Say	yes	ui/screens.cpp:drawSpeechBubble	Menus, story and windows	
+0043cc10	320	InstituteLounge::MouseDown	part	ui/screens.cpp:input	Menus, story and windows	Masters and pictures open levels, trophies do not
+0043cd50	304	InstituteLounge::MouseMove	yes	ui/nights.cpp:decalAt	Menus, story and windows	
+0043ce80	48	InstituteLounge::ButtonPressed	yes	ui/screens.cpp:onButton	Menus, story and windows	
+0043cef0	32		plumbing		Menus, story and windows	
+0043d010	48		plumbing		Menus, story and windows	
+0043d0d0	48		plumbing		Menus, story and windows	
+0043d100	32		plumbing		Menus, story and windows	
+0043d1f0	96		plumbing		Menus, story and windows	
+0043d250	64		plumbing		Menus, story and windows	
+0043d290	48		plumbing		Menus, story and windows	
+0043d410	224		plumbing		Menus, story and windows	
+0043d4f0	48		plumbing		Menus, story and windows	
+0043d520	32		plumbing		Menus, story and windows	
+0043d540	96		plumbing		Menus, story and windows	
+0043d5a0	48		plumbing		Menus, story and windows	
+0043d5d0	80		plumbing		Menus, story and windows	
+0043d620	32		plumbing		Menus, story and windows	
+0043d810	32		plumbing		Menus, story and windows	
+0043d870	256		plumbing		Menus, story and windows	
+0043d990	352		plumbing		Menus, story and windows	
+0043daf0	128		plumbing		Menus, story and windows	
+0043db70	96		plumbing		Menus, story and windows	
+0043dc20	112		plumbing		Menus, story and windows	
+0043dc90	80		plumbing		Menus, story and windows	
+0043dce0	128		plumbing		Menus, story and windows	
+0043dd60	96		plumbing		Menus, story and windows	
+0043de40	64		plumbing		Menus, story and windows	
+0043de80	32		plumbing		Menus, story and windows	
+0043dea0	176		plumbing		Menus, story and windows	
+0043dfa0	224		plumbing		Menus, story and windows	
+0043e640	192		plumbing		Menus, story and windows	
+0043e700	112		plumbing		Menus, story and windows	
+0043e770	224		plumbing		Menus, story and windows	
+0043e850	112		plumbing		Menus, story and windows	
+0043e8c0	256		plumbing		Menus, story and windows	
+0043e9c0	96		plumbing		Menus, story and windows	
+0043ea20	32		plumbing		Menus, story and windows	
+0043ea40	176		plumbing		Menus, story and windows	
+0043eaf0	32		plumbing		Menus, story and windows	
+0043ec50	96		plumbing		Menus, story and windows	
+0043ecf0	128		plumbing		Menus, story and windows	
+0043ed70	112		plumbing		Menus, story and windows	
+0043ede0	32		plumbing		Menus, story and windows	
+0043ee00	48		plumbing		Menus, story and windows	
+0043eee0	64		plumbing		Menus, story and windows	
+0043ef20	224		plumbing		Menus, story and windows	
+0043f000	112		plumbing		Menus, story and windows	
+0043f070	64		plumbing		Menus, story and windows	
+0043f0b0	128		plumbing		Menus, story and windows	
+0043f130	224		plumbing		Menus, story and windows	
+0043f270	224		plumbing		Menus, story and windows	
+0043f620	208		plumbing		Menus, story and windows	
+0043f6f0	160		plumbing		Menus, story and windows	
+0043f790	144		plumbing		Menus, story and windows	
+0043f870	96		plumbing		Menus, story and windows	
+0043f980	144		plumbing		Menus, story and windows	
+0043fa10	176		plumbing		Menus, story and windows	
+0043fac0	48		plumbing		Menus, story and windows	
+0043fe10	160		plumbing		Menus, story and windows	
+0043feb0	160		plumbing		Menus, story and windows	
+0043ff50	48		plumbing		Menus, story and windows	
+0043ff80	96		plumbing		Menus, story and windows	
+00440020	48		plumbing		Menus, story and windows	
+004400b0	218		plumbing		Menus, story and windows	
+004401a0	192		plumbing		Menus, story and windows	
+00440260	80		plumbing		Menus, story and windows	
+00440510	64		plumbing		Menus, story and windows	
+00440550	144		plumbing		Menus, story and windows	
+004405e0	96		plumbing		Menus, story and windows	
+00440640	368		plumbing		Menus, story and windows	
+00440820	96		plumbing		Menus, story and windows	
+00440880	144		plumbing		Menus, story and windows	
+00440940	176		plumbing		Menus, story and windows	
+004409f0	112		plumbing		Menus, story and windows	
+00440d60	96		plumbing		Menus, story and windows	
+00440e80	112		plumbing		Menus, story and windows	
+00440ef0	96		plumbing		Menus, story and windows	
+00440f50	32		plumbing		Menus, story and windows	
+004411c0	432		plumbing		Menus, story and windows	
+00441620	144		plumbing		Menus, story and windows	
+004416b0	208		plumbing		Menus, story and windows	
+00441780	144		plumbing		Menus, story and windows	
+004418d0	112	SetInsert	plumbing		Menus, story and windows	
+00441af0	144		plumbing		Menus, story and windows	
+00441b80	144		plumbing		Menus, story and windows	
+00441dc0	96		plumbing		Menus, story and windows	
+00441e20	32		plumbing		Menus, story and windows	
+00441e40	96		plumbing		Menus, story and windows	
+00441f00	128		plumbing		Menus, story and windows	
+00441f80	176		plumbing		Menus, story and windows	
+00442350	96		plumbing		Menus, story and windows	
+004424d0	64		plumbing		Menus, story and windows	
+00442510	96		plumbing		Menus, story and windows	
+00442570	64		plumbing		Menus, story and windows	
+004425b0	96		plumbing		Menus, story and windows	
+00442610	352		plumbing		Menus, story and windows	
+00442770	208		plumbing		Menus, story and windows	
+00442a50	192		plumbing		Menus, story and windows	
+00442b10	160		plumbing		Menus, story and windows	
+00442bb0	80		plumbing		Menus, story and windows	
+00442c00	80		plumbing		Menus, story and windows	
+00442c50	140		plumbing		Menus, story and windows	
+00442f20	112		plumbing		Menus, story and windows	
+00443500	208		plumbing		Menus, story and windows	
+004435f0	208		plumbing		Menus, story and windows	
+004436c0	112		plumbing		Menus, story and windows	
+00443730	208		plumbing		Menus, story and windows	
+00443800	208		plumbing		Menus, story and windows	
+004438d0	208		plumbing		Menus, story and windows	
+00443b50	224		plumbing		Menus, story and windows	
+00443c30	96		plumbing		Menus, story and windows	
+00443c90	96		plumbing		Menus, story and windows	
+00443cf0	64		plumbing		Menus, story and windows	
+00443d30	208		plumbing		Menus, story and windows	
+00443e00	96		plumbing		Menus, story and windows	
+00443e60	208		plumbing		Menus, story and windows	
+00443f30	112		plumbing		Menus, story and windows	
+00443fa0	96		plumbing		Menus, story and windows	
+00444000	96		plumbing		Menus, story and windows	
+00444060	153		plumbing		Menus, story and windows	
+00444620	224		plumbing		Menus, story and windows	
+00444ad0	144		plumbing		Menus, story and windows	
+00444b60	112		plumbing		Menus, story and windows	
+00444bd0	64		plumbing		Menus, story and windows	
+004450a0	64		plumbing		Menus, story and windows	
+004450e0	112		plumbing		Menus, story and windows	
+00445150	208		plumbing		Menus, story and windows	
+004454c0	112		plumbing		Menus, story and windows	
+004458f0	96		plumbing		Menus, story and windows	
+00445950	164		plumbing		Menus, story and windows	
+00445e00	64		plumbing		Menus, story and windows	
+00445e40	64		plumbing		Menus, story and windows	
+00446710	64		plumbing		Menus, story and windows	
+00446a30	32		plumbing		Menus, story and windows	
+00446a50	32		plumbing		Menus, story and windows	
+00446a70	64		plumbing		Menus, story and windows	
+00447070	96		plumbing		Menus, story and windows	
+004470d0	64		plumbing		Menus, story and windows	
+00447110	128		plumbing		Menus, story and windows	
+00447190	64		plumbing		Menus, story and windows	
+004471d0	128		plumbing		Menus, story and windows	
+00447250	128		plumbing		Menus, story and windows	
+004475f0	96		plumbing		Menus, story and windows	
+00447650	96		plumbing		Menus, story and windows	
+004476b0	64		plumbing		Menus, story and windows	
+004476f0	144		plumbing		Menus, story and windows	
+00447960	96		plumbing		Menus, story and windows	
+004479c0	112		plumbing		Menus, story and windows	
+00447a90	32		plumbing		Menus, story and windows	
+00447b70	32		plumbing		Menus, story and windows	
+00447b90	32		plumbing		Menus, story and windows	
+00447bb0	96		plumbing		Menus, story and windows	
+00447c70	96		plumbing		Menus, story and windows	
+00447cd0	32		plumbing		Menus, story and windows	
+00447cf0	96		plumbing		Menus, story and windows	
+00447d90	96		plumbing		Menus, story and windows	
+00447df0	32		plumbing		Menus, story and windows	
+00447e10	32		plumbing		Menus, story and windows	
+00447e30	32		plumbing		Menus, story and windows	
+00447e50	112		plumbing		Menus, story and windows	
+00447f40	32		plumbing		Menus, story and windows	
+00447f60	112		plumbing		Menus, story and windows	
+00448070	112		plumbing		Menus, story and windows	
+004480e0	112		plumbing		Menus, story and windows	
+00448150	112		plumbing		Menus, story and windows	
+004481c0	112		plumbing		Menus, story and windows	
+00448230	112		plumbing		Menus, story and windows	
+004482a0	176		plumbing		Menus, story and windows	
+00448350	176		plumbing		Menus, story and windows	
+00448420	160		plumbing		Menus, story and windows	
+004484c0	64		plumbing		Menus, story and windows	
+00448500	64		plumbing		Menus, story and windows	
+00448540	64		plumbing		Menus, story and windows	
+00448580	48		plumbing		Menus, story and windows	
+004485b0	48		plumbing		Menus, story and windows	
+004485e0	64		plumbing		Menus, story and windows	
+00448620	48		plumbing		Menus, story and windows	
+00448650	48		plumbing		Menus, story and windows	
+00448680	32		plumbing		Menus, story and windows	
+004486a0	48		plumbing		Menus, story and windows	
+004486d0	32		plumbing		Menus, story and windows	
+004486f0	48		plumbing		Menus, story and windows	
+00448720	32		plumbing		Menus, story and windows	
+00448740	48		plumbing		Menus, story and windows	
+004487e0	48		plumbing		Menus, story and windows	
+00448850	48		plumbing		Menus, story and windows	
+004488c0	48		plumbing		Menus, story and windows	
+004488f0	32		plumbing		Menus, story and windows	
+00448a10	32		plumbing		Menus, story and windows	
+00448dd0	176		yes	level.cpp:resolve	Ball, pegs and physics	
+00448e80	272		yes	level.cpp:resolve	Ball, pegs and physics	
+00448f90	288		plumbing		Menus, story and windows	
+004490b0	288		plumbing		Menus, story and windows	
+004491d0	352		plumbing		Menus, story and windows	
+00449330	368		plumbing		Menus, story and windows	
+004494a0	336		plumbing		Menus, story and windows	
+004495f0	448		plumbing		Menus, story and windows	
+004497b0	64		plumbing		Menus, story and windows	
+004497f0	224		plumbing		Menus, story and windows	
+00449971	111		plumbing		Menus, story and windows	
+00449bc0	192		plumbing		Menus, story and windows	
+00449c80	384		plumbing		Menus, story and windows	
+00449e00	512		plumbing		Menus, story and windows	
+0044a010	432	SetInsertNear	plumbing		Menus, story and windows	
+0044a370	160	SortSmall	plumbing		Menus, story and windows	
+0044a410	80	MoveBack12	plumbing		Menus, story and windows	
+0044a5e0	448	SortMedian	plumbing		Menus, story and windows	
+0044a7a0	80	HeapMake	plumbing		Menus, story and windows	
+0044a7f0	80	HeapSort	plumbing		Menus, story and windows	
+0044a8c0	128	HeapDown	plumbing		Menus, story and windows	
+0044a990	112	HeapUp	plumbing		Menus, story and windows	
+0044b060	32	SqrtF	unsure		Ball, pegs and physics	
+0044b080	48	SamePoint	unsure		Ball, pegs and physics	
+0044b0b0	112	Normalise	yes	physobj.h:sexyNormalize	Ball, pegs and physics	
+0044b120	16	Emitter	plumbing		Menus, story and windows	
+0044b130	80	BoxesTouch	yes	sim.cpp:gather	Ball, pegs and physics	
+0044b180	16	Ball::Kind	no		Ball, pegs and physics	
+0044b190	16	Ball::X	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+0044b1a0	16	Ball::Y	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+0044b410	208	AIBall::CopyFrom	yes	aiscore.cpp:doMultiball	Rules, powers and computer player	
+0044b4e0	287	AIBall::Sync	yes	aiscore.cpp:addCand	Rules, powers and computer player	
+0044b5ff	33	CPU::ErrorEnd	unsure		Rules, powers and computer player	
+0044b620	256	AIBall::CanHit	yes	aiscore.cpp:collides	Rules, powers and computer player	
+0044b720	576	AIBall::Multiball	yes	aiscore.cpp:doMultiball	Rules, powers and computer player	
+0044b960	208	AIBall::SpaceBlast	yes	aiscore.cpp:doExploder	Rules, powers and computer player	
+0044ba30	720	AIBall::FlowerPower	yes	aiscore.cpp:doFlower	Rules, powers and computer player	
+0044bd00	2800	AIBall::Electrobolt	no		Rules, powers and computer player	
+0044c7f0	480	AIBall::RateMoment	yes	aiscore.cpp:sample	Rules, powers and computer player	
+0044c9d0	1808	AIBall	yes	aiscore.cpp:notifyBall	Rules, powers and computer player	
+0044d0e0	960	AIBall::Step	yes	aiscore.cpp:stepFrame	Rules, powers and computer player	
+0044d7a0	224	AIMgr::Reset	yes	ui/game_screen.cpp:aiTurn	Rules, powers and computer player	
+0044d880	256	AIMgr::AimAt	yes	aiscore.cpp:angleForPeg	Rules, powers and computer player	
+0044d980	144	AIMgr::LimitAngle	yes	aiscore.cpp:keep	Rules, powers and computer player	
+0044da10	400	AIMgr::AimAtCrowd	yes	aiscore.cpp:defaultAngle	Rules, powers and computer player	
+0044dba0	48	CPU::GetBest	yes	aiscore.cpp:update	Rules, powers and computer player	
+0044dbd0	336	AIMgr::TurnGun	yes	ui/game_screen.cpp:aiTurn	Rules, powers and computer player	
+0044dd20	128	CPU::StartSearch	yes	aiscore.cpp:begin	Rules, powers and computer player	
+0044dda0	5392		part	aiscore.cpp:begin	Rules, powers and computer player	the hidden help for new players was not found
+0044f2b0	32	CPU::ErrorEnd2	unsure		Rules, powers and computer player	
+0044f2d0	64	HigherFirst	unsure		Rules, powers and computer player	
+0044f310	16	PhysObj::DrawPlain	yes	render.cpp:drawObj	Ball, pegs and physics	
+0044f320	1456		yes	aiscore.cpp:finish	Rules, powers and computer player	
+0044f8d0	112	StepAngle	yes	ui/game_screen.cpp:aiTurn	Ball, pegs and physics	
+0044f940	3056		no		Menus, story and windows	
+00450540	48	SameName	unsure		Menus, story and windows	
+00450880	112	CharacterMgr::Current	yes	hud.cpp:drawPortrait	Effects and score display	
+00450a80	144	CharacterMgr::Sync	yes	ui/session.cpp:syncConfig	Effects and score display	
+00450b10	336	CharacterMgr::MakePanel	no		Effects and score display	
+00450cd0	144	CharacterMgr::Reset	yes	hud.cpp:drawPortrait	Effects and score display	
+00450d60	16	CharacterMgr::SetRandom	yes	ui/game_screen.cpp:chosenMaster	Effects and score display	
+00450d70	96	CharacterMgr::FromEnd	unsure		Effects and score display	
+00450dd0	208	PowerFromName	yes	hud.cpp:drawPortrait	Rules, powers and computer player	
+00450ea0	4080	CharacterMgr::ReadLine	part	content.cpp:loadCharacters	Effects and score display	image, eyes, power and place; not the mask line, texts or animation lines, no error texts
+00451e90	662	CharacterMgr::ReadFile	yes	content.cpp:loadCharacters	Effects and score display	
+00452188	136	CharacterMgr	plumbing		Menus, story and windows	
+00452210	192	CharacterMgr::Select	yes	hud.cpp:drawFrame	Effects and score display	
+004522d0	160	CharacterMgr::Get	unsure		Effects and score display	
+00452370	128	DialogMgr::Get	unsure		Menus, story and windows	
+004523f0	80	DialogMgr::Title	yes	ui/character_dialog.cpp:drawInfo	Menus, story and windows	
+00452440	80	DialogMgr::Text	yes	ui/character_dialog.cpp:drawInfo	Menus, story and windows	
+00452490	176	CharacterMgr::Text	yes	ui/character_dialog.cpp:drawInfo	Effects and score display	
+00452540	176	CharacterMgr::Find	yes	rules.cpp:masterByName	Effects and score display	
+00452600	288	CharacterMgr::Load	yes	hud.cpp:drawPortrait	Effects and score display	
+00452720	560	EyeTarget	yes	hud.cpp:drawPortrait	Effects and score display	
+00452950	224	MoveEye	no		Effects and score display	
+00452a30	16	CharacterMgr	plumbing		Menus, story and windows	
+00452a40	384	CharacterMgr::LooksAtFace	unsure		Effects and score display	
+00452bc0	336	CharacterMgr::UpdateEyes	part	hud.cpp:drawPortrait	Effects and score display	the ball or the aim; not the mouse or the last peg
+00452d10	816	CharacterMgr::UpdateFrame	yes	hud.cpp:drawPortrait	Effects and score display	
+00453040	304	CharacterMgr::UpdateTurns	yes	rules.cpp:syncTurns	Effects and score display	
+00453170	832	CharacterMgr	yes	hud.cpp:drawOrbFront	Effects and score display	
+004534b0	64	TutorialDialog::OpenClip	unsure		Menus, story and windows	
+004534f0	1248	CharacterMgr::DrawFace	part	hud.cpp:drawPortrait	Effects and score display	no growing towards the middle
+004539d0	496	CharacterMgr	yes	hud.cpp:drawOrbFront	Effects and score display	
+00453bc0	16	CharacterMgr	plumbing		Menus, story and windows	
+00453bd0	16	CharacterMgr	plumbing		Menus, story and windows	
+00453be0	416	CharacterMgr::Update	no		Effects and score display	
+00453d80	208	CharacterMgr::EndFace	no		Effects and score display	
+00453e50	32	FeverDragon::Wait	no		Effects and score display	
+00453fc0	176	CollisionMgr::AddEnds	yes	sweep.cpp:sapAdd	Ball, pegs and physics	
+00454070	192	CollisionMgr::RemoveEnds	yes	sweep.cpp:sapRemove	Ball, pegs and physics	
+00454130	400	CollisionMgr::Add	yes	sweep.cpp:sapAdd	Ball, pegs and physics	
+004542c0	208	CollisionMgr::Remove	yes	sweep.cpp:sapRemove	Ball, pegs and physics	
+00454390	832	CollisionMgr::Sort	yes	sweep.cpp:sapSortList	Ball, pegs and physics	
+004546d0	240	CollisionMgr::NotePair	yes	sim.h:sapInsert	Ball, pegs and physics	
+004547c0	384		yes	sim.cpp:stepBalls	Ball, pegs and physics	
+00454940	432	CollisionMgr::FindNear	yes	aiscore.cpp:stepFrame	Ball, pegs and physics	
+00454af0	1072	CollisionMgr::MoveBall	yes	aiscore.cpp:stepFrame	Ball, pegs and physics	
+00454ff0	64	DebugMgr::Reset	no		Developer, trial and statistics code	
+00455030	240	DebugMgr::BallAt	no		Developer, trial and statistics code	
+00455120	96	DebugMgr::Pick	no		Developer, trial and statistics code	
+00455180	256	DebugMgr::DragBall	no		Developer, trial and statistics code	
+00455280	432	DebugMgr::RemoveExtraBalls	no		Developer, trial and statistics code	
+00455430	400	DebugMgr::CyclePower	no		Developer, trial and statistics code	
+004555c0	240	DebugMgr::ShowHidden	no		Developer, trial and statistics code	
+004556b0	128	DebugMgr::ToggleMultiball	no		Developer, trial and statistics code	
+00455730	16		plumbing		Menus, story and windows	
+00455740	48	DebugMgr::CyclePower	no		Developer, trial and statistics code	
+00455770	176	DebugMgr::MouseDown	no		Developer, trial and statistics code	
+00455820	32	DebugMgr::MouseDown	no		Developer, trial and statistics code	
+00455840	32	DebugMgr::MouseDrag	no		Developer, trial and statistics code	
+00455860	32	DebugMgr::MouseUp	no		Developer, trial and statistics code	
+00455880	80	DebugMgr::Update	no		Developer, trial and statistics code	
+004558d0	32		plumbing		Menus, story and windows	
+004558f0	48		plumbing		Menus, story and windows	
+00455b50	352	Effect::Copy	unsure		Effects and score display	
+00455cb0	16		plumbing		Menus, story and windows	
+00455cc0	128	Effect::DrawRing	yes	effects.cpp:fxDrawOne	Effects and score display	
+00455d40	368	Effect::DrawSparkle	no		Effects and score display	
+00455eb0	176	Effect::DrawSpaceStar	unsure		Effects and score display	
+00455f60	144	Effect::DrawGrow	unsure		Effects and score display	
+00455ff0	944	Effect::DrawLightning	yes	effects.cpp:drawChainBolt	Effects and score display	
+004563a0	192	Effect::DrawSmallAnim	unsure		Effects and score display	
+00456460	208	Effect::DrawFire	yes	effects.cpp:fxDrawOne	Effects and score display	
+00456530	336	Effect::DrawStreak	yes	effects.cpp:fxDrawOne	Effects and score display	
+00456680	720	Effect::DrawRibbon	part	effects.cpp:fxDrawOne	Effects and score display	ribbon does not fly to the score area; words have no flame trail
+00456950	240	Effect::DrawStamp	yes	effects.cpp:fxDrawOne	Effects and score display	
+00456a40	1008	Effect::DrawCoin	yes	effects.cpp:fxDrawOne	Effects and score display	
+00456e30	160	Effect::DrawBubbles	yes	effects.cpp:fxDrawOne	Effects and score display	
+00456ed0	256	RandomInCircle	unsure		Effects and score display	
+00456fd0	1008	EffectMgr::Burst	yes	effects.cpp:fxChainBolt	Effects and score display	
+004573c0	1136	Effect::DrawWobble	no		Effects and score display	
+00457830	304	Effect::DrawGrowGlow	yes	effects.cpp:fxDrawOne	Effects and score display	
+00457960	368	Effect::DrawSpaceBurst	yes	effects.cpp:fxDrawOne	Effects and score display	
+00457ad0	288	Effect::DrawFlowerGlow	yes	effects.cpp:fxDrawOne	Effects and score display	
+00457bf0	288	Effect::DrawBlastStar	yes	effects.cpp:fxDrawOne	Effects and score display	
+00457d10	624	Effect::DrawFeverRays	yes	effects.cpp:fxDrawOne	Effects and score display	
+00457f80	448	Effect::DrawFeverStar	yes	effects.cpp:fxDrawOne	Effects and score display	
+00458140	784	Effect::DrawSpark	yes	effects.cpp:fxDrawOne	Effects and score display	
+00458450	224	Effect::DrawPulse	unsure		Effects and score display	
+00458530	432	Effect::DrawPegHalo	unsure		Effects and score display	
+004586e0	528	Effect::DrawFeverScore	yes	effects.cpp:fxDrawOne	Effects and score display	
+004588f0	208	Effect::DrawFadeText	unsure		Effects and score display	
+004589c0	160	Effect::DrawDot	yes	effects.cpp:fxDrawOne	Effects and score display	
+00458a60	192	Effect::DrawFlyingObject	unsure		Effects and score display	
+00458b20	544	Effect::DrawPyramidRay	yes	effects.cpp:fxDrawOne	Effects and score display	
+00458d40	2768	Effect::DrawExtremeFever	yes	effects.cpp:fxDrawOne	Effects and score display	
+00459810	832	Effect::DrawFlameWord	part	effects.cpp:fxDrawOne	Effects and score display	ribbon does not fly to the score area; words have no flame trail
+00459b50	448	Effect::DrawZenSwirl	part	render.cpp:draw	Effects and score display	one turning picture, not two
+00459d10	496	Effect::DrawOrbiter	no		Effects and score display	
+00459f00	192	Effect::DrawHat	yes	effects.cpp:fxDrawOne	Effects and score display	
+00459fc0	928	Effect::DrawJimmy	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045a360	560	Effect::DrawBloom	unsure		Effects and score display	
+0045a590	592	Effect::DrawSpookyBall	no		Effects and score display	
+0045a7e0	256	Effect::DrawPuff	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045a8e0	512	Effect::DrawArcMark	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045aae0	320	Effect::DrawSpookyTrail	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045ac20	256	Effect::DrawFireballs	no		Effects and score display	
+0045ad20	208	Effect::DrawEmber	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045adf0	224	Effect::DrawEmber2	unsure		Effects and score display	
+0045aed0	240	Effect::DrawSmoke	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045afc0	272	Effect::DrawBat	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045b0d0	224	Effect::DrawOver	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045b1b0	768	Effect::Draw	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045b4b0	128	Effect::UpdateFlip	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045b530	32	Effect::EndTop	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045b550	64	Effect::Bounce	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045b590	80	Effect::Jitter	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045b5e0	384	Effect::UpdateRainbow	unsure		Effects and score display	
+0045b760	32	Effect::Slow1	unsure		Effects and score display	
+0045b780	240	Effect::UpdateBubbles	no		Effects and score display	
+0045b870	576	Effect::UpdateFirework	no		Effects and score display	
+0045bab0	480	Effect::UpdateHoming	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045bc90	32	Effect::Slow2	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045bcb0	608	Effect::UpdateSparkTrail	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045bf10	16	Effect::Slow3	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045bf20	32	Effect::MarkBall	unsure		Effects and score display	
+0045bf40	128	Effect::UpdateNext	no		Effects and score display	
+0045bfc0	544	Effect::BurnLetters	no		Effects and score display	
+0045c1e0	224	Effect::BannerPlace	yes	effects.cpp:fxDrawOne	Effects and score display	
+0045c2c0	928	Effect::UpdateBanner	part	effects.cpp:fxUpdateOne	Effects and score display	shakes the screen, drops no flames
+0045c660	32	Effect::EndBottom	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045c680	176	Effect::FollowSpring	unsure		Effects and score display	
+0045c730	304	Effect::UpdateJimmy	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045c860	272	Effect::Spiral	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045c970	240	Effect::UpdateRibbonTrail	unsure		Effects and score display	
+0045ca60	400	Effect::UpdateSpookyTrail	yes	effects.cpp:fxUpdateOne	Effects and score display	
+0045cbf0	560	Effect::Update	yes	effects.cpp:fxTick	Effects and score display	
+0045ce20	144	Effect::Move	yes	effects.cpp:fxTick	Effects and score display	
+0045ceb0	672	Effect::Sync	part	ui/game_screen.cpp:startReplay	Effects and score display	effects are run again, not stored
+0045d1c0	96	EffectMgr::SyncOld	no		Effects and score display	
+0045d280	16		plumbing		Menus, story and windows	
+0045d290	32	EffectLayer	yes	effects.cpp:fxAdd	Effects and score display	
+0045d2b0	256	EffectMgr::AddCopy	part	effects.cpp:fxAdd	Effects and score display	no limit of 200
+0045d3b0	288	EffectMgr::Add	yes	effects.cpp:fxAdd	Effects and score display	
+0045d4d0	64	EffectMgr::AddFlash	unsure		Effects and score display	
+0045d510	48	EffectMgr::AddDelayed	yes	effects.cpp:fxSpawn	Effects and score display	
+0045d540	80	EffectMgr::AddCard	yes	effects.cpp:fxSpawn	Effects and score display	
+0045d590	304	EffectMgr::Fountain	yes	effects.cpp:fxFlowerSparkles	Effects and score display	
+0045d6c0	880	EffectMgr::ExtremeFever	yes	effects.cpp:fxSpawn	Effects and score display	
+0045da30	176	EffectMgr::AddBubble	yes	effects.cpp:fxBubble	Effects and score display	
+0045dae0	48	EffectMgr::AddCentre	unsure		Effects and score display	
+0045db10	656	EffectMgr::BigExplosion	part	effects.cpp:fxSpawn	Effects and score display	streaks and sparks yes, no shake
+0045dda0	656	EffectMgr::SmallExplosion	no		Effects and score display	
+0045e030	1312	EffectMgr::Dirt	yes	effects.cpp:fxCannonBlast	Effects and score display	
+0045e550	352	EffectMgr::GatherIn	yes	effects.cpp:fxZenPowerup	Effects and score display	
+0045e6b0	464	EffectMgr::SpaceBlast	part	effects.cpp:fxSpaceBlast	Effects and score display	no wobble of the background
+0045e880	128	EffectMgr::AddSpin	unsure		Effects and score display	
+0045e900	1728	EffectMgr::Firework	yes	effects.cpp:fxFeverHole	Effects and score display	
+0045efc0	176	EffectMgr::StartExtremeFever	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f070	112	EffectMgr::EndLong	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f0e0	224	EffectMgr::PyramidRay	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f1c0	544	EffectMgr::ZenGlow	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f3e0	256	EffectMgr::ShowJimmy	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f4e0	288	EffectMgr::FlowerPetals	yes	effects.cpp:fxStyleText	Effects and score display	
+0045f600	304	EffectMgr::ZenShot	yes	effects.cpp:fxSpookyBall	Effects and score display	
+0045f730	96	EffectMgr::AddWing	unsure		Effects and score display	
+0045f790	576	EffectMgr::ShowBounce	yes	effects.cpp:fxSpawn	Effects and score display	
+0045f9d0	128	EffectMgr::Find	unsure		Effects and score display	
+0045fa50	224	EffectMgr::GetRibbons	unsure		Effects and score display	
+0045fb30	240	EffectMgr::RemoveType	unsure		Effects and score display	
+0045fc20	128	EffectMgr::DrawLayer	yes	effects.cpp:fxDrawEffects	Effects and score display	
+0045fca0	176	EffectMgr::Update	yes	effects.cpp:fxTick	Effects and score display	
+0045fd50	176	EffectMgr::UpdateSlow	yes	effects.cpp:fxTick	Effects and score display	
+0045ffb0	352	FloatingText::Reset	yes	effects.cpp:fxText	Effects and score display	
+00460110	32	SyncGrade	unsure		Menus, story and windows	
+00460130	48	SyncPlace	unsure		Menus, story and windows	
+00460160	800	FloatingText::Sync	unsure		Effects and score display	
+00460480	912	FloatingText::SetText	yes	font.cpp:layoutColored	Effects and score display	
+00460810	64	FloatingText::Wait	yes	effects.cpp:fxText	Effects and score display	
+00460850	224	FloatingText::AddPoint	part	effects.cpp:advance	Effects and score display	only the move the turn text needs
+00460930	192	FloatingText::MoveBy	part	effects.cpp:advance	Effects and score display	only the move the turn text needs
+004609f0	112	FloatingText::Follow	yes	effects.cpp:advance	Effects and score display	
+00460a60	416	FloatingText::Cache	yes	effects.cpp:fxDrawTexts	Effects and score display	
+00460c00	176	FloatingText::UpdateSize	yes	effects.cpp:advance	Effects and score display	
+00460cb0	400	FloatingText::UpdatePlace	part	effects.cpp:advance	Effects and score display	straight movement only, no list of places
+00460e40	304	FloatingText::Update	yes	effects.cpp:advance	Effects and score display	
+00460f70	160	FloatingText::Swing	no		Effects and score display	
+00461010	1984	FloatingText::Draw	yes	effects.cpp:fxDrawTexts	Effects and score display	
+00461850	48	FloatingTextMgr::Sync	unsure		Effects and score display	
+00461880	16		plumbing		Menus, story and windows	
+00461890	192	FloatingTextMgr::Add	yes	effects.cpp:fxText	Effects and score display	
+00461950	96	FloatingTextMgr::Remove	unsure		Effects and score display	
+004619b0	96	FloatingTextMgr::Find	unsure		Effects and score display	
+00461a10	160	FloatingTextMgr::Update	yes	effects.cpp:advance	Effects and score display	
+00461ab0	96	FloatingTextMgr::Draw	yes	effects.cpp:fxDrawTexts	Effects and score display	
+00461b30	32	HighScore::Sync	yes	profile.cpp:serialize	Menus, story and windows	
+00461bc0	80	HighScoreMgr::Sync	yes	profile.cpp:serialize	Menus, story and windows	
+00461c10	300	HighScoreMgr::Load	yes	profile.cpp:load	Menus, story and windows	
+00461d70	432	HighScoreMgr::Save	yes	profile.cpp:save	Menus, story and windows	
+00461f20	768	HighScoreMgr::FillNames	yes	profile.cpp:scores	Menus, story and windows	
+00462220	544	HighScoreMgr::Add	yes	profile.cpp:submit	Menus, story and windows	
+00462440	208	HighScoreMgr::Find	yes	profile.cpp:scores	Menus, story and windows	
+004625d0	16	ImageMgr::ClearPictures	yes	ui/gfx.cpp:reloadAssets	Effects and score display	
+004625e0	16	ImageMgr::ClearUsed	unsure		Effects and score display	
+004627b0	272	ImageMgr::Get	yes	ui/gfx.cpp:img	Effects and score display	
+004628f0	48	ImageMgr::Put	unsure		Effects and score display	
+00462920	48	ImageMgr::Keep	unsure		Effects and score display	
+00462950	64	InterfaceMgr::ShooterX	yes	inlevel.cpp:tubeRest	Effects and score display	rest height of the balls in the tube
+00462990	16		plumbing		Menus, story and windows	
+004629a0	16	ImageMgr::Get	yes	render.cpp:img	Effects and score display	
+004629b0	16		plumbing		Menus, story and windows	
+004629c0	96	InterfaceMgr::PickAhead	unsure		Effects and score display	
+00462a20	64	InterfaceMgr::ItemsLeft	unsure		Effects and score display	
+00462eb0	960	InterfaceMgr::Sync	part	ui/session.cpp:rebuildWith	Effects and score display	
+00463270	32	SyncPair	unsure		Menus, story and windows	
+00463290	464	InterfaceMgr::SplitFrame	yes	hud.cpp:drawFrame	Effects and score display	
+00463460	32		plumbing		Menus, story and windows	
+00463480	32	InterfaceMgr::PreparePicture	unsure		Effects and score display	
+004634a0	1440		yes	hud.cpp:drawFrame	Effects and score display	
+00463a40	384	InterfaceMgr::Reset	yes	effects.cpp:advance	Effects and score display	
+00463bc0	80	InterfaceMgr::CheckBonus	yes	rules.cpp:feverTally	Effects and score display	
+00463c10	176	InterfaceMgr::FillBalls	yes	inlevel.cpp:tubeTick	Effects and score display	
+00463cc0	224	InterfaceMgr::AddBalls	part	inlevel.cpp:tubeTick	Effects and score display	built; not yet watched on screen
+00463da0	224	InterfaceMgr::UseBall	part	inlevel.cpp:tubeTick	Effects and score display	built; not yet watched on screen
+00463e80	16		plumbing		Menus, story and windows	
+00463e90	112		no		Effects and score display	
+00463f00	16		plumbing		Menus, story and windows	
+00463f10	112		yes	hud.cpp:drawHud	Effects and score display	
+00463f80	112	InterfaceMgr::DrawPower	no		Effects and score display	
+00463ff0	320	InterfaceMgr::ShowBallsLeft	yes	hud.cpp:drawHud	Effects and score display	
+00464130	336	InterfaceMgr::DrawScoreLight	part	hud.cpp:drawHud	Effects and score display	light changes sides; the start-of-turn blink not yet watched
+00464280	912	InterfaceMgr::DrawScores	part	ui/game_screen.cpp:drawLayer	Effects and score display	no Ace Score title
+00464610	512	InterfaceMgr::DrawAdventureScores	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
+00464810	848	InterfaceMgr::DrawChallengeScores	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
+00464b60	752	InterfaceMgr::DrawDuelScores	part	hud.cpp:drawHud	Effects and score display	both players on fixed sides with a light; the blink not yet watched
+00464e50	1104		yes	hud.cpp:drawOrangeMeter	Effects and score display	
+004652a0	688	InterfaceMgr::DrawFreeBallMeter	yes	hud.cpp:drawShotMeter	Effects and score display	
+00465550	16		plumbing		Menus, story and windows	
+00465560	176		yes	hud.cpp:drawBallColumn	Effects and score display	
+00465610	64	InterfaceMgr::DrawBase	yes	hud.cpp:drawFrame	Effects and score display	
+00465650	736		yes	hud.cpp:drawBallColumn	Effects and score display	
+00465930	992	InterfaceMgr::DrawBallCount	part	hud.cpp:drawHud	Effects and score display	number only
+00465d10	48	InterfaceMgr::BallCount	unsure		Effects and score display	
+00465d40	32	InterfaceMgr::ResetTube	no		Effects and score display	
+00465d60	16		plumbing		Menus, story and windows	
+00465d70	32	InterfaceMgr::KeepTube	no		Effects and score display	
+00465d90	320	InterfaceMgr::LoadTopScore	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
+00465ed0	64	InterfaceMgr::SetLevel	yes	ui/game_screen.cpp:drawLayer	Effects and score display	
+00465f10	384	InterfaceMgr::UpdateFreeBallMeter	yes	hud.cpp:shotMeterTick	Effects and score display	
+00466090	1264	InterfaceMgr::UpdateTube	yes	inlevel.cpp:tubeTick	Effects and score display	
+00466580	80	InterfaceMgr::FinishCount	unsure		Effects and score display	
+004665d0	256	InterfaceMgr::CountScores	yes	rules.cpp:updateScoreDisplay	Effects and score display	
+004666d0	64	InterfaceMgr::ScoreShown	unsure		Effects and score display	
+00466710	48	InterfaceMgr::SetScore	unsure		Effects and score display	
+00466740	16		plumbing		Menus, story and windows	
+004667f0	800	InterfaceMgr::Update	part	effects.cpp:advance	Effects and score display	meter and scores, not the ball tube
+00466b10	160		yes	rules.cpp:shuffle	Rules, powers and computer player	
+00466bb0	16		plumbing		Menus, story and windows	
+004670c0	2800	LogicMgr::Sync	yes	ui/session.cpp:rebuildWith	Rules, powers and computer player	
+00467bb0	1200	LogicMgr::NoteRestore	part	ui/replay.cpp:save	Rules, powers and computer player	buttons and aim are stored, not the ball on every tick
+004680a0	48	SyncCounters	unsure		Menus, story and windows	
+004680d0	48	SyncPoint	unsure		Menus, story and windows	
+00468100	144	LogicMgr::Rewind	yes	ui/game_screen.cpp:startReplay	Rules, powers and computer player	
+00468190	32	LogicMgr::SetState	part	rules.cpp:setLState	Rules, powers and computer player	no title made at the start
+004681b0	80	LogicMgr::AddScore	yes	rules.cpp:updatePostShot	Rules, powers and computer player	
+00468200	352		yes	rules.cpp:incShotScore	Rules, powers and computer player	
+00468360	112	LogicMgr::AddPowerTurns	yes	rules.cpp:doPowerup	Rules, powers and computer player	
+004683d0	1392	LogicMgr::Reset	yes	sim.cpp:load	Rules, powers and computer player	
+00468940	144	LogicMgr::AutoAim	yes	gunctl.cpp:gunLogic	Rules, powers and computer player	
+004689d0	816		yes	gun.cpp:aimAngle	Ball, pegs and physics	
+00468d00	208		yes	gun.cpp:clampAim	Ball, pegs and physics	
+00468dd0	128	LogicMgr::AddText	unsure		Rules, powers and computer player	
+00468e50	1136		yes	rules.cpp:makeGoalPegs	Rules, powers and computer player	
+004692c0	832		yes	rules.cpp:makeScorePeg	Rules, powers and computer player	
+00469600	640		yes	rules.cpp:makePowerupPeg	Rules, powers and computer player	
+00469880	16		plumbing		Menus, story and windows	
+00469890	1856		yes	sim.cpp:load	Rules, powers and computer player	
+00469fd0	144	LogicMgr::ResetPegs	yes	rules.cpp:beginShotRules	Rules, powers and computer player	
+0046a060	80		yes	rules.cpp:multiplier	Rules, powers and computer player	
+0046a0b0	64		yes	audio.cpp:onEvents	Rules, powers and computer player	
+0046a0f0	160	LogicMgr::InSideGap	unsure		Rules, powers and computer player	
+0046a190	1728	LogicMgr::MakePegBasket	no		Rules, powers and computer player	
+0046a850	336	LogicMgr::ShowPyramid	yes	rules.cpp:setPyramid	Rules, powers and computer player	
+0046a9a0	160	LogicMgr::CoverBucket	unsure		Rules, powers and computer player	
+0046aa40	672		unsure		Rules, powers and computer player	
+0046ace0	192	LogicMgr::EndPowers	yes	rules.cpp:activatePowers	Rules, powers and computer player	
+0046ada0	64	LogicMgr::BallsReady	yes	rules.cpp:beginTurn	Rules, powers and computer player	
+0046ade0	64	LogicMgr::SetDuelMasters	yes	ui/game_screen.cpp:startLevel	Rules, powers and computer player	
+0046ae20	736	LogicMgr::ShowTurnText	yes	inlevel.cpp:turnMessage	Rules, powers and computer player	
+0046b100	1216	LogicMgr::ShowTip	part	inlevel.cpp:showTip	Rules, powers and computer player	tips show; the little arrow pictures are not drawn
+0046b5c0	304	LogicMgr::DebugText	no		Rules, powers and computer player	
+0046b6f0	608		yes	rules.cpp:beginTurn	Menus, story and windows	
+0046b950	320	LogicMgr::StartTurn	part	rules.cpp:beginTurn	Rules, powers and computer player	no turn text
+0046ba90	80	LogicMgr::IsAhead	yes	ui/game_screen.cpp:finishLevel	Rules, powers and computer player	
+0046bae0	128	LogicMgr::HasWon	yes	rules.cpp:levelWon	Rules, powers and computer player	
+0046bb60	32	LogicMgr::OrangeLeft	yes	rules.cpp:pegHit	Rules, powers and computer player	
+0046bb80	80	LogicMgr::LastOrange	yes	rules.cpp:checkForFever	Rules, powers and computer player	
+0046bbd0	656	LogicMgr::LogLevel	no		Rules, powers and computer player	
+0046be60	240		yes	ui/game_screen.cpp:applyProgress	Rules, powers and computer player	
+0046bf50	80	LogicMgr::StyleKinds	yes	ui/screens2.cpp:drawStats	Rules, powers and computer player	
+0046bfa0	656	LogicMgr::ShowLevelDone	part	ui/game_screen.cpp:drawOverlay	Rules, powers and computer player	
+0046c230	464	LogicMgr::StartShot	yes	rules.cpp:beginShotRules	Rules, powers and computer player	
+0046c400	528		yes	rules.cpp:doMultiball	Rules, powers and computer player	
+0046c610	480		yes	rules.cpp:doSpaceBlast	Rules, powers and computer player	
+0046c7f0	464	LogicMgr::BlastAroundBall	yes	rules_powers.cpp:timeBomb	Rules, powers and computer player	
+0046c9c0	848		yes	rules.cpp:doFlower	Rules, powers and computer player	
+0046cd10	1408	LogicMgr::OldLightning	no		Rules, powers and computer player	
+0046d290	4144		part	rules_powers.cpp:chainLightning	Rules, powers and computer player	pegs, bolts and score yes; the 40 tick screen shake was not found
+0046e2c0	32	PowerOrder	unsure		Rules, powers and computer player	
+0046e2e0	336		yes	rules.cpp:doLuckySpin	Rules, powers and computer player	
+0046e430	256	LogicMgr::GiveSpinPrize	yes	rules.cpp:finishSlotMachine	Rules, powers and computer player	
+0046e530	128	FormatScore	yes	hud.cpp:commaSep	Effects and score display	
+0046e5b0	672		part	ui/slot_dialog.cpp:update	Menus, story and windows	
+0046e850	32	LogicMgr::GetMultiplierKind	unsure		Rules, powers and computer player	
+0046e870	32	LogicMgr::SetMultiplierKind	unsure		Rules, powers and computer player	
+0046e890	304		yes	rules.cpp:slotMachinePower	Rules, powers and computer player	
+0046e9c0	1808		yes	rules.cpp:doPowerup	Rules, powers and computer player	
+0046f0d0	176	LogicMgr::ShowExtremeFever	unsure		Rules, powers and computer player	
+0046f180	32	LogicMgr::StopTotalSound	unsure		Rules, powers and computer player	
+0046f1a0	48	LogicMgr::StopSlide	unsure		Rules, powers and computer player	
+0046f1d0	624		yes	rules.cpp:startFever	Rules, powers and computer player	
+0046f440	352	LogicMgr::ShowSuperDuper	no		Rules, powers and computer player	
+0046f5a0	80	LogicMgr::ShotStyle	yes	rules.cpp:awardStyle	Rules, powers and computer player	
+0046f5f0	1968	LogicMgr::StyleShot	yes	effects.cpp:fxStyleText	Rules, powers and computer player	
+0046fda0	64	LogicMgr::GunStyle	unsure		Rules, powers and computer player	
+0046fde0	976	LogicMgr::CheckLongShots	yes	rules.cpp:pegHit	Rules, powers and computer player	
+004701b0	3312		yes	rules.cpp:pegHit	Rules, powers and computer player	
+00470ea0	1312		yes	rules.cpp:freeBallHit	Rules, powers and computer player	
+004713c0	608		yes	rules.cpp:feverTally	Rules, powers and computer player	
+00471620	1296		yes	sim.cpp:stepBalls	Ball, pegs and physics	
+00471b30	80	LogicMgr::FeverSound	unsure		Rules, powers and computer player	
+00471b80	288		yes	rules.cpp:lookahead	Rules, powers and computer player	
+00471ca0	960		yes	inlevel.cpp:shotTotals	Rules, powers and computer player	
+00472060	304		yes	rules_powers.cpp:flipFlippers	Rules, powers and computer player	
+00472190	64	LogicMgr::MouseLeave	unsure		Rules, powers and computer player	
+004721d0	112	LogicMgr::MouseMove	part	gunctl.cpp:gunMouse	Rules, powers and computer player	
+00472240	1488	LogicMgr::Click	yes	rules_powers.cpp:clickInShot	Rules, powers and computer player	
+00472810	224	LogicMgr::Release	yes	rules_powers.cpp:gunRelease	Rules, powers and computer player	
+004728f0	240	LogicMgr::AimKey	part	gunctl.cpp:gunWheel	Rules, powers and computer player	fixed step, it does not grow while held
+004729e0	16	MyEdit	plumbing		Menus, story and windows	
+004729f0	288		yes	rules.cpp:checkBallStop	Ball, pegs and physics	
+00472b10	416		unsure		Rules, powers and computer player	
+00472cb0	1104		unsure		Rules, powers and computer player	
+00473100	224	LogicMgr::NoteBumper	yes	rules.cpp:noteContact	Rules, powers and computer player	
+004731e0	192	LogicMgr::ReturnSpooky	yes	rules.cpp:spookyRespawn	Rules, powers and computer player	
+004732a0	176	LogicMgr::HideTexts	unsure		Rules, powers and computer player	
+00473350	32	LogicMgr::ClearTexts	unsure		Rules, powers and computer player	
+00473370	288	LogicMgr::LevelShown	part	ui/game_screen.cpp:showStageDialog	Rules, powers and computer player	
+00473490	688	LogicMgr::UpdateLevelStart	part	inlevel.cpp:inLevelTick	Rules, powers and computer player	pegs appear one by one; no Duel Rules window
+00473740	80	LogicMgr::UpdateStart	no		Rules, powers and computer player	
+00473790	624	LogicMgr::UpdateAim	yes	effects.cpp:advance	Rules, powers and computer player	
+00473a00	688	LogicMgr::UpdateCpuFlippers	yes	ui/game_screen.cpp:aiFlippers	Rules, powers and computer player	
+00473cb0	1552	LogicMgr::TrailSparks	yes	effects.cpp:fxBallTrails	Rules, powers and computer player	
+004742c0	1952	LogicMgr::UpdateBalls	yes	rules.cpp:shotLogic	Rules, powers and computer player	
+00474a60	1472		yes	rules.cpp:endShot	Rules, powers and computer player	
+00475020	64	LogicMgr::NeedsOrange	part	rules.cpp:updatePostShot	Rules, powers and computer player	Duel only
+00475060	320		unsure		Rules, powers and computer player	
+004751a0	400	LogicMgr::SkipLevelStart	no		Rules, powers and computer player	
+00475330	32	LogicMgr::UpdateTurnStart	unsure		Rules, powers and computer player	
+00475350	640		yes	rules.cpp:feverTally	Rules, powers and computer player	
+004755d0	336	LogicMgr::ShowStylePoints	no		Rules, powers and computer player	
+00475720	400	LogicMgr::ShowShotScore	part	effects.cpp:fxFeverTally	Rules, powers and computer player	Fever total only; nothing draws the total of a normal shot
+004758b0	736	LogicMgr::UpdateShotScore	part	effects.cpp:fxFeverTally	Rules, powers and computer player	Fever total only; nothing draws the total of a normal shot
+00475b90	1728		yes	rules.cpp:updatePostShot	Rules, powers and computer player	
+00476250	112		yes	rules.cpp:updateTotalMiss	Rules, powers and computer player	
+004762c0	272		yes	rules.cpp:updateTotalMiss	Rules, powers and computer player	
+004763d0	80	LogicMgr::UpdateCount	yes	rules.cpp:updatePostPostShot	Rules, powers and computer player	
+00476420	640	LogicMgr::UpdateLevelDone	yes	ui/game_screen.cpp:update	Rules, powers and computer player	
+004766a0	1232		yes	zen.cpp:updateZen	Rules, powers and computer player	
+00476b70	48		yes	rules.cpp:tryBonus	Rules, powers and computer player	
+00476ba0	256		part	zen.cpp:zenSearch	Menus, story and windows	
+00476ca0	192	LogicMgr::HelpLevel	no		Rules, powers and computer player	
+00476d60	1088	LogicMgr::UpdateCannon	part	effects.cpp:fxCannonBlast	Rules, powers and computer player	no sparks round a loaded Electrobolt
+004771a0	448	LogicMgr::Update	yes	sim.cpp:stepCore	Rules, powers and computer player	
+00477360	448	LogicMgr::DrawReplay	yes	ui/game_screen.cpp:drawOverlay	Rules, powers and computer player	
+00477520	656	LogicMgr::DrawFlipHelp	part	inlevel.cpp:drawFlipHint	Rules, powers and computer player	built; not yet watched on screen
+004777b0	32	LogicMgr::DrawFront	yes	render.cpp:draw	Rules, powers and computer player	
+00477890	48	ProfileMgr::First	yes	profile.cpp:any	Menus, story and windows	
+00477900	464	ProfileMgr::Sync	yes	profile.cpp:serializeUsers	Menus, story and windows	
+00477ad0	1008	Profile::Copy	unsure		Menus, story and windows	
+00477ec0	305	ProfileMgr::Load	yes	profile.cpp:load	Menus, story and windows	
+00477ff1	15	ProfileMgr::LoadFailed	yes	profile.cpp:load	Menus, story and windows	
+00478000	368	ProfileMgr::Save	yes	profile.cpp:save	Menus, story and windows	
+00478170	80	ProfileMgr::Remove	yes	profile.cpp:remove	Menus, story and windows	
+004781c0	80	ProfileMgr::RemoveByName	yes	profile.cpp:remove	Menus, story and windows	
+00478210	368	ProfileMgr::Rename	yes	profile.cpp:rename	Menus, story and windows	
+00478380	112	PlayerInfo::Free	unsure		Menus, story and windows	
+004783f0	208	ProfileMgr::DropOldest	no		Menus, story and windows	
+004784c0	48	ProfileMgr::Limit	no		Menus, story and windows	
+004784f0	128	ProfileMgr::Get	yes	profile.cpp:get	Menus, story and windows	
+00478570	304	ProfileMgr::Add	yes	profile.cpp:add	Menus, story and windows	
+004786a0	64	ScoreOrder	plumbing		Menus, story and windows	
+004786e0	64	SyncShot	unsure		Menus, story and windows	
+00478890	112	SoundMgr::Sync	unsure		Effects and score display	
+00478900	64	SoundMgr::Pause	yes	audio.cpp:setFocusMuted	Effects and score display	
+00478940	64	SoundMgr::Duck	yes	audio.cpp:fadeMusic	Menus, story and windows	
+00478980	32	SoundMgr::ResetDuck	yes	audio.cpp:playLevelMusic	Menus, story and windows	
+004789a0	176	SoundMgr::PlayNow	part	audio.cpp:play	Effects and score display	pitch and volume yes, left and right no
+00478a50	160	SoundMgr::Play	yes	audio.cpp:playLater	Effects and score display	
+00478b10	160	SoundMgr::Update	yes	audio.cpp:tick	Effects and score display	
+00478bb0	416	SoundMgr::Update	yes	audio.cpp:tick	Effects and score display	
+00478f90	80	StageInfo::Level	yes	ui/stages.h:level	Menus, story and windows	
+004792a0	64	StageMgr::Stage	yes	ui/stages.h:stage	Menus, story and windows	
+004792e0	96	StageMgr::StageCount	yes	ui/stages.h:numStages	Menus, story and windows	
+00479340	144	StageMgr::LevelCount	yes	ui/stages.h:numAllLevels	Menus, story and windows	
+004793d0	224	StageMgr::Text	yes	ui/stages.cpp:tip	Menus, story and windows	
+004794b0	160	StageMgr::SetNumbers	unsure		Menus, story and windows	
+00479550	640	StageMgr::RandomLevel	yes	ui/stages.cpp:randomLevel	Menus, story and windows	
+004797d0	16	StageInfo::Number	unsure		Menus, story and windows	
+004797e0	48	StageMgr::Random	yes	ui/stages.cpp:randomLevel	Menus, story and windows	
+00479810	80	StageMgr::RandomLevel	yes	ui/stages.cpp:randomLevel	Menus, story and windows	
+00479860	96	StageMgr::FindLevel	yes	ui/stages.cpp:levelByName	Menus, story and windows	
+004798c0	2224	StageInfo::ReadLine	yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047a1a0	880	StageMgr::ReadLine	yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047a510	463	StageMgr::ReadFile	yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047a751	31		plumbing		Menus, story and windows	
+0047a940	1360	StageMgr::LoadPacks	unsure		Menus, story and windows	
+0047ae90	240	StageMgr::Load	yes	ui/stages.cpp:load	Menus, story and windows	
+0047afc0	112	LevelStat::Sync	no		Developer, trial and statistics code	
+0047b030	80	ShotStats::Add	yes	profile.cpp:add	Developer, trial and statistics code	
+0047b080	16		plumbing		Menus, story and windows	
+0047b090	32	SyncTotals	unsure		Menus, story and windows	
+0047b230	336	StatMgr::Sync	no		Developer, trial and statistics code	
+0047b380	786	StatMgr::Load	no		Developer, trial and statistics code	
+0047b6d2	62		plumbing		Menus, story and windows	
+0047b710	816	StatMgr::Save	no		Developer, trial and statistics code	
+0047ba40	16		plumbing		Menus, story and windows	
+0047ba50	16		plumbing		Menus, story and windows	
+0047ba60	32		plumbing		Menus, story and windows	
+0047ba80	16	GameStats::CountMaster	unsure		Developer, trial and statistics code	
+0047ba90	16	GameStats::CountMasterWin	unsure		Developer, trial and statistics code	
+0047baa0	16	GameStats::CountPower	unsure		Developer, trial and statistics code	
+0047bab0	16	GameStats::CountPowerWin	unsure		Developer, trial and statistics code	
+0047bac0	16	GameStats::CountPower2	unsure		Developer, trial and statistics code	
+0047bad0	16	GameStats::CountPowerWin2	unsure		Developer, trial and statistics code	
+0047bec0	112	TrophyInfo::Powerup	yes	rules.cpp:set	Menus, story and windows	
+0047bf30	48	GameStats::StyleCount	yes	profile.cpp:totalStyleShots	Developer, trial and statistics code	
+0047c0f0	3920		yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047d040	1296	TrophyMgr::ReadTrophy	yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047d6c0	279	TrophyMgr::ReadFile	yes	ui/stages.cpp:parseCfg	Menus, story and windows	
+0047d870	64	StyleShotByName	yes	rules.cpp:set	Rules, powers and computer player	
+0047d8b0	64	PowerByName	yes	rules.cpp:set	Rules, powers and computer player	
+0047d8f0	128	TrophyMgr::Load	yes	ui/stages.cpp:load	Menus, story and windows	
+0047d970	96	TrophyMgr::Page	yes	ui/stages.h:pages	Menus, story and windows	
+0047d9d0	112	TrophyMgr::Find	yes	ui/stages.h:byId	Menus, story and windows	
+0047da40	160	TrophyMgr::Count	yes	ui/stages.h:numTrophies	Menus, story and windows	
+0047dae0	224	SetAdd	plumbing		Menus, story and windows	
+0047dbc0	112		plumbing		Menus, story and windows	
+0047dce0	112		plumbing		Menus, story and windows	
+0047dd50	128		plumbing		Menus, story and windows	
+0047ddd0	80		plumbing		Menus, story and windows	
+0047dea0	112		plumbing		Menus, story and windows	
+0047df10	192		plumbing		Menus, story and windows	
+0047dfd0	32		plumbing		Menus, story and windows	
+0047dff0	48		plumbing		Menus, story and windows	
+0047e020	64		plumbing		Menus, story and windows	
+0047e060	80		plumbing		Menus, story and windows	
+0047e0b0	160		plumbing		Menus, story and windows	
+0047e150	64		plumbing		Menus, story and windows	
+0047e340	48		plumbing		Menus, story and windows	
+0047e370	64		plumbing		Menus, story and windows	
+0047e3b0	80		plumbing		Menus, story and windows	
+0047e400	176		plumbing		Menus, story and windows	
+0047e4b0	288		plumbing		Menus, story and windows	
+0047e5d0	112		plumbing		Menus, story and windows	
+0047e640	128		plumbing		Menus, story and windows	
+0047e6c0	32		plumbing		Menus, story and windows	
+0047e6e0	80		plumbing		Menus, story and windows	
+0047e730	128		plumbing		Menus, story and windows	
+0047e7b0	256		plumbing		Menus, story and windows	
+0047e8b0	144		plumbing		Menus, story and windows	
+0047e940	128		plumbing		Menus, story and windows	
+0047e9f0	291		plumbing		Menus, story and windows	
+0047eb30	80		plumbing		Menus, story and windows	
+0047eb80	160		plumbing		Menus, story and windows	
+0047ec20	96		plumbing		Menus, story and windows	
+0047ec80	277		plumbing		Menus, story and windows	
+0047edb0	96		plumbing		Menus, story and windows	
+0047ee10	224		plumbing		Menus, story and windows	
+0047eef0	240		plumbing		Menus, story and windows	
+0047efe0	128		plumbing		Menus, story and windows	
+0047f060	144		plumbing		Menus, story and windows	
+0047f130	64		plumbing		Menus, story and windows	
+0047f170	80		plumbing		Menus, story and windows	
+0047f1c0	64		plumbing		Menus, story and windows	
+0047f460	32		plumbing		Menus, story and windows	
+0047f480	128		plumbing		Menus, story and windows	
+0047f510	128		plumbing		Menus, story and windows	
+0047f590	80		plumbing		Menus, story and windows	
+0047f5e0	208		plumbing		Menus, story and windows	
+0047f6b0	96		plumbing		Menus, story and windows	
+0047f710	32		plumbing		Menus, story and windows	
+0047f730	80		plumbing		Menus, story and windows	
+0047f780	80		plumbing		Menus, story and windows	
+0047f7d0	128		plumbing		Menus, story and windows	
+0047f860	32		plumbing		Menus, story and windows	
+0047f880	160		plumbing		Menus, story and windows	
+0047f920	224		plumbing		Menus, story and windows	
+0047fcd0	144		plumbing		Menus, story and windows	
+0047fee0	304		plumbing		Menus, story and windows	
+00480010	206		plumbing		Menus, story and windows	
+00480100	128		plumbing		Menus, story and windows	
+00480180	224		plumbing		Menus, story and windows	
+00480260	256		plumbing		Menus, story and windows	
+004806d0	48		plumbing		Menus, story and windows	
+00480700	96		plumbing		Menus, story and windows	
+00480780	112		plumbing		Menus, story and windows	
+00480ca0	176		plumbing		Menus, story and windows	
+00480d50	64		plumbing		Menus, story and windows	
+00480f90	48		plumbing		Menus, story and windows	
+00480fc0	64		plumbing		Menus, story and windows	
+004811e0	176		plumbing		Menus, story and windows	
+00481310	232		plumbing		Menus, story and windows	
+00481410	176		plumbing		Menus, story and windows	
+004814c0	128		plumbing		Menus, story and windows	
+004817f0	144		plumbing		Menus, story and windows	
+00481880	128		plumbing		Menus, story and windows	
+00481930	144		plumbing		Menus, story and windows	
+004819f0	512		plumbing		Menus, story and windows	
+00481bf0	432		plumbing		Menus, story and windows	
+00481e00	144		plumbing		Menus, story and windows	
+00481f80	176		plumbing		Menus, story and windows	
+00482060	96		plumbing		Menus, story and windows	
+004824e0	144		plumbing		Menus, story and windows	
+00482570	224		plumbing		Menus, story and windows	
+00482650	512		plumbing		Menus, story and windows	
+00482a00	96		plumbing		Menus, story and windows	
+00482ae0	112		plumbing		Menus, story and windows	
+00482e30	144		plumbing		Menus, story and windows	
+00482ef0	288		plumbing		Menus, story and windows	
+00483080	512		plumbing		Menus, story and windows	
+00483310	272		plumbing		Menus, story and windows	
+00483420	112		plumbing		Menus, story and windows	
+00483490	144		plumbing		Menus, story and windows	
+00483520	176		plumbing		Menus, story and windows	
+004835d0	112		plumbing		Menus, story and windows	
+00483900	112		plumbing		Menus, story and windows	
+004839b0	96		plumbing		Menus, story and windows	
+00483c50	144		plumbing		Menus, story and windows	
+00484000	208		plumbing		Menus, story and windows	
+004840d0	144		plumbing		Menus, story and windows	
+00484190	528		plumbing		Menus, story and windows	
+004846f0	96		plumbing		Menus, story and windows	
+00484750	32		plumbing		Menus, story and windows	
+00484770	64		plumbing		Menus, story and windows	
+00484890	192		plumbing		Menus, story and windows	
+00484ff0	64		plumbing		Menus, story and windows	
+004855f0	240		plumbing		Menus, story and windows	
+00485890	112		plumbing		Menus, story and windows	
+00485b50	96		plumbing		Menus, story and windows	
+004863f0	96		plumbing		Menus, story and windows	
+00486730	112		plumbing		Menus, story and windows	
+004867a0	208		plumbing		Menus, story and windows	
+00487070	128		plumbing		Menus, story and windows	
+004874c0	32		plumbing		Menus, story and windows	
+004874e0	240		plumbing		Menus, story and windows	
+004875d0	208		plumbing		Menus, story and windows	
+004881c0	208		plumbing		Menus, story and windows	
+00488290	48		plumbing		Menus, story and windows	
+00488610	48		plumbing		Menus, story and windows	
+00488c60	112		plumbing		Menus, story and windows	
+00488cd0	208		plumbing		Menus, story and windows	
+00488da0	64		plumbing		Menus, story and windows	
+00489390	208		plumbing		Menus, story and windows	
+00489460	112		plumbing		Menus, story and windows	
+004894d0	140		plumbing		Menus, story and windows	
+004895f0	112		plumbing		Menus, story and windows	
+00489660	64		plumbing		Menus, story and windows	
+004896a0	64		plumbing		Menus, story and windows	
+00489950	272		plumbing		Menus, story and windows	
+00489b80	208		plumbing		Menus, story and windows	
+00489c50	238		plumbing		Menus, story and windows	
+00489d50	112		plumbing		Menus, story and windows	
+00489dc0	112		plumbing		Menus, story and windows	
+00489e30	64		plumbing		Menus, story and windows	
+00489e70	120		plumbing		Menus, story and windows	
+00489f00	64		plumbing		Menus, story and windows	
+00489f40	64		plumbing		Menus, story and windows	
+0048a250	64		plumbing		Menus, story and windows	
+0048aa80	119		plumbing		Menus, story and windows	
+0048ab40	215		plumbing		Menus, story and windows	
+0048af20	64		plumbing		Menus, story and windows	
+0048afc0	96		plumbing		Menus, story and windows	
+0048b020	128		plumbing		Menus, story and windows	
+0048b370	64		plumbing		Menus, story and windows	
+0048b4b0	208		plumbing		Menus, story and windows	
+0048b580	64		plumbing		Menus, story and windows	
+0048b5c0	80		plumbing		Menus, story and windows	
+0048b8b0	32		plumbing		Menus, story and windows	
+0048b8f0	32		plumbing		Menus, story and windows	
+0048b910	32		plumbing		Menus, story and windows	
+0048b970	32		plumbing		Menus, story and windows	
+0048b990	128		plumbing		Menus, story and windows	
+0048ba10	128		plumbing		Menus, story and windows	
+0048ba90	128		plumbing		Menus, story and windows	
+0048bb10	128		plumbing		Menus, story and windows	
+0048bc80	96		plumbing		Menus, story and windows	
+0048bce0	112		plumbing		Menus, story and windows	
+0048bdc0	96		plumbing		Menus, story and windows	
+0048be20	48		plumbing		Menus, story and windows	
+0048be50	32		plumbing		Menus, story and windows	
+0048be70	48		plumbing		Menus, story and windows	
+0048bea0	48		plumbing		Menus, story and windows	
+0048bed0	48		plumbing		Menus, story and windows	
+0048bf00	32		plumbing		Menus, story and windows	
+0048bf20	48		plumbing		Menus, story and windows	
+0048bf50	48		plumbing		Menus, story and windows	
+0048bf80	64		plumbing		Menus, story and windows	
+0048bfc0	48		plumbing		Menus, story and windows	
+0048bff0	48		plumbing		Menus, story and windows	
+0048c020	32		plumbing		Menus, story and windows	
+0048c040	32		plumbing		Menus, story and windows	
+0048c060	48		plumbing		Menus, story and windows	
+0048c090	48		plumbing		Menus, story and windows	
+0048c0c0	48		plumbing		Menus, story and windows	
+0048c2a0	48		plumbing		Menus, story and windows	
+0048c2d0	48		plumbing		Menus, story and windows	
+0048c350	64		plumbing		Menus, story and windows	
+0048c390	64		plumbing		Menus, story and windows	
+0048c470	96		plumbing		Menus, story and windows	
+0048c4d0	48		plumbing		Menus, story and windows	
+0048c640	48		plumbing		Menus, story and windows	
+0048c670	48		plumbing		Menus, story and windows	
+0048c6f0	48		plumbing		Menus, story and windows	
+0048c720	48		plumbing		Menus, story and windows	
+0048c750	48		plumbing		Menus, story and windows	
+0048c7d0	48		plumbing		Menus, story and windows	
+0048c800	48		plumbing		Menus, story and windows	
+0048c830	48		plumbing		Menus, story and windows	
+0048c8b0	48		plumbing		Menus, story and windows	
+0048c8e0	64		plumbing		Menus, story and windows	
+0048c920	48		plumbing		Menus, story and windows	
+0048c990	48		plumbing		Menus, story and windows	
+0048cae0	48		plumbing		Menus, story and windows	
+0048cb10	48		plumbing		Menus, story and windows	
+0048d020	236		plumbing		Menus, story and windows	
+0048d120	224		plumbing		Menus, story and windows	
+0048d200	96		plumbing		Menus, story and windows	
+0048d260	272		plumbing		Menus, story and windows	
+0048d470	416		plumbing		Menus, story and windows	
+0048d610	336		plumbing		Menus, story and windows	
+0048d760	400		plumbing		Menus, story and windows	
+0048db10	592		plumbing		Menus, story and windows	
+0048dd60	352		plumbing		Menus, story and windows	
+0048dec0	400		plumbing		Menus, story and windows	
+0048e050	384		plumbing		Menus, story and windows	
+0048e280	208		plumbing		Menus, story and windows	
+0048e350	384		plumbing		Menus, story and windows	
+0048e4d0	576		plumbing		Menus, story and windows	
+0048e710	384		plumbing		Menus, story and windows	
+0048ea10	256		plumbing		Menus, story and windows	
+0048f100	96		plumbing		Menus, story and windows	
+0048f160	96		plumbing		Menus, story and windows	
+0048f261	111		plumbing		Menus, story and windows	
+0048f520	160		plumbing		Menus, story and windows	
+0048f5c0	144		plumbing		Menus, story and windows	
+0048f7e0	312		plumbing		Menus, story and windows	
+0048f930	432		plumbing		Menus, story and windows	
+0048fc50	252		plumbing		Menus, story and windows	
+0048fd70	275		plumbing		Menus, story and windows	
+0048fea0	96		plumbing		Menus, story and windows	
+0048ff00	32		plumbing		Menus, story and windows	
+0048ff20	32		plumbing		Menus, story and windows	
+0048ff40	16		plumbing		Menus, story and windows	
+0048fff0	432		plumbing		Menus, story and windows	
+004901a0	96		plumbing		Menus, story and windows	
+00490200	128		plumbing		Menus, story and windows	
+00490280	448		plumbing		Menus, story and windows	
+00490440	192		plumbing		Menus, story and windows	
+00490500	528		plumbing		Menus, story and windows	
+00490ea0	64		plumbing		Menus, story and windows	
+00490f10	48		plumbing		Menus, story and windows	
+00490f80	160		plumbing		Menus, story and windows	
+00491020	64		plumbing		Menus, story and windows	
+00491060	80		plumbing		Menus, story and windows	
+004910b0	128		plumbing		Menus, story and windows	
+00491130	80		plumbing		Menus, story and windows	
+00491180	80		plumbing		Menus, story and windows	
+004911d0	176		plumbing		Menus, story and windows	
+00491350	80		plumbing		Menus, story and windows	
+004913a0	128		plumbing		Menus, story and windows	
+00491420	112		plumbing		Menus, story and windows	
+00491490	112		plumbing		Menus, story and windows	
+004918d0	112		plumbing		Menus, story and windows	
+00491940	96		plumbing		Menus, story and windows	
+004919a0	16	PhysObj	plumbing		Menus, story and windows	
+004919b0	32	PhysObj::MidX	unsure		Ball, pegs and physics	
+004919d0	32	PhysObj::MidY	unsure		Ball, pegs and physics	
+004919f0	16	Gun	plumbing		Menus, story and windows	
+00491a00	32		plumbing		Menus, story and windows	
+00491a20	16	Emitter	plumbing		Menus, story and windows	
+00491a30	16	Emitter::X	yes	emitfx.cpp:init	Effects and score display	
+00491a40	16	Emitter::Y	yes	emitfx.cpp:init	Effects and score display	
+00491a50	16	Line	plumbing		Menus, story and windows	
+00491a60	16	Hole::X	yes	sim.cpp:makeObj	Ball, pegs and physics	
+00491a70	16	Poly	plumbing		Menus, story and windows	
+00491a80	16	Poly::X	yes	physobj.h:Poly	Ball, pegs and physics	
+00491a90	16	Poly::Y	yes	physobj.h:Poly	Ball, pegs and physics	
+00491aa0	32	Poly::Place	yes	physobj.h:Poly	Ball, pegs and physics	
+00491d80	64	Ball::FreeSparks	unsure		Ball, pegs and physics	
+00491dc0	1424	Ball	yes	level.cpp:entity	Ball, pegs and physics	
+00492350	112	Ball::PlaceFresh	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+004923c0	80	Ball	yes	physobj.cpp:ballUpdate	Ball, pegs and physics	
+00492410	64	Ball::KeepPlace	yes	physobj.cpp:ballUpdate	Ball, pegs and physics	
+00492450	32	Ball::Place	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+00492470	80	Ball::MoveTo	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+004924c0	32	Ball::SetSpeed	yes	gun.cpp:launchVelocity	Ball, pegs and physics	
+004924e0	80	Ball::MoveBy	yes	physobj.cpp:ballTranslate	Ball, pegs and physics	
+00492530	32	Ball::SetRadius	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+00492550	96	Ball::StartFireSound	yes	audio.cpp:onEvents	Ball, pegs and physics	
+004925b0	48	Ball::StopFireSound	yes	audio.cpp:onEvents	Ball, pegs and physics	
+004925e0	96	Ball::StartSpookySound	part	audio.cpp:onEvents	Ball, pegs and physics	the spooky sound plays once, it does not loop
+00492640	48	Ball::StopSpookySound	part	audio.cpp:onEvents	Ball, pegs and physics	the spooky sound plays once, it does not loop
+00492670	32	Ball::SetFire	yes	sim.cpp:fire	Ball, pegs and physics	
+00492690	48	Ball::SetSpooky	yes	rules.cpp:doPowerup	Ball, pegs and physics	
+004926c0	16	Ball::SetFireRadius	yes	sim.cpp:ballRadiusFor	Ball, pegs and physics	
+004926d0	272	Ball	yes	rules_powers.cpp:hatUpdate	Rules, powers and computer player	
+004927e0	16	Ball	plumbing		Menus, story and windows	
+004927f0	64	Ball::SetBox	yes	physobj.cpp:ballSetPos	Ball, pegs and physics	
+00492830	144	Ball::Touches	unsure		Ball, pegs and physics	
+004928c0	496	Ball	yes	physobj.cpp:circleCheck	Ball, pegs and physics	
+00492ab0	544	Ball	yes	physobj.cpp:doBallBallCollision	Ball, pegs and physics	
+00492cd0	624	Ball	yes	physobj.cpp:doBallPegCollision	Ball, pegs and physics	
+00492f40	80	HitPair	yes	physobj.cpp:doCollideUpdate	Ball, pegs and physics	
+00492f90	1024	Ball	yes	physobj.cpp:doLineCollision	Ball, pegs and physics	
+00493390	880	Ball	yes	physobj.cpp:doCollideUpdate	Ball, pegs and physics	
+00493700	208	Ball::WillHit	yes	rules.cpp:ghostHits	Ball, pegs and physics	
+004937d0	32	Ball::StepBack	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
+004937f0	96	Ball	yes	sim.cpp:stepBalls	Ball, pegs and physics	
+00493850	32	Ball::UpdateSpooky	unsure		Ball, pegs and physics	
+00493870	224	Ball::UpdateSparks	no		Ball, pegs and physics	
+00493950	1136	Ball	yes	physobj.cpp:ballUpdate	Ball, pegs and physics	
+00493dc0	96	Ball::SetDrawPlace	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
+00493e20	240	Ball	yes	editor/model.cpp:propsFor	Menus, story and windows	
+00493f10	512	Ball::DrawShadow	part	render.cpp:drawBall	Ball, pegs and physics	no peg glow in the shadow; no five trailing copies
+00494110	240	Ball::DrawHat	yes	render.cpp:drawBall	Ball, pegs and physics	
+00494200	1472	Ball::Draw	part	render.cpp:drawBall	Ball, pegs and physics	no peg glow in the shadow; no five trailing copies
+004947c0	16	Brick	plumbing		Menus, story and windows	
+004949d0	16	Brick	plumbing		Menus, story and windows	
+004949e0	32	Brick::Texture	yes	render.cpp:drawBrickPeg	Ball, pegs and physics	
+00494a00	2880	Brick::Cache	yes	render.cpp:brickMesh	Ball, pegs and physics	
+00495540	64	Brick::GetPicture	yes	render.cpp:drawBrickPeg	Ball, pegs and physics	
+00495580	656	Brick	yes	level.cpp:entity	Ball, pegs and physics	
+00495810	3760	Brick	yes	brick.cpp:brickInitFromParams	Ball, pegs and physics	
+004966c0	16	Brick	plumbing		Menus, story and windows	
+004966d0	80	Brick::Changed	yes	render.cpp:brickMesh	Ball, pegs and physics	
+00496720	176	Brick::Corners	unsure		Ball, pegs and physics	
+004967d0	608	Brick::BendTo	unsure		Ball, pegs and physics	
+00496a30	160	Brick::DropCorner	unsure		Ball, pegs and physics	
+00496ad0	720	Brick::DrawGrips	unsure		Ball, pegs and physics	
+00496da0	144	SameEnds	unsure		Menus, story and windows	
+00496e30	224	Brick::Joined	unsure		Ball, pegs and physics	
+00496f10	64	Brick::Join	unsure		Ball, pegs and physics	
+00496f50	304	Brick::SnapTo	unsure		Ball, pegs and physics	
+00497080	336	Brick::PickEnd	unsure		Ball, pegs and physics	
+004971d0	176	Brick::DragMid	yes	editor/editor.cpp:mouseMove	Ball, pegs and physics	
+00497280	176	Brick::MouseDown	part	editor/editor.cpp:mouseDown	Ball, pegs and physics	whole brick, not one end
+00497330	128	Brick::Flip	yes	editor/model.cpp:mirrorNode	Ball, pegs and physics	
+004973b0	672	Brick	yes	editor/model.cpp:propsFor	Menus, story and windows	
+00497650	240	Brick::DrawColour	yes	render.cpp:drawBrickPeg	Ball, pegs and physics	
+00497740	208	Brick::DrawShadow	yes	render.cpp:drawBrickPeg	Ball, pegs and physics	
+00497810	64	Brick::DrawTop	unsure		Ball, pegs and physics	
+00497850	16	Gun	plumbing		Menus, story and windows	
+00497860	368	Gun	yes	gun.cpp:launchVelocity	Ball, pegs and physics	
+00497a00	192	Gun::ClearTurns	yes	gun.cpp:setAngle	Ball, pegs and physics	
+00497ac0	128	Gun::Reset	yes	sim.cpp:load	Ball, pegs and physics	
+00497b40	304	Gun	yes	level.cpp:entity	Ball, pegs and physics	
+00497c70	80	Gun::ClearGuide	yes	effects.cpp:advance	Ball, pegs and physics	
+00497cc0	928	Gun	yes	gun.cpp:launchPoint	Ball, pegs and physics	
+00498060	256	Gun::TurnSpeed	yes	gun.cpp:angularVelocity	Ball, pegs and physics	
+00498160	96	Gun::UpdateEye	unsure		Ball, pegs and physics	
+004981c0	1248	Gun::TraceShot	yes	sim.cpp:guideTrace	Ball, pegs and physics	
+004986a0	48	Gun::GuideHit	yes	sim.cpp:guideTrace	Ball, pegs and physics	
+004986d0	544	Gun::FirstPegHit	part	sim.cpp:guideTrace	Ball, pegs and physics	
+004988f0	656	Gun::Update	part	gun.cpp:update	Ball, pegs and physics	no shake of the loaded ball found
+00498b80	32	Gun::StepBack	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
+00498ba0	128	AngleGap	yes	gun.cpp:angleDelta	Ball, pegs and physics	
+00498c20	48	Sign	yes	gun.cpp:sign	Ball, pegs and physics	
+00498c50	336	Gun::SetAngle	yes	gun.cpp:setAngle	Ball, pegs and physics	
+00498da0	112	Gun::LoadBall	yes	sim.cpp:fire	Ball, pegs and physics	
+00498e10	64	Gun::LoadSpooky	unsure		Ball, pegs and physics	
+00498e50	32	Gun::LoadFireball	yes	sim.cpp:fire	Ball, pegs and physics	
+00498e70	480	Gun	yes	gun.cpp:launchVelocity	Ball, pegs and physics	
+00499050	16	Gun::HasBall	yes	sim.h:Phase	Ball, pegs and physics	
+00499060	112	Gun::DrawTurned	yes	hud.cpp:drawOrbBack	Ball, pegs and physics	
+004990d0	112	Gun::DrawTurnedPlain	yes	hud.cpp:drawOrbBack	Ball, pegs and physics	
+00499140	1344	Gun::DrawPath	yes	render.cpp:drawGuide	Ball, pegs and physics	
+00499680	32	Gun::TurnTime	unsure		Ball, pegs and physics	
+004996a0	1584	Gun::UpdateTrail	no		Ball, pegs and physics	
+00499cd0	48	Gun::IsReady	unsure		Ball, pegs and physics	
+00499d00	336	Gun::DrawGuide	yes	render.cpp:drawGuide	Ball, pegs and physics	
+00499e50	16	Gun	plumbing		Menus, story and windows	
+00499e60	16	Hole	plumbing		Menus, story and windows	
+00499e70	16	Hole::Y	yes	sim.cpp:makeObj	Ball, pegs and physics	
+00499fa0	560	Hole	yes	level.cpp:entity	Ball, pegs and physics	
+0049a1d0	320	Hole	yes	editor/model.cpp:propsFor	Menus, story and windows	
+0049a310	176	Hole::DrawEditor	yes	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	
+0049a3c0	80	Hole::MoveBy	yes	editor/model.cpp:translateNode	Ball, pegs and physics	
+0049a410	64	Hole::MoveTo	yes	editor/model.cpp:setPos	Ball, pegs and physics	
+0049a450	112	Hole::SetSize	yes	editor/model.cpp:propsFor	Ball, pegs and physics	
+0049a4c0	288	Hole	yes	physobj.cpp:holeContains	Ball, pegs and physics	
+0049a5e0	16	Hole	plumbing		Menus, story and windows	
+0049a5f0	48	Hole::Update	yes	sim.cpp:updateObj	Ball, pegs and physics	
+0049a620	880	Hole::DrawPlain	no		Ball, pegs and physics	
+0049a990	976	Hole::Draw	part	render.cpp:drawObj	Ball, pegs and physics	Fever holes yes, plain holes not drawn
+0049ad60	16	Gun	plumbing		Menus, story and windows	
+0049ae60	384	Line	yes	level.cpp:entity	Ball, pegs and physics	
+0049afe0	368	Line::SetPoints	yes	physobj.cpp:init	Ball, pegs and physics	
+0049b150	64	Line::MoveBy	yes	physobj.cpp:setPos	Ball, pegs and physics	
+0049b190	192	Line::MoveTo	yes	physobj.cpp:setPos	Ball, pegs and physics	
+0049b250	80	Line::Project	unsure		Ball, pegs and physics	
+0049b2a0	448	Line	yes	physobj.cpp:vertexTime	Ball, pegs and physics	
+0049b460	864	Line	yes	physobj.cpp:edgeTime	Ball, pegs and physics	
+0049b7c0	1184	Line	yes	physobj.cpp:penetration	Ball, pegs and physics	
+0049bc60	400	Line::HitBall	yes	physobj.cpp:check	Ball, pegs and physics	
+0049bdf0	512	LineCircle	yes	physobj.cpp:circleIntersect	Ball, pegs and physics	
+0049bff0	336	Line::Distance	yes	editor/model.cpp:distToSegment	Ball, pegs and physics	
+0049c140	128	BoxSides	unsure		Ball, pegs and physics	
+0049c1c0	384	Project	unsure		Ball, pegs and physics	
+0049c340	432	Line::HitsBox	unsure		Ball, pegs and physics	
+0049c4f0	448	Line::Draw	no		Ball, pegs and physics	
+0049c6b0	112	Line::DrawEnds	part	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	
+0049c720	192	Line::PickEnd	no		Ball, pegs and physics	
+0049c7e0	112	Line::DragEnd	no		Ball, pegs and physics	
+0049c850	160	Line::Flip	yes	editor/model.cpp:mirrorNode	Ball, pegs and physics	
+0049c8f0	64	Line::MouseOver	yes	editor/editor.cpp:hitObject	Ball, pegs and physics	
+0049c930	32	Line	plumbing		Menus, story and windows	
+0049c950	112	Line::DrawThin	yes	editor/screen.cpp:outlineGeo	Ball, pegs and physics	
+0049c9c0	32	Wrap	unsure		Ball, pegs and physics	
+0049ca70	112	Mover::Reset	yes	sim.h:Mover	Ball, pegs and physics	
+0049cb60	784	Mover	yes	level.cpp:syncMover	Ball, pegs and physics	
+0049ce70	928	Mover	yes	editor/model.cpp:moverProps	Menus, story and windows	
+0049d210	48		plumbing		Menus, story and windows	
+0049d240	64	Mover::MoveBy	yes	mover.cpp:translate	Ball, pegs and physics	
+0049d280	144	Mover::TimeAt	yes	mover.cpp:calcT	Ball, pegs and physics	
+0049d310	288		yes	rules_powers.cpp:phaseImpl	Ball, pegs and physics	
+0049d430	2160		yes	mover.cpp:calc	Ball, pegs and physics	
+0049dca0	256	Mover::DrawPath	part	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	about 90 points, not 1,000
+0049de60	32	PegInfo::ResetHits	unsure		Effects and score display	
+0049de80	16	PegInfo	plumbing		Menus, story and windows	
+0049de90	288	PegInfo	yes	level.cpp:entity	Ball, pegs and physics	
+0049dfb0	208	PegInfo	yes	editor/model.cpp:addPeg	Menus, story and windows	
+0049e080	16		plumbing		Menus, story and windows	
+0049e090	32		plumbing		Menus, story and windows	
+0049e0b0	256	PegInfo::DrawValue	yes	effects.cpp:fxSpawn	Effects and score display	
+0049e1b0	672	PegInfo::DrawBall	yes	render.cpp:drawPeg	Effects and score display	
+0049e450	384	PegInfo::DrawBrick	part	render.cpp:drawBrickPeg	Effects and score display	no 20 tick fade between colours
+0049e5d0	544	PegInfo::DrawGlow	yes	render.cpp:drawPegGlow	Effects and score display	
+0049e7f0	384	PegInfo::DrawPop	yes	render.cpp:drawBigPulse	Effects and score display	
+0049e970	16	PegInfo::NextGlow	unsure		Effects and score display	
+0049e980	464		unsure		Ball, pegs and physics	
+0049ec80	240	PhysObj::Reset	yes	sim.cpp:makeObj	Ball, pegs and physics	
+0049ee90	1312	PhysObj	yes	level.cpp:physobj	Ball, pegs and physics	
+0049f3b0	336	PhysObj::LoadPicture	yes	render.cpp:objImage	Ball, pegs and physics	
+0049f500	16	Emitter	plumbing		Menus, story and windows	
+0049f510	48	PhysObj::FreePicture	part	render.cpp:reloadAssets	Ball, pegs and physics	
+0049f540	96	PhysObj::SetMover	yes	sim.cpp:makeObj	Ball, pegs and physics	
+0049f5a0	160	PhysObj::AddMover	yes	sim.cpp:makeObj	Ball, pegs and physics	
+0049f640	128	PhysObj::FollowMover	yes	follow.cpp:linkFollowers	Ball, pegs and physics	
+0049f6c0	16	PhysObj	plumbing		Menus, story and windows	
+0049f6d0	48	PhysObj::Centre	unsure		Ball, pegs and physics	
+0049f700	32	PhysObj::StartX	unsure		Ball, pegs and physics	
+0049f720	32	PhysObj::StartY	unsure		Ball, pegs and physics	
+0049f740	112	PhysObj::XAt	unsure		Ball, pegs and physics	
+0049f7b0	80	PhysObj::BoxHas	unsure		Ball, pegs and physics	
+0049f800	128	PhysObj::InBox	yes	editor/model.cpp:hitBox	Ball, pegs and physics	
+0049f880	64	PhysObj::Drag	yes	editor/model.cpp:translateNode	Ball, pegs and physics	
+0049f8c0	112	PhysObj::Place	yes	editor/model.cpp:setPos	Ball, pegs and physics	
+0049f930	16	Emitter	plumbing		Menus, story and windows	
+0049f940	112	PhysObj::Flip	yes	editor/model.cpp:mirrorNode	Ball, pegs and physics	
+0049f9b0	2624	PhysObj	yes	editor/model.cpp:propsFor	Menus, story and windows	
+004a0400	48	PhysObj::MoveBox	yes	sim.cpp:updateObj	Ball, pegs and physics	
+004a0430	160	PhysObj::MakePeg	yes	editor/model.cpp:setPegType	Ball, pegs and physics	
+004a04d0	32	PhysObj::SetPegKind	yes	editor/model.cpp:setPegType	Ball, pegs and physics	
+004a04f0	208	PhysObj::Flags	no		Ball, pegs and physics	
+004a05c0	32	PhysObj::IsKind	no		Ball, pegs and physics	
+004a05e0	64	PhysObj::PlaceAtStart	yes	follow.cpp:moverStep	Ball, pegs and physics	
+004a0620	16	PhysObj::SetPhase	unsure		Ball, pegs and physics	
+004a0630	128	PhysObj::PlayMover	yes	rules_powers.cpp:phaseImpl	Ball, pegs and physics	
+004a06b0	208	PhysObj::Update	yes	sim.cpp:updateObj	Ball, pegs and physics	
+004a0780	112	PhysObj::StepBack	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
+004a07f0	32	PhysObj::DrawPopping	no		Ball, pegs and physics	
+004a0810	416	PhysObj::DrawPicture	yes	render.cpp:drawObj	Ball, pegs and physics	
+004a09b0	608	PhysObj::DrawPart	part	render.cpp:drawObj	Ball, pegs and physics	bucket yes, bars that fill not found
+004a0c10	48		plumbing		Menus, story and windows	
+004a0c40	32	PhysObj::DrawMover	yes	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	
+004a0c60	80	PhysObj::DrawBox	yes	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	
+004a0e70	96	Poly::Reset	yes	sim.cpp:rebuild	Ball, pegs and physics	
+004a0ed0	768	Poly	yes	level.cpp:polyBody	Ball, pegs and physics	
+004a11d0	32	Poly	plumbing		Menus, story and windows	
+004a11f0	240	Poly::MakeBox	no		Ball, pegs and physics	
+004a13c0	256	Poly::TurnBubbles	yes	rules_powers.cpp:addBubbles	Ball, pegs and physics	
+004a14c0	176	Poly::Hit	yes	rules_powers.cpp:polyNotify	Ball, pegs and physics	
+004a1570	48	Poly	plumbing		Menus, story and windows	
+004a15a0	896	Poly::BuildEdges	yes	physobj.cpp:initFromPoints	Ball, pegs and physics	
+004a1920	528	Poly::FindDirection	part	physobj.cpp:checkConvex	Ball, pegs and physics	closed yes, direction not worked out
+004a1b30	656	Poly::Turn	yes	physobj.cpp:initRotatedFromPoints	Ball, pegs and physics	
+004a1dc0	368	Poly::TurnBox	yes	physobj.cpp:delayedInitRotatedFromPoints	Ball, pegs and physics	
+004a1f30	224	Poly::EdgeBox	yes	physobj.cpp:calcBoundingBox	Ball, pegs and physics	
+004a2010	160	Poly::SetNormal	yes	physobj.cpp:initFromPoints	Ball, pegs and physics	
+004a20b0	944	Poly	yes	physobj.cpp:check	Ball, pegs and physics	
+004a2460	64	Poly::MoveBy	yes	physobj.cpp:setPos	Ball, pegs and physics	
+004a24a0	320	Poly::MoveTo	yes	physobj.cpp:actualSetPos	Ball, pegs and physics	
+004a25e0	112	Poly::MoveLater	yes	physobj.cpp:setPos	Ball, pegs and physics	
+004a2650	128	Poly::SetSpeed	yes	physobj.cpp:setVelocity	Ball, pegs and physics	
+004a26d0	128	Poly::SetAngle	yes	physobj.cpp:updateRotation	Ball, pegs and physics	
+004a2750	160	Poly::Scale	yes	sim.cpp:rebuild	Ball, pegs and physics	
+004a27f0	240	Poly::MovePivot	no		Ball, pegs and physics	
+004a28e0	400	Poly::Centre	part	editor/editor.cpp:finishPoly	Ball, pegs and physics	middle of the box, not average of the points
+004a2a70	176	Poly::Close	yes	editor/model.cpp:newPoly	Ball, pegs and physics	
+004a2b20	288	Poly::GuessNormal	yes	editor/editor.cpp:finishPoly	Ball, pegs and physics	
+004a2c40	80	Poly::Reverse	yes	editor/editor.cpp:finishPoly	Ball, pegs and physics	
+004a2c90	304	Poly::IsBox	unsure		Ball, pegs and physics	
+004a2dc0	256	Poly::BoxCorner	unsure		Ball, pegs and physics	
+004a2ec0	112	Poly::Show	part	rules_powers.cpp:setPolyActive	Ball, pegs and physics	the 20 tick timer runs, but nothing draws the fade
+004a2f30	96	Poly::Refresh	yes	physobj.cpp:ensureLines	Ball, pegs and physics	
+004a2f90	528	Poly::DrawFilled	no		Ball, pegs and physics	
+004a31a0	192	Poly::DrawShadow	no		Ball, pegs and physics	
+004a3260	880	Poly::Draw	part	render.cpp:drawObj	Ball, pegs and physics	picture and fade; no colour fill
+004a35d0	400	Poly::Update	yes	sim.cpp:updateObj	Ball, pegs and physics	
+004a3760	112	Poly::StepBack	yes	render.cpp:SlowMoInterp	Ball, pegs and physics	
+004a37d0	176	DrawEdge	yes	editor/screen.cpp:poly	Menus, story and windows	
+004a3880	240	Poly::DrawOutline	yes	editor/screen.cpp:outlineGeo	Ball, pegs and physics	
+004a3970	576	Poly::DrawHandles	part	editor/screen.cpp:drawOverlay2	Ball, pegs and physics	points, no pivot
+004a3bb0	1872	Poly::PickPoint	yes	editor/model.cpp:hitCorner	Ball, pegs and physics	
+004a4300	720	Poly::DragPoint	part	editor/editor.cpp:mouseMove	Ball, pegs and physics	points, not sides or pivot
+004a45d0	288	Poly::Contains	yes	editor/model.cpp:pointInPoly	Ball, pegs and physics	
+004a46f0	528	Poly::PointNear	yes	editor/model.cpp:distToGeo	Ball, pegs and physics	
+004a4900	336	Poly::HitsBox	yes	editor/model.cpp:hitBox	Ball, pegs and physics	
+004a4a50	320	Poly::Flip	yes	editor/model.cpp:mirrorNode	Ball, pegs and physics	
+004a4b90	1040	Poly	yes	editor/model.cpp:propsFor	Menus, story and windows	
+004a5700	144	Emitter::SyncCurve	part	ui/session.cpp:rebuildWith	Effects and score display	
+004a5790	2112	Emitter	yes	level.cpp:entity	Ball, pegs and physics	
+004a5fd0	352	Emitter::EditCurve	part	editor/model.cpp:addEmitter	Effects and score display	
+004a6130	2048	Emitter	yes	editor/model.cpp:addEmitter	Menus, story and windows	
+004a6930	96	Emitter::DrawBox	yes	editor/screen.cpp:drawEmitter	Effects and score display	
+004a6990	80	Emitter::MoveBy	yes	editor/model.cpp:translateNode	Effects and score display	
+004a69e0	64	Emitter::MoveTo	yes	editor/model.cpp:setPos	Effects and score display	
+004a6a20	112	Emitter::SetSize	yes	editor/model.cpp:propsFor	Effects and score display	
+004a6a90	32	Emitter	plumbing		Menus, story and windows	
+004a6ab0	128	Emitter::Update	yes	emitfx.cpp:tick	Effects and score display	
+004a6b30	928	Emitter::Step	yes	emitfx.cpp:step	Effects and score display	
+004a6ed0	224	Emitter::Draw	yes	emitfx.cpp:emitDraw	Effects and score display	
+004a6fb0	592	Emitter::DrawInfo	no		Effects and score display	
+004a7200	272	Emitter::SetMax	yes	emitfx.cpp:spawn	Effects and score display	
+004a7310	304	Emitter::Advance	yes	emitfx.cpp:advanceParticles	Effects and score display	
+004a7440	896	Emitter::LoadPicture	yes	emitfx.cpp:init	Effects and score display	
+004a77c0	176	Emitter::DrawAll	yes	emitfx.cpp:emitDraw	Effects and score display	
+004a7870	48	Emitter::Restart	yes	emitfx.cpp:emitAdvance	Effects and score display	
+004a78e0	256	Particle::Move	yes	emitfx.cpp:update	Effects and score display	
+004a79e0	1232	Particle::Draw	yes	emitfx.cpp:emitDraw	Effects and score display	
+004a7eb0	64	BoxesOverlap	unsure		Ball, pegs and physics	
+004a8be0	48	SyncBalls	unsure		Menus, story and windows	
+004a8c10	32	SyncEnum	unsure		Menus, story and windows	
+004a8c30	32		plumbing		Menus, story and windows	
+004a8c50	32		plumbing		Menus, story and windows	
+004a8cb0	48		plumbing		Menus, story and windows	
+004a8ce0	272	SyncBallRef	unsure		Menus, story and windows	
+004a93a0	16		plumbing		Menus, story and windows	
+004a9410	48	SyncLineRef	unsure		Menus, story and windows	
+004a9440	272	SyncLineObject	unsure		Menus, story and windows	
+004a95d0	16	Dialog	plumbing		Menus, story and windows	
+004a98f0	128	AdventureScreen::Update	yes	ui/screens2.cpp:AdventureScreen	Menus, story and windows	
+004a9970	256	AdventureScreen::DrawBox	yes	ui/screens2.cpp:drawFrame	Menus, story and windows	
+004a9a70	736	AdventureScreen::DrawHighScores	yes	ui/screens2.cpp:drawHighScores	Menus, story and windows	
+004a9d50	800	AdventureScreen::DrawOwnScores	yes	ui/screens2.cpp:drawPersonalHighScores	Menus, story and windows	
+004aa070	128	AdventureScreen::DrawLine	yes	ui/screens2.cpp:drawScoreEntry	Menus, story and windows	
+004aa0f0	272	AdventureScreen::DrawOutOf	yes	ui/screens2.cpp:drawStats	Menus, story and windows	
+004aa200	768	AdventureScreen::DrawStats	yes	ui/screens2.cpp:drawStats	Menus, story and windows	
+004aa500	464	AdventureScreen::MakePage	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004aa6d0	48	AdventureScreen::Draw	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004aa700	48	AdventureScreen::ButtonPressed	yes	ui/screens2.cpp:onButton	Menus, story and windows	
+004aa730	16	EditorWidget	plumbing		Menus, story and windows	
+004aa740	16	ContinueDialog	plumbing		Menus, story and windows	
+004aa750	176	MakeGreyFace	unsure		Menus, story and windows	
+004aa800	3312		yes	ui/character_dialog.cpp:mastersMet	Menus, story and windows	
+004ab620	352	CharacterDialog::Resize	yes	ui/character_dialog.cpp:layoutBoxes	Menus, story and windows	
+004ab780	32	CharacterDialog::Height	yes	ui/character_dialog.cpp:preferredHeight	Menus, story and windows	
+004ab7a0	64	CharacterDialog::IsLocked	yes	ui/character_dialog.cpp:cellOpen	Menus, story and windows	
+004ab7e0	240	CharacterDialog::Pick	yes	ui/character_dialog.cpp:input	Menus, story and windows	
+004ab8d0	128	CharacterDialog::PlaceNames	part	ui/character_dialog.cpp:drawLayer	Menus, story and windows	"""Player 1"" and ""Player 2"", not typed names"
+004ab950	800	CharacterDialog::DrawInfo	yes	ui/character_dialog.cpp:drawInfo	Menus, story and windows	
+004abc70	960	CharacterDialog::Fade	no		Menus, story and windows	
+004ac030	2080	CharacterDialog::Draw	part	ui/character_dialog.cpp:drawLayer	Menus, story and windows	"""Player 1"" and ""Player 2"", not typed names"
+004ac850	1040	CharacterDialog::Update	no		Menus, story and windows	
+004acc60	752	CharacterDialog::Done	part	ui/character_dialog.cpp:accept	Menus, story and windows	player 2 has no name of its own
+004acf50	64	CharacterDialog::ShowCpu	yes	ui/character_dialog.cpp:layoutBoxes	Menus, story and windows	
+004acf90	256	CharacterDialog::NameDone	no		Menus, story and windows	
+004ad090	320	CharacterDialog::ButtonDown	part	ui/character_dialog.cpp:input	Menus, story and windows	
+004ad1d0	848	CharacterDialog::ButtonPressed	part	ui/character_dialog.cpp:checkboxChanged	Menus, story and windows	
+004ad520	128	CharacterDialog::Ticked	yes	ui/character_dialog.cpp:checkboxChanged	Menus, story and windows	
+004ad8f0	336	ContinueDialog::Resize	yes	ui/session.cpp:ContinueDialog	Menus, story and windows	
+004ada40	80	ContinueDialog::Added	yes	ui/session.cpp:ContinueDialog	Menus, story and windows	
+004ada90	80	ContinueDialog::Removed	unsure		Menus, story and windows	
+004adae0	144	ContinueDialog::ButtonPressed	yes	ui/session.cpp:startAsUsual	Menus, story and windows	
+004add40	32	EditDialog::SetText	unsure		Menus, story and windows	
+004add60	96	EditDialog::Resize	yes	ui/dialogs.cpp:layout	Menus, story and windows	
+004addc0	32	EditDialog::Height	yes	ui/dialogs.cpp:preferredHeight	Menus, story and windows	
+004adde0	64	EditDialog::Added	yes	ui/dialogs.cpp:NewUserDialog	Menus, story and windows	
+004ade20	48	EditDialog::Removed	unsure		Menus, story and windows	
+004ade50	48	EditDialog::Draw	yes	ui/dialogs.cpp:drawLayer	Menus, story and windows	
+004ade80	64	EditDialog::RawText	yes	ui/dialogs.h:name	Menus, story and windows	
+004adec0	272	EditDialog::Text	unsure		Menus, story and windows	
+004adfd0	48	EditDialog::Enter	yes	ui/dialogs.cpp:onEnter	Menus, story and windows	
+004ae000	144	EditDialog::AllowChar	unsure		Menus, story and windows	
+004ae090	64	MyEdit::GetText	part	editor/screen.cpp:startPrompt	Level editor	
+004ae0d0	128	MyEdit::HasCurve	part	editor/screen.cpp:startPrompt	Level editor	
+004ae150	304	MyEdit::OpenCurveTool	no		Level editor	
+004ae280	208	MyEdit::KeyChar	part	editor/screen.cpp:startPrompt	Level editor	
+004ae350	240	MyEdit::KeyDown	part	editor/screen.cpp:startPrompt	Level editor	
+004ae440	560	MyEdit::MouseDown	part	editor/screen.cpp:startPrompt	Level editor	
+004ae670	32	MyEdit::MouseDrag	part	editor/screen.cpp:startPrompt	Level editor	
+004ae690	32	MyEdit::MouseUp	part	editor/screen.cpp:startPrompt	Level editor	
+004ae6b0	64	MyEdit::GotFocus	no		Level editor	
+004aed20	16	EditorWidget	plumbing		Menus, story and windows	
+004aee00	528	EditorWidget::ShowKeys	no		Level editor	
+004af010	1584	EditorWidget::ShowList	part	editor/screen.cpp:tabObject	Level editor	
+004af770	112	EditorWidget::OpenRow	part	editor/screen.cpp:tabObject	Level editor	
+004af7e0	592	EditorWidget::StepChoice	part	editor/screen.cpp:tabObject	Level editor	
+004afa30	224	EditorWidget::ListClicked	part	editor/screen.cpp:tabObject	Level editor	
+004afb10	32	EditorWidget::ListLeft	part	editor/screen.cpp:tabObject	Level editor	
+004afb30	32	EditorWidget::ListDrag	part	editor/screen.cpp:tabObject	Level editor	
+004afb50	64	EditorWidget::MouseMoved	part	editor/screen.cpp:tabObject	Level editor	
+004afb90	48	EditorWidget::Touch	no		Level editor	
+004afbc0	368	EditorWidget::ShowValues	part	editor/screen.cpp:tabObject	Level editor	
+004afd30	640	EditorWidget::EditFloat	part	editor/screen.cpp:tabObject	Level editor	
+004affb0	304	EditorWidget::EditHex	part	editor/screen.cpp:tabObject	Level editor	
+004b00e0	304	EditorWidget::EditYesNo	part	editor/screen.cpp:tabObject	Level editor	
+004b0210	304	EditorWidget::EditText	part	editor/screen.cpp:tabObject	Level editor	
+004b0340	800	EditorWidget::EditValue	part	editor/screen.cpp:tabObject	Level editor	
+004b0660	32	EditorWidget	plumbing		Menus, story and windows	
+004b0680	160	EditorWidget::Resize	no		Level editor	
+004b0720	64	EditorWidget::MouseDown	no		Level editor	
+004b0760	64	EditorWidget::Added	no		Level editor	
+004b07a0	80	EditorWidget::Removed	no		Level editor	
+004b07f0	112	EditorWidget::Raise	no		Level editor	
+004b0860	864	EditorWidget::Draw	part	editor/screen.cpp:tabObject	Level editor	
+004b0bc0	80	EditorWidget::EditDone	part	editor/screen.cpp:tabObject	Level editor	
+004b0c10	32	EditorWidget	plumbing		Menus, story and windows	
+004b0c30	32	EditorWidget::Follow	part	editor/screen.cpp:tabObject	Level editor	
+004b0c50	640	EditorWidget::Update	part	editor/screen.cpp:tabObject	Level editor	
+004b0ed0	160	EditorWidget::Apply	part	editor/screen.cpp:tabObject	Level editor	
+004b0f70	736	EditorWidget::SetPage	part	editor/screen.cpp:tabObject	Level editor	
+004b1280	32	EditorWidget	plumbing		Menus, story and windows	
+004b15d0	2608	EndLevelDialog::Setup	yes	ui/game_screen.cpp:EndLevelDialog	Menus, story and windows	
+004b2000	544	EndLevelDialog::CollectScores	yes	ui/game_screen.cpp:EndLevelDialog	Menus, story and windows	
+004b2220	304	EndLevelDialog::PickTip	yes	ui/game_screen.cpp:EndLevelDialog	Menus, story and windows	
+004b2350	384	EndLevelDialog::Resize	yes	ui/game_screen.cpp:layout	Menus, story and windows	
+004b24d0	480	EndLevelDialog::Height	yes	ui/game_screen.cpp:preferredHeight	Menus, story and windows	
+004b26b0	96	EndLevelDialog::Show	unsure		Menus, story and windows	
+004b2710	1264	EndLevelDialog::ButtonPressed	part	ui/app2.cpp:endLevelButton	Menus, story and windows	does not open the replay
+004b2c00	144	EndLevelDialog::NameDone	no		Menus, story and windows	
+004b2c90	16	CountPart	unsure		Effects and score display	
+004b2ca0	672	EndLevelDialog::Update	part	ui/game_screen.cpp:update	Menus, story and windows	stage progress lights up at once
+004b2f40	80	EndLevelDialog::Update2	yes	ui/game_screen.cpp:update	Menus, story and windows	
+004b2f90	944	EndLevelDialog::DrawHighScores	part	ui/game_screen.cpp:paint	Menus, story and windows	list yes, typing a name on it no
+004b3340	256	EndLevelDialog::DrawSmallLine	yes	ui/game_screen.cpp:paint	Menus, story and windows	
+004b3440	272	EndLevelDialog::DrawBigLine	yes	ui/game_screen.cpp:paint	Menus, story and windows	
+004b3550	1392	EndLevelDialog::DrawResults	yes	ui/game_screen.cpp:paint	Menus, story and windows	
+004b3ac0	432	EndLevelDialog::DrawStage	yes	ui/game_screen.cpp:paintPortrait	Menus, story and windows	
+004b3c70	1168	EndLevelDialog::DrawAdventureDone	part	ui/game_screen.cpp:paint	Menus, story and windows	no line for retries or Efficiency Bonus found
+004b4100	1552	EndLevelDialog::DrawDuel	yes	ui/game_screen.cpp:paintDuel	Menus, story and windows	
+004b4710	176	EndLevelDialog::DrawTrophy	unsure		Menus, story and windows	
+004b47c0	192	EndLevelDialog::DrawTip	yes	ui/game_screen.cpp:paint	Menus, story and windows	
+004b4880	240	EndLevelDialog::Draw	yes	ui/game_screen.cpp:drawLayer	Menus, story and windows	
+004b4970	80	EndLevelDialog::MouseMove	no		Menus, story and windows	
+004b49c0	128	EndLevelDialog::MouseDown	no		Menus, story and windows	
+004b4a40	16	EndLevelDialog	plumbing		Menus, story and windows	
+004b4d40	48	HelpScreen::SetPage	yes	ui/screens2.cpp:onButton	Menus, story and windows	
+004b4d70	80	HelpScreen::Update	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004b4dc0	48	HelpScreen::LineBox	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004b4df0	192	HelpScreen::DrawTitles	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004b4eb0	384	HelpScreen::DrawPower	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b5030	224	HelpScreen::DrawMode	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b5110	528	HelpScreen::DrawInstructions	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b5320	832	HelpScreen::DrawControls	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b5660	832	HelpScreen::DrawPegs	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b59a0	832	HelpScreen::DrawScoring	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b5ce0	832	HelpScreen::DrawFreeBalls	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b6020	832	HelpScreen::DrawModes	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b6360	832	HelpScreen::DrawDuel	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b66a0	832	HelpScreen::DrawReplays	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b69e0	832	HelpScreen::DrawTidbits	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b6d20	1088	HelpScreen::DrawStyle1	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b7160	1088	HelpScreen::DrawStyle2	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b75a0	1088	HelpScreen::DrawStyle3	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b79e0	1088	HelpScreen::DrawStyle4	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b7e20	1088	HelpScreen::DrawStyle5	yes	ui/screens2.cpp:kHelpNights	Menus, story and windows	
+004b8260	1392	HelpScreen::Draw	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004b87d0	64	HelpScreen::ButtonPressed	yes	ui/screens2.cpp:onButton	Menus, story and windows	
+004b8810	16		plumbing		Menus, story and windows	
+004b8c80	32	LevelScreen::Leave	yes	ui/screens2.cpp:syncStageNum	Menus, story and windows	
+004b8ca0	1200	LevelScreen::SetStage	yes	ui/screens2.cpp:syncStageNum	Menus, story and windows	
+004b9150	2656	LevelScreen::DrawInfo	yes	ui/screens2.cpp:drawLevelInfo	Menus, story and windows	
+004b9bb0	48	LevelScreen::Update	yes	ui/screens2.cpp:update	Menus, story and windows	
+004b9be0	32	LevelScreen::MouseEnter	yes	ui/screens2.cpp:onButtonEnter	Menus, story and windows	
+004b9c00	32	LevelScreen::MouseLeave	yes	ui/screens2.cpp:onButtonLeave	Menus, story and windows	
+004b9c20	1872	LevelScreen::Draw	yes	ui/screens2.cpp:drawLayer	Menus, story and windows	
+004ba370	192	LevelScreen::Pick	yes	ui/screens2.cpp:doPlay	Menus, story and windows	
+004ba430	176	LevelScreen	yes	ui/screens2.cpp:canSelect	Menus, story and windows	
+004ba4e0	80	LevelScreen::MouseDown	yes	ui/screens2.cpp:doPlay	Menus, story and windows	
+004ba530	176	LevelScreen::ButtonPressed	yes	ui/screens2.cpp:onButton	Menus, story and windows	
+004ba5e0	32	LoadingScreen::InPopCap	yes	ui/nights_loading.cpp:drawOverlay	Menus, story and windows	
+004ba600	32	LoadingScreen::InTitle	yes	ui/nights_loading.cpp:drawScene	Menus, story and windows	
+004ba620	4112	LoadingScreen::PartShare	no		Menus, story and windows	
+004bb630	144	PakShared	yes	vfs.cpp:loadPak	Menus, story and windows	
+004bb6c0	96	PakOpen	yes	vfs.cpp:readImpl	Menus, story and windows	
+004bb720	64	PakClose	unsure		Menus, story and windows	
+004bb760	48	PakSeek	unsure		Menus, story and windows	
+004bb790	48	PakTell	unsure		Menus, story and windows	
+004bb7c0	48	PakRead	unsure		Menus, story and windows	
+004bb920	1024	LoadingScreen::MakePictures	yes	ui/screens.cpp:LoadingScreen	Menus, story and windows	
+004bbd20	384	LoadingScreen::SetupCurves	part	ui/nights_loading.cpp:NightsLoading	Menus, story and windows	
+004bbea0	720	LoadingScreen::Reset	part	ui/nights_loading.cpp:update	Menus, story and windows	no partner logo
+004bc3a0	112	LoadingScreen::DropBall	yes	ui/nights_loading.cpp:startBall	Menus, story and windows	
+004bc410	304	LoadingScreen::UpdateBounce	yes	ui/nights_loading.cpp:updateBall	Menus, story and windows	
+004bc540	3664	LoadingScreen::Update	part	ui/nights_loading.cpp:update	Menus, story and windows	no partner logo
+004bd390	304	LoadingScreen::Trail	yes	ui/nights_loading.cpp:spawnParticles	Menus, story and windows	
+004bd4c0	272	LoadingScreen::Burst	yes	ui/fairies.cpp:burst	Menus, story and windows	
+004bd5d0	2144	LoadingScreen::UpdateSparks	yes	ui/fairies.cpp:updateSparks	Menus, story and windows	
+004bde30	1104	LoadingScreen::DrawSparks	yes	ui/fairies.cpp:layoutDots	Menus, story and windows	
+004be280	736	LoadingScreen::LoadMusic	no		Menus, story and windows	
+004be560	96	LoadingScreen::StartMusic	no		Menus, story and windows	
+004be5c0	160	LoadingScreen::DrawLight	yes	ui/nights_loading.cpp:drawBeam	Menus, story and windows	
+004be660	1680	LoadingScreen::Draw	yes	ui/nights_loading.cpp:drawScene	Menus, story and windows	
+004becf0	832	LoadingScreen::DrawStars	yes	ui/nights_loading.cpp:drawStars	Menus, story and windows	
+004bf030	3632	LoadingScreen::DrawTop	yes	ui/nights_loading.cpp:drawOverlay	Menus, story and windows	
+004bfe60	32	LoadingScreen::ButtonDown	yes	ui/widgets.cpp:mouseDown	Menus, story and windows	
+004bfe80	64	LoadingScreen::Leave	yes	ui/screens.cpp:onButton	Menus, story and windows	
+004bfec0	768	LoadingScreen::MouseDown	yes	ui/fairies.cpp:click	Menus, story and windows	
+004c0ae0	64	MainMenu::Resize	yes	ui/screens.cpp:syncPlayerInfo	Menus, story and windows	
+004c0b20	144	MainMenu::Refresh	yes	ui/screens.cpp:syncPlayerInfo	Menus, story and windows	
+004c0bb0	112	MainMenu::DrawBack	yes	ui/nights.cpp:drawNights	Menus, story and windows	
+004c0c20	880	MainMenu::DrawTop	yes	ui/screens.cpp:drawOverlay	Menus, story and windows	
+004c0f90	1936	MainMenu::Update	part	ui/screens.cpp:update	Menus, story and windows	
+004c1720	672	MainMenu::Hover	yes	ui/screens.cpp:updateBubbles	Menus, story and windows	
+004c19c0	16	MainMenu::NewStage	yes	ui/app.cpp:incLevel	Menus, story and windows	
+004c19d0	240	MainMenu::ShowLocked	yes	ui/app.cpp:doNotYet	Menus, story and windows	
+004c1ac0	32	MainMenu::MouseDown	unsure		Menus, story and windows	
+004c1ae0	32	MainMenu::MouseMove	unsure		Menus, story and windows	
+004c1b00	784	MainMenu	no		Menus, story and windows	
+004c1e10	96	MainMenu::KeyChar	no		Menus, story and windows	
+004c1e70	48	MainMenu::SecretDone	no		Menus, story and windows	
+004c1ea0	480		yes	ui/screens.cpp:startGame	Menus, story and windows	
+004c2080	32		yes	ui/screens.cpp:startGame	Menus, story and windows	
+004c20a0	224	MainMenu::ChangeUser	yes	ui/app2.cpp:doUserDialog	Menus, story and windows	
+004c2180	512	MainMenu::AskDownload	no		Menus, story and windows	
+004c2780	48	NewUserDialog::Height	yes	ui/dialogs.cpp:preferredHeight	Menus, story and windows	
+004c27b0	64	NewUserDialog::Added	yes	ui/dialogs.cpp:NewUserDialog	Menus, story and windows	
+004c27f0	48	NewUserDialog::Removed	unsure		Menus, story and windows	
+004c2820	208	NewUserDialog::Resize	yes	ui/dialogs.cpp:layout	Menus, story and windows	
+004c28f0	144	NewUserDialog::Update	yes	ui/dialogs.cpp:update	Menus, story and windows	
+004c2980	272	NewUserDialog::Draw	yes	ui/dialogs.cpp:drawLayer	Menus, story and windows	
+004c2a90	128	NewUserDialog::DrawStamp	part	ui/dialogs.cpp:drawLayer	Menus, story and windows	from twice the size, not three times
+004c2b10	48	NewUserDialog::Enter	yes	ui/dialogs.cpp:onEnter	Menus, story and windows	
+004c2b40	48	NewUserDialog::AllowChar	unsure		Menus, story and windows	
+004c2b70	272	NewUserDialog::Name	unsure		Menus, story and windows	
+004c2c80	64	NewUserDialog::SetName	unsure		Menus, story and windows	
+004c2cc0	80	NewUserDialog::Stamp	yes	ui/dialogs.cpp:doApproved	Menus, story and windows	
+004c3860	752	OptionsDialog::Resize	yes	ui/dialogs.cpp:layout	Menus, story and windows	
+004c3b50	32	OptionsDialog::Height	yes	ui/dialogs.cpp:preferredHeight	Menus, story and windows	
+004c3b70	240	OptionsDialog::Added	yes	ui/dialogs.cpp:OptionsDialog	Menus, story and windows	
+004c3c60	240	OptionsDialog::Removed	unsure		Menus, story and windows	
+004c3d50	240	OptionsDialog::Raise	unsure		Menus, story and windows	
+004c3e40	80	OptionsDialog::Draw	part	ui/dialogs.cpp:drawLayer	Menus, story and windows	no version text
+004c3e90	176	OptionsDialog::SliderMoved	yes	ui/dialogs.cpp:sliderChanged	Menus, story and windows	
+004c3f40	608	OptionsDialog::Ticked	part	ui/dialogs.cpp:checkboxChanged	Menus, story and windows	full screen yes, no 3D choice
+004c41a0	656	OptionsDialog::ButtonPressed	part	ui/dialogs.cpp:onButton	Menus, story and windows	
+004c47f0	48	PopupListWidget::Added	unsure		Level editor	
+004c4820	80	PopupListWidget::Removed	unsure		Level editor	
+004c4870	48	PopupListWidget::Report	unsure		Level editor	
+004c48a0	432	PopupListWidget::Show	unsure		Level editor	
+004c4a50	48	PopupListWidget::ShowBar	unsure		Level editor	
+004c4a80	32	PopupListWidget::Resort	unsure		Level editor	
+004c4aa0	48	PopupListWidget::Close	unsure		Level editor	
+004c4ad0	16	PopupListWidget::LostFocus	unsure		Level editor	
+004c4ae0	432	PopupListWidget::Draw	unsure		Level editor	
+004c4c90	32	PopupListWidget::Update	unsure		Level editor	
+004c4cb0	160	PopupListWidget::Resize	unsure		Level editor	
+004c4d50	64	PopupListWidget::Clicked	unsure		Level editor	
+004c4d90	32	PopupListWidget::DoubleClicked	unsure		Level editor	
+004c4db0	80	PopupListWidget::Wheel	unsure		Level editor	
+004c4e00	32	PopupListWidget::KeyChar	unsure		Level editor	
+004c4e80	48	PopupListWidget::Add	unsure		Level editor	
+004c5110	288	ReplayDialog::SetShot	yes	ui/game_screen.cpp:replayShot	Menus, story and windows	
+004c52a0	48	ReplayDialog::Enable	unsure		Menus, story and windows	
+004c52d0	128	ReplayDialog::Resize	yes	ui/game_screen.cpp:layoutReplayPanel	Menus, story and windows	
+004c5350	112	ReplayDialog::Height	unsure		Menus, story and windows	
+004c53c0	48	ReplayDialog::HoldingSlow	no		Menus, story and windows	
+004c53f0	16	ReplayDialog	plumbing		Menus, story and windows	
+004c5400	32	ReplayDialog	plumbing		Menus, story and windows	
+004c5420	48	ReplayDialog::RightDown	no		Menus, story and windows	
+004c5450	368	ReplayDialog::ButtonPressed	yes	ui/game_screen.cpp:onButton	Menus, story and windows	
+004c55c0	144	ReplayDialog::Draw	yes	ui/game_screen.cpp:drawReplayHousing	Menus, story and windows	
+004c5650	272	ReplayDialog::DrawNumber	no		Menus, story and windows	
+004c5760	112	ReplayDialog::Update	no		Menus, story and windows	
+004c57d0	32	MyReplayEdit::MouseDrag	unsure		Menus, story and windows	
+004c57f0	48	MyReplayEdit::KeyChar	yes	ui/widgets.cpp:key	Menus, story and windows	
+004c5820	48	MyReplayEdit::KeyDown	yes	ui/widgets.cpp:key	Menus, story and windows	
+004c5850	128	ReplayOrder	part	ui/replay.cpp:listReplays	Menus, story and windows	
+004c6280	464	ReplayFileDialog::Colour	no		Menus, story and windows	
+004c6450	1424	ReplayFileDialog::Fill	part	ui/replay.cpp:listReplays	Menus, story and windows	by date only
+004c6a30	32	ReplayFileDialog::Refresh	yes	ui/replay_ui.cpp:refresh	Menus, story and windows	
+004c6a50	640	ReplayFileDialog::Resize	yes	ui/replay_ui.cpp:layout	Menus, story and windows	
+004c6cd0	48	ReplayFileDialog::Height	part	ui/replay_ui.cpp:preferredHeight	Menus, story and windows	
+004c6d00	208	ReplayFileDialog::Added	yes	ui/replay_ui.cpp:SaveReplayDialog	Menus, story and windows	
+004c6dd0	176	ReplayFileDialog::Removed	unsure		Menus, story and windows	
+004c6e80	608	ReplayFileDialog::Update	no		Menus, story and windows	
+004c70e0	576	ReplayFileDialog::ShowName	part	ui/replay_ui.cpp:onClick	Menus, story and windows	
+004c7320	272	ReplayFileDialog::Path	yes	ui/replay_ui.cpp:save	Menus, story and windows	
+004c7430	304	ReplayFileDialog::FileName	yes	ui/replay_ui.cpp:save	Menus, story and windows	
+004c7560	128	ReplayFileDialog::ChosenPath	yes	ui/replay_ui.cpp:selected	Menus, story and windows	
+004c75e0	464	ReplayFileDialog::Delete	yes	ui/replay_ui.cpp:confirmDelete	Menus, story and windows	
+004c77b0	688	ReplayFileDialog::Rename	yes	ui/replay_ui.cpp:onButton	Menus, story and windows	
+004c7a60	256	FileDialog::DrawLabel	yes	ui/replay_ui.cpp:drawLayer	Menus, story and windows	
+004c7b60	96	ReplayFileDialog::Update	yes	ui/replay_ui.cpp:refresh	Menus, story and windows	
+004c7bc0	112	FileDialog::AllowChar	unsure		Menus, story and windows	
+004c7c30	96	ReplayFileDialog::ListClicked	yes	ui/replay_ui.cpp:onClick	Menus, story and windows	
+004c7c90	208	ReplayFileDialog::Answer	part	ui/replay_ui.cpp:replayDialogButton	Menus, story and windows	a taken name is refused without a question
+004c7d60	16	ReplayFileDialog	plumbing		Menus, story and windows	
+004c7d70	544	ReplayFileDialog::Save	part	ui/replay.cpp:save	Menus, story and windows	
+004c7f90	1248	ReplayFileDialog::Go	yes	ui/replay_ui.cpp:replayDialogButton	Menus, story and windows	
+004c8470	176	ReplayFileDialog::Ticked	no		Menus, story and windows	
+004c8520	80	ReplayFileDialog::PlaceQuestion	yes	ui/replay_ui.cpp:placeChild	Menus, story and windows	
+004c8570	2144	ReplayFileDialog::ButtonPressed	yes	ui/replay_ui.cpp:onButton	Menus, story and windows	
+004c8dd0	160	OpenFileThread	no		Menus, story and windows	
+004c8e70	224	OpenFile	no		Menus, story and windows	
+004c8f50	32	MyLevelEdit::ArrowKey	no		Level editor	
+004c8f70	32	MyLevelEdit::MouseDown	no		Level editor	
+004c8f90	32	MyLevelEdit::MouseUp	no		Level editor	
+004c8fb0	48	MyLevelEdit::KeyChar	no		Level editor	
+004c8fe0	48	MyLevelEdit::KeyDown	no		Level editor	
+004c9010	48	MyLevelEdit::GotFocus	no		Level editor	
+004c9040	32	MyLevelEdit::Focus1	no		Level editor	
+004c9060	32	MyLevelEdit::Focus2	no		Level editor	
+004c95d0	320	LevelFileDialog::Colour	no		Level editor	
+004c9710	832	LevelFileDialog::Fill	no		Level editor	
+004c9a50	48	LevelFileDialog::Refresh	no		Level editor	
+004c9a80	448	LevelFileDialog::Resize	no		Level editor	
+004c9c40	32	LevelFileDialog::Height	no		Level editor	
+004c9c60	128	LevelFileDialog::Added	no		Level editor	
+004c9ce0	112	LevelFileDialog::Removed	no		Level editor	
+004c9d50	544	LevelFileDialog::Update	no		Level editor	
+004c9f70	240	LevelFileDialog::ShowName	no		Level editor	
+004ca060	336	LevelFileDialog::Path	no		Level editor	
+004ca1b0	48	LevelFileDialog::ChosenPath	no		Level editor	
+004ca1e0	96	LevelFileDialog::Update	no		Level editor	
+004ca240	96	LevelFileDialog::ListClicked	no		Level editor	
+004ca2a0	32	LevelFileDialog	plumbing		Menus, story and windows	
+004ca2c0	272	LevelFileDialog::Go	no		Level editor	
+004ca3d0	32	LevelFileDialog::Enter	no		Level editor	
+004ca3f0	64	LevelFileDialog::Leave	no		Level editor	
+004ca430	1264	LevelFileDialog::ButtonPressed	no		Level editor	
+004ca920	160	OpenFileThread2	no		Menus, story and windows	
+004caa40	224	OpenFile2	no		Menus, story and windows	
+004cac80	752	SlotMachineDialog::Start	yes	ui/slot_dialog.cpp:SlotMachineDialog	Rules, powers and computer player	
+004cb030	272	SlotMachineDialog::Sync	unsure		Rules, powers and computer player	
+004cb140	16	StageDialog	plumbing		Menus, story and windows	
+004cb150	16	SlotMachineDialog	plumbing		Menus, story and windows	
+004cb160	1344	SlotMachineDialog::Draw	yes	ui/slot_dialog.cpp:drawLayer	Rules, powers and computer player	
+004cb6a0	624	SlotMachineDialog::FindPart	yes	ui/slot_dialog.cpp:calcLight	Rules, powers and computer player	
+004cb910	368	SlotMachineDialog::Skip	yes	ui/slot_dialog.cpp:skip	Rules, powers and computer player	
+004cba80	464	SlotMachineDialog	yes	ui/slot_dialog.cpp:SlotMachineDialog	Menus, story and windows	
+004cbc50	336	SlotMachineDialog::Update	part	ui/slot_dialog.cpp:update	Rules, powers and computer player	does not speed up with the right button
+004cbf80	144	StageDialog::FitHeight	unsure		Menus, story and windows	
+004cc010	16	StageDialog	plumbing		Menus, story and windows	
+004cc020	16	StageDialog	plumbing		Menus, story and windows	
+004cc030	16	StageDialog	plumbing		Menus, story and windows	
+004cc040	656	StageDialog::Draw	part	ui/game_screen.cpp:showStageDialog	Menus, story and windows	text and help picture; no Master picture
+004cc2d0	112	StageDialog::ButtonPressed	yes	ui/app2.cpp:dialogButton	Menus, story and windows	
+004cc3e0	64	ThunderButton::StartBlink	unsure		Menus, story and windows	
+004cc420	16		plumbing		Menus, story and windows	
+004cc430	192	ThunderButton::MouseEnter	yes	ui/widgets.cpp:mouseEnter	Menus, story and windows	
+004cc4f0	64	ThunderButton::MouseDown	yes	ui/widgets.cpp:mouseDown	Menus, story and windows	
+004cc530	48	ThunderButton::MouseUp	yes	ui/widgets.cpp:mouseUp	Menus, story and windows	
+004cc560	64	ThunderButton::Update	yes	ui/widgets.cpp:update	Menus, story and windows	
+004cc5a0	512	ThunderButton::Draw	yes	ui/widgets.cpp:draw	Menus, story and windows	
+004cc820	208	SimpleButton::Draw	part	ui/widgets.cpp:draw	Menus, story and windows	tick boxes switch at once; picture buttons change colour, they do not move
+004cc8f0	64	SimpleButton::MouseDown	yes	ui/widgets.cpp:mouseDown	Menus, story and windows	
+004cc930	16	SimpleButton::MouseUp	yes	ui/widgets.cpp:mouseUp	Menus, story and windows	
+004cc940	32	SimpleButton::MouseEnter	yes	ui/widgets.cpp:mouseEnter	Menus, story and windows	
+004cc960	32	SimpleButton::MouseLeave	yes	ui/widgets.cpp:mouseLeave	Menus, story and windows	
+004ccaa0	624	ThunderCheckbox::Draw	part	ui/widgets.cpp:draw	Menus, story and windows	tick boxes switch at once; picture buttons change colour, they do not move
+004ccd10	48	ThunderCheckbox::MouseEnter	yes	ui/widgets.cpp:mouseEnter	Menus, story and windows	
+004ccd40	96	ThunderCheckbox::MouseLeave	yes	ui/widgets.cpp:mouseLeave	Menus, story and windows	
+004ccda0	80	ThunderCheckbox::MouseDown	part	ui/widgets.cpp:mouseDown	Menus, story and windows	
+004ccdf0	48	ThunderCheckbox::MouseUp	unsure		Menus, story and windows	
+004cce20	176	ThunderCheckbox::Update	yes	ui/widgets.cpp:update	Menus, story and windows	
+004ccfc0	240	ThunderSlider::Draw	yes	ui/widgets.cpp:draw	Menus, story and windows	
+004cd100	64	ThunderFrame	unsure		Menus, story and windows	
+004cd140	96	ThunderDialog::MakeButton	yes	ui/dialog.cpp:Dialog	Menus, story and windows	
+004cd3e0	16	ThunderDialog::IsMoving	yes	ui/dialog.cpp:update	Menus, story and windows	
+004cd3f0	160	ThunderDialog::SlideIn	part	ui/dialog.cpp:doScroll	Menus, story and windows	
+004cd490	112	ThunderDialog::SlideOut	yes	ui/dialog.cpp:doScrollOff	Menus, story and windows	
+004cd500	32	ThunderDialog::Land	unsure		Menus, story and windows	
+004cd520	48	ThunderDialog::Landed	yes	ui/dialog.cpp:update	Menus, story and windows	
+004cd550	16	ThunderDialog::ContentLeft	unsure		Menus, story and windows	
+004cd560	32	ThunderDialog::ContentMiddle	unsure		Menus, story and windows	
+004cd580	48	ThunderDialog::ContentTop	yes	ui/dialog.cpp:contentTop	Menus, story and windows	
+004cd5b0	32	ThunderDialog::ContentWidth	unsure		Menus, story and windows	
+004cd5d0	336	ThunderDialog::Update	part	ui/dialog.cpp:update	Menus, story and windows	no bounce
+004cd720	176	ThunderDialog::Draw	yes	ui/dialog.cpp:drawLayer	Menus, story and windows	
+004cd7d0	32	ThunderDialog::MouseDown	yes	ui/dialog.cpp:input	Menus, story and windows	
+004cdb70	48	TrophyScreen::Place	unsure		Menus, story and windows	
+004cdba0	352	TrophyScreen::GreyPicture	no		Menus, story and windows	
+004cdd00	80	DrawFramedPicture	unsure		Menus, story and windows	
+004cdd50	1984	TrophyScreen::SetPage	part	ui/screens2.cpp:syncPage	Menus, story and windows	no locks
+004ce510	208	TrophyScreen::Update	part	ui/screens2.cpp:update	Menus, story and windows	sound only
+004ce5e0	32	TrophyScreen::MouseEnter	yes	ui/screens2.cpp:onButtonEnter	Menus, story and windows	
+004ce600	32	TrophyScreen::MouseLeave	yes	ui/screens2.cpp:onButtonLeave	Menus, story and windows	
+004ce620	1072	TrophyScreen::DrawInfo	yes	ui/screens2.cpp:drawTrophyInfo	Menus, story and windows	
+004cea50	320	TrophyScreen::DrawTrophy	no		Menus, story and windows	
+004ceb90	1408	TrophyScreen::Draw	part	ui/screens2.cpp:drawLayer	Menus, story and windows	no shaking
+004cf110	128	TrophyScreen::DrawTop	no		Menus, story and windows	
+004cf190	240	TrophyScreen::Pick	yes	ui/screens2.cpp:doPlay	Menus, story and windows	
+004cf280	16	TrophyScreen	plumbing		Menus, story and windows	
+004cf290	48	TrophyScreen::MouseDown	yes	ui/screens2.cpp:doPlay	Menus, story and windows	
+004cf2c0	672	TrophyScreen	unsure		Menus, story and windows	
+004cfab0	432	UserDialog::Resize	yes	ui/dialogs.cpp:layout	Menus, story and windows	
+004cfc60	32	UserDialog::Height	yes	ui/dialogs.cpp:preferredHeight	Menus, story and windows	
+004cfc80	64	UserDialog::FitBar	no		Menus, story and windows	
+004cfcc0	48	UserDialog::Added	unsure		Menus, story and windows	
+004cfcf0	112	UserDialog::Chosen	yes	ui/dialogs.h:selName	Menus, story and windows	
+004cfd60	96	UserDialog::RemoveChosen	yes	ui/dialogs.cpp:confirmDelete	Menus, story and windows	
+004cfdc0	48	UserDialog::RenameChosen	yes	ui/dialogs.h:renamed	Menus, story and windows	
+004cfdf0	16	UserDialog	plumbing		Menus, story and windows	
+004cfe00	96	UserDialog::ListClicked	unsure		Menus, story and windows	
+004cfe60	208	UserDialog::ButtonPressed	yes	ui/dialogs.cpp:onButton	Menus, story and windows	
+004d0800	496	StoryScreen::Start	part	ui/screens2.cpp:initText	Menus, story and windows	
+004d09f0	960	StoryScreen::Update	part	ui/screens2.cpp:update	Menus, story and windows	types the text; no page change
+004d0db0	144	StoryScreen::Update2	yes	ui/screens2.cpp:update	Menus, story and windows	
+004d0e40	112	StoryScreen::DrawPicture	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
+004d0eb0	192	StoryScreen::DrawFace	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
+004d0f70	192	StoryScreen::DrawText	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
+004d1030	800	StoryScreen::DrawEnding	no		Menus, story and windows	the trial version advert (uses IMAGE_UPSELL_ZEN), not an Adventure ending
+004d1350	784	StoryScreen::DrawFlowers	no		Menus, story and windows	part of the trial version advert
+004d1660	128	StoryScreen::MasterColour	yes	ui/screens2.cpp:charColor	Menus, story and windows	
+004d16e0	304	StoryScreen::CopyScreen	no		Menus, story and windows	
+004d1810	2000	StoryScreen::Draw	yes	ui/screens2.cpp:drawNights	Menus, story and windows	
+004d1fe0	48	StoryScreen::ButtonPressed	yes	ui/screens2.cpp:finish	Menus, story and windows	
+004d2010	160	StoryScreen::MouseDown	part	ui/screens2.cpp:input	Menus, story and windows	
+004d20c0	224	TrailerReplayName	no		Menus, story and windows	
+004d21a0	208	TrailerLevelName	no		Menus, story and windows	
+004d5060	1376	IntroScreen::MakeBack	yes	ui/nights.cpp:drawSpeechBox	Menus, story and windows	
+004d5650	224	IntroScreen::Update	part	ui/nights.cpp:update	Menus, story and windows	text yes, the button does not move in
+004d5730	288	IntroScreen::SetText	yes	ui/nights.cpp:kIntroText	Menus, story and windows	
+004d5850	832	IntroScreen::Draw	yes	ui/nights.cpp:drawLayer	Menus, story and windows	
+004d5b90	128	IntroScreen::ShowButton	no		Menus, story and windows	
+004d5c10	64	IntroScreen::ButtonPressed	part	ui/nights.cpp:advance	Menus, story and windows	goes to the story, not the menu
+004d5c50	224	TrophyFacePlace	no		Menus, story and windows	
+004d5d30	224	TrophyPlace	yes	ui/nights.cpp:kMantel	Menus, story and windows	
+004d5e10	608	MasterPlace	yes	ui/nights.cpp:kPortraitAt	Menus, story and windows	
+004d6070	80	MasterSleepZ	no		Menus, story and windows	
+004d60c0	528	MasterBubblePlace	yes	ui/nights.cpp:drawLayer	Menus, story and windows	
+004d6640	176	ProgressScreen::InitCurves	unsure		Menus, story and windows	
+004d6af0	1728	ProgressScreen::NextWaking	no		Menus, story and windows	
+004d71b0	272	ProgressScreen::Click	part	ui/nights.cpp:keyDown	Menus, story and windows	
+004d72c0	3104	ProgressScreen::Update	part	ui/nights.cpp:update	Menus, story and windows	one Master appears; no walk-in, no talking scene
+004d7ee0	560	ProgressScreen::Say	part	ui/nights.cpp:drawLayer	Menus, story and windows	
+004d8110	208	ProgressScreen::PlaceTrophyFace	no		Menus, story and windows	
+004d81e0	1312	ProgressScreen::SetStep	no		Menus, story and windows	
+004d8700	960	ProgressScreen::Draw	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	no shaking
+004d8ac0	256	ProgressScreen::DrawTop	part	ui/nights.cpp:drawLayer	Menus, story and windows	
+004d8bc0	304	ProgressScreen::UpdateZs	no		Menus, story and windows	
+004d8cf0	720	ProgressScreen::DrawZs	yes	ui/nights.cpp:drawGlints	Menus, story and windows	glints on the trophies, not Zs
+004d8fc0	704	ProgressScreen::AddZ	yes	ui/nights.cpp:updateGlints	Menus, story and windows	glints on the trophies, not Zs
+004d9280	112	ProgressScreen::DrawOneMaster	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	no shaking
+004d92f0	352	ProgressScreen::DrawMaster	yes	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	
+004d9450	1120	ProgressScreen::DrawTrophy	part	ui/nights.cpp:drawTrophyRoom	Menus, story and windows	trophies stand in place; the award drop is not built
+004d98b0	416	ProgressScreen::MouseDown	part	ui/nights.cpp:input	Menus, story and windows	
+004d9a50	528	ProgressScreen::ButtonPressed	yes	ui/nights.cpp:onButton	Menus, story and windows	
+004d9c60	224	ProgressScreen::DebugNext	no		Menus, story and windows	
+004d9d40	416	ProgressScreen::DebugPrevious	no		Menus, story and windows	
+004d9ee0	384	ProgressScreen::CollectLines	part	ui/nights.cpp:drawLayer	Menus, story and windows	
+004da0f0	416	TrophyLight::Reset	no		Menus, story and windows	
+004da290	64	TrophyLight::Aim	no		Menus, story and windows	
+004da2d0	48	TrophyLight::Turn	no		Menus, story and windows	
+004da300	96	TrophyLight::SetState	no		Menus, story and windows	
+004da360	736	TrophyLight::Update	no		Menus, story and windows	
+004da640	48	TrophyLight::Share	no		Menus, story and windows	
+004da670	448	TrophyLight::Draw	no		Menus, story and windows	
+004da850	448	LightningMaker::Update	no		Effects and score display	
+004daa10	1088	LightningMaker::Draw	no		Effects and score display	
+004db1f0	96	PixelText::IsEmpty	no		Effects and score display	
+004db250	384	ReplaceText	unsure		Menus, story and windows	
+004db7f0	576	CreditsScreen::Start	part	ui/nights.cpp:CreditsScreen	Menus, story and windows	
+004dba30	4816	CreditsScreen::ReadPages	part	ui/nights.cpp:CreditsScreen	Menus, story and windows	
+004dcd00	320	CreditsScreen::MoveCurve	no		Menus, story and windows	
+004dce40	1440	CreditsScreen::Draw	part	ui/nights.cpp:drawLayer	Menus, story and windows	
+004dd3e0	32	CreditsScreen	plumbing		Menus, story and windows	
+004dd400	432	CreditsScreen::Update	part	ui/nights.cpp:update	Menus, story and windows	sounds yes; music starts at once, not at tick 700
+004dd5b0	1056	CreditsScreen::UpdateShow	yes	ui/nights.cpp:updatePapers	Menus, story and windows	
+004dd9d0	144	CreditsScreen::KeyChar	no		Menus, story and windows	
+004dda60	464	CreditsScreen::MouseDown	part	ui/nights.cpp:input	Menus, story and windows	
+004ddc30	32	CreditsScreen::ButtonPressed	yes	ui/nights.cpp:finish	Menus, story and windows	
+004ddc50	464	CreditsScreen::DrawShow	yes	ui/nights.cpp:drawPapers	Menus, story and windows	
+004ddee0	16	PixelText::Restart	no		Effects and score display	
+004de0b0	48	PixelText::SetEdges	no		Effects and score display	
+004de0e0	224	PixelText::AddIn	no		Effects and score display	
+004de1c0	224	PixelText::Start	no		Effects and score display	
+004de2a0	176	PixelText::Copy	no		Effects and score display	
+004de350	240	PixelText::Cached	no		Effects and score display	
+004de440	1584	PixelText::Update	no		Effects and score display	
+004dea70	1088	PixelText::Draw	no		Effects and score display	
+004deeb0	1088	PixelText::DrawInfo	no		Effects and score display	
+004df2f0	512	PixelText::Enlarge	no		Effects and score display	
+004df4f0	48	TextPair	plumbing		Menus, story and windows	
+004df520	32	FlashList::Count	unsure		Menus, story and windows	
