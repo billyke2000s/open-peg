@@ -83,5 +83,5 @@ function ball(g,b,x,y,time=0){ // 00494200
  if(b.sparks){b.sparks.draw(g,I(x+1),I(y+1));b.sparks.size=F(b.fire?.65:.4)}
 }
 const ballTick=(b,rand)=>spark(b,!!b.bolt,rand,1)               // 00493870
-scope.NightsPieces={Sparks,freshPeg,ring,blink,pegTick,pegShadow,pegGlow,peg,light,ball,ballTick}
+scope.NightsPieces={Sparks,freshPeg,ring,blink,pegTick,pegShadow,pegGlow,peg,light,blinks,ball,ballTick}
 })(globalThis)

@@ -2271,11 +2271,11 @@ address	bytes_to_next	rebuilt	name
 00494900	48	browser	Brick::`deleting destructor'
 00494930	160	browser	Brick::dtor
 004949d0	16	part	Brick
-004949e0	32	part	Brick::Texture
+004949e0	32	yes	Brick::Texture
 00494a00	2880	part	Brick::Cache
-00495540	64	part	Brick::GetPicture
+00495540	64	yes	Brick::GetPicture
 00495580	656	part	Brick::Sync
-00495810	3760	part	Brick::Build
+00495810	3760	yes	Brick::Build
 004966c0	16	part	Brick
 004966d0	80	part	Brick::Changed
 00496720	176	part	Brick::Corners
@@ -2291,9 +2291,9 @@ address	bytes_to_next	rebuilt	name
 00497280	176	part	Brick::MouseDown
 00497330	128	part	Brick::Flip
 004973b0	672	part	Brick::EditValue
-00497650	240	part	Brick::DrawColour
-00497740	208	part	Brick::DrawShadow
-00497810	64	part	Brick::DrawTop
+00497650	240	yes	Brick::DrawColour
+00497740	208	yes	Brick::DrawShadow
+00497810	64	yes	Brick::DrawTop
 00497850	16	yes	Gun
 00497860	368	yes	Gun.ctor
 004979d0	48	browser	Gun::`deleting destructor'

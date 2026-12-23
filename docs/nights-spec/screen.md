@@ -144,6 +144,8 @@ Confirmed (run), compared with `engine/pieces.js`, except the first two lines of
 - A SpookyBall is drawn as a plain ball. Its face is an effect that starts with the green peg (`0045f600`).
 - The fireball turns 0.05 a tick and has no shadow. The hat leans with the sideways speed, up to 45 degrees at 3 a tick (`00494110`).
 - Shadows of round pegs lie 3 left and 3 down at strength 144 of 255. Hit pegs glow orange at 127, pink (FF55FF) and green at 159; blue ones do not (`0049e5d0`).
+- A brick's texture (32 by 20) is bent onto its outline as a strip of triangles, once for each colour, and kept. If one side is straight and the other round, the shorter side's corners are used more than once (`00494a00`, compared with `engine/bricks.js`). Its shadow is the brick's own picture in black at 144 of 255, 3 left and 3 down (`00497740`).
+- A hit orange, purple or green brick glows with `brickglow`, bent onto the same outline at twice the size, in FF8800, FF00FF or 00FF00 at full strength (`0049e5d0`).
 - Blinking pegs show the lit peg as added light: 10 ticks dark, 20 up to 200 of 255, 20 down (`0049e1b0`, `0061efb0`).
 - `Click to Flip` stands at (80,510) and (630,510) during a shot with Flippers, until a player has flipped twice (`0046aa40`, `00477520`).
 
@@ -174,9 +176,10 @@ Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
 These were not found, so the values are ours:
 
 - y = 0 for the TLC, TL2, TR2 and TRC pieces, and y = 190 for the top of the ball stack;
-- the soft edge of the Super Guide band and of the glow around bricks;
+- the soft edge of the Super Guide band;
 - the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
 - which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
+- the edges of a brick are smoothed by the browser, not by the original's own way (`00403160`), and the colour-blind marks on bricks are not built;
 - in the end window: a trophy just won is not announced, the question before a challenge starts again is not asked, and the name of a high score is typed into the browser's own box. In the original the button after a lost level keeps the look of `Next Level` if a level was won before on the same screen; here it does not;
 - the Master growing towards the middle of the board at the start and end of a level, and the CPU's target the Master looks at while the CPU thinks (`0044dba0`), are not shown;
 - when the panels' counters start is read from the code (`0046c230`, `00474a60`, `00475b90`, `004701b0`, `00468200`), not compared;

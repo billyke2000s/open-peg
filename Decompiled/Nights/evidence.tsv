@@ -292,3 +292,12 @@ address	state	html_file	html_function	test
 0040a440	part	engine/play.js	finishBoard	
 004cc430	part	engine/dialog.js	enter	
 004cc530	part	engine/dialog.js	release	
+00494a00	part	engine/bricks.js	mesh	
+00495540	yes	engine/bricks.js	picture	tools/nights/compare_bricks.mjs
+00495810	yes	engine/physics.js	brick	tools/nights/compare_bricks.mjs
+00497650	yes	engine/bricks.js	colour	tools/nights/compare_bricks.mjs
+00497740	yes	engine/bricks.js	shadow	tools/nights/compare_bricks.mjs
+00497810	yes	engine/bricks.js	brick	tools/nights/compare_bricks.mjs
+004949e0	yes	engine/bricks.js	picture	tools/nights/compare_bricks.mjs
+0049e5d0	yes	engine/bricks.js	glow	tools/nights/compare_bricks.mjs
+0049e450	yes	engine/bricks.js	brick	tools/nights/compare_bricks.mjs
