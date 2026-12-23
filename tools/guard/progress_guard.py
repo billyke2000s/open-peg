@@ -20,7 +20,7 @@ LOCKED = ("AGENTS.md", "Decompiled/AGENTS.md", "Decompiled/progress.py", "tools/
           "tools/nights/function_map.py")
 LOCKED_FOLDERS = (".github", "tools/guard")
 NIGHTS = "Decompiled/Nights"
-OUTPUTS = ("docs/assets/reverse-engineering-status.svg", "docs/reverse-engineering-status.md",
+OUTPUTS = ("docs/assets/reverse-engineering-status.svg", "docs/assets/html-rebuild-status.svg", "docs/reverse-engineering-status.md",
            f"{NIGHTS}/installed-files.tsv")
 STATES = {"yes", "part", "no", "browser", "shop"}
 
@@ -47,6 +47,7 @@ p.GAME_ROOT = game; p.inventory_files = lambda: files
 known = p.analyzed_image_hash(); p.installed_image_hash = lambda: known
 editions, categories = p.collect()
 p.CHART.write_text(p.render_svg(editions, categories), encoding="utf-8")
+p.HTML_CHART.write_text(p.render_html_svg(), encoding="utf-8")
 p.REPORT.write_text(p.render_report(editions, categories), encoding="utf-8")
 p.INVENTORY.write_text(p.render_manifest(files), encoding="utf-8")
 """

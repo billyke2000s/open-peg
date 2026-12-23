@@ -25,9 +25,21 @@ This is separate from the hand rebuild below, which has its own number.
 
 ## Reverse-engineering status
 
-![WizTree-style treemap of the installed Peggle Nights tree and its PAK members, showing how much game code has been read](docs/assets/reverse-engineering-status.svg)
+Two charts, because there are two questions. Both are about **Peggle Nights**, the active target.
 
-The active native target is **Peggle Nights**. The chart is a WizTree-style treemap of the installed game tree, including virtual entries from both PAK archives. Tile area follows file size. **The large number is the share of the game's own code, by size, that has been read and also rebuilt in the HTML version.** Inside the EXE, green is done, pale green is partly rebuilt, yellow is read but not rebuilt, slate is not needed in a browser, and purple is library code, which has not been read. Which is which is judged for each class in `tools/nights/rebuilt.py`, not line by line. Teal marks level files and recorded shots that the strict readers read in full. Blue marks art, sound, music and text, which hold no code; dark blue ones are not in the HTML version yet. The [full file manifest](Decompiled/Nights/installed-files.tsv) lists each tile, and the [status report](docs/reverse-engineering-status.md) explains the counts and limits. None of this measures whole-game 1:1 completion.
+### 1. How much of the original is decompiled
+
+![Map of the installed Peggle Nights files, showing how many of the game's own functions are decompiled](docs/assets/reverse-engineering-status.svg)
+
+A map of everything in the installed game, including what is packed in its two PAK archives. The large number counts the game's own functions that a tool has turned into readable code. That does not mean they are fully understood, and the output does not run as it is. Pictures, sound and text are blue because there is no code in them. The [file list](Decompiled/Nights/installed-files.tsv) names every tile.
+
+### 2. How much of it is rebuilt in HTML
+
+![Every needed function of Peggle Nights as a tile, coloured by whether the hand-written HTML version does its job](docs/assets/html-rebuild-status.svg)
+
+How much of that code the hand-written version in `engine/` does. **The large number is the share, by code size, that is fully rebuilt.** Partly rebuilt is shown beside it and never added to it. [rebuilt.tsv](Decompiled/Nights/rebuilt.tsv) has the state of every function.
+
+The [status report](docs/reverse-engineering-status.md) explains the counts and limits. Neither chart says the game is 1:1.
 
 ## Run the browser game
 
