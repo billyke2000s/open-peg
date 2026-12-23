@@ -9,7 +9,7 @@ function flowerPower(green,pegs){
  const orange=pegs.filter(p=>p.colour===2),n=orange.length>1?Math.max(2,Math.ceil(orange.length*.2)):Math.ceil(orange.length*.2)
  return orange.map(p=>[(p.x-green.x)**2+(p.y-green.y)**2,p.id]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(x=>x[1])
 }
-function electrobolt(green,target,pegs){
+function electrobolt(green,target,pegs,glow=false){
  const dx=target.x-green.x,dy=target.y-green.y,L=Math.hypot(dx,dy),half=7,far={x:green.x+dx*10,y:green.y+dy*10}
  const len=Math.hypot(dx-half,dy) // the original divides both lines by the length of the first one
  const line=(x,y,o)=>((dx+o)*(y-green.y)-dy*(x-green.x))/len
@@ -22,8 +22,9 @@ function electrobolt(green,target,pegs){
   if(!ahead(p,p.pieces?p.pieces[0]:[p.x,p.y]))continue
   const size=p.pieces?Math.trunc((p.corner?Math.hypot(p.corner[0]-p.x,p.corner[1]-p.y):0)*.55+(p.colour===1?0:3)):p.colour===1?10:12
   const a=line(p.x,p.y,-half),b=line(p.x,p.y,half)
-  if(Math.min(Math.abs(a),Math.abs(b))<=50+size)list.push({p,size,a,b})
+  const near=Math.min(Math.abs(a),Math.abs(b));if(glow){if(near<=size+15)list.push([p.id,1-near/(size+15)])}else if(near<=50+size)list.push({p,size,a,b})
  }
+ if(glow)return list
  let last=1e5;const got=[],inside=(a,b,r)=>a<0&&b>0||Math.abs(a)<=r||Math.abs(b)<=r
  for(let w=0;w<=50;w+=w/50<.25?.25:w/50<.5?.5:1){
   const cap=w<=0?1e5:Math.ceil((1-w/50)**2.5*15+2)
@@ -37,6 +38,8 @@ function electrobolt(green,target,pegs){
  }
  return got.map(p=>[(p.x-green.x)**2+(p.y-green.y)**2,p.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
 }
+// the pegs that light up while the bolt is only aimed, with how brightly (0046cd10): [peg, 0 to 1]
+const boltGlow=(green,target,pegs)=>electrobolt(green,target,pegs,true)
 /** pointer -> aim angle (radians, y up, 0 = right), before the 7 degree limit */
 function aim(px,py,{x=325,y=30,length=92,speed=4,gravity=.05}={}){
  const dx=px-x,dy=py-y,off=Math.min(1,(dx*dx+dy*dy)*1.3e-6*Math.abs(Math.atan2(dx,dy)))
@@ -53,5 +56,5 @@ function aim(px,py,{x=325,y=30,length=92,speed=4,gravity=.05}={}){
  return out
 }
 const clampAim=a=>{const T=2*Math.PI,l=7*Math.PI/180,r=((a%T)+T)%T;return r>l&&r<Math.PI-l?(r<=Math.PI/2?l:Math.PI-l):r}
-scope.NightsPowers={spaceBlast,flowerPower,electrobolt,aim,clampAim}
+scope.NightsPowers={spaceBlast,flowerPower,electrobolt,boltGlow,aim,clampAim}
 })(globalThis)

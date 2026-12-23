@@ -13,7 +13,7 @@ for(const [name,n] of Object.entries(N)){
  for(const shot of n.shots){
   const w=new P.World(D[name],D._base)
   for(const b of w.bodies)b.on=(b.on||!!b.peg)&&!SKIP.includes(b.id)
-  const a=shot.deg*Math.PI/180,f=Math.fround,b={x:f(325+42*Math.cos(a)),y:f(30+42*Math.sin(a)),vx:f(4*Math.cos(a)),vy:f(4*Math.sin(a)),radius:6},free={...b};let off=false
+  const a=shot.deg*Math.PI/180,f=Math.fround,b={x:f(325+42*Math.cos(a)),y:f(30+42*Math.sin(a)),vx:f(4*Math.cos(a)),vy:f(4*Math.sin(a)),radius:6,bouncy:shot.bouncy||0},free={...b};let off=false
   for(let t=0;t<shot.path.length;t++){
    w.move();if(t)[b.x,b.y,b.vx,b.vy]=shot.path[t-1]
    let hit=false;P.tick(b,w.solid,()=>{hit=true});P.tick(free,w.solid)

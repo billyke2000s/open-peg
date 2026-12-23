@@ -624,8 +624,8 @@ address	bytes_to_next	rebuilt	name
 00433ac0	176	no	ResetSparks
 00433b70	64	browser	SparkStore::ctor
 00433bb0	32	browser	LightningPath::ctor
-00433bd0	352	part	Sparks::Update
-00433d30	480	part	Sparks::Draw
+00433bd0	352	yes	Sparks::Update
+00433d30	480	yes	Sparks::Draw
 00433f10	48	yes	CurveChar
 00433f40	16	yes	CurveLetter
 00433f50	144	yes	CurveNumber
@@ -1492,7 +1492,7 @@ address	bytes_to_next	rebuilt	name
 0046c610	480	yes	LogicMgr.SpaceBlast
 0046c7f0	464	part	LogicMgr::BlastAroundBall
 0046c9c0	848	yes	LogicMgr.FlowerPower
-0046cd10	1408	part	LogicMgr::OldLightning
+0046cd10	1408	yes	LogicMgr::OldLightning
 0046d290	4144	part	LogicMgr.Electrobolt
 0046e2c0	32	yes	PowerOrder
 0046e2e0	336	no	LogicMgr.StartSpin
@@ -1561,7 +1561,7 @@ address	bytes_to_next	rebuilt	name
 00476d60	1088	part	LogicMgr::UpdateCannon
 004771a0	448	part	LogicMgr::Update
 00477360	448	part	LogicMgr::DrawReplay
-00477520	656	part	LogicMgr::DrawFlipHelp
+00477520	656	yes	LogicMgr::DrawFlipHelp
 004777b0	32	part	LogicMgr::DrawFront
 004777d0	112	browser	ProfileMgr::ctor
 00477840	48	browser	ProfileMgr::`deleting destructor'
@@ -2238,34 +2238,34 @@ address	bytes_to_next	rebuilt	name
 004924c0	32	part	Ball::SetSpeed
 004924e0	80	part	Ball::MoveBy
 00492530	32	part	Ball::SetRadius
-00492550	96	part	Ball::StartFireSound
-004925b0	48	part	Ball::StopFireSound
-004925e0	96	part	Ball::StartSpookySound
-00492640	48	part	Ball::StopSpookySound
-00492670	32	part	Ball::SetFire
+00492550	96	yes	Ball::StartFireSound
+004925b0	48	yes	Ball::StopFireSound
+004925e0	96	yes	Ball::StartSpookySound
+00492640	48	yes	Ball::StopSpookySound
+00492670	32	yes	Ball::SetFire
 00492690	48	part	Ball::SetSpooky
-004926c0	16	part	Ball::SetFireRadius
+004926c0	16	yes	Ball::SetFireRadius
 004926d0	272	yes	Ball::GiveHat
 004927e0	16	part	Ball
 004927f0	64	part	Ball::SetBox
 00492830	144	yes	Ball::Touches
 004928c0	496	yes	Ball::PathToBall
 00492ab0	544	yes	Ball::HitBall
-00492cd0	624	part	Ball::HitCircle
-00492f40	80	part	HitPair
-00492f90	1024	part	Ball::HitWall
+00492cd0	624	yes	Ball::HitCircle
+00492f40	80	yes	HitPair
+00492f90	1024	yes	Ball::HitWall
 00493390	880	yes	Ball::Move
 00493700	208	yes	Ball::WillHit
 004937d0	32	part	Ball::StepBack
 004937f0	96	part	Ball::CanTouch
-00493850	32	part	Ball::UpdateSpooky
-00493870	224	part	Ball::UpdateSparks
+00493850	32	yes	Ball::UpdateSpooky
+00493870	224	yes	Ball::UpdateSparks
 00493950	1136	yes	Ball::Update
-00493dc0	96	part	Ball::SetDrawPlace
+00493dc0	96	yes	Ball::SetDrawPlace
 00493e20	240	part	Ball::EditValue
-00493f10	512	part	Ball::DrawShadow
-00494110	240	part	Ball::DrawHat
-00494200	1472	part	Ball::Draw
+00493f10	512	yes	Ball::DrawShadow
+00494110	240	yes	Ball::DrawHat
+00494200	1472	yes	Ball::Draw
 004947c0	16	part	Brick
 004947d0	304	browser	Brick::ctor
 00494900	48	browser	Brick::`deleting destructor'
@@ -2388,15 +2388,15 @@ address	bytes_to_next	rebuilt	name
 0049de80	16	yes	PegInfo
 0049de90	288	yes	PegInfo::Sync
 0049dfb0	208	yes	PegInfo::EditValue
-0049e080	16	no	
-0049e090	32	no	
+0049e080	16	yes	
+0049e090	32	yes	
 0049e0b0	256	yes	PegInfo::DrawValue
 0049e1b0	672	yes	PegInfo::DrawBall
 0049e450	384	yes	PegInfo::DrawBrick
 0049e5d0	544	yes	PegInfo::DrawGlow
 0049e7f0	384	yes	PegInfo::DrawPop
 0049e970	16	yes	PegInfo::NextGlow
-0049e980	464	no	PegInfo.Update
+0049e980	464	yes	PegInfo.Update
 0049eb50	256	browser	PhysObj::ctor
 0049ec50	48	browser	PhysObj::`deleting destructor'
 0049ec80	240	part	PhysObj::Reset

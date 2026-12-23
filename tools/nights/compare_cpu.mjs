@@ -1,7 +1,7 @@
 import fs from 'node:fs';import {createRequire} from 'node:module'
 // node tools/nights/compare_cpu.mjs OUT_DIR   (cpu.json written by record_cpu.py)
 // Gives the recorded contacts and finished shots to engine/cpu.js and compares the points and the choice.
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','panels','game','cpu'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','game','cpu'])need('../../engine/'+f+'.js')
 const Search=globalThis.NightsSearch,N=JSON.parse(fs.readFileSync(process.argv[2]+'/cpu.json'))
 const MASTER={1:'Guide',2:'Flippers',4:'Pyramid',6:'SpookyBall',7:'ZenBall',12:'Fireball',13:'LuckySpin'},bad=[],T={contacts:0,same:0,choices:0,chosen:0,exact:0}
 const search=(o,skill,cpu)=>Object.assign(Object.create(Search.prototype),{board:o,skill,cpu,time:0,open:[]})

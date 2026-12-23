@@ -50,6 +50,9 @@ is never started and no Windows API runs.
 | Whole sets of effects: added, moved, slowed down, looked up and removed by the game's own manager | 1,200 of 1,200 steps in 30 sets; 1,740 of 1,740 starts |
 | Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
+| Balls and round pegs with made-up values: shadow, light, blinking, hat, fireball, sparks (`record_pieces.py`, `compare_pieces.mjs`) | 2,400 of 2,400 drawings with 8,516 of 8,516 drawing calls; 72,000 of 72,000 ticks of their counters and sparks |
+| Which pegs glow while an Electrobolt is aimed, and how brightly, 366 runs on 61 boards | 366 of 366, within 0.0001 |
+| Balls at the two bouncier settings, 224 flights on 14 boards (`NIGHTS_BOUNCY`, `record_shots.py`, `compare_engine.mjs`) | 157,881 of 157,885 ticks within 0.01 units. The largest miss was 0.135 units |
 | Scoring, balls, streak and 21 style shots: 500 made-up games, alone and in Duel (`compare_rules.mjs`) | 22,408 of 22,408 contacts give the same shot score, sum, hits, style points, balls, streak and pegs left |
 | CPU: points for a test shot (`compare_cpu.mjs`) | 5,059 of 5,059 contacts |
 | CPU: which finished shot it picks, and its aiming error | 4,000 of 4,000 choices |
@@ -65,7 +68,7 @@ The mover, brick and ball rows use the reference model in `physics-model.mjs`. `
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
 **Not compared with native code:** the few lines that decide when to look for the last peg (read only), the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
-Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects, words, panels and Master above. They follow the spec. `npm run nights` checks some of them against it.
+Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, which board events start an effect, the rays and stars of Fever when 3D is off, and everything on [screen.md](screen.md) except the effects, words, panels, Master, balls and round pegs above. They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
 supplies its own nearby-object list instead of the game's. It covers one ball, no powers and no

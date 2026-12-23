@@ -135,6 +135,18 @@ Confirmed (run): the game's own functions were compared with `engine/master.js`,
 - The lamp shows the turns left, 0 included, and blinks for 239 ticks when the number changes. Powers without turns show no lamp.
 - The new ball comes down the barrel in the last 4 of the 28 ticks (`00453170`).
 
+## Balls and pegs
+
+Confirmed (run), compared with `engine/pieces.js`, except the first two lines of the Electrobolt, which are read from the code.
+
+- Electrobolt: while it is aimed, the first peg on the ball's way within 120 ticks glows and sparks (`004986d0`). The pegs on the line from there to the bucket glow too, the more the nearer they are to it (`0046cd10`, `00477520`). A peg's glow changes by 0.04 a tick (`0049e980`).
+- The ball itself carries sparks, up to 3 at a time and 40 ticks each, and six small arcs run round it. It hums from 40 ticks after it is loaded (`00433bd0`, `00494200`, `004925e0`).
+- A SpookyBall is drawn as a plain ball. Its face is an effect that starts with the green peg (`0045f600`).
+- The fireball turns 0.05 a tick and has no shadow. The hat leans with the sideways speed, up to 45 degrees at 3 a tick (`00494110`).
+- Shadows of round pegs lie 3 left and 3 down at strength 144 of 255. Hit pegs glow orange at 127, pink (FF55FF) and green at 159; blue ones do not (`0049e5d0`).
+- Blinking pegs show the lit peg as added light: 10 ticks dark, 20 up to 200 of 255, 20 down (`0049e1b0`, `0061efb0`).
+- `Click to Flip` stands at (80,510) and (630,510) during a shot with Flippers, until a player has flipped twice (`0046aa40`, `00477520`).
+
 ## Extreme Fever
 
 Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.

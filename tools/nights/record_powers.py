@@ -49,6 +49,8 @@ def main():
             for big in(0,1) if p==greens[0][0] else (0,):
                 hits.clear();g.w32(bolt+0xc,tx);g.wf(bolt+0x10,ty);g.w8(lg+0x1f8,big)
                 g.call(0x46d290,lg,ball,p);rec['runs'].append(['bolt',i,[tx,ty,big],hits[:]])
+            tx,ty=rng.randint(66,586),512.0;g.w32(bolt+0xc,tx);g.wf(bolt+0x10,ty);vp,vv=g.alloc(16),g.alloc(16);g.call(0x46cd10,vp,vv,ecx=lg,eax=p)
+            rec['runs'].append(['glow',i,[tx,ty,0],[[ids[g.r32(q)],g.rf(v)] for q,v in zip(range(g.r32(vp+4),g.r32(vp+8),4),range(g.r32(vv+4),g.r32(vv+8),4))]])
             for f,k in((0x46c610,'blast'),(0x46c9c0,'flower')):
                 hits.clear()
                 if k=='blast':g.call(f,lg,ball,eax=p)

@@ -7,7 +7,11 @@ for(const [name,b] of Object.entries(N)){
  const all=Object.keys(b.kinds).map(k=>{const q=b.piece[k],c=q?.at(-1)[0];return {id:+k,x:b.pos[k][0],y:b.pos[k][1],colour:b.kinds[k],pieces:q?q.slice(0,-1).map(v=>v.slice(0,2)):null,corner:q&&q[c]}})
  for(const [k,i,arg,want] of b.runs){
   if(arg[2])continue   // +0x1f8 is never set in the game
-  const green=all.find(p=>p.id===i),pegs=all.filter(p=>p!==green),got=k==='bolt'?M.electrobolt(green,{x:arg[0],y:arg[1]},pegs,!!arg[2]):k==='blast'?M.spaceBlast(green,pegs):M.flowerPower(green,pegs)
+  if(k==='glow'){ // the pegs that light up while an Electrobolt is aimed
+   const all2=all.filter(p=>p.id!==i),got=M.boltGlow(all.find(p=>p.id===i),{x:arg[0],y:arg[1]},all2),s=T.glow??={runs:0,same:0,pegs:0};s.runs++;s.pegs+=want.length
+   if(got.length===want.length&&got.every(([id,v],n)=>id===want[n][0]&&Math.abs(v-want[n][1])<1e-4))s.same++;else bad.push([name,k,i,arg,got.slice(0,4),want.slice(0,4),got.length,want.length]);continue
+  }
+  const green=all.find(p=>p.id===i),pegs=all.filter(p=>p!==green),got=k==='bolt'?M.electrobolt(green,{x:arg[0],y:arg[1]},pegs):k==='blast'?M.spaceBlast(green,pegs):M.flowerPower(green,pegs)
   const s=T[k+(arg[2]?' wide':'')]??={runs:0,same:0,sameSet:0,pegs:0};s.runs++;s.pegs+=want.length
   const o=JSON.stringify(got)===JSON.stringify(want),e=JSON.stringify([...got].sort())===JSON.stringify([...want].sort());s.same+=o;s.sameSet+=e
   if(!e)bad.push([name,k,i,arg,'extra',got.filter(x=>!want.includes(x)),'missing',want.filter(x=>!got.includes(x))])

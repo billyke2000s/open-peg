@@ -1,7 +1,7 @@
 import fs from 'node:fs';import {createRequire} from 'node:module'
 // node tools/nights/compare_tube.mjs OUT_DIR   (tube.json written by record_tube.py)
 // Does the same things to the ball tube of engine/game.js and compares every ball, every counter and the drop sound.
-const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','panels','game'])need('../../engine/'+f+'.js')
+const need=createRequire(import.meta.url);for(const f of ['physics','powers','texts','effects','pieces','panels','game'])need('../../engine/'+f+'.js')
 const T=globalThis.NightsTube,runs=JSON.parse(fs.readFileSync(process.argv[2]+'/tube.json'));let steps=0,same=0,bad=0
 const t=new T()   // one tube for all runs, as in the recorder
 for(const [k,run] of runs.entries()){

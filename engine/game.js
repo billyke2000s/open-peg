@@ -11,11 +11,12 @@ const pegValue=(colour,mult)=>(colour===PURPLE&&mult>=100?100:POINTS[colour])*mu
 const attackNeed=n=>n>=31?15:n>=21?10:n>=16?9:n>=11?8:n>=7?n-2:n>=5?n-1:1000
 // what one green peg adds: [when none is left, otherwise]
 const TURNS={Guide:[4,3],Flippers:[3,3],Pyramid:[5,5],ZenBall:[2,1],Fireball:[2,1],ChainLightning:[2,1]}
-const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts,{Panels}=scope.NightsPanels
+const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts,{Panels}=scope.NightsPanels,Pieces=scope.NightsPieces
 // what floats up when a green peg or the wheel gives a power. A name with turns is followed by how many (0046e530)
 const TITLES={Guide:'Super Guide',Flippers:'Flippers',Multiball:'Multiball!',Pyramid:'Pyramid',SpookyBall:'SpookyBall!',ZenBall:'ZenBall',Fireball:'Fireball',ChainLightning:'Electrobolt'}
 const turnsText=(name,n,next='')=>n<1?'':name+'\n'+(n===1||n>999?'Next Turn':(next&&next+' ')+n+' Turns')
 const SOUNDS={Guide:'powerup_guide',Flippers:'powerup_flippers_4',Pyramid:'powerup_pyramid',ZenBall:'powerup_zen3',Fireball:'powerup_fireball3',ChainLightning:'powerup_lightning'}
+const rand15=()=>Math.random()*32768|0   // for sparks, which change nothing in the game
 const LONG=1e5   // ticks that never pass
 const num=n=>n.toLocaleString('en-GB'),pegsText=(sum,n)=>num(sum)+' x '+n+(n===1?' Peg':' Pegs')
 // style words with petals round them: they stay longer and swing
@@ -92,6 +93,8 @@ class Board{
   this.hides=this.parts.rims.map(b=>[b,b.on,b.visible])
   this.panel=[0,0];this.panelWait=0;this.coin=null;this.tube=new Tube();this.loading=0
   this.meters=new Panels();this.shut=true;this.shots=[0,0]   // the panels' own counters; whether the replay button is covered; shots by each player
+  for(const b of this.world.pegs)Pieces.freshPeg(b.peg)
+  this.loaded={};this.aimed=null   // what the ball in the cannon carries, and the peg an Electrobolt is aimed at
   this.colour();this.turn(true)
  }
  // ---- colours -----------------------------------------------------------
@@ -191,6 +194,7 @@ class Board{
    const cover=this.o.covered||this.has('Fireball')||this.has('SpookyBall')
    for(const b of this.parts.cover)b.on=b.visible=cover
   }
+  if(!fl)this.flipTip=false;else if(!this.o.cpu[this.player]&&(this.o.flips||0)<2)this.flipTip=true   // "Click to Flip", until the player has done it twice (0046aa40)
   for(const b of this.parts.flippers){b.on=b.visible=fl;if(!fl){b.canmove=false}}
  }
  aim(a){if(this.state==='aim'&&!this.o.cpu[this.player])this.angle=W.clampAim(a)}
@@ -212,6 +216,7 @@ class Board{
   const b=P.launch(this.angle,P.LAUNCH*this.o.speed)
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')});if(b.fire)b.radius=P.FIRE_RADIUS
   this.dress(b);if(this.hat)this.addHat(b)
+  b.sparks=this.loaded.sparks||null;this.loaded.sparks=null
   this.balllist=[b];this.state='shot';this.ticks=0;this.shotStart=this.left
   this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire',{x:b.x,y:b.y,angle:this.angle})
   return true
@@ -224,7 +229,7 @@ class Board{
  click(){
   if(this.state==='shot'){
    if(this.slow){this.slowable=false;if(this.slow.hold)this.slow.hold=1}   // a click ends the slow motion, and there is no more this turn
-   if(this.has('Flippers')&&!this.o.cpu[this.player])this.flip(true)
+   if(this.has('Flippers')&&!this.o.cpu[this.player]){this.flip(true);this.flipTip=false;this.o.flips=(this.o.flips||0)+1;this.emit('flip')}
    return true
   }
   return false
@@ -244,7 +249,7 @@ class Board{
  tick(){
   this.time++;this.ticks++
   if(this.time&1)this.ease()
-  this.world.move();this.crumble()
+  this.world.move();this.lights()
   switch(this.state){
   case 'aim':
    if(this.loading>1&&++this.loading===30)this.loading=0
@@ -273,12 +278,32 @@ class Board{
    if(newest&&first&&(n===2||n>0&&n<26&&n%5===0)){colour=GREEN;times=5}
    else if(newest&&first&&n===3){colour=PURPLE;times=5}
    else{if(n<2)times=5;if(this.left>10&&(n>1||!first))colour=0}
-   if(colour)this.emit('flash',{colour,times})
+   if(colour)for(const b of this.world.pegs)if(b.on&&!b.peg.hit&&b.peg.colour===colour)Pieces.blink(b.peg,times)
   }
-  if(this.ticks===75&&this.left<7)for(const b of this.world.pegs)if(b.on&&!b.peg.hit&&b.peg.colour===ORANGE)this.emit('ring',{x:b.x,y:b.y,colour:ORANGE})
+  if(this.ticks===75&&this.left<7)for(const b of this.world.pegs)if(b.on&&!b.peg.hit&&b.peg.colour===ORANGE){Pieces.ring(b.peg,1);this.emit('ring',{x:b.x,y:b.y,colour:ORANGE})}
  }
  ease(){for(const id of ['rims','ramps','cover'])for(const b of [...this.parts[id],...(id==='rims'?[this.parts.bucket]:[])]){const m=b?.mover;if(m&&m.type===2&&m.radius!==this.travel)m.radius+=Math.sign(this.travel-m.radius)}}
- crumble(){for(const b of this.world.pegs){const p=b.peg;if(p.crumble&&p.touches>=3&&b.on&&++p.touches>=100)b.on=b.visible=false}}
+ lights(){
+  this.aimBolt()
+  for(const b of this.world.pegs)if(Pieces.pegTick(b.peg,rand15))b.on=b.visible=false   // a crumbling peg goes 97 ticks after its third touch
+  for(const b of this.balllist)Pieces.ballTick(b,rand15)
+  this.loaded.bolt=(this.state==='aim'||this.state==='zen')&&this.balls[this.player]>0&&this.loading!==1&&this.has('ChainLightning');Pieces.ballTick(this.loaded,rand15)
+ }
+ // While an Electrobolt is aimed, the first peg on its way glows and sparks, and the pegs on the line from there to the
+ // bucket glow, the more the nearer they are (004986d0, 0046cd10, 00477520)
+ aimBolt(){
+  if(!this.loaded.bolt){if(this.aimed){this.aimed=null;for(const b of this.world.pegs)b.peg.want=0}return}
+  if(this.aimed?.angle!==this.angle)this.aimed={angle:this.angle,peg:this.firstPeg()}
+  for(const b of this.world.pegs)b.peg.want=0
+  const o=this.aimed.peg;if(!o)return
+  for(const [q,v] of W.boltGlow(o,this.bucketNow(),this.targets(null)))q.peg.want=f32(v)
+  o.peg.want=2
+ }
+ firstPeg(){ // 120 ticks of flight
+  const b=P.launch(this.angle,P.LAUNCH*this.o.speed);let found=null
+  for(let i=0;i<120&&!found;i++)P.tick(b,this.world.solid,o=>{if(!found&&o.peg&&!o.peg.hit)found=o},P.GRAVITY*this.o.gravity)
+  return found
+ }
  shot(){
   const found=[]
   for(const b of [...this.balllist]){
@@ -352,7 +377,7 @@ class Board{
  }
  // ---- pegs --------------------------------------------------------------
  hit(b,o,indirect=false,hat=false){
-  const p=o.peg;p.touches=Math.min(3,(p.touches||0)+(p.touches>3?0:1))
+  const p=o.peg;p.touches=p.touches||0;if(p.touches<3)p.touches++
   // bricks hit within 20 ticks of each other keep a slide going; slower balls get longer
   if(!indirect&&!hat&&o.kind==='brick'){
    if(this.ticks-b.lastBrick<20){const s=Math.hypot(b.vx,b.vy);b.slide=7+(s>10?0:Math.trunc((10-s)/2))}
@@ -366,7 +391,7 @@ class Board{
    if(b.slide>0){b.slides++;if(b.slides===12)this.style('Extreme Slide',b);else if(b.slides===16||b.slides===20)this.emit('slide',{n:b.slides})}
   }
   this.stuck=Math.min(this.stuck,1000)
-  p.hit=true;p.at=this.time;this.hitQueue.push(o)
+  p.hit=true;p.at=this.time;p.lit=1;Pieces.ring(p,p.colour-1);this.hitQueue.push(o)
   const mult=multiplier(this.left,this.o.clearLevel)
   if(p.colour===ORANGE){this.orangeHit=true;this.left--;if(++this.shotOrange===attackNeed(this.left+this.shotOrange))this.style('Orange Attack',b)}
   else this.other--
@@ -456,9 +481,9 @@ class Board{
  }
  targets(skip){return this.world.pegs.filter(q=>q!==skip&&q.on&&!q.peg.hit).map(q=>({id:q,x:q.x,y:q.y,colour:q.peg.colour,pieces:q.kind==='brick'?q.edges.map(e=>[e.x1,e.y1]):null,corner:q.kind==='brick'?cornerOf(q):null}))}
  many(list,b){for(const q of list)this.hit(b,q,true)}
+ bucketNow(){const k=this.parts.bucket,m=k.mover,u=(k.ticks%m.time)/m.time,e=Math.max(0,1-4*Math.abs(.25-u)),g=Math.max(0,1-4*Math.abs(.75-u));return {x:Math.trunc(k.x+32*(g-e)),y:512}}
  zap(b,o){
-  const k=this.parts.bucket,m=k.mover,u=(k.ticks%m.time)/m.time,e=Math.max(0,1-4*Math.abs(.25-u)),g=Math.max(0,1-4*Math.abs(.75-u))
-  const target={x:Math.trunc(k.x+32*(g-e)),y:512},list=W.electrobolt(o,target,this.targets(o))
+  const target=this.bucketNow(),list=W.electrobolt(o,target,this.targets(o))
   this.emit('bolt',{from:[o.x,o.y],to:list.map(q=>[q.x,q.y]),target,fire:b.fire});this.sound('poweruplightninghit')
   this.many(list,b);if(list.length>=12)this.style('Shock It to Me',b)
  }

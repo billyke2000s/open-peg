@@ -1,8 +1,9 @@
 """Record native ground truth: mover positions, brick outlines, edges and complete ball flights.
 
 python tools/nights/record_shots.py OUT_DIR [level ...]   (OUT_DIR must be outside the repository)
+With NIGHTS_BOUNCY=1 or 2 the balls are bouncier, as the game allows (+0x1a4).
 """
-import sys,json,math,struct
+import os,sys,json,math,struct
 from pathlib import Path
 from rig import Rig,ROOT,levels
 import level_format as L
@@ -10,7 +11,7 @@ dest=Path(sys.argv[1]).resolve()
 if ROOT in [dest,*dest.parents]:raise SystemExit('Choose a folder outside the repository: these files contain level data.')
 dest.mkdir(parents=True,exist_ok=True)
 files=levels(packs=False);names=sys.argv[2:] or [n for n in sorted(files) if n!='_base']
-base=files['_base'];out={}
+base=files['_base'];out={};BOUNCY=int(os.environ.get('NIGHTS_BOUNCY',0))
 SKIP=('fever','freeballcover','bumperhole','flipper')
 for name in names:
     d=files[name];r=Rig()
@@ -39,7 +40,7 @@ for name in names:
         r=Rig();objs=list(zip(r.load(d),L.read_level(d)['objects']))+list(zip(r.load(base),L.read_level(base)['objects']))
         ball=r.call(0x428380,4);r.w32(ball+0x10,2);r.w32(ball+4,1000)
         a=math.radians(deg);vt=r.r32(ball)
-        r.wf(ball+0x13c,6.0);r.w8(ball+0x140,0);r.w8(ball+0x24,1)
+        r.wf(ball+0x13c,6.0);r.w32(ball+0x1a4,BOUNCY);r.w8(ball+0x140,0);r.w8(ball+0x24,1)
         sx,sy=325+42*math.cos(a),30+42*math.sin(a)
         r.call(r.r32(vt+0x44),sx,sy,ecx=ball);r.call(r.r32(vt+0x4c),4*math.cos(a),4*math.sin(a),ecx=ball)
         for p,o in objs:
@@ -61,7 +62,7 @@ for name in names:
                 r.call(r.r32(vt+0x44),r.rf(ball+0xec)+r.rf(ball+0xfc),r.rf(ball+0xf0)+r.rf(ball+0x100),ecx=ball)
             x,y=r.rf(ball+0xec),r.rf(ball+0xf0);path.append([x,y,r.rf(ball+0xfc),r.rf(ball+0x100)])
             if y-6>570 or not -20<x<680:break
-        rec['shots'].append({'deg':deg,'path':path,'hits':hits})
+        rec['shots'].append({'deg':deg,'bouncy':BOUNCY,'path':path,'hits':hits})
     print(name,[len(s['path']) for s in rec['shots']],[len(s['hits']) for s in rec['shots']],flush=True)
 (dest/'native.json').write_text(json.dumps(out))
 (dest/'levels.json').write_text(json.dumps({k:L.read_level(v) for k,v in files.items()}))

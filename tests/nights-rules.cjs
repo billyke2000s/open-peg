@@ -1,7 +1,7 @@
 // Rules of the Nights engine on made-up boards. Needs no game files and no browser: npm run nights
 // It tests the engine against docs/nights-spec, not against the Windows game; tools/nights does that.
 const test=require('node:test'),assert=require('node:assert/strict')
-for(const f of ['physics','powers','texts','panels','game','cpu'])require('../engine/'+f+'.js')
+for(const f of ['physics','powers','texts','effects','pieces','panels','game','cpu'])require('../engine/'+f+'.js')
 const {NightsPhysics:P,NightsPowers:W,NightsBoard:Board,NightsRules:R}=globalThis
 
 // ---- made-up boards ------------------------------------------------------
@@ -127,7 +127,7 @@ test('hidden help: only with few balls left, and only by tiny steps',()=>{
 })
 test('oranges flash 140 ticks into a turn, and rings mark the last six at 75',()=>{
  const b=make(grid(),{orange:5});b.shotsFired=1;for(let i=0;i<140;i++)b.tick()
- assert.equal(events(b,'ring').length,5);assert.deepEqual(events(b,'flash').map(e=>[e.colour,e.times]),[[2,2]])
+ assert.equal(events(b,'ring').length,5);const lit=b.world.pegs.filter(p=>p.peg.step===10);assert.ok(lit.length===5&&lit.every(p=>p.peg.colour===2&&p.peg.flash>90))
 })
 test('a shot that does nothing flips a coin: it lands on the side already decided, and heads gives the ball back',()=>{
  for(const win of [true,false]){
@@ -217,4 +217,12 @@ test('the Master turns to the mouse, and the pupils stay inside the eyes',()=>{
  const dots=Array.from({length:20},()=>'1'.repeat(20)),way=x=>({eyes:[20,30,50,30],off:[0,0],lids:[8,18,60,26],room:[x,20,50,20,dots.map(r=>r+'0'.repeat(10)+r)]})
  const m=new NightsMaster([{w:80,h:80,eye:[8,8],pos:[400,70],wait:6,back:50,ways:[way(10),way(10),way(10)]}])
  for(const [x,at] of [[600,2],[50,0]]){for(let i=0;i<120;i++){m.watch({mouse:[x,500]});m.tick()}assert.equal(m.at[0],at);assert.ok(Math.abs(m.eyes[0]-380)<=10&&Math.sign(m.eyes[0]-380)===(at?1:-1),String(m.eyes))}
+})
+// ---- the ball and the pegs (engine/pieces.js); tools/nights/compare_pieces.mjs compares them with the original ----
+test('an aimed Electrobolt lights the first peg on its way, and the light goes when it is fired',()=>{
+ const b=make(grid(),{masters:['ChainLightning','ChainLightning'],powerups:{ChainLightning:3}});for(let a=-2.4;a<-.7&&!b.firstPeg();a+=.05)b.angle=a
+ for(let i=0;i<60;i++)b.tick()
+ const o=b.aimed.peg;assert.ok(o.peg&&o.peg.want===2&&o.peg.glow>.9);assert.ok(b.loaded.bolt)
+ b.fire(b.angle);let first=null;const hit=b.hit;b.hit=function(ball,q,...a){first??=q;return hit.call(this,ball,q,...a)};run(b,()=>first)
+ assert.equal(first,o);assert.equal(o.peg.want,0);assert.ok(b.world.pegs.every(p=>!p.peg.want))
 })

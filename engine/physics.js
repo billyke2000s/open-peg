@@ -170,9 +170,11 @@ function hitShape(b,s,best,state){
  return hit
 }
 // ---- responses ----------------------------------------------------------
+// a ball may be bouncier than usual, in two steps (+0x1a4). No Master uses it
+const livelier=(b,k)=>b.bouncy===1?f((k+1)*.5):b.bouncy===2?f((k+3)*.25):k
 function offRound(b,p){
  const dx=f(p.x-b.x),dy=f(p.y-b.y),l=root(f(dx*dx)+f(dy*dy)),[nx,ny]=unit(dx,dy),gap=f(p.radius+b.radius-l)
- let k=f(f(f(b.vx-(p.vx||0))*nx+f(b.vy-(p.vy||0))*ny)*(p.bouncy||BOUNCE.round))
+ let k=f(f(f(b.vx-(p.vx||0))*nx+f(b.vy-(p.vy||0))*ny)*livelier(b,p.bouncy||BOUNCE.round))
  if(Math.abs(k)>(p.rolly||ROLL.round))k*=2
  k=f(f(k/1e12)*1e12)
  b.vx=f(b.vx-f(k*nx));b.vy=f(b.vy-f(k*ny));b.x=f(b.x-f(gap*nx));b.y=f(b.y-f(gap*ny))
@@ -183,7 +185,7 @@ function offEdge(b,s,h){
  const ex=f((h.y-s.y)*w),ey=f(-(h.x-s.x)*w)
  let close=-f(nx*f(f(b.vx-ox)-ex)+ny*f(f(b.vy-oy)-ey))
  if(close<0)return
- const k=s.bouncy||BOUNCE.edge
+ const k=livelier(b,s.bouncy||BOUNCE.edge)
  if(Math.abs(nx)>.99)close=f(close*5)
  const n=f(b.vx*nx+b.vy*ny)
  if(close<=(s.rolly||ROLL.edge)){ // slow contact: keep only the sliding part

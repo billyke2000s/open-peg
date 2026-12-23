@@ -6,6 +6,8 @@ address	state	html_file	html_function	test
 0040e2c0	yes	engine/game.js	clock	tools/nights/compare_slow.mjs
 00428090	yes	engine/view.js	effectsFor	
 00428ac0	yes	engine/effects.js	DRAW.1	tools/nights/compare_effects.mjs
+00433bd0	yes	engine/pieces.js	Sparks.tick	tools/nights/compare_pieces.mjs
+00433d30	yes	engine/pieces.js	Sparks.draw	tools/nights/compare_pieces.mjs
 00450880	yes	engine/master.js	Master.way	tools/nights/compare_master.mjs
 00450b10	yes	engine/view.js	gun	
 00450d60	yes	engine/view.js	hostTick	
@@ -187,6 +189,7 @@ address	state	html_file	html_function	test
 0046c400	yes	engine/game.js	activate	
 0046c610	yes	engine/game.js	activate	tools/nights/compare_powers.mjs
 0046c9c0	yes	engine/game.js	activate	tools/nights/compare_powers.mjs
+0046cd10	yes	engine/powers.js	boltGlow	tools/nights/compare_powers.mjs
 0046d290	part	engine/game.js	zap	tools/nights/compare_powers.mjs
 0046e430	yes	engine/game.js	prize	tools/nights/compare_words.mjs
 0046e530	yes	engine/game.js	turnsText	tools/nights/compare_words.mjs
@@ -213,12 +216,32 @@ address	state	html_file	html_function	test
 00475b90	part	engine/game.js	settle	
 00476250	yes	engine/game.js	settle	tools/nights/compare_turns.mjs
 004762c0	yes	engine/game.js	coinDone	tools/nights/compare_turns.mjs
+00477520	yes	engine/game.js	aimBolt	
 00492350	yes	engine/game.js	place	
 004923c0	yes	engine/game.js	touch	
+00492550	yes	engine/play.js	hum	
+004925b0	yes	engine/play.js	hum	
+004925e0	yes	engine/play.js	hum	
+00492640	yes	engine/play.js	hum	
+00492670	yes	engine/game.js	fire	
+004926c0	yes	engine/game.js	fire	
 004926d0	yes	engine/game.js	addHat	tools/nights/compare_misc.mjs
 00492830	yes	engine/physics.js	collide	tools/nights/compare_misc.mjs
 004928c0	yes	engine/physics.js	hitCircle	tools/nights/compare_engine.mjs
 00492ab0	yes	engine/physics.js	collide	tools/nights/compare_misc.mjs
+00492cd0	yes	engine/physics.js	offRound	tools/nights/compare_engine.mjs
+00492f40	yes	engine/physics.js	offRound	tools/nights/compare_engine.mjs
+00492f90	yes	engine/physics.js	offEdge	tools/nights/compare_engine.mjs
 00493390	yes	engine/physics.js	tick	tools/nights/compare_engine.mjs
 00493700	yes	engine/physics.js	willHit	tools/nights/compare_slow.mjs
+00493850	yes	engine/play.js	hum	
+00493870	yes	engine/pieces.js	ballTick	tools/nights/compare_pieces.mjs
 00493950	yes	engine/game.js	shot	
+00493dc0	yes	engine/view.js	capture	
+00493f10	yes	engine/pieces.js	pegShadow	tools/nights/compare_pieces.mjs
+00494110	yes	engine/pieces.js	hat	tools/nights/compare_pieces.mjs
+00494200	yes	engine/pieces.js	ball	tools/nights/compare_pieces.mjs
+0049e080	yes	engine/pieces.js	ring	tools/nights/compare_pieces.mjs
+0049e090	yes	engine/pieces.js	blink	tools/nights/compare_pieces.mjs
+0049e1b0	yes	engine/pieces.js	peg	tools/nights/compare_pieces.mjs
+0049e980	yes	engine/pieces.js	pegTick	tools/nights/compare_pieces.mjs
