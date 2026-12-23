@@ -210,7 +210,7 @@ class Board{
   Object.assign(b,{first:true,fire:this.has('Fireball'),bolt:this.has('ChainLightning'),spooky:this.has('SpookyBall')});if(b.fire)b.radius=P.FIRE_RADIUS
   this.dress(b);if(this.hat)this.addHat(b)
   this.balllist=[b];this.state='shot';this.ticks=0;this.shotStart=this.left
-  this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire',{x:b.x,y:b.y})
+  this.sound(b.fire?'fireballshoot':'cannonshot');this.emit('fire',{x:b.x,y:b.y,angle:this.angle})
   return true
  }
  dress(b){Object.assign(b,{age:0,still:0,trail:[],lastBrick:-99,slide:0,slides:0,rimAt:0,rims:0,rimTop:10000,wallAt:0,flip:false,ramp:false,coverHit:false})}
@@ -357,7 +357,7 @@ class Board{
   if(!indirect){
    if(b.first&&!hat)this.distance(b,o)
    if(b.flip&&!hat){b.flip=false;if(++this.flips===4)this.style('Flipper Maniac',b)}
-   if(b.slide>0&&++b.slides===12)this.style('Extreme Slide',b)
+   if(b.slide>0){b.slides++;if(b.slides===12)this.style('Extreme Slide',b);else if(b.slides===16||b.slides===20)this.emit('slide',{n:b.slides})}
   }
   this.stuck=Math.min(this.stuck,1000)
   p.hit=true;p.at=this.time;this.hitQueue.push(o)
@@ -409,11 +409,13 @@ class Board{
   const w=this.styleAt;let {x,y}=at
   if(w&&this.ticks-w.at<20&&Math.abs(w.x-x)<20&&Math.abs(w.y-y)<20){w.n++;y-=50*w.n;x+=(w.x>325?-50:50)*w.n;w.at=this.ticks}else this.styleAt={x,y,n:0,at:this.ticks}
   this.text(name+'!',x,y,'style');this.text('+'+num(v),x,y+22,'style',{font:'small',wait:15});this.sound('awardfanfarev2')
+  this.emit('style',{name,x,y})
  }
  // ---- powers ------------------------------------------------------------
  activate(k,b,o){
   const p=this.power;this.sound('powerup')
   this.text(TITLES[k]||k,o.x,o.y,'power')
+  if(k==='Pyramid'&&!this.fever)this.emit('pyramid',{x:o.x,y:o.y})
   if(TURNS[k]){p[k]=(p[k]||0)+TURNS[k][p[k]>0?1:0];if(k==='Flippers'||k==='Pyramid')this.shape();else if(k==='Guide')this.sound('powerup_guide');return}
   switch(k){
   case 'Multiball':{
@@ -431,7 +433,7 @@ class Board{
    if(--this.blasts===0)this.chained=false
   }break
   case 'FlowerPower':for(const q of W.flowerPower(o,this.targets(o))){this.sound('peghit',note(this.hits));this.hit(b,q,true);this.emit('flower',{x:q.x,y:q.y})}this.sound('powerup_flowerpower2');break
-  case 'SpookyBall':b.spooky=true;p.SpookyBall=(p.SpookyBall||0)+1;this.shape();this.sound('powerup_spooky1');break
+  case 'SpookyBall':this.emit('spooky',{x:o.x,y:o.y,stay:!b.spooky&&!b.haunted});b.spooky=true;p.SpookyBall=(p.SpookyBall||0)+1;this.shape();this.sound('powerup_spooky1');break
   case 'LuckySpin':this.startSpin(b,o);break
   }
  }
@@ -440,7 +442,7 @@ class Board{
  zap(b,o){
   const k=this.parts.bucket,m=k.mover,u=(k.ticks%m.time)/m.time,e=Math.max(0,1-4*Math.abs(.25-u)),g=Math.max(0,1-4*Math.abs(.75-u))
   const target={x:Math.trunc(k.x+32*(g-e)),y:512},list=W.electrobolt(o,target,this.targets(o))
-  this.emit('bolt',{from:[o.x,o.y],to:list.map(q=>[q.x,q.y]),target});this.sound('poweruplightninghit')
+  this.emit('bolt',{from:[o.x,o.y],to:list.map(q=>[q.x,q.y]),target,fire:b.fire});this.sound('poweruplightninghit')
   this.many(list,b);if(list.length>=12)this.style('Shock It to Me',b)
  }
  startSpin(b,o){
@@ -469,7 +471,7 @@ class Board{
  // ---- bucket, holes, lost balls -----------------------------------------
  catch(b){
   const at={x:this.parts.bucket.x,y:this.parts.bucket.y-60},r=this.record,free=!this.o.noFreeballs,duelMiss=free&&this.duel&&!this.hits
-  this.drop(b)
+  this.emit('sink',{...flying(b),hole:'bucket'});this.drop(b)
   if(duelMiss){this.text('Total Miss',at.x,at.y-20,'ball',{rise:0,life:200});this.text('No Free Ball',at.x,at.y,'ball',{rise:0,life:200});return}
   this.emit('bucket')
   const skill=b.first&&(this.hits===1||r.length===2&&r[1].at-r[0].at<20&&this.ticks-r[1].at<50)
@@ -495,10 +497,10 @@ class Board{
  feverHole(b,h){
   const v=this.cleared&&!this.duel?100000:h.data.score/(this.duel?2:1)
   this.shotTotal+=v;this.text(num(v),h.x,h.y-50,'ball',{font:'big'});this.emit('fever',{subid:h.data.subid,value:v,x:h.x,y:h.y});this.sound('feverhit')
-  if(b.spooky)this.haunt(b);else this.drop(b)
+  this.emit('sink',{...flying(b),hole:{x:h.x,y:h.y}});if(b.spooky)this.haunt(b);else this.drop(b)
  }
  lose(b){if(b.spooky)this.haunt(b);else this.drop(b)}
- drop(b){b.gone=true;this.balllist=this.balllist.filter(q=>q!==b)}
+ drop(b){if(b.hat)this.emit('hatoff',{x:b.hat.x,y:b.hat.y,vx:b.vx,vy:b.vy});b.gone=true;this.balllist=this.balllist.filter(q=>q!==b)}
  // Spooky Ball: back at the top with the same x and direction, at most 3 a tick
  haunt(b){
   const p=this.power;this.sound(b.haunted?'powerup_spooky4':p.SpookyBall===2?'powerup_spooky3':'powerup_spooky2');b.haunted=true
@@ -511,7 +513,7 @@ class Board{
    for(let n=0;n<(i?350:400)&&!found;n++){P.tick(q,this.world.solid,o=>{if(o.peg&&!o.peg.hit)found=true});if(q.y>580)break}
    if(found){b.vx=vx;break}
   }
-  this.place(b,b.x,10);b.rimAt=b.rims=0;b.still=0;b.trail=[]
+  this.place(b,b.x,10);this.emit('wing',{x:b.x,y:10});b.rimAt=b.rims=0;b.still=0;b.trail=[]
  }
  // ---- slow motion and Fever ---------------------------------------------
  // The board's clock (0040e2c0) runs once every 10 ms. In slow motion only some of those frames move the board: `rate` of 1,000
@@ -576,7 +578,7 @@ class Board{
    if(b.mover&&b.visible){b.mover={...b.mover,type:-11,anchor:[b.x,b.y],at:[b.x,b.y],radius:100,radius2:100,time:20,phase:0,offset:0};b.ticks=0;b.canmove=true;b.run=10}
   }
   for(const b of this.parts.fever){b.on=b.visible=true;b.playTo(.5)}
-  this.sound('extremefever2');this.emit('extreme',{ultra:this.cleared&&!this.duel})
+  this.emit('extreme',{ultra:this.cleared&&!this.duel})
  }
  // ---- after the shot ----------------------------------------------------
  endShot(){
@@ -709,7 +711,10 @@ class Board{
   // the game searches in one go at tick 130 and fires 50 ticks later without allowing for that wait
   if(this.ticks===2)z.search=new scope.NightsSearch(this,10,this.angle,128)
   if(z.search&&!z.search.done)z.search.step(this.ticks<126?6:500)
-  if(this.ticks===130){this.text(z.search.message,325,140,'zen');this.angle=W.clampAim(z.search.angle)}
+  if(this.ticks===130){
+   this.text(z.search.message,325,140,'zen');this.angle=W.clampAim(z.search.angle)
+   const m=P.muzzle(this.angle);this.emit('gather',{x:m.x+24*Math.cos(this.angle),y:m.y-24*Math.sin(this.angle)})
+  }
   if(this.ticks>=180){this.state='aim';this.fire(this.angle)}
  }
  cpuFlips(){
@@ -727,6 +732,7 @@ class Board{
 }
 // last point of a brick's inner side, which sizes it for the Electrobolt
 function cornerOf(q){const d=q.data,e=q.edges[[1,2,5].includes(d.type)?1:(d.subdiv??2)+1];return [e.x1,e.y1]}
+const flying=b=>({x:b.x,y:b.y,vx:b.vx,vy:b.vy,fire:b.fire,hat:b.hat?{x:b.hat.x,y:b.hat.y}:null})
 // distance test between a round thing and a peg
 function touches(x,y,r,o){
  if(o.kind==='circle')return Math.hypot(o.x-x,o.y-y)<r+o.radius

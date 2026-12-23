@@ -200,6 +200,7 @@ function offEdge(b,s,h){
 // One 10 ms tick: gravity, speed cap, then up to 20 contacts.
 const store=b=>{b.x=f(b.x);b.y=f(b.y);b.vx=f(b.vx);b.vy=f(b.vy)}
 function tick(b,world,onHit,g=GRAVITY){
+ b.touched=false
  b.vy=f(b.vy+g)
  const sp=b.vx*b.vx+b.vy*b.vy
  if(sp>CAP*CAP){const q=CAP/Math.sqrt(sp);b.vx*=q;b.vy*=q;store(b)}
@@ -211,7 +212,8 @@ function tick(b,world,onHit,g=GRAVITY){
   for(const s of near){const h=s.edges?hitShape(b,s,best,state):hitCircle(b,s,best);if(h){hit=h;who=s;best=h.t}}
   if(!who){b.x=f(b.x+f(left*b.vx));b.y=f(b.y+f(left*b.vy));return}
   if(b.fire&&who.peg){near.splice(near.indexOf(who),1);onHit?.(who);continue} // a fireball touches pegs without bouncing
-  if(who.edges)offEdge(b,who,hit);else{b.x=hit.x;b.y=hit.y;offRound(b,who)}
+  b.touched=true
+  if(who.edges){offEdge(b,who,hit);b.nx=hit.nx;b.ny=hit.ny}else{b.x=hit.x;b.y=hit.y;offRound(b,who)}
   store(b);onHit?.(who);left=f(left-best)
  }
 }

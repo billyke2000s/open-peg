@@ -25,7 +25,10 @@ ART = {
     "game": "ballpeg brick ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
             "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
             "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar "
-            "streak spacestar fireballfire coinheads cointails coinhilight",
+            "streak spacestar fireballfire coinheads cointails coinhilight "
+            "sparkle_medium fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 "
+            "spookyghost pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble "
+            "blueribbon acedribbon masterbadge hat bubbles ball_",
     "interface": "ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball "
                  "fbfreeball backshadow",
     "luckyspin": "spinner arrow haton tripleon randomon extraon",
@@ -45,7 +48,7 @@ GRID = {"b": (1, 11), "blc": (11, 1), "brc": (11, 1), "l1": (11, 1), "l2": (11, 
 
 
 # pictures that share one mask ("alphaimage" in properties/resources.xml)
-MASK = {"coinheads": "coin_", "cointails": "coin_"}
+MASK = {"coinheads": "coin_", "cointails": "coin_", "ball_": "ball_"}
 
 
 def find(d, name, suffix=""):
@@ -53,6 +56,14 @@ def find(d, name, suffix=""):
         if name + suffix + ext in d:
             return Image.open(io.BytesIO(d[name + suffix + ext]))
     return None
+
+
+def level(mask):
+    """Mask as grey levels. The game reads the see-through colour of a GIF as nothing at all, whatever that colour is."""
+    grey = mask.convert("L")
+    if "transparency" in mask.info and mask.mode == "P":
+        grey.paste(0, (0, 0), mask.point([255 if i == mask.info["transparency"] else 0 for i in range(256)], "L"))
+    return grey
 
 
 def picture(d, name, grid=(1, 1)):
@@ -66,7 +77,7 @@ def picture(d, name, grid=(1, 1)):
         image = Image.new("RGB", mask.size, "black" if name.endswith("shadow") else "white")
     image = image.convert("RGBA")
     if mask is not None:
-        mask = mask.convert("L")
+        mask = level(mask)
         if mask.size != image.size:
             full = Image.new("L", image.size)
             for x in range(grid[0]):

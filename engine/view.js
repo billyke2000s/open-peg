@@ -5,12 +5,56 @@
 const BX=75,BY=40,ROW={1:0,2:1,3:2,4:3}
 // picture, frames and ticks for each frame of the ring that a hit peg gives off (0049e0b0 and resources.xml)
 const PULSE={1:['pulse_normal',13,2],2:['pulse_goal',26,2],3:['pulse_score',21,3],4:['pulse_powerup',19,3]}
-const COLOURS=['#ff3030','#ff9a20','#ffe83a','#4dff4d','#40c8ff','#5a6bff','#c050ff','#ff60d0']
+// art file behind each picture name of the original, where the two differ
+const FILE={SPARKLE:'sparkle_medium',XFEVER:'uef',XFEVERGLOW:'uefglow',SPOOKYEYES:'spookball',SPOOKYTRAIL:'ball_',PYRAMIDBALL:'pyramidpower',LIGHTNING_BACK:'grittyblurry',LIGHTNING_FRONT:'boltstrike3',LIGHTNING_FRONT_SMALL:'boltstrike4',
+ STAR_STREAK:'starstreak',JIMMY:'cornerjimmy',JIMMYSPEECH:'jimmybubble',FEVERSTAR_RED:'feverstar',FEVERSTAR_GREEN:'feverstar-green',FEVERSTAR_BLUE:'feverstar-blue',FEVERRAINBOW:'rainbowchaser'}
+const NOISE={WHISTLE:'ultra2',WOOSH:'extremefever2',FEVERHIT:'feverhit',POWERUP_MULTIBALL:'powerup_multiball'}
+// style words with petals round them, and those that can bring Jimmy Lightning, one shot in five (0046f5f0)
+const PETALS=new Set(['Orange Attack','Cool Clear','Multiball Madness','Hat Trick','Hot Stuff','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Kick the Bucket','Lucky Bounce','Double Power'])
+const JIMMY=new Set(['Extreme Slide','Orange Attack','Free Ball Frenzy','Super Long Shot','Double Long Shot','Mad Skillz','Crazy Mad Skillz','Double Power'])
+// Carries out the drawing calls of engine/effects.js on the page's canvas
+class Brush{
+ constructor(view){this.v=view}
+ // the picture in the wanted colour. Light that is added can be dimmed instead, which keeps the number of tinted copies small
+ ink(im,[r,g,b,a],add){
+  const v=this.v,name=FILE[im]||im.toLowerCase();let k=a/255;if(im==='BACKGROUND')return [v.background,k]
+  if(add){const m=Math.max(r,g,b)/255;if(!m)return [null,0];k*=m;[r,g,b]=[r,g,b].map(q=>Math.round(q/m/8.5)*8.5|0)}
+  return [r>250&&g>250&&b>250?v.art(name):v.tint(name,'rgb('+[r,g,b]+')'),k]
+ }
+ put(im,colour,add,go){const [pic,k]=this.ink(im,colour,add);if(!pic||!(pic.naturalWidth||pic.width)||k<=0)return;const c=this.v.c;c.save();c.globalAlpha*=Math.min(1,k);if(add)c.globalCompositeOperation='lighter';go(c,pic);c.restore()}
+ fill([x,y,w,h],[r,g,b,a],add){const c=this.v.c;c.save();if(add)c.globalCompositeOperation='lighter';c.fillStyle='rgba('+r+','+g+','+b+','+a/255+')';c.fillRect(x,y,w,h);c.restore()}
+ blt(im,x,y,s,colour,add){this.put(im,colour,add,(c,p)=>c.drawImage(p,...s,x,y,s[2],s[3]))}
+ bltf(...a){this.blt(...a)}
+ stretch(im,d,s,colour,add){if(d[2]>0&&d[3]>0)this.put(im,colour,add,(c,p)=>c.drawImage(p,...s,...d))}
+ mirror(im,x,y,s,colour,add){this.put(im,colour,add,(c,p)=>{c.translate(x+s[2],y);c.scale(-1,1);c.drawImage(p,...s,0,0,s[2],s[3])})}
+ rot(im,x,y,s,colour,add,angle,cx,cy){this.put(im,colour,add,(c,p)=>{c.translate(x+cx,y+cy);c.rotate(-angle);c.drawImage(p,...s,-cx,-cy,s[2],s[3])})}
+ matrix(im,x,y,m,s,colour,add){this.put(im,colour,add,(c,p)=>{c.transform(m[0],m[3],m[1],m[4],x+m[2],y+m[5]);c.drawImage(p,...s,-s[2]/2,-s[3]/2,s[2],s[3])})}
+ // three corners, each [x, y, place across and down the picture]
+ tris(im,[A,B,C],colour,add){
+  this.put(im,colour,add,(c,p)=>{
+   const W=p.naturalWidth||p.width,H=p.naturalHeight||p.height
+   if(im==='FEVERRAINBOW'){ // one column of the picture on a slice of the ring. The first triangle of each pair gives three of its four corners
+    if(B[3]!==1)return
+    const [a,i,b]=[A,B,C],high=Math.hypot(a[0]-i[0],a[1]-i[1]),wide=Math.hypot(b[0]-a[0],b[1]-a[1]);c.transform((b[0]-a[0])/wide,(b[1]-a[1])/wide,(i[0]-a[0])/high,(i[1]-a[1])/high,a[0],a[1]);c.drawImage(p,Math.min(W-1,Math.floor(a[2]*W)),0,1,H,-.4,0,wide+.8,high);return
+   }
+   const [u0,v0,u1,v1,u2,v2]=[A,B,C].flatMap(q=>[q[2]*W,q[3]*H]),d=(u1-u0)*(v2-v0)-(u2-u0)*(v1-v0);if(Math.abs(d)<1e-6)return
+   c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(B[0],B[1]);c.lineTo(C[0],C[1]);c.clip()
+   const f=i=>{const p=(B[i]-A[i])*(v2-v0)-(C[i]-A[i])*(v1-v0),q=(C[i]-A[i])*(u1-u0)-(B[i]-A[i])*(u2-u0);return [p/d,q/d,A[i]-(p*u0+q*v0)/d]},x=f(0),y=f(1)
+   const l=Math.max(0,Math.floor(Math.min(u0,u1,u2))),t=Math.max(0,Math.floor(Math.min(v0,v1,v2))),w=Math.min(W-l,Math.ceil(Math.max(u0,u1,u2))-l+1),h=Math.min(H-t,Math.ceil(Math.max(v0,v1,v2))-t+1)
+   if(w>0&&h>0){c.transform(x[0],y[0],x[1],y[1],x[2],y[2]);c.drawImage(p,l,t,w,h,l,t,w,h)}
+  })
+ }
+ font(f){return f===14?'text':'warm'}
+ width(s,f){return Math.round(this.v.wide(this.font(f),s))}
+ metrics(f){const l=(window.nightsFonts||{})[this.font(f)]?.layers[0];return {ascent:l?.ascent||16,height:Math.round((l?.ascent||16)*1.25)}}
+ text(s,x,y,[r,g,b,a]){const v=this.v,c=v.c;c.save();c.globalAlpha*=a/255;v.write(this.font(v.pen.font),s,x,y,{colour:'#'+[r,g,b].map(q=>q.toString(16).padStart(2,'0')).join('')});c.restore()}
+}
 class View{
  constructor(canvas,folder){
-  this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.texts=[];this.effects=[];this.confetti=[]
-  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
+  this.canvas=canvas;this.c=canvas.getContext('2d');this.folder=folder;this.images={};this.frames={};this.texts=[];this.effects=[];this.steps=[]
+  for(const n of 'ballpeg brick ball hat magichat fireball spookball ballback rglass plunger feverbars feverbarlites counter lprogressbar lptop lpbottom scorehilight oldball fbfreeball ballotron fevermeter lwindow rwindow shooterorb shooter boltstrike3 bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 pegshadow ballshadow pegglow flower guiderect guidearrow guidehit spaceburst pulse_normal pulse_goal pulse_score pulse_powerup uef rainbowchaser feverscore feverscoretop feverglowstar feverstar feverstar-green feverstar-blue streak spacestar fireballfire coinheads cointails coinhilight spinner sparkle_medium feverray fevertrail spacehalo spacebubble uefglow flametrail ember smoke fleck spookypoof1 spookypoof2 spookyghost pyramidray pyramidpower catcherglow circle grittyblurry boltstrike4 curve starstreak cornerjimmy jimmybubble bubbles ball_ arrow haton tripleon randomon extraon ip-b ip-blc ip-brc ip-l1 ip-l2 ip-r1 ip-r2 ip-tl1 ip-tl2 ip-tr1 ip-tr2 ip-tlc ip-trc ip-shooterbacks ip-banners'.split(' '))this.image('art/'+n+'.png')
   for(const f of Object.values(window.nightsFonts||{}))for(const l of f.layers)this.art(l.image)
+  this.brush=new Brush(this);this.pen=new scope.NightsEffects.Pen(this.brush,n=>{const im=n==='BACKGROUND'?this.background:this.art(FILE[n]||n.toLowerCase());return [im.naturalWidth||1,im.naturalHeight||1]})
  }
  image(path){return this.images[path]??=Object.assign(new Image(),{src:this.folder+'/'+path})}
  art(n){return this.image('art/'+n+'.png')}
@@ -22,7 +66,7 @@ class View{
   this.k=this.canvas.width/800
  }
  load(board,name){
-  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.confetti=[];this.letters=[];this.finale=null;this.sparks=[];this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
+  this.background=this.image(name+'.jpg');this.texts=[];this.effects=[];this.steps=[];this.live=this.effectsFor(true);this.again=null;this.luck=0;this.lastAngle=board.angle;this.flash=null;this.zoom={size:0,hold:-1,grow:false,x:400,y:300};this.shake=0;this.bodies=board.world.bodies
   for(const b of this.bodies)if(b.data.image)this.art('level-'+b.data.image)
   // drawing order: background, everything else, then the two foreground layers over the ball
   const layer=b=>b.data.background?0:b.data.foreground2?3:b.data.foreground?2:1
@@ -39,20 +83,15 @@ class View{
   return {at,show,balls:g.balllist.filter(b=>!b.wait).map(b=>({x:b.x-((b.x-(b.px??b.x))*back),y:b.y-((b.y-(b.py??b.y))*back),fire:b.fire,spooky:b.spooky,hat:b.hat?[b.hat.x,b.hat.y]:null})),
    angle:g.angle,state:g.state,ticks:g.ticks,time:g.time,fever:g.fever,left:g.left,started:g.started,score:g.panel.slice(),tube:{rest:g.tube.rest(),y:g.tube.balls.slice(0,25).map(b=>Math.trunc(b[0]))},loading:g.loading,coin:g.coin&&{...g.coin},count:g.balls.slice(),player:g.player,duel:g.duel,
    sum:g.sum,hits:g.hits,shot:g.shotTotal,powers:{...g.power},hat:g.hat,triple:g.triple,master:g.o.masters[g.player],slow:g.speed,
-   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),confetti:this.confetti.map(p=>({...p})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake,letters:this.letters.map(l=>({...l})),finale:this.finale}
+   wheel:g.wheel?{angle:g.wheel.angle,done:g.wheel.done,prize:g.wheel.prize,quarter:g.wheel.quarter()}:null,texts:this.texts.map(t=>({...t})),effects:this.effects.map(e=>({...e})),flash:this.flash&&{...this.flash},zoom:{...this.zoom},shake:this.shake}
  }
  event(e){
   if(e.type==='peg'||e.type==='ring')this.effects.push({type:'pulse',x:e.x,y:e.y,colour:e.colour,age:0,life:PULSE[e.colour][1]*PULSE[e.colour][2]})
-  if(e.type==='extreme'||e.type==='ultra')this.banner(e.type==='ultra'||e.ultra)
-  else if(e.type==='count')this.finale=0
   if(e.type==='flash')this.flash={colour:e.colour,left:e.times*50-1}
   else if(e.type==='zoom')this.zoom.grow=true
   if(e.type==='bolt')this.shake=40
   else if(e.type==='shake')this.shake=Math.max(this.shake,e.ticks)
-  else if(e.type==='extreme'){this.shake=20;const b=this.lastPeg||{x:325,y:300};this.burst(b.x,b.y,80,150,2)}
-  else if(e.type==='peg'){this.lastPeg=e;if(e.fever)this.burst(e.x,e.y,20,20,1)}
-  else if(e.type==='fever')this.firework(e.x,e.y,e.value>50000?2:e.value>10000?1:0)
-  else if(e.type==='fire')this.dirt(e.x,e.y)
+  this.start(e)
   if(e.type==='text'){
    const old=e.key&&this.texts.find(t=>t.key===e.key);if(old&&!old.leaving){old.text=e.text;return}
    this.texts.push({font:'small',colour:'#ffff00',wait:0,life:100,rise:-.1,fade:0,...e,age:-(e.wait||0)})
@@ -67,8 +106,7 @@ class View{
    const at=Math.max(0,t.age)+e.hold-(t.key==='styles'?20:0);t.leaving=true;t.life=at
    if(t.key!=='sum'){t.fly=[e.player?530:170,-60,t.x,t.y,at];t.life=at+10}
   }}
-  else if(['blast','bolt','portal','flower'].includes(e.type))this.effects.push({...e,age:-(e.wait||0),life:{blast:40,bolt:45,portal:25,flower:100}[e.type]})
-  else if(e.type==='extreme')this.confetti=Array.from({length:70},()=>({x:Math.random()*650,y:-Math.random()*560,vx:Math.random()-.5,vy:1+Math.random()*2,kind:Math.floor(Math.random()*4),size:20+10*Math.floor(Math.random()*3),s:Math.random()*6}))
+  else if(['portal','flower'].includes(e.type))this.effects.push({...e,age:0,life:{portal:25,flower:100}[e.type]})
  }
  tick(){
   for(const t of this.texts){
@@ -77,55 +115,87 @@ class View{
   }
   this.texts=this.texts.filter(t=>t.age<t.life)
   for(const e of this.effects)e.age++
-  for(const p of this.sparks)if(++p.age>0){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g}
-  if(this.sparks.length)this.sparks=this.sparks.filter(p=>p.age<p.life&&p.y<620)
   this.effects=this.effects.filter(e=>e.age<e.life)
-  for(const l of this.letters)if(++l.age===15&&l.land)this.shake=Math.max(this.shake,10)
-  this.letters=this.letters.filter(l=>l.age<l.life);if(this.finale!==null)this.finale++
-  for(const p of this.confetti){p.x+=p.vx+Math.sin(p.s+=.05)*.6;p.y+=p.vy;if(p.y>570)p.y=-10}
  }
- // ---- sparks, from 0045db10, 0045dda0, 0045e030 and 0045e900. They are drawn live but left out of replays. ----
- spark(o){if(this.sparks.length<1500)this.sparks.push({age:0,g:.05,...o})}
- burst(x,y,streaks,dots,power){
-  const R=Math.random
-  for(let i=0;i<streaks;i++){const a=R()*7,v=.75*power+R()*1.25*power,d=R()*10;this.spark({kind:'streak',x:x+d*Math.cos(a),y:y+d*Math.sin(a),vx:v*Math.cos(a),vy:v*Math.sin(a)-1,life:45,colour:COLOURS[Math.floor(R()*COLOURS.length)]})}
-  for(let i=0;i<dots;i++){const a=R()*7,v=.1+R()*2*power,d=R()*20;this.spark({kind:'dot',x:x+d*Math.cos(a),y:y+d*Math.sin(a),vx:v*Math.cos(a),vy:v*Math.sin(a)-1,life:33+R()*45,colour:COLOURS[Math.floor(R()*COLOURS.length)]})}
+ // ---- the original's effects (engine/effects.js) ----
+ // Every step is also written down, so that a replay can run them again.
+ effectsFor(loud){
+  let seed=Math.random()*2**31|0;const view=this,rand=()=>{seed=Math.imul(seed^seed>>>15,0x2c1b3c6d)+0x6d2b79f5|0;return (seed^seed>>>13)&0x7fffffff}
+  return new scope.NightsEffects.Effects({rand,rand15:()=>rand()&0x7fff,share:()=>(rand()%1000-500)/500,balls:[],hole:{x:325,y:530},gun:{x:325,y:512},frame:0,time:0,wide:650,high:560,left:BX,top:BY,quiet:false,crowded:false,plain:false,
+   get shaking(){return true},get back(){return view.background?.naturalWidth?[800,600]:null},get jimmy(){const im=view.art('cornerjimmy');return [im.naturalWidth||118,im.naturalHeight||129]},get zoom(){return view.zoom},get letter(){return view.letter()},
+   shake(n){if(loud)view.shake=n},sound(n){if(loud)view.sound?.(NOISE[n],1,1)},told(){},done(){return null}})
  }
- firework(x,y,size){
-  const R=Math.random,f=[.7,.8,1][size],colours=[['#0066ff','#4444ff','#8888ff'],['#00ff00','#bbff00','#0044ff'],['#ff2200','#cc5515','#88aa30']][size]
-  for(let i=0;i<[160,240,300][size];i++){const a=R()*Math.PI,v=f*7+R()*2-1;this.spark({kind:i%2?'dot':'streak',x:x+60*Math.cos(a),y,vx:v*Math.cos(a)*(.3+R()*.7),vy:-v*Math.sin(a),g:i%2?.075:.05,age:-Math.floor(R()*30),life:70+R()*60,colour:R()<.25?'#ffffff':colours[i%3]})}
+ letter(){ // which dots of the EXTREME FEVER letters are solid; the sparks start there
+  if(this.dots)return this.dots
+  const im=this.art('uef'),w=im.naturalWidth,h=im.naturalHeight/10;if(!w)return {w:110,h:79,solid:()=>false}
+  let data=null;try{const t=Object.assign(document.createElement('canvas'),{width:w,height:im.naturalHeight}),c=t.getContext('2d');c.drawImage(im,0,0);data=c.getImageData(0,0,w,im.naturalHeight).data}catch{}
+  return this.dots={w,h,solid:(row,x,y)=>!data||data[4*((row*h+y)*w+x)+3]>0}
  }
- dirt(x,y){
-  const R=Math.random
-  for(let i=0;i<40;i++){const a=-R()*Math.PI,v=2+R()*1.5;this.spark({kind:'streak',x:x+R()*10-5,y:y+R()*10-5,vx:v*Math.cos(a),vy:v*Math.sin(a)*.6,g:.1,life:5+R()*30,colour:'#994411'})}
+ run(...step){this.steps.push(step);this.perform(this.live,step)}
+ takeSteps(){const s=this.steps;this.steps=[];return s}
+ perform(fx,[what,...a]){
+  const w=fx.w
+  if(what==='tick'){w.balls=a[1];w.hole.x=a[2][0];w.hole.y=a[2][1];w.time=a[3];w.frame++;fx.tick(a[0])}
+  else if(what==='trail')fx.trail(...a)
+  else if(what==='sink'){const e=fx.add(34,a[0].x,a[0].y);e.vx=a[0].vx;e.vy=a[0].vy;e.life=10;e.a={x:a[0].x,y:a[0].y,fire:a[0].fire,hat:a[0].hat&&{...a[0].hat,magic:1}};e.b=a[0].hole==='bucket'?w.hole:a[0].hole}
+  else if(what==='hatoff'){const e=fx.add(32,a[0].x,a[0].y);e.vx=a[0].vx;e.vy=a[0].vy;e.life=0;e.g=Math.fround(.05);e.kind=1}
+  else if(what==='hunters')for(let i=0;i<8;i++){const t=i*Math.PI/4,x=Math.cos(t)*4,y=Math.sin(t)*4,e=fx.add(4,x+a[0],y+a[1],2);e.life=1000;e.vx=x*(w.rand()%10/20+.75);e.kind=i;e.vy=(.75+w.rand()%10/20)*y;e.g=Math.fround(.05)} // 00470ccd
+  else if(what==='ember'){const e=fx.add(46,...a);e.g=.025}
+  else if(what==='bolts'){const [o,to,target,fire]=a;for(const [x,y] of to)fx.bolt(o,{x,y},0,fire);w.gun=target;fx.bolt(o,null,30)}
+  else if(what==='bucket'){const again=fx.remove(28);fx.bucket(w.hole,again?0:10,a[0])}
+  else if(what==='words'){fx.remove(31);fx.remove(41);fx.words(325,a[0]?50:100,a[0],a[1])}
+  else fx[what](...a)
  }
- trails(g){ // behind a ball in Fever, a Spooky Ball and a Fireball
-  if(g.state!=='shot')return
-  const R=Math.random
-  for(const b of g.balllist){
+ // what each thing that happens on the board sets off
+ start(e){
+  if(e.type==='peg'){this.lastPeg=e;if(e.fever){const b=this.bodies.find(b=>b.x===e.x&&b.y===e.y);this.run('burst',e.x,e.y+(b?.radius||0),false)}}
+  else if(e.type==='extreme'){const b=this.lastPeg||{x:325,y:300};this.run('burst',b.x,b.y,true);this.run('hunters',b.x,b.y);this.run('words',!!e.ultra,10)}
+  else if(e.type==='ultra')this.run('words',true,30)
+  else if(e.type==='fever')this.run('firework',e.x,e.y,e.value>50000?2:e.value>10000?1:0)
+  else if(e.type==='fire'){this.luck=Math.floor(Math.random()*100);this.run('dirt',e.x,e.y,e.angle)}
+  else if(e.type==='gather')this.run('gather',e.x,e.y)
+  else if(e.type==='blast')this.run('blast',e.x,e.y,e.wait)
+  else if(e.type==='flower')this.run('fountain',e.x,e.y)
+  else if(e.type==='bolt')this.run('bolts',{x:e.from[0],y:e.from[1]},e.to,e.target,!!e.fire)
+  else if(e.type==='spooky')this.run('spooky',e.x,e.y,e.stay)
+  else if(e.type==='wing')this.run('wing',e.x,e.y)
+  else if(e.type==='sink'||e.type==='hatoff')this.run(e.type,e)
+  else if(e.type==='bucket')this.run('bucket',this.pyramid)
+  else if(e.type==='pyramid'){const b=this.bodies.find(b=>b.data.image==='bumperc');if(b)this.run('pyramid',e.x,e.y,{x:b.x,y:b.y})}
+  else if(e.type==='style'){if(PETALS.has(e.name))this.run('petals',e.x,e.y);if(JIMMY.has(e.name)&&this.luck<20)this.greet()}
+  else if(e.type==='slide'&&(e.n===20||this.luck<20))this.greet()
+  else if(e.type==='count'){this.run('rainbow');this.run('centre')}
+  else if(e.type==='fly'&&this.inFever)this.run('finish')
+ }
+ greet(){ // 0046f440: Jimmy comes from the side without balls, one at a time
+  const x=this.live.w.balls.map(b=>b.x),low=Math.min(100000,...x),high=Math.max(-100000,...x)
+  if(this.zoom.size>0||low<200&&high>400||this.live.find(33))return
+  this.run('jimmy',low<325)
+ }
+ effectsTick(g){
+  this.inFever=g.fever;this.pyramid=g.has('Pyramid')
+  if(g.state==='shot')for(const b of g.balllist){ // 004742c0
    if(b.wait)continue
-   if(b.spooky)for(let i=0;i<2;i++)this.spark({kind:'star',x:b.x+R()*12-6,y:b.y+R()*12-6,vx:R()*.4-.2,vy:R()*.4-.2,g:0,life:50,colour:'#ffffff'})
-   if(b.fire&&g.time%3===0)this.spark({kind:'flame',x:b.x,y:b.y,vx:0,vy:-.3,g:0,life:60,turn:R()*7,colour:'#ffffff'})
-   if(g.fever){const v=Math.hypot(b.vx,b.vy);b.run=(b.run||0)+v*(g.slow?g.slow.rate/1000:1);if(b.run>4){b.run%=4;const c=COLOURS[Math.floor(g.time/8)%COLOURS.length];this.spark({kind:'star',x:b.x,y:b.y,vx:0,vy:0,g:0,life:75,colour:c});this.spark({kind:'dot',x:b.x,y:b.y,vx:R()-.5,vy:R()-.5,life:50,colour:c})}}
+   const q={x:b.x,y:b.y,vx:b.vx,vy:b.vy}
+   if(b.fire)this.run('flame',q)
+   else if(g.fever||g.slow||g.zen){const run=b.run||0,v=Math.hypot(b.vx,b.vy);if(v>0){if(run+v>4)this.run('trail',{...q,run},g.ticks,g.fever||g.slow?0:1,!!g.fever);b.run=(run+v)%4||4}}
+   else if(b.touched&&b.slide>0)this.run('scrape',{...q,slide:b.slide,slides:b.slides},g.ticks,[b.nx,b.ny])
   }
+  // a loaded fireball drops embers while the cannon turns (00476d60)
+  if(g.state==='aim'&&g.has('Fireball')&&!g.loading&&g.balls[g.player]>0&&g.angle!==this.lastAngle&&g.ticks%(Math.abs(g.angle-this.lastAngle)>=.05235988?5:10)===0){const m=scope.NightsPhysics.muzzle(g.angle);this.run('ember',m.x,m.y)}
+  this.lastAngle=g.angle
+  const h=g.parts.bucket;this.run('tick',!!g.slow,g.balllist.filter(b=>!b.wait).map(b=>({x:b.x,y:b.y,vx:b.vx,vy:b.vy,spooky:b.spooky,used:b.haunted})),[h.x,h.y],g.time)
  }
- dust(){
-  const c=this.c;if(!this.sparks.length)return
-  c.save();c.globalCompositeOperation='lighter'
-  for(const p of this.sparks){
-   if(p.age<0)continue
-   const left=Math.min(1,(p.life-p.age)/20);c.globalAlpha=Math.max(0,left)
-   if(p.kind==='flame'){const im=this.art('fireballfire'),h=im.naturalHeight/30;c.globalAlpha=.8;c.save();c.globalCompositeOperation='source-over';c.translate(p.x,p.y);c.rotate(p.turn+p.age*.03);if(h)c.drawImage(im,0,Math.min(29,Math.floor(p.age/2))*h,im.naturalWidth,h,-14,-11,28,22);c.restore()}
-   else if(p.kind==='streak'){const im=this.tint('streak',p.colour),v=Math.hypot(p.vx,p.vy),k=Math.min(1.5,.2+v*.2);c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(p.vy,p.vx)+Math.PI/2);c.drawImage(im,-1.6,-13*k,3.2,26*k);c.restore()}
-   else{const im=this.tint('spacestar',p.colour),r=p.kind==='star'?12*left:6;c.drawImage(im,p.x-r,p.y-r,2*r,2*r)}
-  }
-  c.restore()
+ effectsSlow(k){this.run('slowly',k)}
+ replayTo(n,frames){
+  const r=this.again&&this.again.at<=n?this.again:this.again={at:-1,fx:this.effectsFor(false)}
+  while(r.at<n)for(const q of frames[++r.at]?.steps||[])this.perform(r.fx,q)
  }
+ layer(n,info){const fx=info.live===false?this.again?.fx:this.live;if(fx)fx.draw(this.pen.reset(),n)}
  // camera zoom (0040d660): grows while one ball is in slow motion, holds 10 ticks, then falls back
  follow(g){
   const z=this.zoom,b=g.balllist[0];if(this.shake>0)this.shake--
   if(this.flash&&--this.flash.left<1)this.flash=null
-  this.trails(g)
   if(b){z.x=b.x+BX;z.y=b.y+BY;if(z.y>400)z.y=Math.min(610,2*z.y-400)}
   if(g.slow&&z.grow){
    if(g.balllist.length<2){z.size+=.02;if(z.size>=1){z.size=1;z.hold=10;z.grow=false}}else z.grow=false
@@ -264,18 +334,20 @@ class View{
   if(s.shake)c.translate(Math.floor(Math.random()*5)-2,Math.floor(Math.random()*5)-2)
   c.translate(BX,BY)
   for(const i of this.order[0])this.body(s,i)
+  this.layer(-1,info)
   this.under(s)
   for(const i of this.order[1])this.body(s,i)
   if(info.aim)this.aim(info.aim,info.guide,s.powers)
-  if(info.live)this.dust()
+  if(s.coin){const q=s.coin;this.live.show(this.pen.reset(),{type:8,x:325,y:280,age:q.age,life:250,n:q.angle,colour:q.win?1:0})}
+  this.layer(0,info)
   for(const b of s.balls)this.ball(b,s.time)
   for(const i of this.order[2])this.body(s,i)
+  this.layer(1,info)
   for(const i of this.order[3])this.body(s,i)
-  this.extras(s,info);c.restore()
-  if(s.fever){c.save();c.beginPath();c.rect(68,34,664,566);c.clip();c.translate(BX,BY);this.fever(s);c.restore()}   // not zoomed
+  this.extras(s,info);this.layer(2,info);c.restore()
   this.meters(s,info);c.drawImage(this.frame(info.theme),0,0);this.over(s,info)
   this.launcher(s,info)
-  c.save();c.translate(BX,BY);if(s.coin)this.flipped(s.coin);this.words(s,info);c.restore()
+  c.save();c.translate(BX,BY);this.words(s,info);this.layer(3,info);c.restore()
   if(s.wheel)this.spin(s.wheel)
   if(info.banner)this.message(info.banner)
  }
@@ -303,59 +375,17 @@ class View{
   for(const e of s.effects){
    if(e.age<0)continue
    const q=e.age/e.life;c.save()
-   if(e.type==='blast'){ // 200 units wide after 10 ticks, then a little more (00457960)
-    const im=this.art('spaceburst'),r=200/128,k=e.age<10?1+e.age/10*(r-1):r+(e.age-10)*.01;c.globalAlpha=.8*Math.min(1,(e.life-e.age)/10)
-    c.translate(e.x,e.y);c.scale(k,k);if(im.naturalWidth)c.drawImage(im,-64,-64)
-   }
-   else if(e.type==='pulse'){
+   if(e.type==='pulse'){
     const [name,rows,delay]=PULSE[e.colour],im=this.art(name),w=im.naturalWidth,h=im.naturalHeight/rows;c.globalCompositeOperation='lighter';if(w)c.drawImage(im,0,Math.min(rows-1,Math.floor(e.age/delay))*h,w,h,e.x-w/2,e.y-h/2,w,h)
    }
    else if(e.type==='flower'){ // 0049e7f0: grows for 10 ticks, shrinks for 10, gone by 100
     const im=this.art('flower'),a=e.age,k=a<10?.5+a*.15:a<20?1+(20-a)/10:1;c.globalAlpha=a>80?(100-a)/20:1;c.translate(e.x,e.y);c.scale(k,k);if(im.naturalWidth)c.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2)
    }
    else if(e.type==='portal'){c.globalAlpha=1-q;c.strokeStyle='#b0f0ff';c.lineWidth=3;for(const [x,y] of [[e.x,e.y],[e.tx,e.ty]]){c.beginPath();c.arc(x,y,24*(1-q)+3,0,7);c.stroke()}}
-   else if(e.type==='bolt'){
-    // the beam is five lightning pictures repeated from the peg to its target below the board (00455ff0)
-    const im=this.art('boltstrike3'),[X,Y]=e.from,dx=e.target.x-X,dy=e.target.y-Y,far=Math.hypot(dx,dy)||1,n=Math.max(1,Math.ceil(far/150)),w=im.naturalWidth/5
-    c.globalAlpha=1-q;if(w){c.save();c.translate(X,Y);c.rotate(Math.atan2(dy,dx)-Math.PI/2);for(let i=0;i<n;i++)c.drawImage(im,Math.floor((e.age/3+i*2)%5)*w,0,w,im.naturalHeight,-w/2,i*far/n,w,far/n);c.restore()}
-    c.strokeStyle='#cfe8ff';c.shadowColor='#3f6bff';c.shadowBlur=12*this.k;c.lineWidth=1.5;let [x,y]=e.from
-    for(const [u,v] of e.to){c.beginPath();c.moveTo(x,y);for(let i=1;i<5;i++)c.lineTo(x+(u-x)*i/5+(Math.random()-.5)*12,y+(v-y)*i/5+(Math.random()-.5)*12);c.lineTo(u,v);c.stroke();x=u;y=v}
-   }
    c.restore()
   }
-  for(const p of s.confetti){const im=this.art(['feverglowstar','feverstar','feverstar-green','feverstar-blue'][p.kind]);if(im.naturalWidth){c.save();if(!p.kind)c.globalCompositeOperation='lighter';c.translate(p.x,p.y);c.rotate(p.s);c.drawImage(im,-p.size/2,-p.size/2,p.size,p.size);c.restore()}}
   if(s.fever)for(const i of this.order[1].concat(this.order[2])){const b=this.bodies[i];if(b.id==='fever'&&b.kind==='hole'&&s.show[i]){
    const v=info.full?100000:b.data.score/(s.duel?2:1),im=this.art('bonus'+v);if(im.naturalWidth)this.cell(im,1,2,0,(Math.floor(s.time/15)+b.data.subid)%2,s.at[3*i]-im.naturalWidth/2,s.at[3*i+1]-im.naturalHeight/2-4)}}
- }
- // "ULTRA" lands letter by letter, "EXTREME" slides in from the left and "FEVER" from the right (0045d6c0, 0045c1e0)
- banner(ultra){
-  this.letters=[];let wait=10
-  ;['ultra','extreme','fever'].forEach((word,row)=>{
-   if(!row&&!ultra)return
-   const step=78+[-3,0,3][row],life=300-(wait-10);let x=325-word.length*step/2+step/2
-   for(const ch of word){this.letters.push({row:'ultraexmfv'.indexOf(ch),x,y:94+(ultra?row:row-1)*88,from:row?row===1?-500:500:0,slide:row===1?20:10,land:!row,age:-wait,life:300-wait});x+=step;if(!row)wait+=20}
-   wait+=15
-  })
- }
- fever(s){
-  const c=this.c,w=s.finale
-  if(w!==null&&w!==undefined){
-   const im=this.art('rainbowchaser'),title=this.art('feverscore'),top=this.art('feverscoretop'),n=126
-   if(im.naturalWidth){ // two half rings of light round (325, 500), 100 thick, put together on the side so the joints do not show
-    const R=this.rings??=Object.assign(document.createElement('canvas'),{width:840,height:420}),g=R.getContext('2d'),u=Math.floor(w/2)%im.naturalWidth;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,840,420)
-    for(let i=0;i<Math.min(n,w);i++)for(const r of [370,270]){
-     const a=Math.PI-(i+.5)*Math.PI/n,len=(r+50)*Math.PI/n+1.5;g.setTransform(1,0,0,1,420+Math.cos(a)*r,420-Math.sin(a)*r);g.rotate(Math.PI/2-a);g.drawImage(im,u,0,1,im.naturalHeight,-len/2,-50,len,100)
-    }
-    c.globalAlpha=.55;c.drawImage(R,-95,80);c.globalAlpha=1
-   }
-   if(title.naturalWidth){const k=Math.min(1,w/20);c.save();c.translate(325,168);c.rotate((1-k)*Math.PI);c.scale(k||.01,k||.01);c.globalCompositeOperation='lighter';c.drawImage(title,-219,-68);c.globalCompositeOperation='source-over';c.drawImage(top,-219,-68);c.restore()}
-  }
-  const im=this.art('uef');if(im.naturalWidth)for(const l of s.letters||[]){
-   if(l.age<0)continue
-   let x=l.x,y=l.y,k=l.land&&l.age<15?1+(15-l.age)*3/15:1
-   if(l.age<l.slide)x+=l.from*(l.slide-l.age)/l.slide;if(l.age>l.life-10){const q=(l.age-l.life+10)/10;if(l.land)y-=200*q;else x+=l.from*q}
-   c.drawImage(im,0,l.row*79,110,79,x-55*k,y-39.5*k,110*k,79*k)
-  }
  }
  // the tube behind the glass (00465560)
  meters(s){
@@ -363,19 +393,6 @@ class View{
   this.put(A('ballback'),24,180);this.put(A('plunger'),28,rest+17)
   for(const at of y)this.put(A('oldball'),30,at)
   this.put(A('rglass'),3,92)
- }
- // the "Total Miss!" coin (00456a40): it turns by getting narrower and wider, and its words light up when it has landed
- flipped(q){
-  const c=this.c,left=250-q.age,a=q.age<10?q.age/10:left<20?left/20:1,down=q.angle<0,lost=!q.win
-  const im=this.art((down?lost:Math.trunc((q.angle+90)/180)%2)?'cointails':'coinheads'),k=down?1:Math.abs(Math.cos(q.angle*Math.PI/180))
-  if(im.naturalWidth){
-   c.save();c.translate(325,280);c.fillStyle='#000';c.globalAlpha=a*60/255;c.beginPath();c.ellipse(-20,15,97*k,97,0,0,7);c.fill()
-   c.globalAlpha=a;c.scale(k,1);c.drawImage(im,-100,-100)
-   const lit=q.age+q.angle;if(down&&lit<90&&Math.floor(lit/15)%2===0)this.cell(this.art('coinhilight'),1,2,0,+lost,-67,13)
-   c.restore()
-  }
-  const words=q.age>100?(left-140)/10:a
-  if(words>0){c.save();c.globalAlpha=words;this.write('warm','Total Miss!',325,180,{colour:'#ffff00',align:'center'});c.restore()}
  }
  over(s){
   const c=this.c,A=n=>this.art(n),got=Math.max(0,s.started-s.left),full=Math.min(25,Math.round(got*25/Math.max(1,s.started)))
