@@ -49,7 +49,7 @@ Two slips in the original change the result and are copied in the model: the far
 
 | Finding | Address | Confidence |
 | --- | --- | --- |
-| 6 balls each, one green peg, random first player but never the same one three times running | `00469890` | Likely |
+| 6 balls each, one green peg. The first board after the game opens has a random first player, then the other player starts every time | `00469890` | Confirmed: 5,800 of 5,800 boards |
 | Turns alternate. A player out of balls is skipped | `0046b6f0` | Likely |
 | No orange hit: lose `floor(score x 0.25 / 5) x 5`, and the shot scores nothing | `00475b90` | Likely; `floor` Confirmed (run) |
 | Bucket catches and big shots give style points instead of balls | `00470ea0`, `00468200` | Likely |

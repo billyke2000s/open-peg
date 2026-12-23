@@ -6,7 +6,7 @@
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · DECOMPILING THE ORIGINAL</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">82 installed files · 1,261 packed entries · 31,385,190 bytes · tile area follows file size</text>
 <text x="1206" y="50" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="36" font-weight="700">3,147 of 3,147</text>
-<text x="1206" y="74" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">game functions decompiled · 3,024 have a written note</text>
+<text x="1206" y="74" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">game functions decompiled · 3,147 have a written note</text>
 <rect x="32.00" y="100.00" width="33.56" height="44.28" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/12-3dragon.jp2 · 68,464 bytes · media or text, nothing to decompile</title></rect>
 <rect x="66.56" y="100.00" width="20.94" height="44.28" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/splork3mask_.gif · 43,467 bytes · media or text, nothing to decompile</title></rect>
 <rect x="32.00" y="145.28" width="55.51" height="15.87" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>main.pak/images/levels/Firering1_.gif · 41,705 bytes · media or text, nothing to decompile</title></rect>
@@ -1250,8 +1250,8 @@
 <rect x="1137.00" y="328.47" width="70.00" height="60.92" fill="#5b8df0" stroke="#171124" stroke-width="1"><title>music/opening.ogg · 192,342 bytes · media or text, nothing to decompile</title></rect>
 <text x="1142.00" y="342.47" fill="#f5f1fa" fill-opacity=".85" font-family="Consolas,monospace" font-size="9">opening.o…</text>
 <rect x="702.74" y="390.40" width="504.26" height="237.80" fill="#211832" stroke="#171124" stroke-width="2"><title>PeggleNights.exe · 5,278,776 bytes · 12,421/12,421 detected functions exported · 0 detected export failures · analysis image hash matches installed executable</title></rect>
-<rect x="704.74" y="392.40" width="158.32" height="234.80" fill="#43bd84"><title>3,024 functions: game code, decompiled, with a written note</title></rect>
-<rect x="863.06" y="392.40" width="21.41" height="234.80" fill="#ffc45c"><title>123 functions: game code, decompiled, no note yet</title></rect>
+<rect x="704.74" y="392.40" width="179.73" height="234.80" fill="#43bd84"><title>3,147 functions: game code, decompiled, with a written note</title></rect>
+<rect x="884.47" y="392.40" width="0.00" height="234.80" fill="#ffc45c"><title>0 functions: game code, decompiled, no note yet</title></rect>
 <rect x="884.47" y="392.40" width="0.00" height="234.80" fill="#ed6675"><title>0 functions: game code, not decompiled</title></rect>
 <rect x="884.47" y="392.40" width="321.53" height="234.80" fill="#8a6fb0"><title>9,274 functions: library code, decompiled, not read</title></rect>
 <text x="711.74" y="410.40" fill="#211832" font-family="Consolas,monospace" font-size="11" font-weight="700">PeggleNights.exe</text>
@@ -1381,9 +1381,9 @@
 <text x="44" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME CODE</text>
 <text x="350" y="739" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">GAME FILES</text>
 <rect x="44" y="755" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 3,024 game functions with a written note</text>
+<text x="66" y="767" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Green · 3,147 game functions with a written note</text>
 <rect x="44" y="779" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 123 game functions with no note yet</text>
+<text x="66" y="791" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Yellow · 0 game functions with no note yet</text>
 <rect x="44" y="803" width="14" height="14" rx="2" fill="#ed6675"/>
 <text x="66" y="815" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="11">Red · 0 game functions not decompiled</text>
 <rect x="44" y="827" width="14" height="14" rx="2" fill="#8a6fb0"/>

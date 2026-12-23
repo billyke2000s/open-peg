@@ -4,7 +4,7 @@ edition.textContent=document.title='Peggle Nights'
 catalog.stages.forEach(([n,t],i)=>level.add(new Option((Math.floor(i/5)+1)+'-'+(i%5+1)+' · '+t,n)))
 if(boards.tilt){const o=new Option('Pinball Wizard','tilt');o.hidden=true;level.add(o)}
 document.querySelector('#hud').hidden=true
-let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starters=[],portraits={}
+let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starter=-1,portraits={}
 // modes.js reads these when a board ends
 let score=0,left=0,balls=0,items=[],styles=[],stylePoints=0
 const view=new NightsView(canvas,'Nights')
@@ -51,9 +51,8 @@ replay.onclick=()=>{
  if(!recording.length||replay.disabled)return
  playback=playback===null?0:null;replay.textContent=playback===null?'Replay':'Stop';replay.blur()
 }
-function firstPlayer(){ // random, but never the same one three times running
- let p=Math.floor(Math.random()*2);if(starters.length>1&&starters.at(-1)===p&&starters.at(-2)===p)p=1-p
- starters.push(p);return p
+function firstPlayer(){ // 00469c40: random for the first Duel board after the game opens, then the other player every time
+ starter=starter<0?Math.floor(Math.random()*2):1-starter;return starter
 }
 function start(){
  if(screens.open)screens.close();clearReplay();fever?.pause();fever=null;banner=null;end=null;aiming=false
@@ -67,7 +66,7 @@ function start(){
   progress:mode==='Adventure'?level.selectedIndex:player.completed?99:player.stage||0,newest:mode==='Adventure'&&!player.completed&&level.selectedIndex===(player.stage||0),
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
   sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
- board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0]
+ board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0];board.panel=board.score.slice()
  view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
  showLesson();if(!resume.hidden)music.board(board.left);sync()
 }
@@ -90,7 +89,7 @@ function finishBoard(){
  let note=''
  if(mode==='Adventure'){
   if(board.won){
-   const bonus=[100000,50000,25000][player.tries||0]||0;if(bonus){board.score[0]+=bonus;score=board.score[0];note='Try Bonus '+bonus.toLocaleString('en-GB')}
+   const bonus=[100000,50000,25000][player.tries||0]||0;if(bonus){board.score[0]+=bonus;board.panel[0]+=bonus;score=board.score[0];note='Try Bonus '+bonus.toLocaleString('en-GB')}
    player.tries=0;player.total=(player.total||0)+score
    if(player.stage===names.length-1){const e=Math.max(100000,(50-(player.retries||0))*200000);player.total+=e;note+='  Efficiency Bonus '+e.toLocaleString('en-GB')}
   }else{player.tries=(player.tries||0)+1;player.retries=(player.retries||0)+1}
@@ -141,7 +140,7 @@ reset.onclick=()=>{if(mode==='Adventure'&&!end&&board.state!=='over'&&board.scor
 // ---- the aiming line: a test flight in a still copy of the board (004981c0) -----------------
 // `at` is the tick of the first touch. With Super Guide the flight goes on for 140 ticks, or 5 if the first touch moves.
 function preview(){
- if(!mine()||playback!==null)return null
+ if(!mine()||playback!==null||board.loading>0&&board.loading<11)return null   // no aim line until the ball is in (004996a0)
  const guide=board.has('Guide'),bodies=board.world.solid,g=NightsPhysics.GRAVITY*board.o.gravity,path=[]
  const b=Object.assign(NightsPhysics.launch(board.angle,NightsPhysics.LAUNCH*board.o.speed),board.has('Fireball')?{fire:true,radius:NightsPhysics.FIRE_RADIUS}:{})
  let at=-1,turn=0,more=guide?140:1
@@ -164,7 +163,7 @@ function tick(){
   else if(e.type==='turn')replay.disabled=!recording.length
  }
  board.events.length=0
- if(['shot','spin','clear'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push(view.capture(board))
+ if(['shot','spin','clear','coin'].includes(board.state)&&board.time%2===0&&recording.length<6000)recording.push(view.capture(board))
 }
 function info(s){
  const i=duel&&s.player?opponentId:masterId

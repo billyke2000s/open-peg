@@ -96,6 +96,7 @@ address	name	what_it_does	how
 00403e70		Returns 0; default for a yes/no question of the file dialogs and drag listener	read
 00403e80	LevelFileBox::dtor	Frees the texts held by the file box used in LoadLevel	read
 00403f90	HasReplay	Whether a replay can be shown	read
+00403fb0	Board.ctor	Builds the board: makes the AI, collision, debug, effect, text, frame, editor, logic and sound managers and the replay, level end and slot machine boxes; board area 650 by 560 at 75, 40; the gun; the menu button at 12, 540 and the replay button at 736, 540; the nine typed codes kathy, steve, shanon, zoom, scott, seattle, piano, pitcher and tennis; then clears the board	read
 00404850	Board::`deleting destructor'	Destroys a Board and frees its memory if asked	read
 00404880	Board::dtor	Frees the board: managers, objects, bonus texts, undo and replay data	read
 00404e90	LevelData::dtor	Frees one of the board's owned lists	read
@@ -120,6 +121,7 @@ address	name	what_it_does	how
 00406160	Board::PlayReplay	"Plays a stored turn, or shows ""There was an error loading the replay."""	read
 004062d0	Board::ShowAllPegs	Resets every brick or peg marked as a peg to its shown state	read
 00406350	Board::CountChallenge	Counts a challenge try or win and saves	read
+004063b0	Board::ChallengePassed	Whether the challenge is passed: ahead in points or a rule that ignores losing, on the last level under the score ceiling or over the score needed, and then the check of the challenge's own limits	read
 004064c0	Board::PickEndDialog	Chooses which end-of-level window to show: win, lose, next round or challenge failed	read
 00406610	Board::ShowEndLevel	Saves the high score list and opens the end-of-level window	read
 004066e0	Board::PlaceEndDialog	Centres the end-of-level window, kept between y = 55 and 590	read
@@ -142,10 +144,14 @@ address	name	what_it_does	how
 00407010	Board::Pause	Counts pauses up or down, and stops flippers and sound while paused. Blocked while the story, menu or help window is open	read
 00407140	Board::CountDuel	Stores a Duel result once	read
 00407180	Board::Clear	Empties the board and resets every manager before a level loads	read
+00407320	Board::ChooseMasters	Picks the Master for each player: random in Quick Play and early Adventure (tries again when it matches the last one), set by a challenge, or as chosen for a Duel. Also sets the computer player's name and skill: easy -1, normal 0, hard 1, master 10	read
 004079b0	Board::StartLevel	"Picks the level for the mode: 1 Adventure stage, 4 challenge (""pick"" and ""rand2"" work here), 5 replay, 6 demo. Then loads and starts it"	read
 00407de0	Board::NewGame	Resets scores, zoom, shake and flags for a new board, then starts it	read
 00407f70	Board::SetupBonusTexts	Sets up the ten floating bonus texts, each with its own fade and size curve	read
+004082b0	Board::PlayLevelMusic	Shuffles the level songs once per run, then plays the next one each time a level starts	read
+00408460	Board::Begin	Starts a level: 25 orange pegs unless the challenge sets another number, 1 green at least, 10 balls or 6 each in a Duel, the challenge's saved powers, then resets the rules, the frame, the gun and the level picture, and marks whether a user level or its picture is already known	read
 00408710	Board::PauseReplay	Sets pause and slow play of a replay	read
+00408770	Board::ReadSaved	"Reads a saved game from its bytes. Refuses a file version above 82 with ""Save game version is too new."""	read
 004088ab	Board::LoadLevelFailed	"Error path of LoadLevel: ""Invalid Save Game"" or ""Invalid _base Level"""	read
 004089a0	Board::BakeBackground	Draws the round pivot shadow and other fixed parts into the background once, to save time	read
 00408aa0	Board::BakeCannonHole	Draws the cannon surround into a picture	read
@@ -167,6 +173,7 @@ address	name	what_it_does	how
 0040a8f0	Board::RemoveObject	Removes an object. A ball in Magic Hat leaves a hat effect, and a linked ball goes with it	read
 0040ab80	Board::MoveObjectInList	Moves an object to a new place in the drawing list (used by the editor)	read
 0040ace0	Board::FindObject	Finds an object in the board list	read
+0040adb0	Board::DropMovingBalls	Takes every ball that is not held still off the board	read
 0040ae30	Board::KeyF	Key help	read
 0040ae60	Board::MouseLeave	Stops something when the mouse leaves, unless the logic takes it	read
 0040ae90	Board::MouseMove	Passes the mouse to the logic	read
@@ -190,9 +197,13 @@ address	name	what_it_does	how
 0040d870	Board::ReplayDone	Resets the replay panel	read
 0040d890	Board::AllWithin100	Slow-motion test for Space Blast: every peg still needed is within 100 units of the green peg	read
 0040da80	Board::FewBalls	Fewer than 3 balls left, or none for each player in a Duel	read
+0040dac0	Board::LastPegAhead	Looks ahead for the slow motion: moves a copy of the ball 4 steps and says whether it comes within 32 of the last orange peg, or of an unlit green peg that would finish it with SpaceBlast or Flower Power	read
+0040de20	Board::StepObjects	One step of every object, the gun, the collisions and the balls. A ball is taken off once it is 10 past an edge. Starts the slow motion when the last orange peg is ahead: orange left within what SpaceBlast (peg count allows) or Flower Power (3) could finish, and fewer than 4 balls	read
 0040e120	Board::NewBall	Makes a ball, puts it in the cannon and gives it the Magic Hat if that is active	read
 0040e1e0	Board::Update	One 10 ms step: CPU, input, rules (4771a0), then cannon, panel, texts, music and effects unless slow motion skips it	read
+0040e2c0	Board::StepSlowClock	The slow motion clock: adds the speed to a counter and lets the game step when it passes 1000; speeds up by 20 a tick once released, plays the Fever sound between 900 and 919, and moves towards a wanted speed if one is set	read
 0040e3e0	Board::ResetTexts	Restarts the big text curves	read
+0040e460	Board::Tick	One tick of the board: level title, pause fade of 10 ticks, instant replay speed (4 times with slow held, 8 times when skipping), aim keys turning by 5, the object step, the rules, the zoom, the replay button, speech bubbles and the walk to the trophy room at the end	read
 0040eb30	Board::dtor2	Frees the board	read
 0040eb50	Board::ShowHint	Opens the text panel that grows in beside the board (challenge progress, hints)	read
 0040eec0	Board::HideHint	Closes that panel and its buttons	read
@@ -349,6 +360,7 @@ address	name	what_it_does	how
 0041ae30	Profile::Delete	Deletes the profile file and its saved games	read
 0041af20	PlayerInfo::DeleteSave	Deletes one saved game	read
 0041af80	PlayerInfo::DeleteSaves	Deletes all four	read
+0041afb0	PlayerInfo.HasReached	Whether the player has got to this stage and level: any stage above 11 counts, a later stage counts, the same stage compares the level	read
 0041afe0	PlayerInfo::SetDuelLevel	Stores a setting	read
 0041aff0	PlayerInfo::SetMaster	Stores the chosen Master	read
 0041b010	PlayerInfo::SetDuelMaster	Stores player 2's Master and kind	read
@@ -358,6 +370,8 @@ address	name	what_it_does	how
 0041b060	Profile::BestStyle	Raises a stored best result if the new one is higher	read
 0041b0f0	PlayerInfo::ChallengeWins	Wins of one challenge	read
 0041b150	PlayerInfo::CountRetry	Counts a retry, in all and by stage	read
+0041b180	PlayerInfo.LevelNumber	Adventure level number: stage times 5 plus level	read
+0041b190	PlayerInfo.RetryBonus	End of Adventure bonus: 200,000 for each try under 50, never below 100,000	read
 0041b1b0	PlayerInfo::SetHint	Remembers a hint that was shown	read
 0041b210	PlayerInfo::CountDuel	Counts a Duel	read
 0041b240	PlayerInfo::LastLevel	On the last level of Adventure for the first time	read
@@ -420,6 +434,7 @@ address	name	what_it_does	how
 00428290		Calls ShakeY	read
 004282b0	SetWindowTitle	"""Peggle Nights Deluxe 1.0"" and the level name in the window title"	read
 00428370		Reads the app value at +904	read
+00428380	MakeObject	Makes an empty object from its type number in a level file: 1 plain, 2 line, 3 polygon, 4 circle, 5 ball, 6 brick, 7 gun, 8 hole, 9 emitter	read
 00428600	Image::SolidRect	Finds the rectangle of a picture that is not see-through	read
 00428700	Image::Multiply	Paints one picture over another through a mask	read
 00428850	CopyPart	Copies part of a picture to another	read
@@ -448,6 +463,7 @@ address	name	what_it_does	how
 0042a1c0	Image::Grey	Makes a greyed copy of a picture for disabled buttons	read
 0042a310	Main	Creates the program, runs it and closes it	read
 0042a370	Settings::ctor	Clears a block of texts	read
+0042a440	ThunderballApp.ctor	Builds the program object: 800 by 600 in 32 bit colour, title Peggle Nights, registry key PopCap\PeggleNights, and the character, score, picture, player, stage, trophy, screen and sound managers; music at 0.85	read
 0042aa00	ThunderballApp::`deleting destructor'	Destroys a ThunderballApp and frees its memory if asked	read
 0042aa30	ThunderballApp::dtor	Frees the game: managers, pictures and drag and drop	read
 0042ad10	FileParts::dtor	Frees three texts	read
@@ -478,7 +494,9 @@ address	name	what_it_does	how
 0042c520	ThunderballApp::SetMusicVolume	Remembers and uses it	read
 0042c540	ThunderballApp::MusicVolume	The remembered volume	read
 0042c550	ThunderballApp::StopSongs	Stops three songs	read
+0042c5d0	ThunderballApp::ReturnToSong	After a short music jump, goes back to the song once it reaches the same 16 row block, or every 1,000 ticks	read
 0042c660	ThunderballApp::MusicPlace	Present place in the song	read
+0042c6c0	ThunderballApp::MusicPart	Moves the song to one of its 7 parts (0 to 6), used as the orange pegs run out, and remembers the place to return to	read
 0042c710	ThunderballApp::StopOtherSongs	Stops every song but one	read
 0042c7b0	StopOtherMusic	Frees the tracks above slot 6 that are not playing	read
 0042c870	PlaySong	Plays a tune. 1000 progress, 2000 Ode to Joy, 3000 opening, 4000 menu, 5000 credits; 1 and up are board tunes, six numbers each	read
@@ -676,8 +694,10 @@ address	name	what_it_does	how
 00438840	LightningRod::ctor	Electrobolt rod	read
 004388b0	LightningRod::dtor	Frees it	read
 004388e0	LightningRod::Reset	Start place, 512 and 586	read
+00438910	LightningRod.Update	The Electrobolt machine over the bucket, ten states: wait, rise 1 a tick, bob by 5 every 50 ticks, struck, shake with 3 sparks a tick for 50 ticks, hold, fall with 0.04 speed added each tick, wait 60, sink, and stay hidden 100 ticks	read
 00439020	LightningRod::Draw	Electrobolt rod over the bucket: idle, on or zapping	read
 00439180	LightningRod::DrawRings	Growing rings round the rod	read
+00439330	BucketAt	Works out where the bucket will be 32 to either side of its place from its time in the cycle, straight there and back with the turn at a quarter and three quarters. Prints the value for the developers	read
 004394d0	BucketTop	Height 44 above the bucket's middle	read
 00439510	LightningRod::Follow	Follows the bucket	read
 00439530	InstituteLounge::ctor	The lounge behind the main menu	read
@@ -1027,6 +1047,8 @@ address	name	what_it_does	how
 00448be0		Destroys a pair of texts	read
 00448c30		Saves or loads the list of shared objects: writes the count and items, or empties it, reads the count and rebuilds it	read
 00448d50	ShuffleList	Mixes a list at random	read
+00448dd0	ReadObjectRef	Reads or writes an object in a save: the whole object the first time, its number after that	read
+00448e80	ReadMoverRef	The same for a mover: the whole mover the first time, its number after that	read
 00448f90		Saves or loads a set of numbers: writes the count and items, or empties it, reads the count and rebuilds it	read
 004490b0		Saves or loads a set of numbers, second copy of the code: writes the count and items, or empties it, reads the count and rebuilds it	read
 004491d0		Saves or loads a map from number to number: writes the count and items, or empties it, reads the count and rebuilds it	read
@@ -1098,6 +1120,7 @@ address	name	what_it_does	how
 0044ba30	AIBall::FlowerPower	The same for Flower Power: a fifth of the oranges, 2 at least, nearest first	read
 0044bd00	AIBall::Electrobolt	The same for Electrobolt, with the widening beam towards the bucket	read
 0044c7f0	AIBall::RateMoment	Every 20 ticks with Space Blast style powers, totals the pegs within 80 units and remembers the best moment	read
+0044c9d0	AIBall::Hit	What a pretend ball counts when it hits something: 10 a blue peg, 100 orange, 500 purple, 50 to 5,000 green by power, times the multiplier at that moment; 5,000 for the bucket on hard, 5,000 more or 15,000 off in some cases; the bucket and flippers end the ball	read
 0044d0e0	AIBall::Step	One tick of a test shot: bucket contact, holes, hits, and an end 500 ticks after the shot	read
 0044d4a0	AIMgr::ctor	Makes the CPU player	read
 0044d5b0	AIMgr::`deleting destructor'	Destroys a AIMgr and frees its memory if asked	read
@@ -1109,10 +1132,13 @@ address	name	what_it_does	how
 0044dba0	CPU::GetBest	Best aim found so far, when done	read
 0044dbd0	AIMgr::TurnGun	Turns the cannon smoothly towards the chosen angle	read
 0044dd20	CPU::StartSearch	Starts the computer player's search with a fixed view and no pictures or sound	read
+0044dda0	AIMgr.StartSearch	Starts the computer's search: duplicates the level, reads what powers are on, and works out the angles to try. Aims at pegs with 0.02 or 0.01 steps either side, more of them when few orange pegs are left, plus random angles. A player hint tries 2 or 3 steps of 0.001 either side of the aim	read
 0044f2b0	CPU::ErrorEnd2	Clean-up after an error	read
 0044f2d0	HigherFirst	Sort order by height	read
 0044f310	PhysObj::DrawPlain	Draws without a part tick	read
+0044f320	AIMgr.StepSearch	One step of the search: moves every object and pretend ball, runs the collisions, takes off balls that are out, and keeps the best 12 finished balls. A ball that cannot beat the worst of those is dropped	read
 0044f8d0	StepAngle	Moves an angle toward a goal by at most 10	read
+0044f940	AIMgr.UpdateSearch	Runs the search for this tick, then picks the best ball: 25,000 or 100,000 more for winning, times 20, 10 or 3 for wins, near wins and orange pegs hit late. Easy adds an error of 0.001 to ordinary shots and normal 0.0001. Turns the gun a tenth of the way each tick over 20 ticks and fires	read
 00450530		Does nothing; Board::Draw still calls it, so probably a removed debug aid	read
 00450540	SameName	Compares a Master's name	read
 00450570	CharacterData::ctor	Empty Master record	read
@@ -1149,8 +1175,10 @@ address	name	what_it_does	how
 00452bc0	CharacterMgr::UpdateEyes	Chooses what the Master looks at: the mouse, the ball in play, or the last cleared peg	read
 00452d10	CharacterMgr::UpdateFrame	Redraws the Master with moved pupils and the current face	read
 00453040	CharacterMgr::UpdateTurns	Number shown on the power banner: turns left of the active power, or the smallest of those waiting	read
+00453170	CharacterMgr::DrawShooter	Draws the top middle of the frame: the Master's name plate, the glass, the gun picture (3 rows: loaded, empty, ready) turned to the aim, and the ball sliding into the barrel over 25 ticks	read
 004534b0	TutorialDialog::OpenClip	Lets a window draw outside its box	read
 004534f0	CharacterMgr::DrawFace	Draws the Master in the round window, or grown towards the middle during a level start or end	read
+004539d0	CharacterMgr::DrawTurnCount	Draws the small lamp and the number of power turns left (at most 99) over the Master, blinking every 20 ticks after a win of turns and every 30 with Fireball or Zen Shot	read
 00453bc0		Sets a time at +34 to N x 40 - 1 ticks	read
 00453bd0		Sets the number at +30 to 239	read
 00453be0	CharacterMgr::Update	Banner fades by 0.1 a tick, and steps the face animation	read
@@ -1164,6 +1192,7 @@ address	name	what_it_does	how
 004542c0	CollisionMgr::Remove	Removes an object and all its pairs	read
 00454390	CollisionMgr::Sort	Re-sorts one axis after movement; when two edges swap, a pair is added or dropped	read
 004546d0	CollisionMgr::NotePair	Stores a possible pair, ball first	read
+004547c0	CollisionMgr.RunPairs	Sorts everything by left and right edge, finds the pairs whose boxes overlap, and tests each ball against holes, other balls and shapes, then moves the balls	read
 00454940	CollisionMgr::FindNear	Objects within 75 units of a test ball	read
 00454af0	CollisionMgr::MoveBall	Moves one test ball: possible contacts from the near list, then up to 20 contacts in order	read
 00454f20	DebugMgr::ctor	Developer tools of the board	read
@@ -1240,7 +1269,7 @@ address	name	what_it_does	how
 0045afc0	Effect::DrawBat	Small flapping animation, one picture every 12 ticks, at a third size	read
 0045b0d0	Effect::DrawOver	Draws one object's picture again over it, fading at the end	read
 0045b1b0	Effect::Draw	Sends each effect type (1 to about 0x33) to its drawing function	read
-0045b4b0	Effect::UpdateFlip	Turning card effect, 9 degrees a tick, resting at 93 and 273	read
+0045b4b0	Effect::UpdateFlip	"The ""Total Miss!"" coin: 9 degrees a tick, stepping over the edge-on angles, and from tick 101 stops at the first right side up"	read
 0045b530	Effect::EndTop	Ends above the screen	read
 0045b550	Effect::Bounce	Turns back at the sides; ends below 630	read
 0045b590	Effect::Jitter	Random slow-down	read
@@ -1277,7 +1306,7 @@ address	name	what_it_does	how
 0045d3b0	EffectMgr::Add	Makes an effect of a type at a place, on one of five drawing layers, living 100 ticks unless changed	read
 0045d4d0	EffectMgr::AddFlash	Flash	read
 0045d510	EffectMgr::AddDelayed	Effect that starts 126 ticks later	read
-0045d540	EffectMgr::AddCard	Turning card	read
+0045d540	EffectMgr::AddCard	Starts the coin at a random angle for 250 ticks, with the side it must land on	read
 0045d590	EffectMgr::Fountain	50 dots thrown up in a circle	read
 0045d6c0	EffectMgr::ExtremeFever	"Builds the words ""ultra extreme fever"" from letter effects"	read
 0045da30	EffectMgr::AddBubble	One bubble with one of 6 rising speeds and one of 4 pictures	read
@@ -1354,12 +1383,12 @@ address	name	what_it_does	how
 004628c0	ImageName::dtor	Frees a name	read
 004628f0	ImageMgr::Put	Stores one picture	read
 00462920	ImageMgr::Keep	Marks a picture as used	read
-00462950	InterfaceMgr::ShooterX	Place of a flying piece in the last 30 ticks	read
+00462950	InterfaceMgr::ShooterX	Height where the lowest ball in the tube rests: lower with more balls on it, and squeezed 40 further before the spring fires	read
 00462990		Returns the IMAGE_INT_BALL picture	read
 004629a0	ImageMgr::Get	Picture by name	read
 004629b0		Returns the constant 25	read
 004629c0	InterfaceMgr::PickAhead	Random entry ahead	read
-00462a20	InterfaceMgr::ItemsLeft	Entries not yet used	read
+00462a20	InterfaceMgr::ItemsLeft	Balls in the tube, at most 25	read
 00462a60	InterfaceMgr::ctor	Makes the screen frame pictures	read
 00462c90	InterfaceMgr::`deleting destructor'	Destroys a InterfaceMgr and frees its memory if asked	read
 00462cc0	InterfaceMgr::dtor	Frees them	read
@@ -1368,13 +1397,16 @@ address	name	what_it_does	how
 00463290	InterfaceMgr::SplitFrame	Cuts one Master's frame sheet into its pieces	read
 00463460		Passes on to InterfaceMgr::SplitFrame with the split time from +10c	read
 00463480	InterfaceMgr::PreparePicture	Makes a picture to draw on	read
+004634a0	InterfaceMgr.LoadFrame	Loads the frame pictures for the stage's Master, keeps the old ones to fade from, cuts the frame into its five parts and fills the four side strips	read
 00463a40	InterfaceMgr::Reset	Clears the panels for a new board	read
-00463bc0	InterfaceMgr::CheckBonus	Goes on when nothing is left to count	read
+00463bc0	InterfaceMgr::CheckBonus	Starts the spring that sends the top ball to the cannon; with an empty tube the cannon counts as loaded at once	read
 00463c10	InterfaceMgr::FillBalls	Drops all the balls into the tube at a level start	read
 00463cc0	InterfaceMgr::AddBalls	Drops up to 3 new balls into the tube	read
-00463da0	InterfaceMgr::UseBall	Sends the lowest ball down the tube when one is fired	read
+00463da0	InterfaceMgr::UseBall	Pushes one ball into the tube from below, lifting the others. No caller was seen to use it in play	read
 00463e80		Raises the number at +b4 to the new value if that is higher	read
+00463e90	DrawScoreRight	Draws a big score at y 28, right aligned to 670 or 295, moved over when wider than 100	read
 00463f00		Passes on to 00463f10, which draws one score line	read
+00463f10	DrawScoreSmall	Draws small score words at y 20, at 508 or 128, moved 6 left when wider than 75	read
 00463f80	InterfaceMgr::DrawPower	Name of the power for one side	read
 00463ff0	InterfaceMgr::ShowBallsLeft	"""Last Ball"" or ""Balls %d"" text at the start of a turn"	read
 00464130	InterfaceMgr::DrawScoreLight	Blinks and fades the light on the current player's score window	read
@@ -1382,9 +1414,12 @@ address	name	what_it_does	how
 00464610	InterfaceMgr::DrawAdventureScores	Adventure windows: stage and level on the left score, total on the right	read
 00464810	InterfaceMgr::DrawChallengeScores	"Challenge windows: ""Chal. 1/3"", points or style points needed, lives"	read
 00464b60	InterfaceMgr::DrawDuelScores	Duel windows with both players, current one lit; blinks every 15 ticks at the turn change	read
+00464e50	InterfaceMgr.DrawFeverMeter	Draws the Fever meter: 25 parts 14 apart going up from y 509, lit up to the orange pegs hit, new ones blinking every 30 ticks, the x2, x3, x5 and x10 marks at 371, 301, 244 and 203 lit at 10, 15, 19 and 22 hit, and the moving glow of Extreme Fever	read
 004652a0	InterfaceMgr::DrawFreeBallMeter	Free ball meter: fills towards 25,000, 75,000 and 125,000	read
 00465550		Returns the constant 30	read
+00465560	InterfaceMgr.DrawBallTube	Draws the plunger, each waiting ball at its height, and the glass at 3, 92	read
 00465610	InterfaceMgr::DrawBase	Draws the unmoving parts at the shake offset	read
+00465650	InterfaceMgr.Draw	Draws the frame: tube, five frame parts with the old ones fading out over them, the two button bases, the replay button cover sliding open over 10 ticks, the Fever meter, and the scores for the mode	read
 00465930	InterfaceMgr::DrawBallCount	Number of balls on the Ball-O-Tron, centred at (39, 140), or the free ball text	read
 00465d10	InterfaceMgr::BallCount	25 less the balls left	read
 00465d40	InterfaceMgr::ResetTube	Ball tube start values	read
@@ -1401,6 +1436,7 @@ address	name	what_it_does	how
 00466740		Sets the flag at +110 to 1	read
 00466750	LevelStats::Clear	Empties the statistics of one level	read
 004667f0	InterfaceMgr::Update	One tick of the panels	read
+00466b10	ShufflePegs	Mixes the pegs by swapping two random places 1,000 times	read
 00466bb0		Returns the constant 0.1	read
 00466bc0	SparkCache::dtor	Frees the glow pictures	read
 00466c30	LogicMgr::ctor	Sets up the rules object	read
@@ -1415,53 +1451,84 @@ address	name	what_it_does	how
 00468100	LogicMgr::Rewind	Loads the state from before the shot	read
 00468190	LogicMgr::SetState	Next state; the start also makes the title	read
 004681b0	LogicMgr::AddScore	Changes the score, never below 0	read
-00468360	LogicMgr::AddPowerTurns	Adds green power turns	read
+00468200	LogicMgr.AddShotPoints	Adds to the shot's points and gives an extra ball each time it passes 25,000, 75,000 or 125,000. In a Duel it gives a style shot instead of the ball. Skipped when extra balls are off or the level is won	read
+00468360	LogicMgr::AddPowerTurns	Adds or takes balls for the current player and drops the new ones into the tube. The name is wrong: it does not touch power turns	read
 004683d0	LogicMgr::Reset	Clears all rule counters for a new board and names the players Player1 and Player2	read
 00468940	LogicMgr::AutoAim	Keeps the gun on the mouse	read
+004689d0	LogicMgr.AngleThrough	Works out the gun angle that makes the ball pass through a point: a first guess from distance and slope, then ten tries 0.01 apart, keeping the closest fall	read
+00468d00	LogicMgr.SetAimLimited	Sets the aim, held to the gun's limit either side of straight down; past the limit it takes the nearer side	read
 00468dd0	LogicMgr::AddText	Floating text with a wait	read
+00468e50	LogicMgr.SortPegs	Sorts the pegs at the start of a level: unhit and solid, the ones that may be orange mixed by 1,000 swaps and taken from the end until the wanted number is orange, the rest blue. Purple and green ones set in the level file turn blue too, unless this is the newest level	read
+004692c0	LogicMgr.PlaceGreens	Picks the green pegs, 2 or 1 in a Duel, less any already there. Mixes the blue pegs above y 350 (if there are none, blue ones that may be orange), takes those at least 150 from the last green, then any of them if that was not enough	read
+00469600	LogicMgr.PlacePurple	Picks the purple peg, from the third Adventure level on and again after every shot that hit something: one set in the level file first, else a random blue peg. The old one turns blue	read
 00469880		Passes on to 00469890 with 1, 0, 1	read
+00469890	LogicMgr.Start	Gets the rules ready for a level: scores and balls (10, or 6 each), the flippers moved to the end of the draw order, orange, then purple, then green pegs, multiplier, who starts a Duel (random the first time, then the other player every time), halves the Fever holes in a Duel, then a challenge's powers, gravity, ball speed, Magic Hat, triple score and no greens	read
 00469fd0	LogicMgr::ResetPegs	Clears hit marks and starts the count anew	read
+0046a060	MultiplierNow	Score multiplier from orange pegs left: 100 when none and not a clear-all level, 10 for 1 to 3, 5 to 6, 3 to 10, 2 to 15, else 1	read
+0046a0b0	MusicPartNow	Song part from orange pegs left: 6 for up to 3, 5 to 6, 4 to 10, 3 to 15, 2 to 20, else 1	read
 0046a0f0	LogicMgr::InSideGap	Whether a hit was in the left or right gap	read
 0046a190	LogicMgr::MakePegBasket	Unused-looking code that builds two extra solid shapes at the lower corners	read
 0046a850	LogicMgr::ShowPyramid	"Turns the pyramid (""bumperhole"") parts on and the bucket rims off, or back"	read
 0046a9a0	LogicMgr::CoverBucket	Shows or hides the bucket cover	read
+0046aa40	LogicMgr.PowerChanged	Does what a power needs when it starts or runs out: clears the guide line, turns the flippers on or off, shows the pyramid, covers or uncovers the bucket for Spooky Ball and Fireball, starts 100 ticks of the Nudge. Sets how far the bucket travels: 130 with flippers, 200 with the pyramid, else 260	read
 0046ace0	LogicMgr::EndPowers	Takes one turn off each power at the start of a turn	read
 0046ada0	LogicMgr::BallsReady	Puts the ball back into the gun	read
 0046ade0	LogicMgr::SetDuelMasters	Stores both players' Masters	read
 0046ae20	LogicMgr::ShowTurnText	"""3 Balls Left"", ""2 Balls Left"", ""Last Ball!"" or ""Player1's Turn"""	read
 0046b100	LogicMgr::ShowTip	Shows at most one help tip a turn, each once for a player: bucket catch, free ball, coin flip, 4 balls left, oranges to go, Super Guide, mouse aim	read
 0046b5c0	LogicMgr::DebugText	Lists active powers as text in developer mode	read
+0046b6f0	LogicMgr.NextTurn	Goes to the next shot: passes the turn in a Duel if the other player has balls, clears everything counted for the shot, shows the turn words and tips, moves the purple peg and picks a new green, or ends the level when no balls are left	read
 0046b950	LogicMgr::StartTurn	Begins a player's turn: new ball, powers, texts	read
 0046ba90	LogicMgr::IsAhead	Duel: ahead. Otherwise: all orange gone or none left to win	read
 0046bae0	LogicMgr::HasWon	Whether the player has won, also by challenge goals	read
 0046bb60	LogicMgr::OrangeLeft	Orange pegs left, by player in a Duel	read
 0046bb80	LogicMgr::LastOrange	The one orange peg left	read
 0046bbd0	LogicMgr::LogLevel	Chooses usage counters for the level played, by mode	read
+0046be60	LogicMgr.EndLevel	Ends the level: won if ahead and the score needed is reached, logs it, and shows level complete, ace or try again	read
 0046bf50	LogicMgr::StyleKinds	How many kinds of style shot this game	read
 0046bfa0	LogicMgr::ShowLevelDone	"Fever fireworks by result, then ""Click to Continue"" at (325, 440)"	read
 0046c230	LogicMgr::StartShot	Fires: clears the shot counters and removes texts	read
+0046c400	LogicMgr.Multiball	Makes the second ball at the peg, going 0.75 to the side away from the first ball, either side when it is straight on. A hatted ball passes a hat on. Gives the style shot when a third ball appears	read
+0046c610	LogicMgr.SpaceBlast	Blows up the peg: lights every peg within 100, one blast setting off the next up to 50 ticks later, and shakes the screen for 20 ticks, or 50 for a chain	read
 0046c7f0	LogicMgr::BlastAroundBall	Hits pegs within 80 units of the ball; an old power no Master uses [Inference]	read
+0046c9c0	LogicMgr.FlowerPower	Lights 20% of the orange pegs left, at least 2 if there are that many, in order of distance from the green peg, and draws the petals to each	read
 0046cd10	LogicMgr::OldLightning	Earlier version of Electrobolt aimed at a stored point	read
+0046d290	LogicMgr.Electrobolt	The bolt from the hit peg to the machine: finds the pegs within 50 of the line, orders them from the peg down, and lights a random spread of them, fewer each time, unless the full bolt is on. Shakes the screen for 40 ticks	read
 0046e2c0	PowerOrder	Sort order	read
+0046e2e0	LogicMgr.StartSpin	Starts the Lucky Spin for a green peg, on the hat's ball if a hat holds it, or gives the prize straight away when it is already known	read
 0046e430	LogicMgr::GiveSpinPrize	Lucky Spin prize: tripler or hat now, or for the next turn during a replay	read
 0046e530	FormatScore	Score with commas in thousands and millions	read
+0046e5b0	LogicMgr.GiveSpin	Gives the Lucky Spin prize: the Magic Hat with its words, the triple score, or a random power	read
 0046e850	LogicMgr::GetMultiplierKind	One of two values by side	read
 0046e870	LogicMgr::SetMultiplierKind	Sets it	read
+0046e890	LogicMgr.RandomPower	Picks a random power from the Masters met so far, never the Lucky Spin itself, going round them by the shot count	read
+0046e9c0	LogicMgr.GivePower	Gives a green peg's power, its words and its sound. Turns added: Super Guide 3, or 4 when none are left; Flippers 3; Pyramid 5; Spooky Ball 1; Zen Shot, Fireball and Electrobolt 1, or 2 when none are left	read
 0046f0d0	LogicMgr::ShowExtremeFever	Starts the words with 100 letters, or 50 on slow computers	read
 0046f180	LogicMgr::StopTotalSound	Stops the counting sound	read
 0046f1a0	LogicMgr::StopSlide	Stops the slide sound	read
+0046f1d0	LogicMgr.StartFever	Starts Extreme Fever: stops the slow motion sound, counts it for a Duel, shows the words, holds the slow speed at 500, plays the Fever song, raises the prize holes and moves the bucket and its cover away	read
 0046f440	LogicMgr::ShowSuperDuper	Shows a side picture when no pegs crowd it	read
 0046f5a0	LogicMgr::ShotStyle	Style points of the shot	read
 0046f5f0	LogicMgr::StyleShot	Counts a style shot, adds its points and shows its text; repeats in one spot within 20 ticks move 50 lower each time	read
 0046fda0	LogicMgr::GunStyle	Style shot text at the gun	read
 0046fde0	LogicMgr::CheckLongShots	Long Shot, Super Long Shot, Double Long Shot and Off the Wall, from the list of hits this shot	read
+004701b0	LogicMgr.HitPeg	A ball touching a peg: bounce count, the long shot check past 60, 12 bounces and 16 or 20 for Jimmy, style shots, score of 10, 100 or 500 times the multiplier (at most 100 for purple in Fever), new multiplier and song part, the number floating up, the peg sound by how many are lit, and the last orange peg starting Fever. A cleared board makes every prize hole 100,000	read
+00470ea0	LogicMgr.BucketCatch	"The ball going in the bucket: an extra ball unless those are off, ""Total Miss"" and no ball in a Duel with nothing hit, the one style shot that fits best (hat, fire, several catches, a late bounce, skills, or every tenth in a row), the words, and the ball added"	read
+004713c0	LogicMgr.HoleHit	The ball going in a hole: a linked hole shrinks the ball and sends it out of the other one, the bucket catches it, a prize hole adds its score (twice in a Duel) with a firework, and Spooky Ball sends it back to the top	read
+00471620	LogicMgr.UseHits	Goes through this tick's touches: flippers, walls counted for style shots, the bucket cover opening for a Fireball, bumpers, holes, the bucket edge and pegs, with the bounce sounds. When every ball in Fever is low and slow it lets the slow motion go	read
 00471b30	LogicMgr::FeverSound	Looping sound near the last peg	read
+00471b80	LogicMgr.StartSlowMotion	Starts the slow motion for the last peg: 100 of 1,000 speed, music turned down, its sound, and notes a ball that is nearly still	read
+00471ca0	LogicMgr.PopNextPeg	"After a shot takes the lit pegs off one at a time, 5 ticks apart and quicker with more than 39 left (at least 1), and counts the words ""x Pegs"" with each"	read
+00472060	LogicMgr.MoveFlippers	Moves every flipper up or down with its sound; a press only works in the second half of its swing	read
 00472190	LogicMgr::MouseLeave	Zen: aim again after a mouse change	read
 004721d0	LogicMgr::MouseMove	Zen: the same when the mouse moved	read
 00472240	LogicMgr::Click	"Fires, speeds things up, uses flippers, or says ""You can only fire one ball at a time!"""	read
 00472810	LogicMgr::Release	Mouse let go: lowers the flippers	read
 004728f0	LogicMgr::AimKey	Arrow keys: aim step grows by the cannon's turning speed, 0.1 at most	read
 004729e0		Returns 0	read
+004729f0	LogicMgr.ClearStuck	When every ball has been stuck for 50 ticks, or the shot has run too long, takes the lit pegs off early; with none lit it drops the balls	read
+00472b10	LogicMgr.ResizeBucket	Changes how far the bucket travels by one step every other tick until it is right, keeping its place in the swing	read
+00472cb0	LogicMgr.SpookyReturn	Puts a Spooky Ball back at the top: sound by turns left, speed held to 3, tries up to 3 slightly different speeds until the pretend ball hits something within 400 steps	read
 00473100	LogicMgr::NoteBumper	Queues a bumper hit	read
 004731e0	LogicMgr::ReturnSpooky	Finds spooky balls below the screen and sends them back	read
 004732a0	LogicMgr::HideTexts	Fades the help texts	read
@@ -1473,14 +1540,23 @@ address	name	what_it_does	how
 00473a00	LogicMgr::UpdateCpuFlippers	When a CPU player flips: chance by ball place and speed, then how long it holds	read
 00473cb0	LogicMgr::TrailSparks	Sparks behind a fast ball, one each 4 units	read
 004742c0	LogicMgr::UpdateBalls	During a shot: trails, bat and fire effects, lost balls, stuck balls	read
+00474a60	LogicMgr.ShotOver	"All balls gone: the shot total words or ""No Orange"" with its penalty, style points, counts the pegs lit, adds the pegs left when the level is cleared, sets the time between pops (25, or 50 with none), or uses the Shot Extender"	read
 00475020	LogicMgr::NeedsOrange	Rules where a shot must hit orange: Duel and some challenges	read
+00475060	LogicMgr.UpdateShot	One tick of a shot in play: the computer firing and working the flippers, the Nudge lifting the balls by 0.1 a tick, a stuck shot ended after 1,500 ticks and then every 700, and the end of the shot when no balls are left	read
 004751a0	LogicMgr::SkipLevelStart	A click finishes the level start at once	read
 00475330	LogicMgr::UpdateTurnStart	Starts the turn when the display is ready	read
+00475350	LogicMgr.CountLeftBalls	Counts the balls left at the end of Fever: 10,000 each, or 5,000 in a Duel, with words by the tube and a rising sound, 10 ticks apart	read
 004755d0	LogicMgr::ShowStylePoints	"""Style Points"" total of the shot"	read
 00475720	LogicMgr::ShowShotScore	Shot total at (325, 175) and its sum at (325, 205)	read
 004758b0	LogicMgr::UpdateShotScore	Counts the shot total up on screen, 10 to 5,000 a tick by the gap	read
+00475b90	LogicMgr.FinishShot	Shows the shot's total: triple score and the point boost each wait 75 ticks and then multiply, nothing hit starts the coin flip, no orange in a Duel takes off 25%, or the challenge's own share, rounded to 5; the words fly to the player's score	read
+00476250	LogicMgr.CoinWins	Whether the coin flip gives the ball back: always the first time for a player who has not seen it, then 61 in 100, or 81 in 100 with no balls left. Not for Duels or the computer	read
+004762c0	LogicMgr.CoinDone	When the coin stops: an extra ball with its sound, or the next turn	read
 004763d0	LogicMgr::UpdateCount	After counting, checks for the end; 150 ticks in a Duel	read
 00476420	LogicMgr::UpdateLevelDone	"Waits after a level or replay and shows the end window; ""Instant Replay Finished!"""	read
+004766a0	LogicMgr.UpdateZen	"Zen Shot in play: ""Divining Best Shot..."" on tick 1, ""Zen Achieved!"" on tick 130 with how much better it is in tens, ""MAXIMUM ZEN ACHIEVED!!"" from 500%, or ""No Improvement!""; fires on tick 180"	read
+00476b70	TripleBonusSize	Point size for the third Duel bonus: 100,000, 50,000 or 25,000 by how many were given, then nothing	read
+00476ba0	LogicMgr.FindZenShot	Asks the search for a better aim at the highest skill, straight away for a real Zen Shot (within 10,000 steps) or a bit at a time for the hint, and puts back the player's aim	read
 00476ca0	LogicMgr::HelpLevel	Whether a new player should get extra aiming help, by level and shots	read
 00476d60	LogicMgr::UpdateCannon	Cannon fire and Electrobolt sparks, and cannon movement	read
 004771a0	LogicMgr::Update	One tick of the rules: replay events, bucket travel, cannon, then the current state (1 aim to 10)	read
@@ -1585,6 +1661,7 @@ address	name	what_it_does	how
 0047c010		Passes on to 004838c0, which destroys the trophy map	read
 0047c020	TrophyMgr::dtor	Frees the challenge list	read
 0047c080	TrophyMgr::Clear	Empties it	read
+0047c0f0	TrophyParser::Setting	"Reads one line of a challenge: Levels, StyleShots, Powerups (with MagicHat and TripleScore), Characters, Opponents, OpponentDifficulty, Balls, NumOrange, Lives, ScoreReset, ClearLevel, NoGreens, FreeballCovered, ScorePenaltyForNoOrange, ThumbnailOverride, BackgroundOverride, ScoreReq, ScoreCeil, NoFreeballs, NoForceWin, NoEndOnWin, GravityMod, ProjSpeedMod, StyleScoreReq, UniqueStyleShotsReq, Desc, InGameDesc and SmallDesc; ""Rand"" and ""None"" for a Master"	read
 0047d040	TrophyMgr::ReadTrophy	Reads one challenge: Id, Trophy, Desc, SmallDesc	read
 0047d550	TrophyPage::ctor	A page of challenges	read
 0047d5c0	TrophyPage::dtor	Frees it	read
@@ -2152,7 +2229,9 @@ address	name	what_it_does	how
 00491c60	Ball::`deleting destructor'	Destroys a Ball and frees its memory if asked	read
 00491c90	Ball::dtor	Frees a ball and its sounds	read
 00491d80	Ball::FreeSparks	Frees its sparks	read
+00491dc0	Ball::Sync	Reads or writes a ball: place, speed, last five places, and every flag for hat, fire, spooky, chain, guide and stuck, by file version	read
 00492350	Ball::PlaceFresh	Puts a ball down with no memory of its last place	read
+004923c0	Ball::ComeOutOf	Sends the ball out of a linked hole, at once or after the hole's delay, hidden until then	read
 00492410	Ball::KeepPlace	Remembers the place of this tick	read
 00492450	Ball::Place	Both	read
 00492470	Ball::MoveTo	Sets the place and the box around it	read
@@ -2166,15 +2245,24 @@ address	name	what_it_does	how
 00492670	Ball::SetFire	Makes it a fireball	read
 00492690	Ball::SetSpooky	Turns the Spooky Ball on or off	read
 004926c0	Ball::SetFireRadius	Makes the ball radius (+13c) 11, for a fireball	read
+004926d0	Ball::GiveHat	Puts the Magic Hat on a ball: a second flaming ball of radius 20 for the hat, 200 to the side and 200 above, that then follows it	read
 004927e0		Stores a number at +1a4	read
 004927f0	Ball::SetBox	Box round the ball	read
 00492830	Ball::Touches	Two circles touch when closer than both radii less 2	read
+004928c0	Ball::PathToBall	When a moving ball first touches a circle of this ball's size plus its own less 0.01: solves for the time and place, or touching already	read
+00492ab0	Ball::HitBall	Two balls bouncing: swaps 0.95 of the speed along the line between them and pushes both apart by half the overlap each	read
+00492cd0	Ball::HitCircle	A ball bouncing off a peg: keeps 0.9 of the speed along the line unless the peg says otherwise, more at the ball's two bouncy levels, does not bounce below the peg's limit, and is pushed out of the overlap	read
 00492f40	HitPair	Bounce for two circles: ball on peg, or ball on ball	read
+00492f90	Ball::HitWall	A ball bouncing off a straight edge: keeps 0.82 unless the wall says otherwise, rolls along it below speed 0.00109375 (5 times that on a near upright wall), adds the wall's own movement, and holds to the wall's top speed	read
+00493390	Ball::Move	Moves the ball for one step: finds the first line, shape or ball in the way, bounces, and uses the rest of the step, up to 20 times. A flaming ball goes through pegs	read
 00493700	Ball::WillHit	Whether the ball meets one object within the next tick	read
 004937d0	Ball::StepBack	Returns to the place of the last tick	read
+004937f0	Ball::CanTouch	Whether two things can touch: solid, not already popped, a held ball only meets another ball, and the hat only meets unlit pegs after 10 ticks	read
 00493850	Ball::UpdateSpooky	Turns spooky after a wait	read
 00493870	Ball::UpdateSparks	Electrobolt sparks round a loaded ball	read
+00493950	Ball::Update	One tick of a ball: notes its place every 10 ticks and counts it as stuck if it stays near its last five, waits inside a linked hole, falls by the gravity, drags the hat a quarter of the way, holds the speed to 15 and sets its box	read
 00493dc0	Ball::SetDrawPlace	Place between two ticks, for smooth drawing	read
+00493e20	Ball::EditValue	Ball settings in the editor: ball_radius up to 2,048, no movers	read
 00493f10	Ball::DrawShadow	Round shadow 3 left and 3 down, with the peg glow	read
 00494110	Ball::DrawHat	Magic Hat tilted by sideways speed, a third each way at most, 20 above	read
 00494200	Ball::Draw	Draws a ball: shadow, turning fireball, spooky face with five trailing copies, or plain ball, then its hat	read
@@ -2186,6 +2274,8 @@ address	name	what_it_does	how
 004949e0	Brick::Texture	Brick picture when it is a peg brick	read
 00494a00	Brick::Cache	Draws the brick texture bent onto its outline into a picture, dot by dot, once for each of ten colours	read
 00495540	Brick::GetPicture	Chooses the brick picture by colour and hit state	read
+00495580	Brick::Sync	Reads or writes a brick: radius, angle, both corner angles, thickness, turn, type, parts and corner points, in the forms used by three kinds of file	read
+00495810	Brick::Build	Works out a brick's outline from its radius, angle and thickness: round or straight inside and outside, sloped ends, and type 5 as a straight block, then its edges and picture	read
 004966c0		Passes on to Brick::GetPicture	read
 004966d0	Brick::Changed	Drops the cached pictures when the shape changes	read
 00496720	Brick::Corners	The four corner points of a brick, used when bricks are joined	read
@@ -2200,14 +2290,18 @@ address	name	what_it_does	how
 004971d0	Brick::DragMid	Moves a brick with the mouse in the editor	read
 00497280	Brick::MouseDown	Editor: starts moving a whole brick (within 10 units of its middle) or one end	read
 00497330	Brick::Flip	Mirrors a brick left to right or top to bottom	read
+004973b0	Brick::EditValue	Brick settings in the editor: brick_radius 32 to 10,000, brick_angle, brick_leftangle, brick_rightangle, brick_thickness, brick_rotation, brick_subdiv, brick_type, brick_texflip and brick_anchor	read
 00497650	Brick::DrawColour	Draws a brick in one of its peg colours, from its cached picture	read
 00497740	Brick::DrawShadow	Brick shadow: 3 left and 3 down at 56% black	read
 00497810	Brick::DrawTop	Peg-like or plain brick picture	read
 00497850		Returns 7, the type number of a Gun	read
+00497860	Gun.ctor	Makes the gun with its sizes: barrel 30, 32, 60 and 26 and turn limit 2	read
 004979d0	Gun::`deleting destructor'	Destroys a Gun and frees its memory if asked	read
 00497a00	Gun::ClearTurns	Forgets recent cannon movement	read
 00497ac0	Gun::Reset	Puts the cannon back to its starting state	read
+00497b40	Gun::Sync	Reads or writes the gun: ticks, flags, aim and the place and speed of the last shot	read
 00497c70	Gun::ClearGuide	Forgets the aim line	read
+00497cc0	Gun::Build	Puts the gun's three edges and the ball in the barrel at the angle it points	read
 00498060	Gun::TurnSpeed	Average turning over the last 20 ticks, used for arrow key speed	read
 00498160	Gun::UpdateEye	Gun picture rests 30 ticks before it goes back	read
 004981c0	Gun::TraceShot	Works out the aiming line by flying a test ball; 200 steps, or 300 with a tail for longer guides	read
@@ -2221,6 +2315,7 @@ address	name	what_it_does	how
 00498da0	Gun::LoadBall	Puts a ball in the cannon	read
 00498e10	Gun::LoadSpooky	Loads the spooky ball with its sound	read
 00498e50	Gun::LoadFireball	Loads a fireball	read
+00498e70	Gun::Fire	Fires the ball: uses the aim from a moment ago if the mouse moved within 10 ticks, remembers the shot, and gives the ball its speed	read
 00499050	Gun::HasBall	Whether a ball is loaded	read
 00499060	Gun::DrawTurned	Draws a picture turned to the shot direction, adding light	read
 004990d0	Gun::DrawTurnedPlain	The same without adding light	read
@@ -2235,10 +2330,13 @@ address	name	what_it_does	how
 00499e80	Hole::ctor	Makes a hole of 100 x 20	read
 00499ef0	Hole::`deleting destructor'	Destroys a Hole and frees its memory if asked	read
 00499f20	Hole::dtor	Frees a hole and its target link	read
+00499fa0	Hole::Sync	Reads or writes a hole: size, round or square, score, delay, its linked hole and place	read
+0049a1d0	Hole::EditValue	Hole settings in the editor: poly_width, poly_height, hole_circular, hole_score and hole_outdelay	read
 0049a310	Hole::DrawEditor	Outline and target line in the editor	read
 0049a3c0	Hole::MoveBy	Moves a hole	read
 0049a410	Hole::MoveTo	Puts it at a place	read
 0049a450	Hole::SetSize	Sets width and height around the centre	read
+0049a4c0	Hole::HitBall	Whether a ball's middle is inside the hole, box or oval	read
 0049a5e0		Sets the timer at +ec to 100	read
 0049a5f0	Hole::Update	One tick, and its catch light	read
 0049a620	Hole::DrawPlain	Draws an entrance as nested outlines; blinks every 15 ticks after a catch	read
@@ -2248,10 +2346,14 @@ address	name	what_it_does	how
 0049adb0	Line::`deleting destructor'	Destroys a Line and frees its memory if asked	read
 0049ade0	Line::ctor	Makes a line	read
 0049ae50	Line::dtor	Frees it	read
+0049ae60	Line::Sync	Reads or writes a line: its two ends, two extra numbers and whether it is one sided	read
 0049afe0	Line::SetPoints	Stores the ends, the box around them and the direction it faces	read
 0049b150	Line::MoveBy	Moves a wall	read
 0049b190	Line::MoveTo	Moves a line without changing its length	read
 0049b250	Line::Project	Nearest direction part along the wall	read
+0049b2a0	PathToPoint	When a moving ball first touches a point: used for the ends of lines	read
+0049b460	Line::PathToLine	When a moving ball first touches a line's side, from the side it faces or both, within the ball's radius, stopping 0.01 short	read
+0049b7c0	Line::Overlaps	Whether a ball already overlaps a line, and the way to push it out: straight off the side, or off the nearer end	read
 0049bc60	Line::HitBall	Contact test: touching, face, then corner, only within 20 units	read
 0049bdf0	LineCircle	Where a line meets a circle, up to two points	read
 0049bff0	Line::Distance	Distance from a point to the line	read
@@ -2271,15 +2373,21 @@ address	name	what_it_does	how
 0049ca40	Mover::`deleting destructor'	Destroys a Mover and frees its memory if asked	read
 0049ca70	Mover::Reset	Clears a mover; 200 ticks a cycle by default	read
 0049cae0	Mover::dtor	Frees it	read
+0049cb60	Mover::Sync	Reads or writes a mover: type, times, sizes, offsets, both pauses and phases, turn and its parent	read
+0049ce70	Mover::EditValue	Mover settings in the editor: mover_type, mover_radius, mover_radius2, mover_time, mover_offset, mover_pause1, mover_phase1, mover_pause2, mover_phase2, mover_phase, mover_postdelayphase, mover_moverotation, mover_maxangle and mover_rotation	read
 0049d210		Moves a Mover so that its centre (+5c, +60) lands on a given point	read
 0049d240	Mover::MoveBy	Moves its centre and present place	read
 0049d280	Mover::TimeAt	Tick at which a mover reaches a share of its cycle	read
+0049d310	MoverPlace	How far through its cycle a mover is, with its two pauses held still at their phases	read
+0049d430	MoverMove	Puts a mover where it should be for this moment: 1 up and down, 2 side to side, 3 circle, 4 and 5 figure of eight both ways, 6 and 7 swinging arcs, 8 turn, 9 swinging turn, 11 and 12 straight up and down and side to side, 13 circle facing along it, 14 swinging circle, 15 a three part curve	read
 0049dca0	Mover::DrawPath	Draws the whole path as 1,000 points in the editor	read
 0049dda0	PegInfo::ctor	Peg data: blue, and can become orange	read
 0049dde0	PegInfo::`deleting destructor'	Destroys a PegInfo and frees its memory if asked	read
 0049de10	PegInfo::dtor	Frees it	read
 0049de60	PegInfo::ResetHits	Forgets hits	read
 0049de80		Sets the variable flag at +14 and the number at +18 to 0 or 1	read
+0049de90	PegInfo::Sync	Reads or writes a peg's own part: colour, may be orange, crumbles, lit time, pops and flash	read
+0049dfb0	PegInfo::EditValue	Peg settings in the editor: peg_type, peg_variable and peg_crumble	read
 0049e080		Sets the flag at +20 to 1 and stores a number at +24	read
 0049e090		Sets the number at +20 to N x 50 - 1 and +24 to 10	read
 0049e0b0	PegInfo::DrawValue	Points shown on a hit peg in its colour, held for about 10 ticks	read
@@ -2288,10 +2396,12 @@ address	name	what_it_does	how
 0049e5d0	PegInfo::DrawGlow	Glow around a hit peg in blue, orange, purple or green	read
 0049e7f0	PegInfo::DrawPop	Pop of a cleared peg: grows for 10 ticks, shrinks for 10, gone by 100	read
 0049e970	PegInfo::NextGlow	Glow step, 3 at most	read
+0049e980	PegInfo.Update	One tick of a peg: counts how long it has been lit, a crumbling one goes after 100 ticks, counts the flash, runs its sparks, and moves its glow by 0.04 towards the wanted level	read
 0049eb50	PhysObj::ctor	Makes a board object and numbers it	read
 0049ec50	PhysObj::`deleting destructor'	Destroys a PhysObj and frees its memory if asked	read
 0049ec80	PhysObj::Reset	Clears names, colours, picture, peg and mover	read
 0049ed70	PhysObj::dtor	Frees it	read
+0049ee90	PhysObj::Sync	Reads or writes what all objects share: bounce, name, sound, picture, colours, draw order, flags, its peg part and its mover, by file version	read
 0049f3b0	PhysObj::LoadPicture	Loads its picture from images/levels	read
 0049f500		Passes on to PhysObj::LoadPicture	read
 0049f510	PhysObj::FreePicture	Frees its picture when the level owns it	read
@@ -2309,6 +2419,7 @@ address	name	what_it_does	how
 0049f8c0	PhysObj::Place	Moves the object and its mover's anchor together	read
 0049f930		Clears the number at +d8	read
 0049f940	PhysObj::Flip	Mirrors its place	read
+0049f9b0	PhysObj::EditValue	Settings shared by all objects in the editor: place, alignment to 640 by 480, visible and solid flags, physobj_bouncy, physobj_maxbouncevel, physobj_rolly, colours, physobj_id, physobj_logic, physobj_sound, physobj_subid, physobj_flipperflags, picture and its offset, foreground, draw sort, base object and picture turn. A peg_ or mover_ name makes that part when missing	read
 004a03f0		Does nothing (takes two arguments)	read
 004a0400	PhysObj::MoveBox	Moves its box	read
 004a0430	PhysObj::MakePeg	Turns an object into a peg or back	read
@@ -2330,6 +2441,7 @@ address	name	what_it_does	how
 004a0d70	Poly::`deleting destructor'	Destroys a Poly and frees its memory if asked	read
 004a0da0	Poly::ctorBox	Makes a box shape	read
 004a0e70	Poly::Reset	Start values	read
+004a0ed0	Poly::Sync	Reads or writes a polygon: points, turn, scale, which side is solid, picture settings and place	read
 004a11d0		Passes on to 004a0ed0 with 1, which saves or loads the shape	read
 004a11f0	Poly::MakeBox	Turns the shape into a box of a given size	read
 004a12e0	Poly::dtor	Frees a shape	read
@@ -2342,6 +2454,7 @@ address	name	what_it_does	how
 004a1dc0	Poly::TurnBox	Works out the box around the turned shape	read
 004a1f30	Poly::EdgeBox	Box around all edges	read
 004a2010	Poly::SetNormal	Solid from inside, outside or both sides	read
+004a20b0	Poly::HitBall	When a moving ball first touches a polygon: tests every side within 20 of its box, handles a ball that starts inside by pushing it out of the nearest side, and adds the shape's turning speed	read
 004a2460	Poly::MoveBy	Moves a shape	read
 004a24a0	Poly::MoveTo	Moves the shape and every edge	read
 004a25e0	Poly::MoveLater	Moves the box now and the edges when they are needed	read
@@ -2371,11 +2484,14 @@ address	name	what_it_does	how
 004a46f0	Poly::PointNear	Whether a point is within 5 or 20 units of the shape	read
 004a4900	Poly::HitsBox	Whether the shape touches a box	read
 004a4a50	Poly::Flip	Mirrors the shape	read
+004a4b90	Poly::EditValue	Polygon settings in the editor: poly_convex, poly_imagetile, poly_imagemirror, poly_growtype, poly_width, poly_height, poly_normaldir, poly_rotation and poly_scale	read
 004a4fa0	Emitter::ctor	Makes a particle emitter; fever star picture unless the level says otherwise	read
 004a53a0	Emitter::`deleting destructor'	Destroys a Emitter and frees its memory if asked	read
 004a53d0	Emitter::dtor	Frees it	read
 004a5700	Emitter::SyncCurve	Saves or loads one curve setting	read
+004a5790	Emitter::Sync	Reads or writes a particle emitter: picture, size, number, and each curve only when it is not the usual value, with an older form for version 1	read
 004a5fd0	Emitter::EditCurve	Reads a curve or plain number in the editor	read
+004a6130	Emitter::EditValue	The 46 emitter settings in the editor: picture, rate, spread, scale, alpha, colour, gravity, turn, speed, pull, trigger and limits	read
 004a6930	Emitter::DrawBox	Editor frame	read
 004a6990	Emitter::MoveBy	Moves it	read
 004a69e0	Emitter::MoveTo	Puts it at a place	read
@@ -2448,6 +2564,7 @@ address	name	what_it_does	how
 004aa730		Returns 1; default answer	read
 004aa740		Passes on to the framework mouse release code at 004eb300	read
 004aa750	MakeGreyFace	Grey, 100 of 255 darker picture of a locked Master	read
+004aa800	CharacterDialog.ctor	Builds the Choose Character box, or Two Player Selection for a Duel: 11 faces for each player 71 across and 72 down, Masters not met greyed out, Play a Friend, Play Computer, Easy, Normal, Hard and Master, both name buttons, and a challenge's fixed Masters and skill locked in	read
 004ab4f0	CharacterDialog::`deleting destructor'	Destroys a CharacterDialog and frees its memory if asked	read
 004ab520	CharacterDialog::dtor	Frees the Master picker	read
 004ab620	CharacterDialog::Resize	Places its buttons and lists	read
@@ -2598,6 +2715,7 @@ address	name	what_it_does	how
 004b9c00	LevelScreen::MouseLeave	Keeps the text 10 more ticks	read
 004b9c20	LevelScreen::Draw	Draws titles by mode, the five pictures, page number and random button	read
 004ba370	LevelScreen::Pick	Starts the chosen or a random level	read
+004ba430	LevelScreen::IsOpen	Whether a level can be picked: its own unlock stage if it has one, else how far the player has got; nothing past the fifth	read
 004ba4e0	LevelScreen::MouseDown	Starts the picture under the mouse	read
 004ba530	LevelScreen::ButtonPressed	Back, next stage, previous stage, random	read
 004ba5e0	LoadingScreen::InPopCap	PopCap logo part	read
@@ -2644,8 +2762,11 @@ address	name	what_it_does	how
 004c19d0	MainMenu::ShowLocked	"""Locked"" window"	read
 004c1ac0	MainMenu::MouseDown	Only when no code word runs	read
 004c1ae0	MainMenu::MouseMove	Lets Bjorn talk after the first move	read
+004c1b00	MainMenu::ButtonPressed	Main menu buttons: Adventure, Quick Play, Duel, Challenge, replays, options, demo (locked until stage 2 is finished), map, quit, change player and the trial's download	read
 004c1e10	MainMenu::KeyChar	A secret typed word	read
 004c1e70	MainMenu::SecretDone	Its sound	read
+004c1ea0	MainMenu.StartMode	Starts the picked mode, or says what unlocks it: Duel after stage 1, Challenge after stage 3. A finished Adventure starts again from the top	read
+004c2080	MainMenu.ChallengeLocked	Whether Challenge is still locked: before stage 3 is finished, or no player	read
 004c20a0	MainMenu::ChangeUser	Opens the player list	read
 004c2180	MainMenu::AskDownload	Asks before opening the bonus level web site	read
 004c2380	NewUserDialog::ctor	Name window drawn as a certificate with today's date	read
@@ -2788,6 +2909,7 @@ address	name	what_it_does	how
 004cb160	SlotMachineDialog::Draw	Wheel, arrow, rim lights, and the winning part blinking every 20 ticks	read
 004cb6a0	SlotMachineDialog::FindPart	Which quarter the arrow points at, and its lights	read
 004cb910	SlotMachineDialog::Skip	Finishes a spin at once	read
+004cba80	SlotMachineDialog::Spin	Turns the slot machine wheel: slows by 0.0016 or 0.0008 a tick once its count runs out, dings on every tenth part, and gives the prize when it stops	read
 004cbc50	SlotMachineDialog::Update	Turns the wheel, four times as fast when time is sped up; leaves 120 ticks after stopping	read
 004cbda0	StageDialog::ctor	"""Peggle Wisdom"" window with a Master's words"	read
 004cbf30	StageDialog::`deleting destructor'	Destroys a StageDialog and frees its memory if asked	read
@@ -2862,6 +2984,7 @@ address	name	what_it_does	how
 004cf190	TrophyScreen::Pick	"Starts a challenge, or opens the level picker when it says ""pick"""	read
 004cf280		Returns true	read
 004cf290	TrophyScreen::MouseDown	Starts the challenge under the mouse	read
+004cf2c0	TrophyScreen::ButtonPressed	Challenge room buttons: menu, next page, last page and a trophy. The advanced challenges are locked until Adventure is finished	read
 004cf560	UserDialog::ctor	"""WHO ARE YOU?"" player list"	read
 004cfa00	UserDialog::`deleting destructor'	Destroys a UserDialog and frees its memory if asked	read
 004cfa30	UserDialog::dtor	Frees it	read

@@ -22,6 +22,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   await p.locator('#modes button').nth(1).click();await p.click('#go')
   await p.waitForFunction(()=>nightsTunes.length===0||music.now,null,{timeout:15000})
   const box=await p.locator('canvas').boundingBox(),at=(x,y)=>[box.x+x*box.width/800,box.y+y*box.height/600]
+  await p.waitForFunction(()=>!board.loading,null,{timeout:5000})   // a click does nothing until the ball is in the cannon
   await p.mouse.move(...at(500,300));await p.mouse.click(...at(500,300))
   await p.waitForFunction(()=>board.state==='shot'&&board.balllist.length,null,{timeout:3000})
   assert.equal(await p.evaluate(()=>board.balls[0]),9)
@@ -67,7 +68,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   }
   // phone: drag to aim, let go to fire, nothing wider than the screen
   p=await open({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await p.locator('#modes button').nth(1).tap();await p.locator('#go').scrollIntoViewIfNeeded();await p.locator('#go').tap()
-  await p.waitForFunction(()=>!lobby.open&&board.state==='aim');await p.locator('canvas').scrollIntoViewIfNeeded()
+  await p.waitForFunction(()=>!lobby.open&&board.state==='aim'&&!board.loading);await p.locator('canvas').scrollIntoViewIfNeeded()
   const small=await p.locator('canvas').boundingBox();assert.ok(small.x>=0&&small.x+small.width<=391,'canvas fits '+JSON.stringify(small))
   await p.touchscreen.tap(small.x+small.width*.6,small.y+small.height*.6);await p.waitForFunction(()=>board.state!=='aim'||board.balls[0]<10,null,{timeout:4000})
   if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'phone.png')})

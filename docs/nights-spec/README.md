@@ -33,6 +33,9 @@ is never started and no Windows API runs.
 | Brick outlines | 3,011 of 3,011 within 0.001 units |
 | Ball, one tick at a time, 488 flights on 61 boards | 334,327 of 334,526 ticks within 0.01 units; 71,425 of 71,619 ticks with a contact. The largest miss was 0.85 units |
 | Space Blast, Flower Power: 366 runs each on 61 boards (`compare_powers.mjs`) | 366 of 366 each, same pegs in the same order |
+| Which pegs become orange, purple and green, at the start and on later turns (`record_colours.py`, `compare_colours.mjs`), given the same random numbers | 3,252 of 3,252 picks on 61 boards, 500 made-up games, 160 of them Duels: every peg the same colour |
+| The end of a turn, from the ball leaving until the next one can be fired or the board is over (`record_turns.py`, `compare_turns.mjs`) | 600 of 600 made-up turns, 247,069 of 247,069 ticks: same stage, pegs lit, points, scores, panel, balls, tube, coin and loaded cannon. 300 are Duels, 138 end in Fever, 57 flip the coin |
+| The tube of balls (`record_tube.py`, `compare_tube.mjs`) | 200,400 of 200,400 steps in 400 random runs, every ball's height and speed to the last bit |
 | Electrobolt, 366 runs on 61 boards | 365 of 366, same pegs in the same order |
 | Aim help, 1,500 random pointers | All within 0.0000003 rad |
 | Scoring, balls, streak and 21 style shots: 500 made-up games, alone and in Duel (`compare_rules.mjs`) | 22,408 of 22,408 contacts give the same shot score, sum, hits, style points, balls, streak and pegs left |
@@ -43,12 +46,13 @@ is never started and no Windows API runs.
 | Two balls meeting | 2,000 of 2,000 |
 | Magic Hat flight | 7,200 of 7,200 ticks |
 | **Shots recorded by the running game** (`compare_replays.mjs`): 8 files, 7 different shots, with flippers, a fireball, moving pegs and Fever bumpers | 4,945 of 5,030 ticks within 0.001 units, largest miss 0.063. 57 of the 85 misses come from one open question, in [replay-format.md](replay-format.md) |
+| Who starts each Duel board (`check_rules.py`) | The other player from last time, 5,800 of 5,800 |
 | Aim limit, multiplier, board unlocks, flipper swing, Lucky Spin wheel, Try Bonus (`check_rules.py`) | Match the spec |
 
 The mover, brick and ball rows use the reference model in `physics-model.mjs`. `compare_engine.mjs` repeats the brick and ball
 rows with the files the browser loads, `engine/physics.js` and the generated board data, and gets the same ball counts. The other rows use the browser's own `engine/` files.
 
-**Not compared with native code:** the order of a whole turn, Fever timing, which pegs the hat reaches, CPU test shots that set off
+**Not compared with native code:** when Fever and its slow motion start, the wait for Fever's sparks before its count, which pegs the hat reaches, CPU test shots that set off
 Space Blast, Flower Power, Multiball or an Electrobolt, the hidden aim help, and everything on [screen.md](screen.md). They follow the spec. `npm run nights` checks some of them against it.
 
 **Limits.** The test drives the game's object, ball and collision functions in the order the board tick uses, but
