@@ -22,7 +22,7 @@ OUT = Path("Nights")
 SKIP = ("at", "ref", "colors", "drawsort", "drawfloat")
 # folder under images/ -> files used by the Nights engine
 ART = {
-    "game": "ballpeg brick brickglow ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
+    "game": "tiparrow ballpeg brick brickglow ball hat magichat fireball spookball flower guidehit superguidehit lightningrod boltstrike3 "
             "pegshadow ballshadow pegglow guidepoint guiderect guiderect2 guidearrow spaceburst pyramidray "
             "pulse_normal pulse_goal pulse_score pulse_powerup pulse2_score pulse2_powerup bonus10000 bonus50000 bonus100000 bonus5000 bonus25000 feverray uef rainbowchaser feverscore feverscoretop feverglowstar feverstar "
             "streak spacestar fireballfire coinheads cointails coinhilight "

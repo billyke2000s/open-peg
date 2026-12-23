@@ -119,7 +119,11 @@ Likely, from `00476ca0`, `00476ba0` and `0044f940`. In a player's first Adventur
 
 `Lives`, `ScoreReset`, `ClearLevel`, `ScorePenaltyForNoOrange`, `GravityMod` and `ProjSpeedMod` are supported but **no Nights challenge uses them** (Confirmed from the file).
 
-Completion (`004063b0`, Likely): the board must be won unless `NoForceWin`. The score limits are checked on the last board: the score must reach `ScoreReq`, and must stay **below** `ScoreCeil`. The style requirements must also hold.
+Completion (`004063b0`, `00409ed0`, `0046bae0`, Confirmed by running them with made-up settings, `compare_start.mjs`): the oranges must be cleared unless `NoForceWin`. The limits are checked on the last board: the score must be **more** than `ScoreReq` and **less** than `ScoreCeil`. All the wanted style shots, kinds of style shot and style points must be there.
+
+With `NoForceWin` the board ends after the shot that meets the goal, even with oranges left. `NoEndOnWin` turns only that off: clearing the last orange still starts Extreme Fever and ends the board.
+
+Points go on from board to board as soon as there is a `ScoreReq` or `ScoreCeil`; otherwise each board starts at 0 (`0047bae0`, `0047c0f0`). A challenge of several boards with its own number of balls keeps them, but never starts a board with fewer than 1 (`00408460`, read).
 
 `Powerups: X=1000` means the power lasts the whole challenge, as the file's own notes say (Confirmed from the file).
 

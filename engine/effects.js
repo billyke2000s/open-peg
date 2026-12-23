@@ -523,6 +523,14 @@ class Effects{
  angle(){return F(this.w.rand()%360*RAD/180)}
  ribbon(x,y,kind,wait=0){const e=this.add(7,x,y);e.age=-wait;e.life=0;e.kind=kind;return e}
  badge(x,y){const e=this.add(35,x,y);e.life=0;e.age=-130;return e}
+ // what a finished level brings: 0 the badge of a trophy, 1 an Ace Score, 2 every peg, 3 both (0046bfa0)
+ finale(kind){return kind?this.ribbon(325,320,[0,1,0,2][kind],130):this.badge(325,275)}
+ // a click sends them on their way within 20 ticks (00472240). They are copied, so they lie over the others from now on
+ hurry(){
+  const all=this.layers.flat().filter(e=>e.type===7),b=this.find(35)
+  if(all.length<3)for(const e of all){const q={...e,layer:2},l=this.layers.find(l=>l.includes(e));l.splice(l.indexOf(e),1);this.layers[3].push(q);q.life=q.age+20;if(all.length>1&&q.kind===1)q.more=-1}
+  if(b)b.life=b.age+20
+ }
  coin(x,y,win){const e=this.add(8,x,y);e.life=250;e.n=this.w.rand()%360;e.colour=win?1:0;return e}
  centre(){const e=this.add(21,400,300);e.life=100000;e.kind=3;return e}
  rainbow(){const e=this.add(26,325,500);e.life=100000;return e}

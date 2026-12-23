@@ -10,7 +10,7 @@ FONTS = {
     "small": ("overload12", "outline"), "text": ("overload16", "outline"), "big": ("overload24", "outline"),
     "warm": ("overload24", "font2"), "bonk": ("bonk60", ""),
     "title": ("overload24", "font1"), "name": ("overload16", "outline2"), "plain": ("neosansmedium12", "outline"), "plainb": ("neosansmedium12", ""),
-    "mono": ("ocraextended9fat", ""), "mono12": ("overloadmono12", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""),
+    "mono": ("ocraextended9fat", ""), "mono12": ("overloadmono12", ""), "tiny": ("overload10", "outline"), "new": ("newlevels", ""), "button": ("button12", ""), "level": ("level up font", ""),
 }
 TOKEN = re.compile(r"\s*(?:#[^\n]*\n\s*)*('(?:\\.|[^'\\])*'|\"(?:\\.|[^\"\\])*\"|[(),;]|[^\s(),;'\"]+)")
 

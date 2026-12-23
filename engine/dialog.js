@@ -17,8 +17,8 @@ function pieces(s){
  }
  return out
 }
-function say(g,s,x,y,{width=-1,side=-1}={}){ // side: -1 left, 0 middle, 1 right
- const parts=pieces(s),old=g.rgba.slice(0,3),size=()=>parts.reduce((n,[t])=>n+wide(g,t),0)
+function say(g,s,x,y,{width=-1,side=-1,old=g.rgba.slice(0,3)}={}){ // side: -1 left, 0 middle, 1 right
+ const parts=pieces(s),size=()=>parts.reduce((n,[t])=>n+wide(g,t),0)
  if(side>=0)x+=side?width-size():I((width-size())/2)
  for(const [t,colour] of parts){
   if(colour!==null){const [r,q,b]=colour==='old'?old:[colour>>16&255,colour>>8&255,colour&255];g.rgba=[r,q,b,g.rgba[3]]}
@@ -29,7 +29,7 @@ const centre=(g,s,y,w)=>g.text(s,I((w-wide(g,s))/2),y)   // 004eb370
 // 0051d310: breaks text into lines of width w. Gives the height
 function wrap(g,s,[x,y,w],gap=metrics(g,g.font).line,side=-1,draw=true){
  const m=metrics(g,g.font),keep=g.rgba.slice();let at=m.ascent-m.pad,i=0,start=0,size=0,space=-1,c='',was=''
- const line=(a,b)=>{if(draw)say(g,s.slice(a,b),x,y+at,{width:w,side})}
+ const line=(a,b)=>{if(draw)say(g,s.slice(a,b),x,y+at,{width:w,side,old:keep.slice(0,3)})}
  while(i<s.length){
   c=s[i]
   if(c==='^'&&i+1<s.length){if(s[i+1]==='^')i++;else{i+=8;continue}}
@@ -81,7 +81,7 @@ class Button{
 // ---- the window ----
 const SIDE=35,TOP=20,LOW=26,DEEP=34,GONE=null   // room inside the frame, height of a button
 class Dialog{
- constructor(sound){Object.assign(this,{sound:sound||(()=>{}),x:0,y:0,w:0,h:0,title:'',to:GONE,next:GONE,bounce:0,side:0,chain:true,paint:null,way:0,out:false,gone:false,age:0,buttons:[]})}
+ constructor(sound){Object.assign(this,{sound:sound||(()=>{}),x:0,y:0,w:0,h:0,title:'',to:GONE,next:GONE,bounce:0,side:0,chain:true,way:0,out:false,gone:false,age:0,buttons:[]})}
  get moving(){return this.to!==GONE}
  get contentTop(){return 32+TOP-12+this.titleHeight}        // 004cd580
  measure(g){this.titleHeight=metrics(g,TITLE).height}
@@ -98,11 +98,12 @@ class Dialog{
   if(this.next!==GONE){this.to=this.next;this.next=GONE}else if(this.out)this.gone=true
  }
  place(){}
+ paint(){}
  tick(){this.slide();for(const b of this.buttons)b.tick()}
  draw(g){ // 004f2d90, 004cd720. Everything is drawn from the window's own corner
   g.box('DLG_DIALOGBOX',0,0,this.w,this.h)
   if(this.title){const m=metrics(g,TITLE);g.font=TITLE;g.colour(0x63f7ff);centre(g,this.title,TOP+m.ascent-m.pad,this.w)}
-  this.paint?.(g);if(!this.chain)return
+  this.paint(g);if(!this.chain)return
   const s=g.size('DLG_SEGMENT'),c=g.size('DLG_CONNECTOR');for(let y=-c.h-24;this.y+s.h+y>=0;y-=35)g.pic('DLG_SEGMENT',I((this.w-s.w)/2),y)
   g.pic('DLG_CONNECTOR',I((this.w-c.w)/2),6-c.h)
  }
@@ -110,6 +111,14 @@ class Dialog{
  move(p){const b=this.moving?null:this.buttons.find(b=>b.has(p));for(const q of this.buttons)if(q!==b&&q.over)q.leave();if(b&&!b.over){b.enter();if(this.held===b)b.down=true}return !!b}
  press(p){this.move(p);const b=this.buttons.find(b=>b.over);if(b){b.down=true;this.held=b;this.sound('button')}}
  release(p){const b=this.held;this.held=null;if(!b)return null;const hit=b.down&&b.has(p);b.down=false;return hit?b.id:null}
+}
+// ---- a window with a few lines and one button, such as the rules before the first Duel (004f2c00, 00429ea0) ----
+class Notice extends Dialog{
+ constructor(title,text,button,sound,w=340){super(sound);Object.assign(this,{title,text,w});this.buttons=[new Button('ok',button)]}
+ lines(g,y,draw){g.font=LINES;g.colour(0xffffff);return wrap(g,this.text,[SIDE+2,y,this.w-2*SIDE-4],undefined,-1,draw)}
+ open(g,still){this.measure(g);this.h=this.height(g)+32+this.lines(g,0,false);this.x=400-I(this.w/2);this.y=150;if(still)this.place();else this.slideIn();return this}
+ place(){Object.assign(this.buttons[0],{x:this.x+SIDE,y:this.y+this.h-LOW-DEEP,w:this.w-2*SIDE,h:DEEP})}
+ paint(g){const m=metrics(g,TITLE);this.lines(g,TOP+m.height-m.pad+32,true)}
 }
 // ---- the end of a level ----
 const ORDER=[0,1,5,2,3,4,6,8,7,9,10,11]   // 004280c0: the Master of each stage
@@ -279,5 +288,5 @@ class EndLevel extends Dialog{
   }
  }
 }
-scope.NightsDialogs={Dialog,Button,EndLevel,RESULT,wrap,say}
+scope.NightsDialogs={Dialog,Button,EndLevel,Notice,RESULT,wrap,say}
 })(globalThis)

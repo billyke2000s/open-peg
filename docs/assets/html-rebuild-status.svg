@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960" role="img" aria-labelledby="title desc">
 <title id="title">Peggle Nights: how much of the original game code is rebuilt in the HTML version</title>
-<desc id="desc">24.3% of the needed code by size is rebuilt, 35.1% is partly rebuilt and 40.5% is not. Each tile is one function and its area follows its code size.</desc>
+<desc id="desc">26.3% of the needed code by size is rebuilt, 35.1% is partly rebuilt and 38.6% is not. Each tile is one function and its area follows its code size.</desc>
 <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#251747"/><stop offset="1" stop-color="#100b22"/></linearGradient></defs>
 <rect width="1240" height="960" rx="26" fill="url(#bg)"/>
 <text x="44" y="48" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="24" font-weight="700">PEGGLE NIGHTS · REBUILT IN HTML</text>
 <text x="44" y="76" fill="#c5bad8" font-family="Segoe UI,Arial,sans-serif" font-size="13">each tile is one function of the original game · tile area follows code size · hover for its name</text>
-<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">24.3%</text>
+<text x="1206" y="62" fill="#fff3d1" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="700">26.3%</text>
 <text x="1206" y="84" fill="#c5bad8" text-anchor="end" font-family="Segoe UI,Arial,sans-serif" font-size="13">fully rebuilt</text>
-<rect x="44.00" y="100" width="282.78" height="30" fill="#43bd84"><title>481 functions rebuilt</title></rect>
-<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">24.3% rebuilt</text>
-<rect x="326.78" y="100" width="408.22" height="30" fill="#a6d98f"><title>661 functions partly rebuilt</title></rect>
-<text x="335.78" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">35.1% partly rebuilt</text>
-<rect x="735.01" y="100" width="470.99" height="30" fill="#ffc45c"><title>1,044 functions not rebuilt</title></rect>
-<text x="744.01" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">40.5% not rebuilt</text>
+<rect x="44.00" y="100" width="305.48" height="30" fill="#43bd84"><title>518 functions rebuilt</title></rect>
+<text x="53.00" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">26.3% rebuilt</text>
+<rect x="349.48" y="100" width="407.91" height="30" fill="#a6d98f"><title>633 functions partly rebuilt</title></rect>
+<text x="358.48" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">35.1% partly rebuilt</text>
+<rect x="757.39" y="100" width="448.61" height="30" fill="#ffc45c"><title>1,035 functions not rebuilt</title></rect>
+<text x="766.39" y="120" fill="#211832" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700">38.6% not rebuilt</text>
 <rect x="44.0" y="146.0" width="366.5" height="297.1" fill="#171124"/>
 <text x="48.0" y="156.0" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">No class known</text>
 <rect x="45.0" y="160.0" width="56.7" height="40.3" fill="#a6d98f"><title>00430380 AskContinueGame: partly rebuilt</title></rect>
@@ -80,7 +80,7 @@
 <rect x="69.0" y="413.3" width="22.9" height="13.8" fill="#ffc45c"><title>00440640 no name: not rebuilt</title></rect>
 <rect x="69.0" y="427.7" width="22.9" height="13.8" fill="#ffc45c"><title>00449330 no name: not rebuilt</title></rect>
 <rect x="92.6" y="376.0" width="12.7" height="23.9" fill="#43bd84"><title>004299e0 MakeArrowButton: rebuilt</title></rect>
-<rect x="105.8" y="376.0" width="12.7" height="23.9" fill="#ffc45c"><title>00429ea0 CentreDialog: not rebuilt</title></rect>
+<rect x="105.8" y="376.0" width="12.7" height="23.9" fill="#a6d98f"><title>00429ea0 CentreDialog: partly rebuilt</title></rect>
 <rect x="92.6" y="400.5" width="25.9" height="11.6" fill="#a6d98f"><title>0042e070 CloseScreens: partly rebuilt</title></rect>
 <rect x="119.1" y="376.0" width="17.1" height="17.8" fill="#a6d98f"><title>00431630 AskRestartAdventure: partly rebuilt</title></rect>
 <rect x="119.1" y="394.4" width="17.1" height="17.8" fill="#ffc45c"><title>00433480 SlideIn: not rebuilt</title></rect>
@@ -768,17 +768,17 @@
 <rect x="411.5" y="272.1" width="59.1" height="29.5" fill="#a6d98f"><title>004742c0 LogicMgr::UpdateBalls: partly rebuilt</title></rect>
 <rect x="471.2" y="241.7" width="55.2" height="30.0" fill="#ffc45c"><title>00469890 LogicMgr.Start: not rebuilt</title></rect>
 <rect x="471.2" y="272.4" width="55.2" height="29.2" fill="#ffc45c"><title>0046e9c0 LogicMgr.GivePower: not rebuilt</title></rect>
-<rect x="526.9" y="160.0" width="31.6" height="48.8" fill="#a6d98f"><title>0046a190 LogicMgr::MakePegBasket: partly rebuilt</title></rect>
+<rect x="526.9" y="160.0" width="31.6" height="48.8" fill="#43bd84"><title>0046a190 LogicMgr::MakePegBasket: rebuilt</title></rect>
 <rect x="559.1" y="160.0" width="31.6" height="48.8" fill="#a6d98f"><title>00475b90 LogicMgr.FinishShot: partly rebuilt</title></rect>
 <rect x="526.9" y="209.4" width="63.7" height="21.6" fill="#43bd84"><title>00473cb0 LogicMgr::TrailSparks: rebuilt</title></rect>
 <rect x="591.3" y="160.0" width="37.4" height="35.4" fill="#a6d98f"><title>00472240 LogicMgr::Click: partly rebuilt</title></rect>
-<rect x="591.3" y="196.0" width="37.4" height="35.0" fill="#ffc45c"><title>00474a60 LogicMgr.ShotOver: not rebuilt</title></rect>
+<rect x="591.3" y="196.0" width="37.4" height="35.0" fill="#43bd84"><title>00474a60 LogicMgr.ShotOver: rebuilt</title></rect>
 <rect x="526.9" y="231.6" width="26.3" height="47.5" fill="#43bd84"><title>0046cd10 LogicMgr::OldLightning: rebuilt</title></rect>
 <rect x="553.9" y="231.6" width="26.0" height="47.5" fill="#a6d98f"><title>004683d0 LogicMgr::Reset: partly rebuilt</title></rect>
 <rect x="526.9" y="279.7" width="53.0" height="21.9" fill="#43bd84"><title>00470ea0 LogicMgr.BucketCatch: rebuilt</title></rect>
 <rect x="580.5" y="231.6" width="24.4" height="47.1" fill="#a6d98f"><title>00471620 LogicMgr.UseHits: partly rebuilt</title></rect>
 <rect x="605.5" y="231.6" width="23.2" height="47.1" fill="#ffc45c"><title>004766a0 LogicMgr.UpdateZen: not rebuilt</title></rect>
-<rect x="580.5" y="279.3" width="48.2" height="22.3" fill="#a6d98f"><title>0046b100 LogicMgr::ShowTip: partly rebuilt</title></rect>
+<rect x="580.5" y="279.3" width="48.2" height="22.3" fill="#43bd84"><title>0046b100 LogicMgr::ShowTip: rebuilt</title></rect>
 <rect x="411.5" y="302.2" width="28.5" height="37.4" fill="#a6d98f"><title>00467bb0 LogicMgr::NoteRestore: partly rebuilt</title></rect>
 <rect x="440.6" y="302.2" width="26.9" height="37.4" fill="#43bd84"><title>00468e50 LogicMgr.SortPegs: rebuilt</title></rect>
 <rect x="411.5" y="340.1" width="27.9" height="35.0" fill="#a6d98f"><title>00472cb0 LogicMgr.SpookyReturn: partly rebuilt</title></rect>
@@ -787,22 +787,22 @@
 <rect x="468.1" y="325.5" width="37.9" height="22.3" fill="#43bd84"><title>00471ca0 LogicMgr.PopNextPeg: rebuilt</title></rect>
 <rect x="506.6" y="302.2" width="16.3" height="45.6" fill="#43bd84"><title>0046c9c0 LogicMgr.FlowerPower: rebuilt</title></rect>
 <rect x="468.1" y="348.4" width="27.4" height="26.8" fill="#43bd84"><title>004692c0 LogicMgr.PlaceGreens: rebuilt</title></rect>
-<rect x="496.1" y="348.4" width="26.8" height="26.8" fill="#ffc45c"><title>004689d0 LogicMgr.AngleThrough: not rebuilt</title></rect>
+<rect x="496.1" y="348.4" width="26.8" height="26.8" fill="#43bd84"><title>004689d0 LogicMgr.AngleThrough: rebuilt</title></rect>
 <rect x="411.5" y="375.8" width="19.2" height="33.6" fill="#43bd84"><title>0046ae20 LogicMgr::ShowTurnText: rebuilt</title></rect>
-<rect x="431.3" y="375.8" width="19.2" height="33.6" fill="#a6d98f"><title>004758b0 LogicMgr::UpdateShotScore: partly rebuilt</title></rect>
-<rect x="451.1" y="375.8" width="17.9" height="33.6" fill="#a6d98f"><title>00473490 LogicMgr::UpdateLevelStart: partly rebuilt</title></rect>
+<rect x="431.3" y="375.8" width="19.2" height="33.6" fill="#43bd84"><title>004758b0 LogicMgr::UpdateShotScore: rebuilt</title></rect>
+<rect x="451.1" y="375.8" width="17.9" height="33.6" fill="#43bd84"><title>00473490 LogicMgr::UpdateLevelStart: rebuilt</title></rect>
 <rect x="411.5" y="410.0" width="19.1" height="31.6" fill="#43bd84"><title>00473a00 LogicMgr::UpdateCpuFlippers: rebuilt</title></rect>
 <rect x="431.2" y="410.0" width="18.6" height="31.6" fill="#ffc45c"><title>0046aa40 LogicMgr.PowerChanged: not rebuilt</title></rect>
 <rect x="450.4" y="410.0" width="18.6" height="31.6" fill="#43bd84"><title>0046e5b0 LogicMgr.GiveSpin: rebuilt</title></rect>
 <rect x="469.6" y="375.8" width="17.4" height="33.0" fill="#a6d98f"><title>0046bbd0 LogicMgr::LogLevel: partly rebuilt</title></rect>
-<rect x="487.6" y="375.8" width="17.4" height="33.0" fill="#a6d98f"><title>0046bfa0 LogicMgr::ShowLevelDone: partly rebuilt</title></rect>
+<rect x="487.6" y="375.8" width="17.4" height="33.0" fill="#43bd84"><title>0046bfa0 LogicMgr::ShowLevelDone: rebuilt</title></rect>
 <rect x="505.6" y="375.8" width="17.4" height="33.0" fill="#43bd84"><title>00477520 LogicMgr::DrawFlipHelp: rebuilt</title></rect>
 <rect x="469.6" y="409.4" width="17.4" height="32.2" fill="#43bd84"><title>00469600 LogicMgr.PlacePurple: rebuilt</title></rect>
 <rect x="487.6" y="409.4" width="17.4" height="32.2" fill="#43bd84"><title>00475350 LogicMgr.CountLeftBalls: rebuilt</title></rect>
 <rect x="505.6" y="409.4" width="17.4" height="32.2" fill="#a6d98f"><title>00476420 LogicMgr::UpdateLevelDone: partly rebuilt</title></rect>
 <rect x="523.5" y="302.2" width="28.1" height="19.4" fill="#a6d98f"><title>0046f1d0 LogicMgr.StartFever: partly rebuilt</title></rect>
 <rect x="523.5" y="322.2" width="28.1" height="19.4" fill="#a6d98f"><title>00473790 LogicMgr::UpdateAim: partly rebuilt</title></rect>
-<rect x="552.2" y="302.2" width="27.3" height="19.4" fill="#ffc45c"><title>0046b6f0 LogicMgr.NextTurn: not rebuilt</title></rect>
+<rect x="552.2" y="302.2" width="27.3" height="19.4" fill="#43bd84"><title>0046b6f0 LogicMgr.NextTurn: rebuilt</title></rect>
 <rect x="552.2" y="322.2" width="27.3" height="19.4" fill="#a6d98f"><title>004713c0 LogicMgr.HoleHit: partly rebuilt</title></rect>
 <rect x="523.5" y="342.2" width="28.9" height="15.9" fill="#43bd84"><title>0046c400 LogicMgr.Multiball: rebuilt</title></rect>
 <rect x="523.5" y="358.7" width="28.9" height="14.4" fill="#43bd84"><title>0046c610 LogicMgr.SpaceBlast: rebuilt</title></rect>
@@ -811,7 +811,7 @@
 <rect x="580.1" y="302.2" width="14.7" height="26.4" fill="#a6d98f"><title>004771a0 LogicMgr::Update: partly rebuilt</title></rect>
 <rect x="595.4" y="302.2" width="14.7" height="26.4" fill="#a6d98f"><title>00477360 LogicMgr::DrawReplay: partly rebuilt</title></rect>
 <rect x="580.1" y="329.1" width="30.0" height="11.9" fill="#ffc45c"><title>00472b10 LogicMgr.ResizeBucket: not rebuilt</title></rect>
-<rect x="610.7" y="302.2" width="18.0" height="19.1" fill="#a6d98f"><title>004751a0 LogicMgr::SkipLevelStart: partly rebuilt</title></rect>
+<rect x="610.7" y="302.2" width="18.0" height="19.1" fill="#43bd84"><title>004751a0 LogicMgr::SkipLevelStart: rebuilt</title></rect>
 <rect x="610.7" y="321.9" width="18.0" height="19.1" fill="#43bd84"><title>00475720 LogicMgr::ShowShotScore: rebuilt</title></rect>
 <rect x="580.1" y="341.7" width="14.3" height="21.1" fill="#43bd84"><title>00468200 LogicMgr.AddShotPoints: rebuilt</title></rect>
 <rect x="595.1" y="341.7" width="14.3" height="21.1" fill="#a6d98f"><title>0046f440 LogicMgr::ShowSuperDuper: partly rebuilt</title></rect>
@@ -829,34 +829,34 @@
 <rect x="538.8" y="409.0" width="13.8" height="16.7" fill="#43bd84"><title>004762c0 LogicMgr.CoinDone: rebuilt</title></rect>
 <rect x="523.5" y="426.3" width="14.3" height="15.2" fill="#43bd84"><title>0046e430 LogicMgr::GiveSpinPrize: rebuilt</title></rect>
 <rect x="538.4" y="426.3" width="14.3" height="15.2" fill="#ffc45c"><title>00476ba0 LogicMgr.FindZenShot: not rebuilt</title></rect>
-<rect x="553.3" y="409.0" width="12.3" height="16.6" fill="#ffc45c"><title>0046be60 LogicMgr.EndLevel: not rebuilt</title></rect>
+<rect x="553.3" y="409.0" width="12.3" height="16.6" fill="#43bd84"><title>0046be60 LogicMgr.EndLevel: rebuilt</title></rect>
 <rect x="566.1" y="409.0" width="12.3" height="16.6" fill="#a6d98f"><title>004728f0 LogicMgr::AimKey: partly rebuilt</title></rect>
 <rect x="553.3" y="426.1" width="12.3" height="15.4" fill="#a6d98f"><title>00472810 LogicMgr::Release: partly rebuilt</title></rect>
 <rect x="566.1" y="426.1" width="12.3" height="15.4" fill="#a6d98f"><title>00473100 LogicMgr::NoteBumper: partly rebuilt</title></rect>
-<rect x="579.0" y="373.7" width="16.7" height="10.5" fill="#ffc45c"><title>00468d00 LogicMgr.SetAimLimited: not rebuilt</title></rect>
+<rect x="579.0" y="373.7" width="16.7" height="10.5" fill="#43bd84"><title>00468d00 LogicMgr.SetAimLimited: rebuilt</title></rect>
 <rect x="579.0" y="384.8" width="16.7" height="9.6" fill="#a6d98f"><title>0046ace0 LogicMgr::EndPowers: partly rebuilt</title></rect>
 <rect x="596.3" y="373.7" width="7.7" height="20.7" fill="#43bd84"><title>004731e0 LogicMgr::ReturnSpooky: rebuilt</title></rect>
-<rect x="579.0" y="395.0" width="12.7" height="12.6" fill="#a6d98f"><title>00476ca0 LogicMgr::HelpLevel: partly rebuilt</title></rect>
+<rect x="579.0" y="395.0" width="12.7" height="12.6" fill="#43bd84"><title>00476ca0 LogicMgr::HelpLevel: rebuilt</title></rect>
 <rect x="592.4" y="395.0" width="11.6" height="12.6" fill="#a6d98f"><title>0046f0d0 LogicMgr::ShowExtremeFever: partly rebuilt</title></rect>
-<rect x="604.6" y="373.7" width="16.2" height="9.1" fill="#a6d98f"><title>004732a0 LogicMgr::HideTexts: partly rebuilt</title></rect>
-<rect x="604.6" y="383.3" width="16.2" height="8.2" fill="#a6d98f"><title>0046a0f0 LogicMgr::InSideGap: partly rebuilt</title></rect>
+<rect x="604.6" y="373.7" width="16.2" height="9.1" fill="#43bd84"><title>004732a0 LogicMgr::HideTexts: rebuilt</title></rect>
+<rect x="604.6" y="383.3" width="16.2" height="8.2" fill="#43bd84"><title>0046a0f0 LogicMgr::InSideGap: rebuilt</title></rect>
 <rect x="621.3" y="373.7" width="7.4" height="17.8" fill="#a6d98f"><title>0046a9a0 LogicMgr::CoverBucket: partly rebuilt</title></rect>
 <rect x="604.6" y="392.1" width="7.6" height="15.5" fill="#a6d98f"><title>00468100 LogicMgr::Rewind: partly rebuilt</title></rect>
 <rect x="612.8" y="392.1" width="7.6" height="15.5" fill="#a6d98f"><title>00468940 LogicMgr::AutoAim: partly rebuilt</title></rect>
 <rect x="621.1" y="392.1" width="7.6" height="15.5" fill="#a6d98f"><title>00469fd0 LogicMgr::ResetPegs: partly rebuilt</title></rect>
 <rect x="579.0" y="408.2" width="7.8" height="13.5" fill="#43bd84"><title>00468dd0 LogicMgr::AddText: rebuilt</title></rect>
-<rect x="587.4" y="408.2" width="7.8" height="13.5" fill="#a6d98f"><title>0046bae0 LogicMgr::HasWon: partly rebuilt</title></rect>
+<rect x="587.4" y="408.2" width="7.8" height="13.5" fill="#43bd84"><title>0046bae0 LogicMgr::HasWon: rebuilt</title></rect>
 <rect x="579.0" y="422.3" width="16.1" height="5.6" fill="#a6d98f"><title>00468360 LogicMgr::AddPowerTurns: partly rebuilt</title></rect>
 <rect x="595.7" y="408.2" width="9.6" height="9.5" fill="#a6d98f"><title>004721d0 LogicMgr::MouseMove: partly rebuilt</title></rect>
 <rect x="595.7" y="418.3" width="9.6" height="9.5" fill="#43bd84"><title>00476250 LogicMgr.CoinWins: rebuilt</title></rect>
-<rect x="579.0" y="428.4" width="10.2" height="6.2" fill="#a6d98f"><title>004681b0 LogicMgr::AddScore: partly rebuilt</title></rect>
-<rect x="579.0" y="435.3" width="10.2" height="6.2" fill="#a6d98f"><title>0046ba90 LogicMgr::IsAhead: partly rebuilt</title></rect>
+<rect x="579.0" y="428.4" width="10.2" height="6.2" fill="#43bd84"><title>004681b0 LogicMgr::AddScore: rebuilt</title></rect>
+<rect x="579.0" y="435.3" width="10.2" height="6.2" fill="#43bd84"><title>0046ba90 LogicMgr::IsAhead: rebuilt</title></rect>
 <rect x="589.8" y="428.4" width="4.8" height="13.1" fill="#43bd84"><title>0046bb80 LogicMgr::LastOrange: rebuilt</title></rect>
-<rect x="595.1" y="428.4" width="10.2" height="6.2" fill="#a6d98f"><title>0046bf50 LogicMgr::StyleKinds: partly rebuilt</title></rect>
+<rect x="595.1" y="428.4" width="10.2" height="6.2" fill="#43bd84"><title>0046bf50 LogicMgr::StyleKinds: rebuilt</title></rect>
 <rect x="595.1" y="435.3" width="10.2" height="6.2" fill="#a6d98f"><title>0046f5a0 LogicMgr::ShotStyle: partly rebuilt</title></rect>
 <rect x="605.9" y="408.2" width="5.9" height="10.7" fill="#43bd84"><title>00471b30 LogicMgr::FeverSound: rebuilt</title></rect>
 <rect x="612.4" y="408.2" width="5.9" height="10.7" fill="#a6d98f"><title>00473740 LogicMgr::UpdateStart: partly rebuilt</title></rect>
-<rect x="605.9" y="419.5" width="12.4" height="5.1" fill="#a6d98f"><title>004763d0 LogicMgr::UpdateCount: partly rebuilt</title></rect>
+<rect x="605.9" y="419.5" width="12.4" height="5.1" fill="#43bd84"><title>004763d0 LogicMgr::UpdateCount: rebuilt</title></rect>
 <rect x="618.9" y="408.2" width="9.8" height="5.1" fill="#a6d98f"><title>0046ada0 LogicMgr::BallsReady: partly rebuilt</title></rect>
 <rect x="618.9" y="413.9" width="9.8" height="5.1" fill="#a6d98f"><title>0046ade0 LogicMgr::SetDuelMasters: partly rebuilt</title></rect>
 <rect x="618.9" y="419.5" width="9.8" height="5.1" fill="#43bd84"><title>0046fda0 LogicMgr::GunStyle: rebuilt</title></rect>
@@ -868,7 +868,7 @@
 <rect x="618.9" y="425.2" width="6.3" height="3.6" fill="#a6d98f"><title>0046e850 LogicMgr::GetMultiplierKind: partly rebuilt</title></rect>
 <rect x="618.9" y="429.4" width="6.3" height="3.6" fill="#a6d98f"><title>0046e870 LogicMgr::SetMultiplierKind: partly rebuilt</title></rect>
 <rect x="625.9" y="425.2" width="2.9" height="7.9" fill="#a6d98f"><title>0046f180 LogicMgr::StopTotalSound: partly rebuilt</title></rect>
-<rect x="618.9" y="433.6" width="6.3" height="3.6" fill="#a6d98f"><title>00473350 LogicMgr::ClearTexts: partly rebuilt</title></rect>
+<rect x="618.9" y="433.6" width="6.3" height="3.6" fill="#43bd84"><title>00473350 LogicMgr::ClearTexts: rebuilt</title></rect>
 <rect x="618.9" y="437.9" width="6.3" height="3.6" fill="#a6d98f"><title>00475330 LogicMgr::UpdateTurnStart: partly rebuilt</title></rect>
 <rect x="625.9" y="433.6" width="2.9" height="7.9" fill="#a6d98f"><title>004777b0 LogicMgr::DrawFront: partly rebuilt</title></rect>
 <rect x="44.0" y="443.1" width="264.8" height="171.8" fill="#171124"/>
@@ -881,7 +881,7 @@
 <rect x="45.0" y="545.5" width="34.7" height="46.0" fill="#a6d98f"><title>0040b720 Board::MakeThumbnail: partly rebuilt</title></rect>
 <rect x="80.3" y="545.5" width="32.5" height="46.0" fill="#a6d98f"><title>0040e460 Board::Tick: partly rebuilt</title></rect>
 <rect x="45.0" y="592.2" width="67.8" height="21.2" fill="#a6d98f"><title>00407320 Board::ChooseMasters: partly rebuilt</title></rect>
-<rect x="113.4" y="545.5" width="23.3" height="42.6" fill="#a6d98f"><title>0040c0a0 Board::MakeTitle: partly rebuilt</title></rect>
+<rect x="113.4" y="545.5" width="23.3" height="42.6" fill="#43bd84"><title>0040c0a0 Board::MakeTitle: rebuilt</title></rect>
 <rect x="137.3" y="545.5" width="21.4" height="42.6" fill="#a6d98f"><title>004079b0 Board::StartLevel: partly rebuilt</title></rect>
 <rect x="159.3" y="545.5" width="21.0" height="42.6" fill="#a6d98f"><title>0040fac0 Board::DrawTitle: partly rebuilt</title></rect>
 <rect x="113.4" y="588.7" width="36.0" height="24.6" fill="#a6d98f"><title>0040d250 Board::DrawTop: partly rebuilt</title></rect>
@@ -917,12 +917,12 @@
 <rect x="232.0" y="556.0" width="13.0" height="19.1" fill="#a6d98f"><title>00405db0 Board::LoadSnapshot: partly rebuilt</title></rect>
 <rect x="180.9" y="575.7" width="12.2" height="19.3" fill="#a6d98f"><title>0040a5d0 Board::CountDuel: partly rebuilt</title></rect>
 <rect x="193.8" y="575.7" width="12.2" height="19.3" fill="#43bd84"><title>0040e2c0 Board::StepSlowClock: rebuilt</title></rect>
-<rect x="206.6" y="575.7" width="11.5" height="19.3" fill="#a6d98f"><title>004063b0 Board::ChallengePassed: partly rebuilt</title></rect>
+<rect x="206.6" y="575.7" width="11.5" height="19.3" fill="#43bd84"><title>004063b0 Board::ChallengePassed: rebuilt</title></rect>
 <rect x="180.9" y="595.6" width="12.5" height="17.8" fill="#a6d98f"><title>0040fee0 Board::CollectEmitters: partly rebuilt</title></rect>
 <rect x="194.0" y="595.6" width="11.7" height="17.8" fill="#a6d98f"><title>00405940 Board::SaveGame: partly rebuilt</title></rect>
 <rect x="206.4" y="595.6" width="11.7" height="17.8" fill="#a6d98f"><title>004089a0 Board::BakeBackground: partly rebuilt</title></rect>
 <rect x="218.7" y="575.7" width="17.7" height="11.2" fill="#a6d98f"><title>004088ab Board::LoadLevelFailed: partly rebuilt</title></rect>
-<rect x="218.7" y="587.5" width="17.7" height="11.0" fill="#a6d98f"><title>00409ed0 Board::BeatsChallenge: partly rebuilt</title></rect>
+<rect x="218.7" y="587.5" width="17.7" height="11.0" fill="#43bd84"><title>00409ed0 Board::BeatsChallenge: rebuilt</title></rect>
 <rect x="237.1" y="575.7" width="7.9" height="22.8" fill="#a6d98f"><title>00406080 Board::StopReplay: partly rebuilt</title></rect>
 <rect x="218.7" y="599.1" width="12.8" height="14.2" fill="#a6d98f"><title>004067c0 Board::ShowCharacterDialog: partly rebuilt</title></rect>
 <rect x="232.1" y="599.1" width="12.8" height="14.2" fill="#a6d98f"><title>0040e1e0 Board::Update: partly rebuilt</title></rect>
@@ -971,7 +971,7 @@
 <rect x="293.0" y="603.3" width="8.8" height="2.4" fill="#a6d98f"><title>00406f30 Board::Removed: partly rebuilt</title></rect>
 <rect x="302.5" y="595.7" width="4.8" height="4.7" fill="#a6d98f"><title>00409980 Board::LoadLevelQuiet: partly rebuilt</title></rect>
 <rect x="302.5" y="601.0" width="4.8" height="4.7" fill="#a6d98f"><title>0040d870 Board::ReplayDone: partly rebuilt</title></rect>
-<rect x="293.0" y="606.3" width="6.8" height="3.2" fill="#a6d98f"><title>0040ef90 Board::ReplayBefore: partly rebuilt</title></rect>
+<rect x="293.0" y="606.3" width="6.8" height="3.2" fill="#43bd84"><title>0040ef90 Board::ReplayBefore: rebuilt</title></rect>
 <rect x="293.0" y="610.1" width="6.8" height="3.2" fill="#a6d98f"><title>0040efb0 Board::CanPause: partly rebuilt</title></rect>
 <rect x="300.4" y="606.3" width="6.8" height="3.2" fill="#a6d98f"><title>0040fff0 Board::CheatSound: partly rebuilt</title></rect>
 <rect x="300.4" y="610.1" width="3.1" height="3.2" fill="#a6d98f"><title>00405cd0 Board::KeepsLevelLog: partly rebuilt</title></rect>
@@ -1219,7 +1219,7 @@
 <rect x="462.8" y="702.6" width="20.2" height="13.1" fill="#43bd84"><title>00464130 InterfaceMgr::DrawScoreLight: rebuilt</title></rect>
 <rect x="483.6" y="686.9" width="8.6" height="28.9" fill="#43bd84"><title>00463ff0 InterfaceMgr::ShowBallsLeft: rebuilt</title></rect>
 <rect x="462.8" y="716.3" width="21.0" height="12.0" fill="#43bd84"><title>00465d90 InterfaceMgr::LoadTopScore: rebuilt</title></rect>
-<rect x="462.8" y="728.9" width="21.0" height="9.5" fill="#a6d98f"><title>004665d0 InterfaceMgr::CountScores: partly rebuilt</title></rect>
+<rect x="462.8" y="728.9" width="21.0" height="9.5" fill="#43bd84"><title>004665d0 InterfaceMgr::CountScores: rebuilt</title></rect>
 <rect x="484.4" y="716.3" width="7.8" height="22.1" fill="#43bd84"><title>00463cc0 InterfaceMgr::AddBalls: rebuilt</title></rect>
 <rect x="492.8" y="686.9" width="12.7" height="13.7" fill="#a6d98f"><title>00463da0 InterfaceMgr::UseBall: partly rebuilt</title></rect>
 <rect x="506.1" y="686.9" width="9.9" height="13.7" fill="#43bd84"><title>00463c10 InterfaceMgr::FillBalls: rebuilt</title></rect>
@@ -1343,11 +1343,11 @@
 <rect x="877.3" y="214.4" width="23.1" height="9.5" fill="#43bd84"><title>0045f600 EffectMgr::ZenShot: rebuilt</title></rect>
 <rect x="901.0" y="192.7" width="13.6" height="15.3" fill="#43bd84"><title>0045d3b0 EffectMgr::Add: rebuilt</title></rect>
 <rect x="901.0" y="208.6" width="13.6" height="15.3" fill="#43bd84"><title>0045f4e0 EffectMgr::FlowerPetals: rebuilt</title></rect>
-<rect x="915.2" y="160.0" width="17.4" height="10.5" fill="#a6d98f"><title>0045d2b0 EffectMgr::AddCopy: partly rebuilt</title></rect>
+<rect x="915.2" y="160.0" width="17.4" height="10.5" fill="#43bd84"><title>0045d2b0 EffectMgr::AddCopy: rebuilt</title></rect>
 <rect x="915.2" y="171.1" width="17.4" height="10.5" fill="#43bd84"><title>0045f3e0 EffectMgr::ShowJimmy: rebuilt</title></rect>
 <rect x="933.2" y="160.0" width="15.7" height="10.9" fill="#43bd84"><title>0045fb30 EffectMgr::RemoveType: rebuilt</title></rect>
 <rect x="933.2" y="171.5" width="15.7" height="10.1" fill="#43bd84"><title>0045f0e0 EffectMgr::PyramidRay: rebuilt</title></rect>
-<rect x="915.2" y="182.2" width="12.8" height="12.5" fill="#a6d98f"><title>0045fa50 EffectMgr::GetRibbons: partly rebuilt</title></rect>
+<rect x="915.2" y="182.2" width="12.8" height="12.5" fill="#43bd84"><title>0045fa50 EffectMgr::GetRibbons: rebuilt</title></rect>
 <rect x="928.6" y="182.2" width="9.9" height="12.5" fill="#43bd84"><title>0045da30 EffectMgr::AddBubble: rebuilt</title></rect>
 <rect x="939.1" y="182.2" width="9.9" height="12.5" fill="#43bd84"><title>0045efc0 EffectMgr::StartExtremeFever: rebuilt</title></rect>
 <rect x="915.2" y="195.3" width="13.9" height="8.9" fill="#43bd84"><title>0045fca0 EffectMgr::Update: rebuilt</title></rect>
@@ -1505,9 +1505,9 @@
 <rect x="1072.5" y="226.7" width="7.8" height="2.4" fill="#a6d98f"><title>004ab780 CharacterDialog::Height: partly rebuilt</title></rect>
 <rect x="950.6" y="230.7" width="131.3" height="83.8" fill="#171124"/>
 <text x="954.6" y="240.7" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="9">AIMgr</text>
-<rect x="951.6" y="244.7" width="61.3" height="68.2" fill="#ffc45c"><title>0044dda0 AIMgr.StartSearch: not rebuilt</title></rect>
-<rect x="1013.5" y="244.7" width="34.5" height="68.2" fill="#ffc45c"><title>0044f940 AIMgr.UpdateSearch: not rebuilt</title></rect>
-<rect x="1048.6" y="244.7" width="31.7" height="35.0" fill="#ffc45c"><title>0044f320 AIMgr.StepSearch: not rebuilt</title></rect>
+<rect x="951.6" y="244.7" width="61.3" height="68.2" fill="#a6d98f"><title>0044dda0 AIMgr.StartSearch: partly rebuilt</title></rect>
+<rect x="1013.5" y="244.7" width="34.5" height="68.2" fill="#a6d98f"><title>0044f940 AIMgr.UpdateSearch: partly rebuilt</title></rect>
+<rect x="1048.6" y="244.7" width="31.7" height="35.0" fill="#a6d98f"><title>0044f320 AIMgr.StepSearch: partly rebuilt</title></rect>
 <rect x="1048.6" y="280.3" width="17.0" height="17.4" fill="#43bd84"><title>0044da10 AIMgr::AimAtCrowd: rebuilt</title></rect>
 <rect x="1066.1" y="280.3" width="14.2" height="17.4" fill="#43bd84"><title>0044dbd0 AIMgr::TurnGun: rebuilt</title></rect>
 <rect x="1048.6" y="298.3" width="12.7" height="14.7" fill="#43bd84"><title>0044d880 AIMgr::AimAt: rebuilt</title></rect>
@@ -1914,20 +1914,20 @@
 <rect x="1008.8" y="528.0" width="3.8" height="2.7" fill="#43bd84"><title>00499e70 Hole::Y: rebuilt</title></rect>
 <rect x="923.1" y="532.4" width="46.3" height="71.3" fill="#171124"/>
 <rect x="924.1" y="533.4" width="33.0" height="36.2" fill="#a6d98f"><title>00434050 Curve::Bake: partly rebuilt</title></rect>
-<rect x="957.7" y="533.4" width="10.1" height="36.2" fill="#a6d98f"><title>00403730 Curve::Segment: partly rebuilt</title></rect>
-<rect x="924.1" y="570.2" width="23.1" height="15.4" fill="#a6d98f"><title>00403590 Curve::At: partly rebuilt</title></rect>
-<rect x="924.1" y="586.1" width="23.1" height="9.8" fill="#a6d98f"><title>004038e0 Curve::Build: partly rebuilt</title></rect>
+<rect x="957.7" y="533.4" width="10.1" height="36.2" fill="#43bd84"><title>00403730 Curve::Segment: rebuilt</title></rect>
+<rect x="924.1" y="570.2" width="23.1" height="15.4" fill="#43bd84"><title>00403590 Curve::At: rebuilt</title></rect>
+<rect x="924.1" y="586.1" width="23.1" height="9.8" fill="#43bd84"><title>004038e0 Curve::Build: rebuilt</title></rect>
 <rect x="924.1" y="596.6" width="23.1" height="5.5" fill="#a6d98f"><title>00434e10 Curve::Limit: partly rebuilt</title></rect>
 <rect x="947.8" y="570.2" width="11.7" height="10.0" fill="#a6d98f"><title>00434d80 Curve::Reload: partly rebuilt</title></rect>
-<rect x="947.8" y="580.8" width="11.7" height="6.5" fill="#a6d98f"><title>00435410 Curve::Share: partly rebuilt</title></rect>
-<rect x="960.2" y="570.2" width="7.6" height="8.2" fill="#a6d98f"><title>00434cf0 Curve::Reset: partly rebuilt</title></rect>
-<rect x="960.2" y="579.0" width="7.6" height="8.2" fill="#a6d98f"><title>00435330 Curve::SetTime: partly rebuilt</title></rect>
-<rect x="947.8" y="587.9" width="5.9" height="10.5" fill="#a6d98f"><title>00435380 Curve::Step: partly rebuilt</title></rect>
+<rect x="947.8" y="580.8" width="11.7" height="6.5" fill="#43bd84"><title>00435410 Curve::Share: rebuilt</title></rect>
+<rect x="960.2" y="570.2" width="7.6" height="8.2" fill="#43bd84"><title>00434cf0 Curve::Reset: rebuilt</title></rect>
+<rect x="960.2" y="579.0" width="7.6" height="8.2" fill="#43bd84"><title>00435330 Curve::SetTime: rebuilt</title></rect>
+<rect x="947.8" y="587.9" width="5.9" height="10.5" fill="#43bd84"><title>00435380 Curve::Step: rebuilt</title></rect>
 <rect x="954.3" y="587.9" width="4.6" height="10.5" fill="#a6d98f"><title>004353d0 Curve::IsSet: partly rebuilt</title></rect>
 <rect x="947.8" y="599.0" width="11.2" height="3.1" fill="#a6d98f"><title>00434d40 Curve::SetConstant: partly rebuilt</title></rect>
-<rect x="959.6" y="587.9" width="8.2" height="4.4" fill="#a6d98f"><title>00435250 Curve::Value: partly rebuilt</title></rect>
+<rect x="959.6" y="587.9" width="8.2" height="4.4" fill="#43bd84"><title>00435250 Curve::Value: rebuilt</title></rect>
 <rect x="959.6" y="592.8" width="8.2" height="4.4" fill="#a6d98f"><title>00435490 Curve::JustDone: partly rebuilt</title></rect>
-<rect x="959.6" y="597.8" width="5.3" height="4.4" fill="#a6d98f"><title>00435470 Curve::IsDone: partly rebuilt</title></rect>
+<rect x="959.6" y="597.8" width="5.3" height="4.4" fill="#43bd84"><title>00435470 Curve::IsDone: rebuilt</title></rect>
 <rect x="965.4" y="597.8" width="2.3" height="4.4" fill="#a6d98f"><title>00434d70 Curve::Repeats: partly rebuilt</title></rect>
 <rect x="969.4" y="532.4" width="44.8" height="71.3" fill="#171124"/>
 <rect x="970.4" y="533.4" width="27.5" height="39.8" fill="#a6d98f"><title>0041a3e0 PlayerInfo::SyncOld: partly rebuilt</title></rect>
@@ -1950,7 +1950,7 @@
 <rect x="993.4" y="593.8" width="7.0" height="3.2" fill="#a6d98f"><title>0041aff0 PlayerInfo::SetMaster: partly rebuilt</title></rect>
 <rect x="1001.0" y="589.9" width="3.2" height="7.1" fill="#a6d98f"><title>0041b010 PlayerInfo::SetDuelMaster: partly rebuilt</title></rect>
 <rect x="993.4" y="597.6" width="5.1" height="4.5" fill="#ffc45c"><title>0041b190 PlayerInfo.RetryBonus: not rebuilt</title></rect>
-<rect x="999.1" y="597.6" width="5.1" height="4.5" fill="#a6d98f"><title>0041b5c0 PlayerInfo::FirstTime: partly rebuilt</title></rect>
+<rect x="999.1" y="597.6" width="5.1" height="4.5" fill="#43bd84"><title>0041b5c0 PlayerInfo::FirstTime: rebuilt</title></rect>
 <rect x="1004.8" y="589.9" width="3.9" height="3.8" fill="#a6d98f"><title>0041aa3a PlayerInfo::LoadFailed: partly rebuilt</title></rect>
 <rect x="1004.8" y="594.3" width="3.9" height="2.6" fill="#a6d98f"><title>0041afe0 PlayerInfo::SetDuelLevel: partly rebuilt</title></rect>
 <rect x="1009.4" y="589.9" width="3.2" height="3.2" fill="#a6d98f"><title>0041b030 PlayerInfo::SetHardware: partly rebuilt</title></rect>
@@ -2334,11 +2334,11 @@
 <rect x="1202.5" y="734.1" width="1.9" height="4.3" fill="#ffc45c"><title>00403180 Widget::UpdateF: not rebuilt</title></rect>
 <text x="44" y="774" fill="#fff3d1" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700">WHAT THE COLOURS MEAN</text>
 <rect x="44" y="786" width="14" height="14" rx="2" fill="#43bd84"/>
-<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">481 rebuilt: the HTML does the whole job of the function</text>
+<text x="66" y="798" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">518 rebuilt: the HTML does the whole job of the function</text>
 <rect x="44" y="810" width="14" height="14" rx="2" fill="#a6d98f"/>
-<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">661 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
+<text x="66" y="822" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">633 partly rebuilt: the HTML does some of it. This never adds to the large number</text>
 <rect x="44" y="834" width="14" height="14" rx="2" fill="#ffc45c"/>
-<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,044 not rebuilt: not done, or not judged one by one yet</text>
+<text x="66" y="846" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">1,035 not rebuilt: not done, or not judged one by one yet</text>
 <text x="44" y="878" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">2,186 functions, 705,984 bytes counted. Left out: 928 for memory, Windows and lists,</text>
 <text x="44" y="896" fill="#ded5e9" font-family="Segoe UI,Arial,sans-serif" font-size="12">which a browser does itself, and 33 for the shop and copy protection.</text>
 <text x="44" y="926" fill="#ffcf72" font-family="Segoe UI,Arial,sans-serif" font-size="12">Most are a judgement by class or name. Those with a row in evidence.tsv were judged one by one.</text>

@@ -8,7 +8,7 @@ function readProfiles(){
     name:typeof p?.name==='string'?p.name:'Guest',
     stage:Number.isInteger(p?.stage)&&stages[p.stage]?p.stage:0,
     best:p?.best&&typeof p.best==='object'?p.best:{},
-    classic:!!p?.classic,tries:p?.tries|0,flips:p?.flips|0,retries:p?.retries|0,marks:p?.marks||{},tops:p?.tops||{},total:+p?.total||0,missed:!!p?.missed,finished:p?.finished|0,anew:!!p?.anew,tips:p?.tips&&typeof p.tips==='object'?p.tips:null,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
+    classic:!!p?.classic,tries:p?.tries|0,flips:p?.flips|0,retries:p?.retries|0,marks:p?.marks||{},tops:p?.tops||{},total:+p?.total||0,missed:!!p?.missed,finished:p?.finished|0,anew:!!p?.anew,seen:p?.seen|0,ruled:!!p?.ruled,tips:p?.tips&&typeof p.tips==='object'?p.tips:null,aces:p?.aces||{},clears:p?.clears||{},wins:Array.isArray(p?.wins)?p.wins:[],completed:!!p?.completed
    }))
    if(!Number.isInteger(saved.active)||!saved.players[saved.active])saved.active=0
    return saved
@@ -120,13 +120,18 @@ go.onclick=()=>{
  if(mode==='Challenge')level.value=route[0]
  resume.hidden=false;lobby.close();restartRun();fx('button')
 }
-function result(){
+// whether the board that has just ended was won
+function wins(){
+ if(game==='Nights'&&mode==='Challenge')return cumulativeDuel()&&round+1<route.length||goals(false)
  let total=score+(flag('ScoreReset')?0:bank)
- player.best[level.value]=Math.max(score,player.best[level.value]||0)
  let won=duel?scores[0]>scores[1]:(!left||flag('NoForceWin'))&&(!flag('ClearLevel')||!items.length)&&(!task.ScoreReq||total>=+task.ScoreReq||round+1<route.length&&!flag('ScoreReset'))&&(!task.ScoreCeil||(game==='Nights'?total<+task.ScoreCeil:total<=+task.ScoreCeil))&&(!task.StyleScoreReq||stylePoints>=+task.StyleScoreReq)&&(!task.UniqueStyleShotsReq||new Set(styles).size>=+task.UniqueStyleShotsReq)&&(!task.StyleShots||styles.filter(s=>s.includes('Long Shot')).length>=task.StyleShots.split(',').length)
  if(cumulativeDuel()&&round+1<route.length)won=true
  if(sharedSupply()&&round+1<route.length&&!balls)won=false
- end=won?'win':'lose'
+ return won
+}
+function result(){
+ player.best[level.value]=Math.max(score,player.best[level.value]||0)
+ const won=wins();end=won?'win':'lose'
  if(won&&mode==='Adventure'){player.stage=(level.selectedIndex+1)%names.length;if(!player.stage)player.completed=true}
  if(won&&task.Id&&round+1===route.length&&!player.wins.includes(task.Id))player.wins.push(task.Id)
  save()
@@ -137,7 +142,7 @@ function advance(){
  if(mode==='Adventure'){if(!player.stage)return menu.click();level.selectedIndex=player.stage;masterId=stageMaster(player.stage)??masterId}
  else if(mode==='Challenge'){
   if(round+1>=route.length)return menu.click()
-  if(sharedSupply())carriedBalls=balls
+  if(sharedSupply())carriedBalls=game==='Nights'?Math.max(1,balls):balls
   if(cumulativeDuel())duelBank=scores.slice()
   round++;bank=flag('ScoreReset')?0:bank+score;level.value=route[round];chooseOpponent()
  }

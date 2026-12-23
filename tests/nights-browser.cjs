@@ -12,8 +12,8 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
  }
  const step=(name,...x)=>console.log('ok',name,...x)
  // run the rules without waiting for the clock
- const tools=()=>{muted=true;music.level(true)
-  window.drive=(done,max=200000)=>{let n=0;while(!done()&&n++<max){view.tick();tick();view.effectsTick(board)}if(n>max)throw Error('did not finish: '+level.value+' '+board.state);return n}
+ const tools=()=>{muted=true;music.level(true);start.plain=true   // boards begin at once, without the pegs coming up
+  window.drive=(done,max=200000)=>{let n=0;while(!done()&&n++<max){if(board.finale&&!board.finale.over)board.click();view.tick();tick();view.effectsTick(board)}if(n>max)throw Error('did not finish: '+level.value+' '+board.state);return n}
   // a ball can rest on a flipper until the player moves it, as in the original, so press now and then
   window.shootAll=()=>drive(()=>{if(board.state==='shot'&&!board.o.cpu[board.player]&&board.ticks%150===0)board.flip(board.ticks%300===0);if(board.state==='aim'&&!board.o.cpu[board.player]){board.aim(-.4-Math.random()*2.3);board.fire()}return !!end},900000)}
  try{
@@ -22,7 +22,7 @@ if(!built('Nights')){console.log('Skipped: no Nights data here. Run setup.py fir
   await p.locator('#modes button').nth(1).click();await p.click('#go')
   await p.waitForFunction(()=>nightsTunes.length===0||music.now,null,{timeout:15000})
   const box=await p.locator('canvas').boundingBox(),at=(x,y)=>[box.x+x*box.width/800,box.y+y*box.height/600]
-  await p.waitForFunction(()=>!board.loading,null,{timeout:5000})   // a click does nothing until the ball is in the cannon
+  await p.waitForFunction(()=>board.state==='aim'&&!board.loading,null,{timeout:15000})   // a click does nothing until the ball is in the cannon
   await p.mouse.move(...at(500,300));await p.mouse.click(...at(500,300))
   await p.waitForFunction(()=>board.state==='shot'&&board.balllist.length,null,{timeout:3000})
   assert.equal(await p.evaluate(()=>board.balls[0]),9)

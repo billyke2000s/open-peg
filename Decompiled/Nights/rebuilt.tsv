@@ -84,9 +84,9 @@ address	bytes_to_next	rebuilt	name
 004034f0	16	browser	RefCount::~RefCount
 00403500	48	browser	RefCount::`deleting destructor'
 00403530	96	yes	FloatMod
-00403590	416	part	Curve::At
-00403730	432	part	Curve::Segment
-004038e0	272	part	Curve::Build
+00403590	416	yes	Curve::At
+00403730	432	yes	Curve::Segment
+004038e0	272	yes	Curve::Build
 004039f0	32	no	BlendedImage::Get
 00403a10	48	browser	SharedPtr::dtor
 00403a40	832	yes	StyleShotName
@@ -121,7 +121,7 @@ address	bytes_to_next	rebuilt	name
 00406160	368	part	Board::PlayReplay
 004062d0	128	part	Board::ShowAllPegs
 00406350	96	part	Board::CountChallenge
-004063b0	272	part	Board::ChallengePassed
+004063b0	272	yes	Board::ChallengePassed
 004064c0	336	part	Board::PickEndDialog
 00406610	208	yes	Board::ShowEndLevel
 004066e0	112	yes	Board::PlaceEndDialog
@@ -162,7 +162,7 @@ address	bytes_to_next	rebuilt	name
 004099a0	128	part	Board::InitObjects
 00409a20	320	part	Board::AskName
 00409b60	880	part	Board::CheckHighScore
-00409ed0	240	part	Board::BeatsChallenge
+00409ed0	240	yes	Board::BeatsChallenge
 00409fc0	112	part	Board::SaveChallengeWin
 0040a030	608	part	Board::SaveLevelRecords
 0040a290	432	part	Board::CheckAce
@@ -190,7 +190,7 @@ address	bytes_to_next	rebuilt	name
 0040b720	1856	part	Board::MakeThumbnail
 0040be60	368	part	Board::DrawSaverCountdown
 0040bfd0	208	part	Board::ApplyZoom
-0040c0a0	1168	part	Board::MakeTitle
+0040c0a0	1168	yes	Board::MakeTitle
 0040c530	3360	part	Board::Draw
 0040d250	1040	part	Board::DrawTop
 0040d660	528	part	Board::UpdateZoom
@@ -207,7 +207,7 @@ address	bytes_to_next	rebuilt	name
 0040eb30	32	browser	Board::dtor2
 0040eb50	880	part	Board::ShowHint
 0040eec0	208	part	Board::HideHint
-0040ef90	32	part	Board::ReplayBefore
+0040ef90	32	yes	Board::ReplayBefore
 0040efb0	32	part	Board::CanPause
 0040efd0	144	part	Board::ButtonPressed
 0040f060	128	part	Board::AnyBallHatted
@@ -379,7 +379,7 @@ address	bytes_to_next	rebuilt	name
 0041b450	128	yes	TrophyPicture
 0041b4d0	128	part	PlayerInfo::NewStage
 0041b550	112	part	PlayerInfo::AddDone
-0041b5c0	32	part	PlayerInfo::FirstTime
+0041b5c0	32	yes	PlayerInfo::FirstTime
 0041b5e0	16	part	PlayerInfo::SeenHint2
 0041b5f0	48	part	PlayerInfo::FinishAdventure
 0041b620	496	no	LoadResourceGroup
@@ -455,7 +455,7 @@ address	bytes_to_next	rebuilt	name
 00429c60	480	no	MakeDialogFrameButton
 00429e40	80	no	MakeTextButton
 00429e90	16	no	MakeSmallButton
-00429ea0	352	no	CentreDialog
+00429ea0	352	part	CentreDialog
 0042a000	32	no	MakeScrollBar
 0042a020	208	browser	SetupListBox
 0042a0f0	112	browser	MakeListBox
@@ -636,7 +636,7 @@ address	bytes_to_next	rebuilt	name
 00434c00	112	browser	CurveData::ctor
 00434c70	80	browser	CurveData::Clear
 00434cc0	48	browser	CurveEntry::dtor
-00434cf0	80	part	Curve::Reset
+00434cf0	80	yes	Curve::Reset
 00434d40	48	part	Curve::SetConstant
 00434d70	16	part	Curve::Repeats
 00434d80	144	part	Curve::Reload
@@ -644,13 +644,13 @@ address	bytes_to_next	rebuilt	name
 00434eb0	16	no	
 00434ec0	32	no	
 00434ee0	880	part	CurvedVal::At
-00435250	48	part	Curve::Value
+00435250	48	yes	Curve::Value
 00435280	176	part	CurvedVal::Time
-00435330	80	part	Curve::SetTime
-00435380	80	part	Curve::Step
+00435330	80	yes	Curve::SetTime
+00435380	80	yes	Curve::Step
 004353d0	64	part	Curve::IsSet
-00435410	96	part	Curve::Share
-00435470	32	part	Curve::IsDone
+00435410	96	yes	Curve::Share
+00435470	32	yes	Curve::IsDone
 00435490	48	part	Curve::JustDone
 004354c0	112	browser	SmoothCurve::ctor
 00435530	32	browser	SmoothCurve::Clear
@@ -1132,13 +1132,13 @@ address	bytes_to_next	rebuilt	name
 0044dba0	48	yes	CPU::GetBest
 0044dbd0	336	yes	AIMgr::TurnGun
 0044dd20	128	yes	CPU::StartSearch
-0044dda0	5392	no	AIMgr.StartSearch
+0044dda0	5392	part	AIMgr.StartSearch
 0044f2b0	32	yes	CPU::ErrorEnd2
 0044f2d0	64	no	HigherFirst
 0044f310	16	part	PhysObj::DrawPlain
-0044f320	1456	no	AIMgr.StepSearch
+0044f320	1456	part	AIMgr.StepSearch
 0044f8d0	112	yes	StepAngle
-0044f940	3056	no	AIMgr.UpdateSearch
+0044f940	3056	part	AIMgr.UpdateSearch
 00450530	16	browser	
 00450540	48	no	SameName
 00450570	96	browser	CharacterData::ctor
@@ -1302,7 +1302,7 @@ address	bytes_to_next	rebuilt	name
 0045d220	96	browser	EffectMgr::Clear
 0045d280	16	yes	
 0045d290	32	yes	EffectLayer
-0045d2b0	256	part	EffectMgr::AddCopy
+0045d2b0	256	yes	EffectMgr::AddCopy
 0045d3b0	288	yes	EffectMgr::Add
 0045d4d0	64	yes	EffectMgr::AddFlash
 0045d510	48	yes	EffectMgr::AddDelayed
@@ -1328,7 +1328,7 @@ address	bytes_to_next	rebuilt	name
 0045f730	96	yes	EffectMgr::AddWing
 0045f790	576	part	EffectMgr::ShowBounce
 0045f9d0	128	yes	EffectMgr::Find
-0045fa50	224	part	EffectMgr::GetRibbons
+0045fa50	224	yes	EffectMgr::GetRibbons
 0045fb30	240	yes	EffectMgr::RemoveType
 0045fc20	128	yes	EffectMgr::DrawLayer
 0045fca0	176	yes	EffectMgr::Update
@@ -1430,7 +1430,7 @@ address	bytes_to_next	rebuilt	name
 00465f10	384	yes	InterfaceMgr::UpdateFreeBallMeter
 00466090	1264	yes	InterfaceMgr::UpdateTube
 00466580	80	part	InterfaceMgr::FinishCount
-004665d0	256	part	InterfaceMgr::CountScores
+004665d0	256	yes	InterfaceMgr::CountScores
 004666d0	64	yes	InterfaceMgr::ScoreShown
 00466710	48	part	InterfaceMgr::SetScore
 00466740	16	yes	
@@ -1450,13 +1450,13 @@ address	bytes_to_next	rebuilt	name
 004680d0	48	no	SyncPoint
 00468100	144	part	LogicMgr::Rewind
 00468190	32	part	LogicMgr::SetState
-004681b0	80	part	LogicMgr::AddScore
+004681b0	80	yes	LogicMgr::AddScore
 00468200	352	yes	LogicMgr.AddShotPoints
 00468360	112	part	LogicMgr::AddPowerTurns
 004683d0	1392	part	LogicMgr::Reset
 00468940	144	part	LogicMgr::AutoAim
-004689d0	816	no	LogicMgr.AngleThrough
-00468d00	208	no	LogicMgr.SetAimLimited
+004689d0	816	yes	LogicMgr.AngleThrough
+00468d00	208	yes	LogicMgr.SetAimLimited
 00468dd0	128	yes	LogicMgr::AddText
 00468e50	1136	yes	LogicMgr.SortPegs
 004692c0	832	yes	LogicMgr.PlaceGreens
@@ -1466,8 +1466,8 @@ address	bytes_to_next	rebuilt	name
 00469fd0	144	part	LogicMgr::ResetPegs
 0046a060	80	yes	MultiplierNow
 0046a0b0	64	no	MusicPartNow
-0046a0f0	160	part	LogicMgr::InSideGap
-0046a190	1728	part	LogicMgr::MakePegBasket
+0046a0f0	160	yes	LogicMgr::InSideGap
+0046a190	1728	yes	LogicMgr::MakePegBasket
 0046a850	336	part	LogicMgr::ShowPyramid
 0046a9a0	160	part	LogicMgr::CoverBucket
 0046aa40	672	no	LogicMgr.PowerChanged
@@ -1475,18 +1475,18 @@ address	bytes_to_next	rebuilt	name
 0046ada0	64	part	LogicMgr::BallsReady
 0046ade0	64	part	LogicMgr::SetDuelMasters
 0046ae20	736	yes	LogicMgr::ShowTurnText
-0046b100	1216	part	LogicMgr::ShowTip
+0046b100	1216	yes	LogicMgr::ShowTip
 0046b5c0	304	part	LogicMgr::DebugText
-0046b6f0	608	no	LogicMgr.NextTurn
+0046b6f0	608	yes	LogicMgr.NextTurn
 0046b950	320	part	LogicMgr::StartTurn
-0046ba90	80	part	LogicMgr::IsAhead
-0046bae0	128	part	LogicMgr::HasWon
+0046ba90	80	yes	LogicMgr::IsAhead
+0046bae0	128	yes	LogicMgr::HasWon
 0046bb60	32	yes	LogicMgr::OrangeLeft
 0046bb80	80	yes	LogicMgr::LastOrange
 0046bbd0	656	part	LogicMgr::LogLevel
-0046be60	240	no	LogicMgr.EndLevel
-0046bf50	80	part	LogicMgr::StyleKinds
-0046bfa0	656	part	LogicMgr::ShowLevelDone
+0046be60	240	yes	LogicMgr.EndLevel
+0046bf50	80	yes	LogicMgr::StyleKinds
+0046bfa0	656	yes	LogicMgr::ShowLevelDone
 0046c230	464	part	LogicMgr::StartShot
 0046c400	528	yes	LogicMgr.Multiball
 0046c610	480	yes	LogicMgr.SpaceBlast
@@ -1531,33 +1531,33 @@ address	bytes_to_next	rebuilt	name
 00472cb0	1104	part	LogicMgr.SpookyReturn
 00473100	224	part	LogicMgr::NoteBumper
 004731e0	192	yes	LogicMgr::ReturnSpooky
-004732a0	176	part	LogicMgr::HideTexts
-00473350	32	part	LogicMgr::ClearTexts
+004732a0	176	yes	LogicMgr::HideTexts
+00473350	32	yes	LogicMgr::ClearTexts
 00473370	288	part	LogicMgr::LevelShown
-00473490	688	part	LogicMgr::UpdateLevelStart
+00473490	688	yes	LogicMgr::UpdateLevelStart
 00473740	80	part	LogicMgr::UpdateStart
 00473790	624	part	LogicMgr::UpdateAim
 00473a00	688	yes	LogicMgr::UpdateCpuFlippers
 00473cb0	1552	yes	LogicMgr::TrailSparks
 004742c0	1952	part	LogicMgr::UpdateBalls
-00474a60	1472	no	LogicMgr.ShotOver
+00474a60	1472	yes	LogicMgr.ShotOver
 00475020	64	yes	LogicMgr::NeedsOrange
 00475060	320	no	LogicMgr.UpdateShot
-004751a0	400	part	LogicMgr::SkipLevelStart
+004751a0	400	yes	LogicMgr::SkipLevelStart
 00475330	32	part	LogicMgr::UpdateTurnStart
 00475350	640	yes	LogicMgr.CountLeftBalls
 004755d0	336	yes	LogicMgr::ShowStylePoints
 00475720	400	yes	LogicMgr::ShowShotScore
-004758b0	736	part	LogicMgr::UpdateShotScore
+004758b0	736	yes	LogicMgr::UpdateShotScore
 00475b90	1728	part	LogicMgr.FinishShot
 00476250	112	yes	LogicMgr.CoinWins
 004762c0	272	yes	LogicMgr.CoinDone
-004763d0	80	part	LogicMgr::UpdateCount
+004763d0	80	yes	LogicMgr::UpdateCount
 00476420	640	part	LogicMgr::UpdateLevelDone
 004766a0	1232	no	LogicMgr.UpdateZen
 00476b70	48	no	TripleBonusSize
 00476ba0	256	no	LogicMgr.FindZenShot
-00476ca0	192	part	LogicMgr::HelpLevel
+00476ca0	192	yes	LogicMgr::HelpLevel
 00476d60	1088	part	LogicMgr::UpdateCannon
 004771a0	448	part	LogicMgr::Update
 00477360	448	part	LogicMgr::DrawReplay

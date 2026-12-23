@@ -11,12 +11,26 @@ const pegValue=(colour,mult)=>(colour===PURPLE&&mult>=100?100:POINTS[colour])*mu
 const attackNeed=n=>n>=31?15:n>=21?10:n>=16?9:n>=11?8:n>=7?n-2:n>=5?n-1:1000
 // what one green peg adds: [when none is left, otherwise]
 const TURNS={Guide:[4,3],Flippers:[3,3],Pyramid:[5,5],ZenBall:[2,1],Fireball:[2,1],ChainLightning:[2,1]}
-const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts,{Panels}=scope.NightsPanels,Pieces=scope.NightsPieces
+const {List,TEXT,BIG,WARM,BONK}=scope.NightsTexts,{Panels}=scope.NightsPanels,Pieces=scope.NightsPieces,Curve=scope.NightsCurve
 // what floats up when a green peg or the wheel gives a power. A name with turns is followed by how many (0046e530)
 const TITLES={Guide:'Super Guide',Flippers:'Flippers',Multiball:'Multiball!',Pyramid:'Pyramid',SpookyBall:'SpookyBall!',ZenBall:'ZenBall',Fireball:'Fireball',ChainLightning:'Electrobolt'}
 const turnsText=(name,n,next='')=>n<1?'':name+'\n'+(n===1||n>999?'Next Turn':(next&&next+' ')+n+' Turns')
 const SOUNDS={Guide:'powerup_guide',Flippers:'powerup_flippers_4',Pyramid:'powerup_pyramid',ZenBall:'powerup_zen3',Fireball:'powerup_fireball3',ChainLightning:'powerup_lightning'}
 const rand15=()=>Math.random()*32768|0   // for sparks, which change nothing in the game
+// 0046b100: help that each player sees once. [text, more about it]
+const TIPS={
+ 0:["You got the ^00FF00^ball in the bucket!^oldclr^\nThis ^00FF00^returns the ball^oldclr^ to the Ball-O-Tron!",{arrow:2,at:[20,110]}],
+ 1:["You got over ^FF00FF^25,000 points^oldclr^ on your last shot!\nThat earns you a ^00FF00^free ball!^oldclr^"],
+ 2:["If you ^00FF00^don't hit any pegs on a shot^oldclr^ then you can\nget your ball back by ^00FF00^winning a coin flip!^oldclr^"],
+ 3:["You have ^00FF00^4 balls left!^oldclr^",{arrow:1,at:[20,110]}],
+ 4:["You have ^FF8800^%d ORANGE %s^oldclr^ to go!\nClear all of the ^FF8800^orange pegs^oldclr^ to win!"],
+ 5:["Super Guide Tip: ^00FF00^Fine-tune^oldclr^ your shot with the ^00FF00^mouse wheel.^oldclr^"],
+ 8:["Use the ^00ff00^mouse cursor^oldclr^ to help aim!\nThe ball heads to ^00FF00^exactly^oldclr^ where you click.",{arrow:3,life:1500}]
+}
+// the level's name fades in while the pegs appear, and out when the first turn begins (00407f70)
+const TITLE_IN='b+0,1,0.01,0.7,####         ~~###',TITLE_OUT='b+0,1,0.01,0.9,~###         ~####'
+// the two places beside the flippers where they could never touch a peg (0046a190)
+const GAPS=[[[0,448],[50,460],[92,470],[95,523],[0,530]],[[644,450],[600,455],[558,460],[555,523],[644,530]]]
 const LONG=1e5   // ticks that never pass
 const num=n=>n.toLocaleString('en-GB'),pegsText=(sum,n)=>num(sum)+' x '+n+(n===1?' Peg':' Pegs')
 // style words with petals round them: they stay longer and swing
@@ -95,7 +109,67 @@ class Board{
   this.meters=new Panels();this.shut=true;this.shots=[0,0];this.freed=[0,0];this.feverPoints=[0,0]   // the panels' own counters; whether the replay button is covered; shots, free balls and Fever points of each player
   for(const b of this.world.pegs)Pieces.freshPeg(b.peg)
   this.loaded={};this.aimed=null   // what the ball in the cannon carries, and the peg an Electrobolt is aimed at
-  this.colour();this.turn(true)
+  this.told={}   // what happened in the last turn that a tip explains
+  this.colour();if(this.o.intro)this.open();else this.turn(true)
+ }
+ // ---- the start of a board (state 8 of the original) ---------------------
+ open(){ // 00469890, 00469fd0
+  this.state='start';this.ticks=0;this.pause=0;this.title={fade:new Curve(TITLE_IN),out:new Curve(TITLE_OUT),shown:false}
+  for(const b of this.world.pegs)b.visible=false
+  const n=this.balls[this.player];this.tube.fill(0);this.tube.add(n);this.loading=1
+  Object.assign(this,{hits:0,sum:0,shotTotal:0,styleTotal:0,shotStart:this.left,greensHit:0,record:[]});this.shape()
+ }
+ // one peg a tick from tick 30 on, the ones that are not blue with a ring (00473490)
+ opening(){
+  if(this.ticks<30&&(typeof this.o.wait==='function'?this.o.wait():this.o.wait!==false))return   // only a board with a large picture of its own behind it waits (004089a0)
+  const next=this.world.pegs.find(b=>b.on&&!b.visible)
+  if(next){next.visible=true;if(next.peg.colour!==BLUE){Pieces.ring(next.peg,1);this.emit('ring',{x:next.x,y:next.y,colour:ORANGE})}}
+  if(next||this.title.fade.time<this.title.fade.end){this.pause=1;return}
+  if(this.duel&&!this.ruled&&this.o.rules?.()){this.ruled=true;this.emit('rules',{still:!!this.skipped});this.pause=50;this.skipped=false;return}
+  if(this.o.busy?.())return   // a window is open
+  if(this.pause>0){this.pause--;return}
+  this.title.shown=true;this.state='ready';this.ticks=0;this.skipped=false
+ }
+ ready(){ // 00473740: the first turn waits until the balls have come to rest
+  if(this.ticks>1&&this.tube.still&&!this.o.busy?.()){this.calmTexts();this.turn(true)}
+ }
+ // a click shows everything at once (004751a0)
+ skipStart(){
+  if(this.state!=='start')return
+  this.skipped=true;for(const b of this.world.pegs)if(b.on){b.visible=true;b.peg.flash=0}
+  this.title.fade.time=this.title.fade.end;this.forget('turn');this.panel=this.score.slice();this.tube.fill(this.balls[this.player])
+ }
+ // the help on the screen goes: at once if it has not come up yet, else it fades (004732a0)
+ calmTexts(){
+  const w=this.word('turn');if(w){if(w.age<0)this.texts.remove(w.id);else if(w.age<1000)w.age=1000}
+  this.words.turn=0
+ }
+ // the title keeps its own time, and the board stands still for the first fifth of it (0040e460)
+ titleTick(){
+  const t=this.title;if(!t)return false
+  t.fade.step();if(t.shown&&!t.out.over)t.out.step()
+  if(t.out.over)this.title=null
+  return t.fade.share<.2
+ }
+ get titleLight(){const t=this.title;return t?(t.shown?t.out:t.fade).value:0}
+ // 0046b100: at most one tip a turn. `seen` says true the first time it is asked for a number
+ tip(){
+  const o=this.o,first=o.seen,n=o.progress??99,t=this.told;if(!first||this.duel||o.cpu[0])return
+  let k=-1
+  if(t.bucket&&first(0))k=0
+  else if(t.points&&first(1))k=1
+  else if(t.coin&&first(2))k=2
+  else if(this.balls[0]===4&&first(3))k=3
+  else if(o.adventure&&!n&&this.left<=10&&first(4))k=4
+  else if((this.guides??this.powers[0].Guide)>1&&first(5))k=5   // as many as before this turn took one
+  else if(n<10&&(t.coin&&first(7)||t.far&&first(8)))k=8
+  if(k<0)return
+  const [text,{arrow=0,at,life=800}={}]=TIPS[k],s=text.replace('%d',this.left).replace('%s',this.left===1?'PEG':'PEGS'),r=this.texts.ruler
+  this.forget('turn')
+  const w=this.text(s,...(at||[325,140]),TEXT,{vy:0,life,arrow,colour:0xffffff,appear:10,vanish:30,age:-70})
+  if(at){w.x+=I(w.wide/2);w.y+=I(w.high/2)}
+  if(k===8){const a=s.indexOf('^'),b=s.indexOf('^',a+1),c=s.indexOf('^',b+1);w.from=r.width(s.slice(0,a),TEXT);w.to=w.from+r.width(s.slice(b+1,c),TEXT);w.above=r.metrics(TEXT).ascent-6}
+  this.words.turn=w.id
  }
  // ---- colours -----------------------------------------------------------
  // the original takes a whole random number and keeps the remainder; a test can hand over the game's own numbers
@@ -152,6 +226,8 @@ class Board{
  }
  get cleared(){return !this.left&&!this.other}
  get won(){return !this.left&&(!this.o.clearLevel||!this.other)}
+ // a challenge can also be over because its goal has been reached (0046bae0)
+ get finished(){return this.won||!!this.o.passed?.(this)}
  get master(){return this.o.masters[this.player]}
  get power(){return this.powers[this.player]}
  has(k){return this.power[k]>0}
@@ -167,6 +243,7 @@ class Board{
    this.streak=!this.duel&&this.streaked?this.streak:0
    if(this.hits&&this.o.purple)this.movePurple()
    if(this.greenHit&&this.spareGreens>0&&this.o.greens){this.spareGreens--;this.addGreens(1)}
+   this.guides=this.powers[0].Guide
    for(const k in this.power)if(TURNS[k]||k==='SpookyBall')if(this.power[k]>0)this.power[k]--
   }
   const p=this.power
@@ -175,7 +252,7 @@ class Board{
   Object.assign(this,{state:'aim',ticks:0,greenHit:false,hits:0,sum:0,shotTotal:0,styleTotal:0,caught:0,streaked:false,orangeHit:false,shotOrange:0,greensHit:0,flips:0,record:[],shotStyles:[],stuck:0,stuckNow:false,freeing:0,zen:null,search:null,cpuFlip:null,launching:0,helped:null})
   this.shotStart=this.left
   this.shape();this.emit('turn',{player:this.player})
-  if(first||this.duel)this.tube.fill(this.balls[this.player])
+  if(first&&!this.o.intro||this.duel&&!first)this.tube.fill(this.balls[this.player])
   this.slowable=true;this.tube.load();this.loading=1   // the cannon is empty until the top ball has gone up the pipe
   const n=this.balls[this.player]
   if(!this.fever&&n>0&&(this.duel||n<4)){
@@ -184,9 +261,10 @@ class Board{
    if(this.duel){w.stay(15).go(I(w.x),10,20);w.vy=0;w.grow(5,4).grow(12,3).grow(21,2).grow(35,1)}else w.grow(50,1)
    this.words.turn=w.id
   }
+  this.tip();this.told.bucket=this.told.points=false
  }
  shape(){
-  const fl=this.has('Flippers'),py=this.has('Pyramid')
+  const fl=this.has('Flippers'),py=this.has('Pyramid');if(fl&&!this.based&&!this.fever&&this.world.pegs.length)this.clearGaps()
   this.travel=fl?130:py?200:260
   if(!this.fever){
    for(const b of this.parts.ramps){const d=b.data;b.visible=py&&!!d.image;b.on=py&&d.subid!==1}
@@ -197,12 +275,24 @@ class Board{
   if(!fl)this.flipTip=false;else if(!this.o.cpu[this.player]&&(this.o.flips||0)<2)this.flipTip=true   // "Click to Flip", until the player has done it twice (0046aa40)
   for(const b of this.parts.flippers){b.on=b.visible=fl;if(!fl){b.canmove=false}}
  }
+
+ // Pegs in the corners behind the flippers go. The orange ones among them are given to other pegs (0046a190), and pegs that
+ // were already hit come back as blue ones if there are too few for that. It happens once on each board
+ clearGaps(){
+  this.based=this.state!=='start'
+  const pegs=this.world.pegs,here=b=>b.on&&b.visible;let need=0
+  for(const b of pegs)if(here(b)&&inGap(b)){b.on=b.visible=false;if(!b.peg.hit&&b.peg.colour===ORANGE)need++}
+  const rest=pegs.filter(b=>b.on&&!b.peg.hit&&b.peg.colour!==ORANGE)
+  for(const b of pegs)if(rest.length<need&&!b.visible&&b.peg.variable&&!inGap(b)){Object.assign(b.peg,{colour:BLUE,hit:false});Pieces.freshPeg(b.peg);b.on=b.visible=true;rest.push(b)}
+  for(const b of this.shuffle(rest).slice(0,need))b.peg.colour=ORANGE
+  this.count()
+ }
  aim(a){if(this.state==='aim'&&!this.o.cpu[this.player])this.angle=W.clampAim(a)}
  // the player's button: the ball leaves 8 ticks later
- shoot(){
+ shoot(at){
   if(this.state!=='aim'||this.loading||this.launching||this.balls[this.player]<1||this.o.cpu[this.player])return false
   if(this.has('ZenBall'))return this.fire()
-  this.launching=8;this.sound('guncock')
+  this.launching=8;this.clicked=at;this.sound('guncock')
   if(!this.has('Guide')&&(this.triple||this.o.help?.(this.balls[this.player]))){
    const s=new scope.NightsSearch(this,10,this.angle,8,this.o.helpSteps||2);s.step(1000);this.helped=W.clampAim(s.angle)
   }
@@ -227,7 +317,11 @@ class Board{
  followHat(b){const h=b.hat;h.y=Math.min(h.y,b.y+2);h.x+=(b.x-h.x)*.25;h.y+=(b.y-h.y)*.25;return h}
  addHat(b){b.hatAge=0;b.hat={x:b.x<=325?b.x+200:b.x-200,y:b.y-200}}
  click(){
+  if(this.state==='start'){this.skipStart();return true}
+  if(this.state==='done'&&this.finale&&!this.finale.over){this.finale.over=true;this.ticks=100;this.forget('turn');this.emit('hurry');return true}
   if(this.state==='shot'){
+   if(this.o.progress===0&&this.o.seen&&!this.fever&&!this.has('Flippers')&&!this.o.cpu[this.player]&&!this.word('turn'))   // 00472240
+    this.words.turn=this.text('You can only fire ^00FF00^one ball^oldclr^ at a time!^oldclr^',325,140,TEXT,{vy:0,colour:0xffffff,life:200,appear:10,vanish:30,panel:true}).id
    if(this.slow){this.slowable=false;if(this.slow.hold)this.slow.hold=1}   // a click ends the slow motion, and there is no more this turn
    if(this.has('Flippers')&&!this.o.cpu[this.player]){this.flip(true);this.flipTip=false;this.o.flips=(this.o.flips||0)+1;this.emit('flip')}
    return true
@@ -247,10 +341,13 @@ class Board{
  }
  // ---- one 10 ms tick ----------------------------------------------------
  tick(){
+  if(this.titleTick())return
   this.time++;this.ticks++
   if(this.time&1)this.ease()
   this.world.move();this.lights()
   switch(this.state){
+  case 'start':this.opening();break
+  case 'ready':this.ready();break
   case 'aim':
    if(this.loading>1&&++this.loading===30)this.loading=0
    if(this.launching){if(--this.launching===0)this.fire(this.helped??this.angle)}
@@ -386,7 +483,10 @@ class Board{
   if(p.hit)return
   if(b.fire&&!hat)o.on=false
   if(!indirect){
-   if(b.first&&!hat)this.distance(b,o)
+   if(b.first&&!hat){
+    if(!this.hits&&this.clicked&&Math.hypot(this.clicked[0]-o.x,this.clicked[1]-o.y)>60)this.told.far=true   // not where the player clicked
+    this.distance(b,o)
+   }
    if(b.flip&&!hat){b.flip=false;if(++this.flips===4)this.style('Flipper Maniac',b)}
    if(b.slide>0){b.slides++;if(b.slides===12)this.style('Extreme Slide',b);else if(b.slides===16||b.slides===20)this.emit('slide',{n:b.slides})}
   }
@@ -405,7 +505,7 @@ class Board{
   if(p.colour===PURPLE){this.text('Point Boost!',o.x,o.y,undefined,{vy:-.5,colour:0xff88ff,age:-35,vanish:10});this.sound('aah')}
   // from 25,000 points the note changes, and from 75,000 it is one sound without a tune
   if(!indirect)this.shotTotal<75000?this.sound(this.shotTotal<25000?'peghit':'peghit_plus4b',note(this.hits)):this.sound('peghit_plus_mega9')
-  const last=!this.fever&&this.won&&!this.o.noEndOnWin
+  const last=!this.fever&&this.won
   if(last&&this.balllist.length===2)this.style('Multiball Madness',b)
   else if(last&&b.rimAt&&!hat)this.style('Kick the Bucket',b)
   if(last){this.sound('cymbal');this.startFever()}
@@ -425,10 +525,10 @@ class Board{
  }
  add(n){
   const before=this.shotTotal;this.shotTotal+=n
-  if(this.won)return
+  if(this.finished)return
   THRESHOLDS.forEach((t,i)=>{
    if(before>=t||this.shotTotal<t)return
-   this.meters.won(this.shotTotal)
+   this.meters.won(this.shotTotal);if(!i)this.told.points=true
    if(this.duel)this.style('Mega Shot Bonus',{x:100,y:88})
    else if(!this.o.noFreeballs)this.addBall()
    if(!this.o.noFreeballs)this.freed[this.player]++   // 0046830a
@@ -535,7 +635,7 @@ class Board{
   if(b.ramp)this.style('Pyramid Pickup',at)
   else if(this.has('Pyramid')&&this.hits)this.style('Eye of the Pyramid',at)
   if(!free)return
-  this.caught++;this.freed[this.player]++;if(!name&&!this.duel)this.sound('freeball2')   // a style shot has its own sound
+  this.told.bucket=true;this.caught++;this.freed[this.player]++;if(!name&&!this.duel)this.sound('freeball2')   // a style shot has its own sound
   if(!this.duel){this.addBall();if(!name)this.words.free=this.bucketText('Free Ball!',TEXT,0).id}
  }
  bucketText(s,font,up){const k=this.parts.bucket;return this.text(s,k.x,k.y-up,font,{vy:-1,layer:-1,vanish:10}).grow(0,.2).grow(10,1).follow(k)}   // it stays with the bucket
@@ -632,7 +732,7 @@ class Board{
   this.slow=null;this.state='clear';this.ticks=0;this.meters.count()
   if(this.has('Flippers'))this.flip(false)
   // once the board is won, the pegs nobody hit vanish too
-  if(this.won)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
+  if(this.finished)for(const b of this.world.pegs)if(!b.peg.hit&&b.on)this.hitQueue.push(b)
   // pegs already taken away to free a stuck ball are counted first, without a peg (00474a60)
   this.ghosts=this.noOrange?0:Math.max(0,this.hits-this.hitQueue.length);this.vanished=this.noOrange?this.hits-this.hitQueue.length:0
   this.tripling=0;this.shown=0;this.pause=0;this.styled=this.fever||this.noOrange?0:this.styleTotal
@@ -685,7 +785,7 @@ class Board{
   }else if(this.shotTotal<1&&!this.hits&&!this.duel&&!this.caught&&!this.o.noFreeballs){
    // decided now, shown by the coin: 61 in 100, or 81 with no ball left (00476250)
    const roll=this.int(100),win=!!(this.o.sureMiss?.()||roll<=(this.balls[me]<1?80:60))
-   this.coin={age:0,angle:this.int(360),win};this.state='coin';this.ticks=0;this.sound('coin_spin');return
+   this.coin={age:0,angle:this.int(360),win};this.state='coin';this.ticks=0;this.told.coin=true;this.sound('coin_spin');return
   }
   const total=this.shotTotal+this.styleTotal;this.score[me]+=total;this.lastShot=total;if(this.fever)this.feverPoints[me]=this.shotTotal
   // the total goes up to the score after a while and shrinks on the way, the style points with it; the score then counts to it
@@ -699,13 +799,21 @@ class Board{
  }
  tally(){ // 004763d0: the next turn waits until the tube of balls is still
   if(this.duel&&this.ticks<150||!this.tube.still)return
-  if(!this.won||this.o.noEndOnWin)this.count()   // on a win, the count of pegs left tells a full clear from a normal one
-  this.next(this.fever||this.cleared||this.won&&!this.o.noEndOnWin)
+  if(!this.won)this.count()   // on a win, the count of pegs left tells a full clear from a normal one
+  this.next(this.fever||this.cleared||this.finished)
  }
  next(end=false){
-  if(end||(this.duel?this.balls.every(n=>n<1):this.balls[0]<1)){this.state='done';this.ticks=0}else this.turn()
+  if(end||(this.duel?this.balls.every(n=>n<1):this.balls[0]<1)){this.state='done';this.ticks=0;this.finish()}else this.turn()
  }
+ // a ribbon or a badge for the board, which stays until a click (0046be60, 0046bfa0). `prize`: 0 a new trophy, 1 an Ace Score, 2 all pegs, 3 both
+ finish(){
+  const kind=this.o.prize?.(this);if(!(kind>=0))return
+  this.finale={kind,age:0};this.emit('finale',{kind})
+  this.prizeText()
+ }
+ prizeText(){this.forget('turn');this.words.turn=this.text('Click to Continue',325,440,TEXT,{vy:0,layer:2,life:0,appear:30,age:-300}).id}
  done(){ // the end screen waits for the score to finish counting
+  const f=this.finale;if(f){if(++f.age===130)this.sound('ting');if(f.age===160)this.sound('applause');if(!f.over){this.ticks=0;return}}
   if(this.panel.some((n,i)=>n!==this.score[i]))this.ticks=0
   if(this.ticks<=100)return
   this.state='over';this.result=this.won?'cleared':'out';this.emit('over',{result:this.result})
@@ -790,6 +898,9 @@ class Board{
   }
  }
 }
+// 0046a0f0. The game leaves other shapes than pegs and bricks alone
+const inside=(P,x,y)=>{let n=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,d]=P[j];if(b>y!==d>y&&x<(c-a)*(y-b)/(d-b)+a)n=!n}return n}
+const inGap=b=>b.data?.unkc8===1||b.data?.unkc8!==2&&b.y>=400&&(b.x<150&&inside(GAPS[0],b.x,b.y)||b.x>500&&inside(GAPS[1],b.x,b.y))
 // last point of a brick's inner side, which sizes it for the Electrobolt
 function cornerOf(q){const d=q.data,e=q.edges[[1,2,5].includes(d.type)?1:(d.subdiv??2)+1];return [e.x1,e.y1]}
 const flying=b=>({x:b.x,y:b.y,vx:b.vx,vy:b.vy,fire:b.fire,hat:b.hat?{x:b.hat.x,y:b.hat.y}:null})
@@ -803,5 +914,23 @@ scope.NightsBoard=Board
 scope.NightsTube=Tube
 // hidden aim help in Adventure: how few balls must be left for it to start, by failed tries (00476ca0)
 const helpBalls=(tries,index)=>{if(index===0)return 6;const n=tries-(index>=5?1:0);return n>=4?3:n===3?2:n===2?1:0}
-scope.NightsRules={multiplier,helpBalls,pegValue,attackNeed,TITLES,WHEEL,touches}
+// where the level's name is drawn, by the size of its picture (0040fac0)
+const titleAt=(w,h)=>['TITLE',325-I(w/2),140+I(h/2)]
+// Whether the goals of a challenge are met (004063b0, 00409ed0). `now` asks in the middle of a board, where NoEndOnWin makes it play on; the
+// points only count on the last board, and have to be more than ScoreReq and less than ScoreCeil. o: {ahead, anyway: NoForceWin, playOn: NoEndOnWin,
+// now, last, score, ceil, points, shots: style shots still wanted, kinds, wantKinds, style, wantStyle}
+const goalsMet=o=>{
+ if(!o.ahead&&(!o.anyway||o.now&&o.playOn))return false
+ if(o.last&&(o.ceil>0&&o.score>=o.ceil||o.points>0&&o.score<=o.points))return false
+ return !(o.shots>0)&&o.kinds>=(o.wantKinds||0)&&o.style>=(o.wantStyle||0)
+}
+// Which window follows a board (004064c0). o: {mode, won, last, together: points go on from board to board, lives}
+const endKind=o=>o.mode==='Adventure'?o.won?0:2:o.mode!=='Challenge'?1:o.together&&!o.last?4:o.won?o.last?6:5:o.lives>1?3:2
+// which prize (0046be60). o: {kind, mode, ace, score, full, ahead}, the kind of window that follows as in engine/dialog.js
+const prizeFor=o=>{
+ if(o.kind===6)return 0
+ if(o.kind>1||o.mode==='Challenge'||o.mode==='Zen')return -1
+ return o.mode!=='Duel'&&o.ahead&&o.score>=o.ace?o.full?3:1:o.full?2:-1
+}
+scope.NightsRules={titleAt,prizeFor,goalsMet,endKind,multiplier,helpBalls,pegValue,attackNeed,TITLES,WHEEL,touches}
 })(globalThis)

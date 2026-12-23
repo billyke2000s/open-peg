@@ -54,7 +54,7 @@ From `0040d660` and `0040bfd0`.
 
 ## Peg flashes and help tips
 
-Likely, from `00473790` and `0046b100`.
+Likely, from `00473790`. The tips are Confirmed (run, `0046b100`).
 
 - Before the first shot, 50 ticks after aiming begins, all pegs of one colour flash. After that they flash 140 ticks into each turn.
 - The colour is normally orange, but only when 10 or fewer oranges are left. While the player's furthest level is still one of the first two, the first flash is orange whatever the number.
@@ -62,7 +62,9 @@ Likely, from `00473790` and `0046b100`.
 - 75 ticks into a turn with 6 or fewer oranges left, each remaining orange blinks.
 - A flash is 10 ticks dark, 20 ticks fading to the lit picture and 20 back (`0049e1b0`, `0061efb0`). It comes twice, or five times on a player's first two boards and when it points out greens or the purple peg.
 - The mark on the last oranges is the same ring as an orange hit gives off.
-- Help tips appear once for each player, at most one a turn, and never in a Duel or for a CPU player. They are checked in this order: first bucket catch, first free ball for points, first coin flip, 4 balls left, 10 or fewer oranges in Adventure stage 1 level 1, Super Guide, and aiming with the mouse.
+- Help tips appear once for each player (`0041b5c0`), at most one a turn, and never in a Duel or for a CPU player. They are checked in this order: a ball caught in the bucket, 25,000 points on the last shot, a coin flip, 4 balls left, 10 or fewer oranges on Adventure stage 1 level 1, Super Guide with two turns or more, and, before stage 3, aiming with the mouse: after a second coin flip, or when the first peg hit was more than 60 from the click.
+- A tip waits 70 ticks, comes up in 10, stays 800 (1,500 for the mouse) and goes in 30. It takes the place of the words that name the turn. Its place is (325, 140), or its top left corner is (20, 110) when it has an arrow to the balls.
+- A click while a ball is in play says `You can only fire one ball at a time!` on the first level (read: `00472240`).
 
 ## Pegs
 
@@ -149,6 +151,18 @@ Confirmed (run), compared with `engine/pieces.js`, except the first two lines of
 - Blinking pegs show the lit peg as added light: 10 ticks dark, 20 up to 200 of 255, 20 down (`0049e1b0`, `0061efb0`).
 - `Click to Flip` stands at (80,510) and (630,510) during a shot with Flippers, until a player has flipped twice (`0046aa40`, `00477520`).
 
+## The start and the end of a board
+
+Confirmed (run), compared with `engine/game.js` by `tools/nights/compare_start.mjs`, except the lines marked read.
+
+- The board stands still for the first 14 ticks, while the level's name starts to come up in the middle. It is fully there after 70 ticks and goes in 90 when the first turn begins (`00407f70`, `0040fac0`). The movement is written as short texts, which `engine/curves.js` reads as the original does (`00434630`).
+- Pegs then appear one a tick in the order of the level file, all but the blue ones with an orange ring. A board with a picture of its own larger than 400 x 400 behind the pegs waits until tick 30 (`00473490`, read: `004089a0`).
+- Before a player's first Duel ends, each one opens with the window `Duel Rules`; play goes on 50 ticks after it is closed.
+- The first turn begins when the balls lie still in the tube (read: `00473740`). A click during the start shows everything at once (`004751a0`).
+- An Ace Score brings the red ribbon, a full clear the blue one, both together one after the other, and a new trophy the badge. They come up after 130 ticks with `Click to Continue`, and the end window waits for that click. After it they are gone within 20 ticks (`0046be60`, `0046bfa0`, `00472240`).
+- With Flippers, pegs in the two corners behind them are taken away once on each board. The oranges among them are given to other pegs, whatever their colour (`0046a190`).
+- A challenge ends as soon as its goal is met, unless it has `NoEndOnWin`. Clearing the oranges always ends the board (`0046bae0`, `004063b0`).
+
 ## Windows and the end of a level
 
 Confirmed (run), compared with `engine/dialog.js`, except the lines marked read.
@@ -180,7 +194,7 @@ These were not found, so the values are ours:
 - the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
 - which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
 - the edges of a brick are smoothed by the browser, not by the original's own way (`00403160`), and the colour-blind marks on bricks are not built;
-- in the end window: a trophy just won is not announced, the question before a challenge starts again is not asked, and the name of a high score is typed into the browser's own box. In the original the button after a lost level keeps the look of `Next Level` if a level was won before on the same screen; here it does not;
+- in the end window: a trophy just won is not announced in the window, the question before a challenge starts again is not asked, and the name of a high score is typed into the browser's own box. In the original the button after a lost level keeps the look of `Next Level` if a level was won before on the same screen; here it does not;
 - the Master growing towards the middle of the board at the start and end of a level, and the CPU's target the Master looks at while the CPU thinks (`0044dba0`), are not shown;
 - when the panels' counters start is read from the code (`0046c230`, `00474a60`, `00475b90`, `004701b0`, `00468200`), not compared;
 - in a challenge the light on a score window that fades in while the mouse is over it (`0040f190`) is not started, and the number of shots a player has fired starts again on each board;
@@ -188,4 +202,4 @@ These were not found, so the values are ours:
 - where the Lucky Spin wheel sits on the screen;
 - sound volume between music and effects, and the end of each music loop: notes that ring past it are cut.
 
-Not built: particle emitters stored in levels, the help tips above, the last shot's line fading away, the ribbons and badge at the end of a board, and dialogue pages between stages.
+Not built: particle emitters stored in levels, the last shot's line fading away, the marks on the frame for a level that was Aced or cleared (`+0xe0`, `+0xe1`), the picture of the Master and the dialogue pages before a level, and a finer step of the mouse wheel where the path reacts strongly (`004728f0`).
