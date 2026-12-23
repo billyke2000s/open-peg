@@ -287,21 +287,20 @@ hold('fire', () => {
   const x = Math.min(mid + 318 * k, Math.max(mid - 318 * k, at.clientX)), y = Math.min(top + 590 * k, Math.max(top + 60 * k, at.clientY))
   mouse('mousedown', last = {clientX: x, clientY: y, screenX: x, screenY: y}, 1)
 }, () => mouse('mouseup', last, 0))
-// The mouse wheel is the game's fine aim, a tenth of a degree a notch, too little to see. A tap turns the launcher two
-// degrees, and holding swings it: 25 degrees a second, rising to 75. Goes by the clock, so a slow phone turns as far
+// The mouse wheel is the game's fine aim, a tenth of a degree a notch. A tap is one notch and holding gives 25 a second,
+// for lining up a shot: dragging does the big moves. Goes by the clock, so a slow phone turns as far
 for (const [id, way] of [['left', 1], ['right', -1]]) {
   let t = 0
   const turn = n => canvas.dispatchEvent(new WheelEvent('wheel', {bubbles: true, cancelable: true, view: window, deltaY: way * n * 100, deltaMode: 0}))
   hold(id, () => {
-    turn(20)
-    let from = 0, then = 0, owed = 0
+    turn(1)
+    let then = 0, owed = 0
     const swing = now => {
-      from ||= now; const speed = Math.min(750, 250 + (now - from) * .5)
-      owed += then ? speed * Math.min(100, now - then) / 1000 : 0; then = now
+      owed += then ? 25 * Math.min(100, now - then) / 1000 : 0; then = now
       if (owed >= 1) { turn(Math.floor(owed)); owed %= 1 }
       t = requestAnimationFrame(swing)
     }
-    t = setTimeout(() => { t = requestAnimationFrame(swing) }, 200)
+    t = setTimeout(() => { t = requestAnimationFrame(swing) }, 300)
   }, () => { clearTimeout(t); cancelAnimationFrame(t) })
 }
 if (matchMedia('(pointer:coarse)').matches) $('filesLabel').hidden = false; else $('filesLabel').hidden = true
