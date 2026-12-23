@@ -12,7 +12,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageChops
 
 from level_format import read_level
 from nights_fonts import load
@@ -45,7 +45,7 @@ ART = {
 # (columns, rows) of sheets whose mask is stored once ("alphagrid" in properties/resources.xml)
 GRID = {"b": (1, 11), "blc": (11, 1), "brc": (11, 1), "l1": (11, 1), "l2": (11, 1), "r1": (11, 1), "r2": (11, 1),
         "tl1": (1, 11), "tl2": (1, 11), "tr1": (1, 11), "tr2": (1, 11), "tlc": (1, 11), "trc": (1, 11),
-        "shooterbacks": (1, 11), "banners": (2, 11)}
+        "shooterbacks": (1, 11), "banners": (2, 11), "orbglow": (1, 11), "seams": (1, 11)}
 
 
 # pictures that share one mask ("alphaimage" in properties/resources.xml)
@@ -91,6 +91,53 @@ def picture(d, name, grid=(1, 1)):
             mask = full
         image.putalpha(mask)
     return image
+
+
+def faces(d):
+    """The Masters in the round window, from characters.cfg: how many ways each looks, where the pupils sit, and the
+    room they have (00450ea0). Gives the numbers for engine/master.js and saves three pictures of each Master:
+    the face, a pupil, and the lids, which are the face again with holes where the eyes are."""
+    out, text = [], re.sub(r"^\s*//[^\n]*", "", d["characters/characters.cfg"].decode("cp1252").replace("\r", ""), flags=re.M)
+    for block in re.split(r"(?m)^Character\s", text)[1:]:
+        image, eye, wait, back, pos, ways = None, None, 6, 50, [0, 0], []
+        for key, value in re.findall(r"^\s*(\w+):[ \t]*(.*?)\s*$", block, re.M):
+            if key == "Image":
+                image, count = value.lower().split(",")
+            elif key == "EyeImage":
+                eye = value.lower()
+            elif key == "Eyes":
+                ways.append({"eyes": [int(v) for v in value.split(",")], "off": [0, 0]})
+            elif key == "CharOff":
+                ways[-1]["off"] = [int(v) for v in value.split(",")]
+            elif key == "TweenSpeed":
+                wait = int(value)
+            elif key == "Pos":
+                pos = [int(v) for v in value.split(",")]
+        face = picture(d, "characters/" + image)
+        lids, room = level(find(d, "characters/" + image, "mask_")), level(find(d, "characters/" + image, "mask2_"))
+        w, h = face.width, face.height // int(count)
+        for i, way in enumerate(ways):
+            top = i * h
+            way["eyes"] = [v - top if j % 2 and way["eyes"][j - 1] >= 0 else v for j, v in enumerate(way["eyes"])]
+            hole = lids.crop((0, top, w, top + h)).point(lambda v: 255 if v < 255 else 0).getbbox()
+            l, t, r, b = max(0, hole[0] - 1), max(0, hole[1] - 1), min(w, hole[2] + 1), min(h, hole[3] + 1)
+            way["lids"] = [l, t, r - l, b - t]
+            free = room.crop((0, top, w, top + h)).point(lambda v: 255 if v < 255 else 0)
+            l, t, r, b = free.getbbox()
+            free, dots = room.crop((l, top + t, r, top + b)), []
+            for y in range(b - t):              # one row of the room: 1 for each dot a pupil may cover
+                dots.append("".join("01"[free.getpixel((x, y)) < 100] for x in range(r - l)))
+            way["room"] = [l, t, r - l, b - t, dots]
+        n = len(out)
+        face.save(OUT / "art" / f"face{n}.png")
+        cut = face.copy()
+        cut.putalpha(ImageChops.multiply(face.getchannel("A"), lids))
+        cut.save(OUT / "art" / f"lids{n}.png")
+        pupil = picture(d, "characters/" + eye)
+        pupil.save(OUT / "art" / f"eye{n}.png")
+        out.append({"w": w, "h": h, "eye": list(pupil.size), "pos": [400 + pos[0], 70 + pos[1]], "wait": wait, "back": back, "ways": ways})
+    picture(d, "characters/yinyangeye").save(OUT / "art" / "yinyangeye.png")
+    return out
 
 
 def compact(value):
@@ -203,11 +250,13 @@ def main():
     resources = d["properties/resources.xml"].decode("cp1252")
     volume = {p.lower(): float(v) for p, v in re.findall(r'<Sound [^>]*path="([^"]+)"[^>]*volume="([\d.]+)"', resources)}
     menu = screens(d)
+    looks = faces(d)
     tunes, missing = music()
     (OUT / "boards.js").write_text(
         "window.boards=" + json.dumps(levels, separators=(",", ":")) + ";window.nightsBase=" + json.dumps(base, separators=(",", ":"))
         + ";window.nightsAce=" + json.dumps(ace) + ";window.nightsVolume=" + json.dumps(volume)
-        + ";window.nightsTunes=" + json.dumps(tunes) + ";window.nightsMenu=" + json.dumps(menu, separators=(",", ":")))
+        + ";window.nightsTunes=" + json.dumps(tunes) + ";window.nightsMenu=" + json.dumps(menu, separators=(",", ":"))
+        + ";window.nightsFaces=" + json.dumps(looks, separators=(",", ":")))
     print("Nights", len(levels), "boards,", sum("peg" in o for v in levels.values() for o in v), "pegs,", len(used), "level images,", len(ace), "Ace scores")
     if missing:
         print("  No board music:", ", ".join(missing), "are tracker files. Install a full ffmpeg build (one with libopenmpt) and run setup.py again.")

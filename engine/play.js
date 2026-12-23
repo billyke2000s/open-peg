@@ -4,11 +4,10 @@ edition.textContent=document.title='Peggle Nights'
 catalog.stages.forEach(([n,t],i)=>level.add(new Option((Math.floor(i/5)+1)+'-'+(i%5+1)+' · '+t,n)))
 if(boards.tilt){const o=new Option('Pinball Wizard','tilt');o.hidden=true;level.add(o)}
 document.querySelector('#hud').hidden=true
-let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starter=-1,portraits={}
+let muted=false,fever=null,board=null,end=null,recording=[],playback=null,aiming=false,banner=null,starter=-1
 // modes.js reads these when a board ends
 let score=0,left=0,balls=0,items=[],styles=[],stylePoints=0
 const view=new NightsView(canvas,'Nights')
-const PORTRAIT=['horney','hamster','kattut','alien','lobster','jack','flower','bunny','dragon','owl','eel']
 const pool={}
 function fx(n,rate=1,volume=1){
  if(muted)return
@@ -67,7 +66,7 @@ function start(){
   help:mode==='Adventure'&&!player.completed?balls=>balls<=NightsRules.helpBalls(player.tries||0,level.selectedIndex):null,helpSteps:level.selectedIndex<4?3:2,
   sureMiss:()=>{if(player.missed)return false;player.missed=true;save();return true}})
  board.score=[duel?duelBank[0]:0,duel?duelBank[1]:0];board.panel=board.score.slice()
- board.meters.master(theme());view.load(board,level.value);for(const i of [masterId,opponentId])portraits[i]??=Object.assign(new Image(),{src:'Nights/'+PORTRAIT[i]+'.png'})
+ board.meters.master(theme());view.load(board,level.value);view.host.select(theme());view.host.frame(true)
  showLesson();if(!resume.hidden)music.board(board.left);sync()
 }
 function sync(){
@@ -109,7 +108,7 @@ const spot=e=>{const r=canvas.getBoundingClientRect(),w=canvas.clientWidth,h=can
 const mine=()=>board.state==='aim'&&!board.o.cpu[board.player]
 function aimAt([x,y]){if(mine())board.aim(NightsPowers.aim(x-75,y-40,{speed:NightsPhysics.LAUNCH*board.o.speed,gravity:NightsPhysics.GRAVITY*board.o.gravity}))}
 function shoot(){if(mine()&&board.balls[board.player]>0){clearReplay();board.shoot()}}
-canvas.onpointermove=e=>{if(screens.open)return screens.move(spot(e));if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
+canvas.onpointermove=e=>{if(screens.open)return screens.move(spot(e));if(e.isPrimary&&view.host){const p=spot(e);view.host.mouse=[p[0]-75,p[1]-40]}if(playback===null&&!end&&e.isPrimary)aimAt(spot(e))}
 canvas.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0)return
  const at=spot(e);if(screens.open)return screens.down(at)
@@ -153,7 +152,7 @@ function preview(){
 // ---- main loop: 100 ticks a second, less during slow motion ------------------------
 function step(){   // one frame of 10 ms; while the board is slowed, most effects move a part of a step every frame (0040e1e0)
  board.meters.master(theme());board.shut=replay.disabled
- if(board.clock()){tick();view.effectsTick(board)}else board.panels()
+ if(board.clock()){tick();view.effectsTick(board);view.hostTick(board,theme())}else{board.panels();view.host.settle()}
  if(board.slow)view.effectsSlow(board.slow.rate/1000)
 }
 view.sound=(n,rate,volume)=>fx(n,rate,volume)
@@ -178,7 +177,7 @@ function info(s){
   top:best?best[1]:player.tops?.[level.value]||0,holder:best?.[0]||player.name,ace:nightsAce[level.value]||0,stage:[Math.floor(at/5)+1,at%5+1],total:player.total||0,
   task:task.Id?{noFreeballs:flag('NoFreeballs'),styles:wanted,stylesDone:Math.min(wanted,styles.filter(x=>x.includes('Long Shot')).length),kinds:+task.UniqueStyleShotsReq||0,kindsDone:new Set(styles).size,
    points:+task.StyleScoreReq||0,got:stylePoints,boards:route.length,round,lives:1,life:1,lines:[task.name,task.SmallDesc||'']}:null}
- return {theme:i,portrait:portraits[i],panel,banner:playback===null?banner:null,full:board.cleared&&!duel}
+ return {theme:i,panel,banner:playback===null?banner:null,full:board.cleared&&!duel}
 }
 let last=0,acc=0
 function render(){

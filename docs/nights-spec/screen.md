@@ -18,7 +18,8 @@ the code, not compared with a picture of the running game.
 | Free ball sign and its glow | centred on (39,125), glow at (0,20) | `00465930` |
 | Replay button and its lid | (736,540), lid at (735,538) | `00403fb0`, `00465650` |
 | Power banner, turn counter | (343,1), (382,17) with the number centred on x = 400 | `004539d0` |
-| Shooter | back at (333,25); three frames, centre 72 from the pivot (400,70) | `00453170` |
+| Cannon | back at (333,25); three frames, centre 72 from the pivot (400,70): ready, cocked, just fired. The Master's ring is on it (`00450b10`) | `00453170` |
+| The Master | centre (400,70) and a little lower for most, inside (352,24) to (443,112) | `004534f0` |
 | Score text | right window: label at x = 508, number ends at x = 670. In the left window labels are 380 and numbers 375 further left | `00463f10`, `00463e90` |
 | Highlight on the current player's window | (113,2) or (492,2) | `00464130`, `00464b60` |
 
@@ -122,6 +123,18 @@ Confirmed (run): the game's own functions were compared with `engine/panels.js`,
 - The lid over the replay button opens in 10 ticks when there is something to replay, and the button blinks once, or 8 times in Fever.
 - Three counters were never seen to start: the blink of the ball number, the blink of a score window, and a wait of 300 ticks that nothing reads.
 
+## The Master
+
+Confirmed (run): the game's own functions were compared with `engine/master.js`, given the mouse, balls, pegs and powers. The numbers of each Master come from `characters.cfg` and the masks beside the pictures (`00450ea0`, Confirmed from the files).
+
+- The Master looks at the mouse while you aim, at the ball while it is in play, and at the last peg that vanished after that (`00452bc0`).
+- The head turns one picture at a time (left, front, right; Lord Cinderbottom has four), 20 ticks after the last turn, or 6 (Tula 8) out of a middle one. It turns back only when the thing is 50 past the middle (`00452d10`).
+- Each pupil goes from the middle of the eye towards the thing until it meets the lid. It moves half of the way each tick, at least 0.5 and at most 3. Something close in front of the face gets a straight look (`00452720`, `00452950`, `00452a40`).
+- With a ZenBall loaded, turning yin-yang signs fade in over the pupils in 10 ticks (`004534f0`).
+- The power banner lights while the power is active, and blinks twice when it is won, 4 times for Multiball and SpookyBall. The Fireball and ZenBall banners never light: they wait for a text that nothing in the game fills in (`00453040`, `004539d0`).
+- The lamp shows the turns left, 0 included, and blinks for 239 ticks when the number changes. Powers without turns show no lamp.
+- The new ball comes down the barrel in the last 4 of the 28 ticks (`00453170`).
+
 ## Extreme Fever
 
 Likely, from `0045d6c0`, `0045c1e0`, `00458d40`, `004586e0` and `004758b0`.
@@ -138,6 +151,7 @@ These were not found, so the values are ours:
 - the canvas version of a drawing call: edges are smoothed, and dimmed light is drawn in one of 31 steps of each colour. Which calls are made, with what place, size, turn and colour, is compared with the game;
 - which board events start an effect is read from the code (`004701b0`, `004713c0`, `0046e9c0`, `0046d290`, `0046f5f0`, `004742c0`, `00476d60`), not compared;
 - the end-of-board message;
+- the Master growing towards the middle of the board at the start and end of a level, and the CPU's target the Master looks at while the CPU thinks (`0044dba0`), are not shown;
 - when the panels' counters start is read from the code (`0046c230`, `00474a60`, `00475b90`, `004701b0`, `00468200`), not compared;
 - in a challenge the light on a score window that fades in while the mouse is over it (`0040f190`) is not started, and the number of shots a player has fired starts again on each board;
 - the height of the first line of the Extreme Fever letters (y = 94);

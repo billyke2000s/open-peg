@@ -6,6 +6,24 @@ address	state	html_file	html_function	test
 0040e2c0	yes	engine/game.js	clock	tools/nights/compare_slow.mjs
 00428090	yes	engine/view.js	effectsFor	
 00428ac0	yes	engine/effects.js	DRAW.1	tools/nights/compare_effects.mjs
+00450880	yes	engine/master.js	Master.way	tools/nights/compare_master.mjs
+00450b10	yes	engine/view.js	gun	
+00450d60	yes	engine/view.js	hostTick	
+00452210	yes	engine/master.js	Master.select	tools/nights/compare_master.mjs
+00452720	yes	engine/master.js	Master.target	tools/nights/compare_master.mjs
+00452950	yes	engine/master.js	Master.frame	tools/nights/compare_master.mjs
+00452a30	yes	engine/master.js	Master.frame	tools/nights/compare_master.mjs
+00452a40	yes	engine/master.js	Master.facing	tools/nights/compare_master.mjs
+00452bc0	yes	engine/master.js	Master.watch	tools/nights/compare_master.mjs
+00452d10	yes	engine/master.js	Master.frame	tools/nights/compare_master.mjs
+00453040	yes	engine/master.js	Master.count	tools/nights/compare_master.mjs
+00453170	yes	engine/master.js	Master.cannon	tools/nights/compare_master.mjs
+004539d0	yes	engine/master.js	Master.banner	tools/nights/compare_master.mjs
+00453bc0	yes	engine/master.js	Master.blink	tools/nights/compare_master.mjs
+00453bd0	yes	engine/master.js	Master.count	tools/nights/compare_master.mjs
+00453be0	yes	engine/master.js	Master.tick	tools/nights/compare_master.mjs
+00453d80	yes	engine/master.js	Master.finish	tools/nights/compare_master.mjs
+00453e50	yes	engine/master.js	Master.settle	tools/nights/compare_master.mjs
 00455cc0	yes	engine/effects.js	DRAW.1	tools/nights/compare_effects.mjs
 00455d40	yes	engine/effects.js	DRAW.2	tools/nights/compare_effects.mjs
 00455eb0	yes	engine/effects.js	DRAW.20	tools/nights/compare_effects.mjs
@@ -162,6 +180,7 @@ address	state	html_file	html_function	test
 00468e50	yes	engine/game.js	colour	tools/nights/compare_colours.mjs
 004692c0	yes	engine/game.js	addGreens	tools/nights/compare_colours.mjs
 00469600	yes	engine/game.js	movePurple	tools/nights/compare_colours.mjs
+0046a060	yes	engine/game.js	multiplier	tools/nights/check_rules.py
 0046ae20	yes	engine/game.js	turn	tools/nights/compare_turns.mjs
 0046bb60	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs
 0046bb80	yes	engine/game.js	lastPegs	tools/nights/compare_slow.mjs

@@ -211,3 +211,10 @@ test('new parts of the Fever meter blink when the ball is gone, and a new multip
  b.world.pegs.filter(p=>p.peg.colour===2).slice(0,need).forEach((p,i)=>{b.hit(b.balllist[0],p,true);assert.equal(!!b.meters.hot,i===need-1)})
  b.balllist=[];run(b,()=>b.state==='clear');assert.ok(b.meters.fresh>0)
 })
+// ---- the Master (engine/master.js); tools/nights/compare_master.mjs compares it with the original ----
+test('the Master turns to the mouse, and the pupils stay inside the eyes',()=>{
+ require('../engine/effects.js');require('../engine/master.js')
+ const dots=Array.from({length:20},()=>'1'.repeat(20)),way=x=>({eyes:[20,30,50,30],off:[0,0],lids:[8,18,60,26],room:[x,20,50,20,dots.map(r=>r+'0'.repeat(10)+r)]})
+ const m=new NightsMaster([{w:80,h:80,eye:[8,8],pos:[400,70],wait:6,back:50,ways:[way(10),way(10),way(10)]}])
+ for(const [x,at] of [[600,2],[50,0]]){for(let i=0;i<120;i++){m.watch({mouse:[x,500]});m.tick()}assert.equal(m.at[0],at);assert.ok(Math.abs(m.eyes[0]-380)<=10&&Math.sign(m.eyes[0]-380)===(at?1:-1),String(m.eyes))}
+})
